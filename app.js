@@ -1,5 +1,5 @@
 import { drill } from "./drill.js";
-import { locations, profileForm, clinical, colors } from "./student.js";
+import { locations, profileForm, clinical, colors, sites } from "./student.js";
 import {
   records,
   save,
@@ -156,7 +156,7 @@ function avatar() {
 function account() {
   updateMenu();
   modal(`<h2>${esc(displayName() || "Your account")}</h2><p id="status">${esc(status)}</p>
- <a href="#profile" class="blue">Edit profile & clinical sites</a>
+ <a href="#edit" class="blue">Edit profile & clinical sites</a>
  ${user() ? button("import", "Import guest study activity") + button("logout", "Sign out") : '<div id="signin"></div><p>Continue as a guest by closing this window.</p>'}
  <p><a class="blue" href="privacy.html">Privacy & storage</a></p>`);
   if (user()) {
@@ -174,7 +174,70 @@ function account() {
     };
   } else login($("#signin"));
 }
-$("#account").onclick = account;
+$("#account").onclick = () => {
+  if (!user()) return account();
+  search.value = "";
+  if (location.hash === "#profile") render();
+  else location.hash = "profile";
+};
+function profilePage() {
+  const profile = student();
+  const active = profile.rotations?.at(-1);
+  const stage =
+    profile.stage && profile.stage !== "Choose year" ? profile.stage : "—";
+  const known = mastered();
+  const scores = parts
+    .map((part) => ({
+      part,
+      count: part.views.filter((v) => known.has(part.id + "/" + v.id)).length,
+    }))
+    .filter((x) => x.count)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 4);
+  main.innerHTML =
+    back("home", "Home") +
+    `<section class="hero">
+ <div class="person">${avatar()}<div><h1>${esc(displayName() || user()?.email || "Guest profile")}</h1><small>SUNY Orange · Radiologic Technology</small></div></div>
+ <a class="blue" href="#edit">${icon("settings")} Edit profile</a>
+ <div class="facts">${[
+   ["Graduation", profile.year ? "Class of " + profile.year : "—"],
+   ["Program year", stage],
+   ["Latest assignment", active?.term || "—"],
+   ["Daily goal", (profile.goal || 10) + " questions"],
+ ]
+   .map(
+     ([label, text]) => `<div><small>${label}</small><b>${esc(text)}</b></div>`,
+   )
+   .join("")}</div></section>
+ <div class="profilegrid"><div><div class="row"><h2>Clinical assignments</h2>${link("clinical", "Competency sheet")}</div>${locations(profile, esc)}</div>
+ <div><h2>Study activity</h2>${stats()}
+ <div class="panel pad"><div class="row"><h3>Projection mastery</h3>${link("progress", "Progress")}</div>
+ ${scores.length ? scores.map(({ part, count }) => `<a href="#guides/${part.id}/${part.views[0].id}" class="meter">${esc(part.name)}<small>${count} / ${part.views.length}</small><progress value="${count}" max="${part.views.length}"></progress></a>`).join("") : link("criteria", "Practice evaluation criteria")}</div>
+ <div class="panel pad"><h3>Account</h3><p id="status">${esc(status)}</p><div class="row"><a class="blue" href="privacy.html">Privacy & storage</a>${button("profile-account", user() ? "Account settings" : "Sign in")}</div></div></div></div>`;
+  const hero = $(".hero");
+  hero.style.setProperty("--accent", colors[profile.color] || colors.Blue);
+  if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(profile.cover))
+    hero.style.setProperty("--cover", 'url("' + profile.cover + '")');
+  $("#profile-account").onclick = account;
+}
+function routines(code) {
+  const name = decodeURIComponent(code);
+  if (!Object.hasOwn(sites, name)) {
+    main.innerHTML = back("clinical", "Clinical");
+    return;
+  }
+  const site = sites[name];
+  main.innerHTML =
+    back("clinical", "Clinical") +
+    `<h1>Routine projections</h1><h2>${esc(site.name)}</h2><p>${esc(site.town || name)}</p>`;
+  const list = site.routines.map(find).filter(Boolean);
+  main.insertAdjacentHTML(
+    "beforeend",
+    list.length
+      ? list.map((v) => guideRow(v)).join("")
+      : '<div class="panel pad">Routine projections haven’t been added for this site yet.</div>',
+  );
+}
 function showSyncError() {
   const warning = $("#sync-warning");
   if (!warning) return;
@@ -258,7 +321,7 @@ function side() {
   const recent = entries("visit:")
     .map((k) => find(k.slice(6)))
     .filter(Boolean);
-  return `<aside><div class="row"><h3>My clinical sites</h3>${link("clinical", "Clinical")}</div><div class="panel">${locations(student(), esc)}</div>
+  return `<aside><div class="row"><h3>My clinical sites</h3>${link("clinical", "Clinical")}</div>${locations(student(), esc)}
  <h3>${recent.length ? "Recently studied" : "Explore projections"}</h3><div class="panel">${(recent.length
    ? recent.slice(0, 5)
    : [
@@ -405,7 +468,8 @@ function course(c) {
 function render() {
   const [page = "home", code, unit] = location.hash.slice(1).split("/");
   const route =
-    page === "profile" || (page === "admin" && owner())
+    ["profile", "edit", "routines"].includes(page) ||
+    (page === "admin" && owner())
       ? page
       : page === "topics"
         ? "classes"
@@ -476,10 +540,19 @@ function render() {
       })
       .catch(() => {});
   } else if (route === "profile") {
-    profileForm(main, { ...student(), name: displayName() }, esc, (profile) => {
-      save("profile", profile);
-      location.hash = "home";
-    });
+    profilePage();
+  } else if (route === "routines") {
+    routines(code);
+  } else if (route === "edit") {
+    profileForm(
+      main,
+      { ...student(), setup: !value("profile"), name: displayName() },
+      esc,
+      (profile) => {
+        save("profile", profile);
+        location.hash = "profile";
+      },
+    );
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "clinical") {
@@ -602,7 +675,7 @@ window.onhashchange = () => {
 let firstAuth = true;
 watchAccounts(() => {
   if (dialog.open) dialog.close();
-  if (!firstAuth && user() && !value("profile")) location.hash = "profile";
+  if (!firstAuth && user() && !value("profile")) location.hash = "edit";
   if (!firstAuth && !user()) location.hash = "home";
   firstAuth = false;
   render();
@@ -611,12 +684,16 @@ window.addEventListener("study-update", (e) => {
   if (dialog.open) return;
   if (
     e.detail &&
-    location.hash === "#profile" &&
+    location.hash === "#edit" &&
     !main.querySelector("form[data-changed]")
   ) {
     render();
     return;
   }
-  if (["", "home", "progress", "bookmarks"].includes(location.hash.slice(1)))
+  if (
+    ["", "home", "profile", "progress", "bookmarks"].includes(
+      location.hash.slice(1),
+    )
+  )
     render();
 });

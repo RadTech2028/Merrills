@@ -171,14 +171,15 @@ export function drill(host, views, start, save, esc, flash = false) {
       }
       host.scrollIntoView({ block: "start" });
     }
-    function grade(correct) {
+    function grade(results) {
+      const correct = results.every(Boolean);
       scores.push(correct);
       save("answer:" + crypto.randomUUID(), { id: v.id, mode, correct });
       form
         .querySelectorAll("input,select")
         .forEach((input) => (input.disabled = true));
       form.querySelector("button").remove();
-      feedback.innerHTML = `<h3>${correct ? "Correct" : "Review these criteria"}</h3><ul>${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul><button class="primary">${deck.length ? "Next projection" : "See results"}</button>`;
+      feedback.innerHTML = `<span class="grade-summary">${correct ? "All correct" : results.filter((ok) => !ok).length === 1 ? "1 correction" : results.filter((ok) => !ok).length + " corrections"}</span><button class="primary">${deck.length ? "Next projection" : "See results"}</button>`;
       feedback.querySelector("button").onclick = next;
     }
     if (mode === "cards") {
@@ -265,24 +266,48 @@ export function drill(host, views, start, save, esc, flash = false) {
         feedback.textContent = "Choose at least one statement.";
         return;
       }
-      const results = inputs.map((input, i) => {
-        const correct =
-          (mode === "terms" ? input.value : input.checked) === expected[i];
-        const target = mode === "terms" ? input : input.parentElement;
-        target.classList.add(correct ? "matched" : "missed");
-        if (!correct)
-          target.after(
-            document.createTextNode(
-              mode === "terms"
-                ? " (" + expected[i] + ")"
-                : expected[i]
-                  ? " Missing selection"
-                  : " Incorrect selection",
-            ),
+      // Score the entire group before changing a radio selection.
+      const terms = mode === "terms";
+      const answers = inputs.map((input) =>
+        terms ? input.value : input.checked,
+      );
+      const results = answers.map((answer, i) => answer === expected[i]);
+      inputs.forEach((input, i) => {
+        const correct = results[i];
+        const mark = document.createElement("span");
+        mark.className = "grade-mark";
+        mark.textContent = correct ? "✓" : "✕";
+        const state = correct ? "matched" : "missed";
+        if (terms) {
+          const wrap = document.createElement("span");
+          wrap.className = "graded-term " + state;
+          input.replaceWith(wrap);
+          wrap.append(input, mark);
+          input.value = expected[i];
+          if (!correct) {
+            const original = document.createElement("del");
+            original.textContent = answers[i];
+            wrap.prepend(original);
+          }
+          input.setAttribute(
+            "aria-label",
+            correct ? "Correct answer" : "Corrected from " + answers[i],
           );
-        return correct;
+        } else {
+          input.checked = expected[i];
+          const row = input.parentElement;
+          // Leave correctly rejected distractors neutral.
+          if (correct && !expected[i]) return;
+          row.classList.add(state);
+          mark.textContent = correct
+            ? "✓"
+            : expected[i]
+              ? "✕ Missed"
+              : "✕ Your choice";
+          row.append(mark);
+        }
       });
-      grade(results.every(Boolean));
+      grade(results);
     };
   }
   reset();

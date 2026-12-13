@@ -1,10 +1,7 @@
-const primary = [
-  "Garnet Middletown",
-  "Garnet Catskill",
-  "St. Luke",
-  "Bon Secours",
-];
-const offsite = ["CR Monroe", "Lenox Hill Monroe", "CR Newburgh", "VA", "POB"];
+import sites from "./sites.js";
+const primary = Object.keys(sites).filter((name) => !sites[name].offsite);
+const offsite = Object.keys(sites).filter((name) => sites[name].offsite);
+export { sites };
 export const colors = {
   Blue: "#81bdff",
   Violet: "#bc9fff",
@@ -12,15 +9,53 @@ export const colors = {
   Amber: "#ffd18a",
 };
 export function locations(profile, esc) {
+  function card(name, role) {
+    if (!name || !Object.hasOwn(sites, name)) return "";
+    const site = sites[name];
+    const destination =
+      site.address || (site.town && site.name + ", " + site.town);
+    const directions = destination
+      ? `<a class="blue" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}"><svg aria-hidden="true"><use href="assets/icons.svg#navigation"/></svg> Directions</a>`
+      : "<small>Location pending</small>";
+    return `<article class="site panel"><div class="facility">${site.photo ? `<img src="${esc(site.photo)}" alt="">` : '<svg aria-hidden="true"><use href="assets/icons.svg#hospital"/></svg>'}<b>${role}</b><h3>${esc(site.name)}</h3></div>
+  <div class="site-actions"><small>${esc(site.address || site.town)}</small>${directions}<a class="routine" href="#routines/${encodeURIComponent(name)}">Routine projections <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></a></div></article>`;
+  }
   const rows = (profile.rotations || []).filter((r) => r.primary || r.offsite);
   return rows.length
     ? rows
         .map(
           (r) =>
-            `<div class="item"><div>${esc(r.primary || "No primary selected")}<small>${esc(r.term)}${r.offsite ? " · Off-site — " + esc(r.offsite) : ""}</small></div></div>`,
+            `<section class="assignment"><small>${esc(r.term)}</small>${card(r.primary, "Primary site")}${card(r.offsite, "Off-site")}</section>`,
         )
         .join("")
-    : '<a class="item blue" href="#profile">Add clinical assignments</a>';
+    : '<a class="item blue" href="#edit">Add clinical assignments</a>';
+}
+async function resize(file, width, height) {
+  const image = await createImageBitmap(file);
+  try {
+    const scale = Math.max(width / image.width, height / image.height);
+    const w = width / scale,
+      h = height / scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    canvas
+      .getContext("2d")
+      .drawImage(
+        image,
+        (image.width - w) / 2,
+        (image.height - h) / 2,
+        w,
+        h,
+        0,
+        0,
+        width,
+        height,
+      );
+    return canvas.toDataURL("image/jpeg", 0.82);
+  } finally {
+    image.close();
+  }
 }
 export function profileForm(host, profile, esc, commit) {
   const options = (list, current) =>
@@ -29,18 +64,40 @@ export function profileForm(host, profile, esc, commit) {
         (x) => `<option ${x === current ? "selected" : ""}>${esc(x)}</option>`,
       )
       .join("");
-  host.innerHTML = `<h1>Your profile</h1><p>SUNY Orange · Radiologic Technology</p><form class="profile panel pad">
+  host.innerHTML = `<h1>${profile.setup ? "Set up your profile" : "Edit profile"}</h1><p>SUNY Orange · Radiologic Technology</p><form class="profile panel pad">
  <div class="row"><label>Display name<input name="display" required maxlength="42" autocomplete="name" value="${esc(profile.name)}"></label>
  <label>Graduation year<input type="number" min="2000" max="2100" placeholder="YYYY" name="year" value="${esc(profile.year)}"></label></div>
  <div class="row"><label>Daily question goal<input name="goal" type="number" min="1" max="500" required value="${profile.goal || 10}"></label>
  <label>Banner color<select name="color">${options(Object.keys(colors), profile.color)}</select></label></div>
- <label>Profile photo<input type="file" accept="image/*" name="photo"></label>
+ <label>Program year<select name="stage">${options(["Choose year", "First year", "Second year", "Graduate"], profile.stage)}</select></label>
+ <div class="uploads"><label>Profile photo · optional<input type="file" accept="image/*" name="photo"><img alt="Profile preview" hidden></label>
+ <label>Banner image · optional<input type="file" accept="image/*" name="cover"><img alt="Banner preview" hidden></label></div>
+ ${profile.cover ? '<label><input type="checkbox" name="resetCover"> Use default banner</label>' : ""}
  <label><input type="checkbox" name="initials" ${profile.initials ? "checked" : ""}> Use initials instead</label>
  <h3>Clinical assignments · optional</h3><div id="rotations"></div>
  <button type="button" id="add" class="blue">+ Add rotation</button>
  <p role="alert"></p>
  <button class="primary">Save profile</button></form>`;
   const form = host.querySelector("form");
+  for (const input of form.querySelectorAll("input[type=file]")) {
+    const preview = input.nextElementSibling;
+    const existing = input.name === "photo" ? profile.picture : profile.cover;
+    if (existing) {
+      preview.src = existing;
+      preview.hidden = false;
+    }
+    input.onchange = () => {
+      if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+      const file = input.files[0];
+      preview.src = file ? URL.createObjectURL(file) : existing || "";
+      preview.hidden = !file && !existing;
+      if (file && input.name === "cover" && form.elements.resetCover)
+        form.elements.resetCover.checked = false;
+    };
+    preview.onload = () => {
+      if (preview.src.startsWith("blob:")) URL.revokeObjectURL(preview.src);
+    };
+  }
   function add(r = {}) {
     const row = document.createElement("div");
     row.className = "rotation";
@@ -65,29 +122,19 @@ export function profileForm(host, profile, esc, commit) {
       ),
     ).filter((r) => r.primary || r.offsite);
     const file = fields.photo.files[0];
-    let picture = profile.picture || null;
+    const submit = form.querySelector(".primary");
+    submit.disabled = true;
     try {
-      if (file) {
-        const image = await createImageBitmap(file);
-        const size = Math.min(image.width, image.height);
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 160;
-        canvas
-          .getContext("2d")
-          .drawImage(
-            image,
-            (image.width - size) / 2,
-            (image.height - size) / 2,
-            size,
-            size,
-            0,
-            0,
-            160,
-            160,
-          );
-        image.close();
-        picture = canvas.toDataURL("image/jpeg", 0.84);
-      }
+      const picture = file
+        ? await resize(file, 200, 200)
+        : profile.picture || null;
+      const cover = fields.resetCover?.checked
+        ? null
+        : fields.cover.files[0]
+          ? await resize(fields.cover.files[0], 1200, 360)
+          : profile.cover || null;
+      if ((picture?.length || 0) + (cover?.length || 0) > 900000)
+        throw Error("Image size");
       if (host.contains(form))
         commit({
           name: fields.display.value.trim(),
@@ -96,18 +143,22 @@ export function profileForm(host, profile, esc, commit) {
           color: fields.color.value,
           initials: fields.initials.checked && !file,
           picture,
+          cover,
+          stage: fields.stage.value,
           rotations,
         });
     } catch {
       error.textContent =
         "Could not save. Try a smaller JPEG or PNG and check browser storage.";
+    } finally {
+      submit.disabled = false;
     }
   };
 }
 export function clinical(host, profile, entries, value, save, esc) {
   function draw() {
     const keys = entries("comp:");
-    host.innerHTML = `<h1>Clinical</h1><div class="panel pad"><div class="row"><h2>My sites</h2><a class="blue" href="#profile">Edit assignments</a></div>${locations(profile, esc)}</div>
+    host.innerHTML = `<h1>Clinical</h1><div class="panel pad"><div class="row"><h2>My sites</h2><a class="blue" href="#edit">Edit assignments</a></div>${locations(profile, esc)}</div>
  <div class="panel pad block"><h2>Competency checklist</h2><p>Personal tracking only. Use procedure names without patient details. Your program verifies completion.</p><p>August 2026 handbook §13.11 · Cumulative minimums for Clinical I–IV are 3, 16, 26 and 39. Complete remaining requirements in Clinical V. Use your Program Requirement Sheet for procedure categories.</p>
  <form class="row"><input name="procedure" required maxlength="100" aria-label="Procedure" placeholder="Procedure name"><select name="kind" aria-label="Category"><option>Mandatory</option><option>Elective</option><option>Other</option></select><button class="primary">Add</button></form>
  <div id="checks"></div></div>`;
