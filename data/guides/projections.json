@@ -23,6 +23,7 @@
           "key": [
             "PIP centering; entire digit and distal metacarpal."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; palm down.",
             "Extend and separate digits; affected digit centered."
@@ -150,6 +151,7 @@
           "key": [
             "Posterior thumb against IR; avoid obliquity."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; internally rotate arm and hand.",
             "Hold other digits back; thumb extended ∥ IR."
@@ -446,6 +448,7 @@
           "key": [
             "45° toward elbow; magnified CMC."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; hyperextend wrist.",
             "Rotate hand internally; abduct thumb flat on IR."
@@ -543,6 +546,7 @@
           "key": [
             "Third MCP centering."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; forearm on table.",
             "Palm flat; fingers extended and slightly separated."
@@ -1253,6 +1257,7 @@
           "key": [
             "Supinate hand; include both joints."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; entire arm in one plane.",
             "Elbow extended; epicondyles ∥ IR."
@@ -1293,6 +1298,7 @@
           "key": [
             "90° elbow; thumb up; both joints included."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; humerus/forearm level.",
             "Ulnar side down; epicondyles/styloids ⟂ IR."
@@ -1580,6 +1586,7 @@
           "key": [
             "90° elbow + CR toward shoulder → radial head."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated, joints level; hand pronated.",
             "Flex elbow 90°; support wrist as needed."
@@ -1621,6 +1628,7 @@
           "key": [
             "80° elbow + CR away from shoulder → coronoid."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated, joints level; hand pronated.",
             "Flex elbow 80°."
@@ -1670,6 +1678,7 @@
           "key": [
             "Epicondyles ∥ IR; greater tubercle in profile."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Upright; slight arm abduction; supinate.",
             "Epicondyles ∥ IR."
@@ -1712,6 +1721,7 @@
           "key": [
             "Epicondyles superimposed; lesser tubercle medial in profile."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Upright; internally rotate arm; elbow about 90°.",
             "Hand on hip; epicondyles ⟂ IR."
@@ -1754,6 +1764,7 @@
           "key": [
             "Epicondyles ∥ IR; greater tubercle in profile."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; elevate opposite shoulder or support arm/IR.",
             "Extend elbow; supinate; epicondyles ∥ IR."
@@ -1796,6 +1807,7 @@
           "key": [
             "Epicondyles superimposed; lesser tubercle medial in profile."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; abduct arm; rotate forearm medially.",
             "Back of hand against side; epicondyles ⟂ IR."
@@ -1838,6 +1850,7 @@
           "key": [
             "Horizontal beam; this method emphasizes distal humerus."
           ],
+          "patientPositions": ["Recumbent"],
           "position": [
             "Recumbent/lateral recumbent; IR near axilla.",
             "Support humerus; flex elbow only if permitted."
@@ -1886,6 +1899,7 @@
           "key": [
             "Greater tubercle lateral in profile."
           ],
+          "patientPositions": ["Upright", "Supine"],
           "position": [
             "Upright or supine; thorax ∥ IR.",
             "Supinate; slightly abduct arm; epicondyles ∥ IR."
@@ -1931,6 +1945,7 @@
           "key": [
             "Greater tubercle partly overlaps humeral head."
           ],
+          "patientPositions": ["Upright", "Supine"],
           "position": [
             "Upright or supine; thorax ∥ IR.",
             "Palm against thigh; epicondyles about 45° to IR."
@@ -1976,6 +1991,7 @@
           "key": [
             "Lesser tubercle medial in profile."
           ],
+          "patientPositions": ["Upright", "Supine"],
           "position": [
             "Upright or supine; thorax ∥ IR.",
             "Back of hand on hip; epicondyles ⟂ IR."
@@ -2106,6 +2122,7 @@
           "key": [
             "Separate Lawrence method: beam through axilla."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; elevate shoulder about 3 in.",
             "Abduct arm toward 90° (minimum 20°); external rotation.",
@@ -2247,6 +2264,7 @@
           "key": [
             "Lateral half above scapula; medial half over thorax."
           ],
+          "patientPositions": ["Supine", "Upright"],
           "position": [
             "Supine or upright; shoulders level.",
             "Arms at sides; clavicle centered."
@@ -2287,6 +2305,7 @@
           "key": [
             "15–30° cephalad lifts clavicle above ribs."
           ],
+          "patientPositions": ["Upright", "Supine"],
           "position": [
             "Upright/supine; clavicle centered.",
             "Lordotic alternative if tolerated."
@@ -2329,6 +2348,7 @@
           "key": [
             "Clavicle nearer IR reduces magnification."
           ],
+          "patientPositions": ["Prone", "Standing"],
           "position": [
             "Prone or standing facing IR; no rotation."
           ],
@@ -2367,6 +2387,7 @@
           "key": [
             "15–30° caudad; reverse of AP axial."
           ],
+          "patientPositions": ["Prone", "Standing"],
           "position": [
             "Prone or standing facing IR."
           ],
@@ -2412,6 +2433,7 @@
           "key": [
             "Abduct arm 90° to draw scapula laterally."
           ],
+          "patientPositions": ["Upright", "Supine"],
           "position": [
             "Upright/supine; body not rotated toward affected side.",
             "Arm abducted 90°; elbow flexed."
@@ -2539,6 +2561,7 @@
           "key": [
             "⟂ CR; IP joints less well demonstrated than axial."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; knee flexed; sole on IR.",
             "Toes separated; foot aligned."
@@ -2579,6 +2602,7 @@
           "key": [
             "15° toward heel opens IP/MTP spaces."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; sole on IR; toes separated."
           ],
@@ -2620,6 +2644,7 @@
           "key": [
             "Prone; dorsal toes on IR."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; support foot so toes lie horizontally.",
             "Center third MTP."
@@ -2659,6 +2684,7 @@
           "key": [
             "30–45° rotation. First MTP may remain closed."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; rotate foot medially 30–45°.",
             "For individual toes: lateral oblique may suit toes 4–5."
@@ -2753,6 +2779,7 @@
           "key": [
             "Prone; dorsiflex great toe."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; ankle supported.",
             "Great toe against table; ball of foot ⟂ tabletop."
@@ -2793,6 +2820,7 @@
           "key": [
             "Seated; plantar surface 75° to IR."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Seated; medial foot border vertical.",
             "Hold toes back with gauze; plantar surface 75° to IR."
@@ -2839,6 +2867,7 @@
           "key": [
             "⟂ CR; less-open TMT spaces than axial."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; knee flexed; sole flat.",
             "No foot rotation."
@@ -2882,6 +2911,7 @@
           "key": [
             "10° toward heel → beam ⟂ metatarsals."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; sole flat; foot straight."
           ],
@@ -2923,6 +2953,7 @@
           "key": [
             "30° medial; cuboid and lateral joints."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; knee flexed.",
             "Rotate whole leg medially; plantar surface 30° to IR."
@@ -2963,6 +2994,7 @@
           "key": [
             "30° lateral; first/second metatarsal bases."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; knee flexed.",
             "Rotate laterally 30°; support elevated side."
@@ -3043,6 +3075,7 @@
           "key": [
             "Lateromedial, standing; evaluates longitudinal arch."
           ],
+          "patientPositions": ["Standing"],
           "position": [
             "Stand with equal weight on both feet.",
             "Vertical IR against medial foot; support for balance."
@@ -3083,6 +3116,7 @@
           "key": [
             "Both feet, equally loaded; 48 in SID."
           ],
+          "patientPositions": ["Standing"],
           "position": [
             "Stand on protected IR; feet centered side by side.",
             "Weight equal; right/left and upright markers."
@@ -3123,6 +3157,7 @@
           "key": [
             "Two exposures; affected foot stays still."
           ],
+          "patientPositions": ["Standing"],
           "position": [
             "Standing; IR under affected foot.",
             "Opposite foot behind for forefoot; ahead for hindfoot."
@@ -3170,6 +3205,7 @@
           "key": [
             "40° cephalad to foot axis; sustentaculum medial in profile."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; leg extended.",
             "Dorsiflex foot to 90°; gauze support if needed."
@@ -3257,6 +3293,7 @@
           "key": [
             "Distal tibiofibular overlap is normal on AP."
           ],
+          "patientPositions": ["Supine", "Seated"],
           "position": [
             "Supine/seated; leg extended.",
             "Foot upright; ankle in true AP."
@@ -3461,6 +3498,7 @@
           "key": [
             "Both ankles under load; lateral mortise normally closed."
           ],
+          "patientPositions": ["Standing"],
           "position": [
             "Stand with heels against vertical IR.",
             "Toes forward; secure support for balance."
@@ -3503,6 +3541,7 @@
           "key": [
             "Upright lateromedial option described with lateral ankle."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Upright lateral ankle; medial surface against vertical IR.",
             "Patella ⟂ IR; maintain true lateral alignment."
@@ -3552,6 +3591,7 @@
           "key": [
             "Both knee and ankle included; use two images if needed."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis straight.",
             "Femoral condyles ∥ IR; foot upright."
@@ -3641,6 +3681,7 @@
           "key": [
             "CR angle follows ASIS-to-table measurement."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis straight; knee extended.",
             "Femoral epicondyles ∥ IR."
@@ -3682,6 +3723,7 @@
           "key": [
             "5–7° caudad parallels tibial plateau."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; toes down or ankle supported.",
             "Knee extended; epicondyles ∥ IR."
@@ -3768,6 +3810,7 @@
           "key": [
             "Extended, equally loaded knees show narrowing."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Upright, back to IR; toes forward.",
             "Knees extended; equal weight on feet."
@@ -3847,6 +3890,7 @@
           "key": [
             "45° lateral rotation → medial condyles."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; rotate extremity laterally 45°."
           ],
@@ -3886,6 +3930,7 @@
           "key": [
             "45° medial rotation → proximal tibiofibular joint."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; rotate extremity medially 45°."
           ],
@@ -3932,6 +3977,7 @@
           "key": [
             "70° knee flexion from full extension."
           ],
+          "patientPositions": ["Standing", "Kneeling"],
           "position": [
             "Supported standing/kneeling variant.",
             "Anterior tibial knee against IR; flex 70°."
@@ -3975,6 +4021,7 @@
           "key": [
             "40° or 50° flexion; matching caudad CR angle."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; no rotation.",
             "Support lower leg at 40° or 50°."
@@ -4016,6 +4063,7 @@
           "key": [
             "Supine; femur and tibia axes form 60°."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; bend knee until angle between femur/tibia is 60°.",
             "Support knee; condyles equidistant from IR."
@@ -4063,6 +4111,7 @@
           "key": [
             "Heel rotated 5–10° laterally → patella ∥ IR."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; support painful knee as needed.",
             "Rotate heel laterally 5–10°."
@@ -4143,6 +4192,7 @@
           "key": [
             "50–60° knee flexion; 45° cephalad CR."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone; support lower leg at 50–60°.",
             "No medial/lateral rotation."
@@ -4183,6 +4233,7 @@
           "key": [
             "Relax quadriceps; detailed method uses 40° flexion."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; knees supported at table end.",
             "Femora ∥ table; knees flexed 40°.",
@@ -4227,6 +4278,7 @@
           "key": [
             "Acute flexion; first exclude transverse patellar fracture."
           ],
+          "patientPositions": ["Prone"],
           "position": [
             "Prone preferred; slowly flex as tolerated.",
             "Aim patella ⟂ IR; no leg rotation."
@@ -4277,6 +4329,7 @@
           "key": [
             "Proximal view: 10–15° internal rotation per this chapter."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis straight.",
             "Distal: epicondyles ∥ IR; IR 2 in below knee.",
@@ -4371,6 +4424,7 @@
           "key": [
             "15–20° internal leg rotation profiles femoral necks."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; ASISs equidistant from table.",
             "Rotate legs internally 15–20° unless contraindicated."
@@ -4415,6 +4469,7 @@
           "key": [
             "Bilateral frog-leg; ⟂ CR, not original Cleaves axial."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis unrotated; hips/knees flexed.",
             "Soles together; abduct thighs equally, ideally 45° from vertical."
@@ -4468,6 +4523,7 @@
           "key": [
             "15–20° internal rotation; femoral neck not foreshortened."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis straight.",
             "Internally rotate leg 15–20° unless contraindicated."
@@ -4512,6 +4568,7 @@
           "key": [
             "⟂ CR; greater trochanter overlaps femoral neck."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "From supine, rotate slightly toward affected side.",
             "Flex affected thigh near 90° to hip bone; femur ∥ table.",
@@ -4555,6 +4612,7 @@
           "key": [
             "20–25° cephalad frees neck from greater trochanter."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "From supine, rotate slightly toward affected side.",
             "Flex affected thigh near 90° to hip bone; femur ∥ table.",
@@ -4598,6 +4656,7 @@
           "key": [
             "Cross-table lateral; IR ∥ femoral neck."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; lift/support unaffected thigh vertically.",
             "Affected leg 15–20° internal only if permitted.",
@@ -4699,6 +4758,7 @@
           "key": [
             "Cephalad beam reduces ramus foreshortening."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; pelvis straight; ASISs equidistant.",
             "Slight knee flexion/support for comfort."
@@ -4740,6 +4800,7 @@
           "key": [
             "40° caudad shows entire pelvic ring."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Supine; ASISs equidistant.",
             "Knees slightly flexed/supported; IR at greater-trochanter level."

@@ -13,12 +13,12 @@ export function locations(profile, esc) {
     if (!name || !Object.hasOwn(sites, name)) return "";
     const site = sites[name];
     const destination =
-      site.address || (site.town && site.name + ", " + site.town);
+      site.destination || site.address || (site.town && site.name + ", " + site.town);
     const directions = destination
       ? `<a class="blue" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}"><svg aria-hidden="true"><use href="assets/icons.svg#navigation"/></svg> Directions</a>`
       : "<small>Location pending</small>";
     return `<article class="site panel"><div class="facility">${site.photo ? `<img src="${esc(site.photo)}" alt="">` : '<svg aria-hidden="true"><use href="assets/icons.svg#hospital"/></svg>'}<b>${role}</b><h3>${esc(site.name)}</h3></div>
-  <div class="site-actions"><small>${esc(site.address || site.town)}</small>${directions}<a class="routine" href="#routines/${encodeURIComponent(name)}">Routine projections <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></a></div></article>`;
+  <div class="site-actions"><small>${esc(site.address || site.town)}</small>${site.note ? `<small>${esc(site.note)}</small>` : ""}${directions}<a class="routine" href="#routines/${encodeURIComponent(name)}">Routine projections <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></a></div></article>`;
   }
   const rows = (profile.rotations || []).filter((r) => r.primary || r.offsite);
   return rows.length
@@ -61,7 +61,7 @@ export function profileForm(host, profile, esc, commit) {
   const options = (list, current) =>
     list
       .map(
-        (x) => `<option ${x === current ? "selected" : ""}>${esc(x)}</option>`,
+        (x) => `<option value="${esc(x)}" ${x === current ? "selected" : ""}>${esc(x === "POB" ? "Garnet Middletown · POB (Outpatient Building)" : x)}</option>`,
       )
       .join("");
   host.innerHTML = `<h1>${profile.setup ? "Set up your profile" : "Edit profile"}</h1><p>SUNY Orange · Radiologic Technology</p><form class="profile panel pad">

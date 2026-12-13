@@ -1,55 +1,3 @@
-// Only contrast terms with an explicit alternative. Never infer a wrong
-// answer from its absence in a different projection's notes.
-const contrasts = [
-  ["greater tubercle", "lesser tubercle"],
-  ["greater trochanter", "lesser trochanter"],
-  ["greater trochanters", "lesser trochanters"],
-  ["medial", "lateral"],
-  ["anterior", "posterior"],
-  ["superimposed", "separated"],
-  ["open", "closed"],
-  ["convex", "concave"],
-  ["symmetric", "asymmetric"],
-  ["above", "below"],
-  ["visible", "obscured"],
-  ["included", "excluded"],
-  ["centered", "off-center"],
-  ["ulnar deviation", "radial deviation"],
-  ["elevated", "dependent"],
-  ["slight", "complete"],
-  ["equal", "unequal"],
-  ["without rotation", "with rotation"],
-  ["partial", "complete"],
-  ["unrotated", "rotated"],
-  ["overlaps", "clears"],
-  ["no rotation", "marked rotation"],
-  ["not rotated", "rotated"],
-  ["free of", "obscured by"],
-  ["clear of", "obscured by"],
-  ["in profile", "out of profile"],
-  ["demonstrated", "obscured"],
-  ["with weights", "without weights"],
-  ["entire", "partial"],
-  ["maximum", "minimum"],
-  ["adjacent to", "far from"],
-  ["partly", "completely"],
-  ["undistorted", "distorted"],
-  ["foreshortened", "elongated"],
-  ["without leg overlap", "with leg overlap"],
-  ["no adjacent-digit overlap", "adjacent-digit overlap"],
-  ["no overlap", "complete overlap"],
-  ["slightly overlap", "fully overlap"],
-  ["overlap ulna", "clear ulna"],
-  ["normal", "absent"],
-  ["moderate", "absent"],
-  ["carpals, distal", "carpals, proximal"],
-  ["overlap at glenoid", "separation at glenoid"],
-  ["forefoot/hindfoot", "forefoot only"],
-  ["joint and full", "joint and partial"],
-  ["full neck", "partial neck"],
-  ["in lateral profile", "out of lateral profile"],
-  ["aligned with", "offset from"],
-];
 function shuffled(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -58,76 +6,27 @@ function shuffled(items) {
   }
   return result;
 }
-export function criteria(v) {
-  const lines = v.evaluation
-    .flatMap((line) => line.split("; "))
-    .map(
-      (line) => line[0].toUpperCase() + line.slice(1).replace(/\.$/, "") + ".",
-    );
-  if (v.id === "shoulder/ap-external-rotation") {
-    lines.splice(
-      0,
-      1,
-      "The greater tubercle is in profile on the lateral aspect.",
-      "The humeral head is in profile.",
-    );
-  }
-  return lines.map((text) => {
-    const blanks = [];
-    for (const pair of contrasts) {
-      for (const word of pair) {
-        if (
-          /^(medial|lateral)$/i.test(word) &&
-          /medial\/lateral|lateral profile|medial\/intermediate/i.test(text)
-        )
-          continue;
-        if (
-          /^(anterior|posterior)$/i.test(word) &&
-          /iliopubic|ilioischial/i.test(text)
-        )
-          continue;
-        if (word === "normal" && !/^Normal/.test(text)) continue;
-        const match = new RegExp("\\b" + word + "\\b", "i").exec(text);
-        if (
-          !match ||
-          blanks.some(
-            (b) =>
-              b.index < match.index + word.length &&
-              match.index < b.index + b.answer.length,
-          )
-        )
-          continue;
-        const other = pair.find((w) => w !== word);
-        const alternative =
-          match.index === 0 ? other[0].toUpperCase() + other.slice(1) : other;
-        let answer = match[0],
-          replacement = alternative;
-        const common = word.endsWith(" tubercle")
-          ? " tubercle"
-          : word.endsWith(" deviation")
-            ? " deviation"
-            : "";
-        if (common) {
-          answer = answer.slice(0, -common.length);
-          replacement = alternative.slice(0, -common.length);
-        }
-        blanks.push({ index: match.index, answer, alternative: replacement });
-      }
-    }
-    return { text, blanks };
-  });
-}
+// Only authored questions belong here. Guide text is for flashcards.
+const questions = {};
 export function drill(host, views, start, save, esc, flash = false) {
+  if (!flash) {
+    views = views.filter(v => questions[v.id]?.length);
+    if (!views.length) {
+      host.innerHTML = "<h2>No questions yet</h2><p>Projection quizzes will appear here when published.</p>";
+      return;
+    }
+    if (!views.includes(start)) start = views[0];
+  }
   let current = start,
     mode = flash ? "cards" : "terms",
     scope = current.part.id;
   let deck = [],
     scores = [];
-  const names = {
+  const names = flash ? { cards: "Flashcards" } : {
     terms: "Fill the gaps",
     all: "Select all",
     odd: "Find the exception",
-    cards: "Flashcards",
+
   };
   function reset() {
     scores = [];
@@ -138,7 +37,7 @@ export function drill(host, views, start, save, esc, flash = false) {
   }
   function show() {
     const v = current;
-    const lines = criteria(v);
+    const lines = flash ? v.evaluation.map(text => ({ text })) : questions[v.id];
     const option = (id, name, selected) =>
       `<option value="${id}" ${selected ? "selected" : ""}>${esc(name)}</option>`;
     const parts = [...new Set(views.map((x) => x.part))];
@@ -166,7 +65,7 @@ export function drill(host, views, start, save, esc, flash = false) {
         current = deck.pop();
         show();
       } else {
-        host.innerHTML = `<h2>Set complete</h2><p>${scores.filter(Boolean).length} of ${scores.length} projections correct</p><button class="primary">Review again</button>`;
+        host.innerHTML = `<h2>Set complete</h2><p>${flash ? "Flashcards reviewed" : scores.filter(Boolean).length + " of " + scores.length + " projections correct"}</p><button class="primary">Review again</button>`;
         host.querySelector("button").onclick = reset;
       }
       host.scrollIntoView({ block: "start" });

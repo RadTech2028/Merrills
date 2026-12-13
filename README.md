@@ -14,4 +14,4 @@ Use the RadTech project, enable Google and email/password authentication, author
 
 The static browser SDK in assets/firebase.js is Firebase 11.10.0 bundled with esbuild 0.28.2 as minified ESM. To rebuild it in a temporary directory, install those packages there, re-export the Firebase app, auth and firestore functions referenced by account.js, and bundle the entry with esbuild --bundle --minify --format=esm --legal-comments=eof. No project install is needed at runtime.
 
-Criteria practice and flashcards use guide data directly. Editing the study bank is independent of these activities. Check any changed criteria for unambiguous word choices and alternate statements before publishing.
+Flashcards use evaluation criteria directly. Projection quizzes are empty. The retained formats in drill.js use manually authored lines with text and blanks (index, answer, alternative). No questions are inferred from guide text. Optional patientPositions arrays in projections.json use Standing, Seated, Kneeling, Prone, Supine, Upright or Recumbent.

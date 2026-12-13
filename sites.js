@@ -8,9 +8,10 @@ export default {
   },
   "Garnet Catskill": {
     name: "Garnet Health Medical Center – Catskills",
+    town: "Harris, NY",
     routines: [],
   },
-  "St. Luke": { name: "Montefiore St. Luke’s Cornwall", routines: [] },
+  "St. Luke": { name: "Montefiore St. Luke’s Cornwall", town: "Newburgh, NY", routines: [] },
   "Bon Secours": {
     name: "Bon Secours Community Hospital",
     town: "Port Jervis, NY",
@@ -34,6 +35,6 @@ export default {
     offsite: true,
     routines: [],
   },
-  VA: { name: "VA", offsite: true, routines: [] },
-  POB: { name: "POB", offsite: true, routines: [] },
+  VA: { name: "Castle Point VA Hospital", town: "Wappingers Falls, NY", offsite: true, routines: [] },
+  POB: { name: "Garnet Middletown · POB", town: "Middletown, NY", note: "Outpatient building connected to the hospital", destination: "Garnet Health Medical Center, Middletown, NY", offsite: true, routines: [] },
 };

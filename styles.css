@@ -1432,3 +1432,59 @@ dialog:has(#viewer) {
     white-space: normal;
   }
 }
+
+/* Projection guide */
+.guide { container-type: inline-size; }
+.postures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.postures b {
+  border-radius: 6px;
+  background: var(--hover);
+  padding: 5px 10px;
+  color: var(--blue);
+}
+.projection {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 1.6;
+  font-size: 15px;
+}
+.projection .photos, .setup {
+  margin: 0;
+  gap: 0;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.projection .photos button {
+  height: clamp(210px, 30cqw, 400px);
+  border-radius: 0;
+}
+.dashboard .projection .photos button img { object-fit: contain; }
+.setup { display: grid; }
+.projection section { padding: 16px 20px; }
+.setup section:last-child { background: color-mix(in srgb,var(--blue) 10%,var(--panel)); }
+.evaluation { border-top: 1px solid var(--line); }
+.evaluation strong, .setup section:last-child strong, .technique summary { color: var(--blue); }
+.evaluation ul { margin: 0; padding-left: 18px; }
+.evaluation li { padding: 7px 0; }
+.evaluation li::marker { color: var(--blue); }
+.evaluation li + li { border-top: 1px solid var(--line); }
+.technique { margin-top: 18px; font-size: 14px; }
+.technique summary { cursor: pointer; padding-block: 6px; }
+.quiz-status { display: block; margin-top: 14px; color: var(--muted); }
+@container (max-width: 610px) {
+  .projection { display: flex; flex-direction: column; }
+  .projection .photos, .projection .setup { display: contents; }
+  .projection .radiograph { order: 2; }
+  .setup section:first-child { order: 1; }
+  .setup section:last-child { order: 3; }
+  .evaluation { order: 4; }
+  .projection section { padding: 14px; }
+}

@@ -34,7 +34,7 @@ const routes = {
   home: ["house", "Home"],
   classes: ["layers", "Classes"],
   guides: ["book-open", "Study Guides"],
-  criteria: ["list-checks", "Criteria Quiz"],
+  criteria: ["list-checks", "Projection quizzes"],
   flashcards: ["copy", "Flashcards"],
   practice: ["target", "Practice Questions"],
   exams: ["clipboard-check", "Exams"],
@@ -212,7 +212,7 @@ function profilePage() {
  <div class="profilegrid"><div><div class="row"><h2>Clinical assignments</h2>${link("clinical", "Competency sheet")}</div>${locations(profile, esc)}</div>
  <div><h2>Study activity</h2>${stats()}
  <div class="panel pad"><div class="row"><h3>Projection mastery</h3>${link("progress", "Progress")}</div>
- ${scores.length ? scores.map(({ part, count }) => `<a href="#guides/${part.id}/${part.views[0].id}" class="meter">${esc(part.name)}<small>${count} / ${part.views.length}</small><progress value="${count}" max="${part.views.length}"></progress></a>`).join("") : link("criteria", "Practice evaluation criteria")}</div>
+ ${scores.length ? scores.map(({ part, count }) => `<a href="#guides/${part.id}/${part.views[0].id}" class="meter">${esc(part.name)}<small>${count} / ${part.views.length}</small><progress value="${count}" max="${part.views.length}"></progress></a>`).join("") : link("criteria", "Projection quizzes")}</div>
  <div class="panel pad"><h3>Account</h3><p id="status">${esc(status)}</p><div class="row"><a class="blue" href="privacy.html">Privacy & storage</a>${button("profile-account", user() ? "Account settings" : "Sign in")}</div></div></div></div>`;
   const hero = $(".hero");
   hero.style.setProperty("--accent", colors[profile.color] || colors.Blue);
@@ -360,14 +360,30 @@ function guide(v, full) {
   const idx = views.indexOf(v);
   const saved = value("star:" + v.id),
     read = value("read:" + v.id);
+  const positions = v.patientPositions || [];
+  const position = [...v.position];
+  const prefix = position[0]?.split("; ")[0];
+  if (prefix && position[0].includes("; ") &&
+      prefix.toLowerCase().split(/\/| or /).join("/") === positions.join("/").toLowerCase()) {
+    const rest = position[0].slice(prefix.length + 2);
+    position[0] = rest.charAt(0).toUpperCase() + rest.slice(1);
+  }
+  const photo = (file, label) => file ?
+    `<button class="${file === files[0] ? "patient" : "radiograph"}" data-photo="${esc(file)}"><img alt="${title(v)} · ${label}" src="images/${esc(file)}"><span>${label}</span>${icon("expand")}</button>` : "";
+  const technique = field("Purpose", v.purpose) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? back("home", "Home") : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><a class="blue" href="#criteria/${v.id}">${icon("list-checks")} Quiz this projection</a>
+ <div class="panel guide"><div class="row"><div class="postures">${positions.length ? "Pt position" : ""}${positions.map(name => `<b>${esc(name)}</b>`).join("")}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters"><label>Region<select id="region">${parts.map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
  <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
- <div class="photos">${files.map((file, i) => (file ? `<button data-photo="${esc(file)}"><img alt="${title(v)}" src="images/${esc(file)}"><span>${i ? "Radiograph" : "Patient position"}</span>${icon("expand")}</button>` : "")).join("")}</div>
- <div class="notes">${field("Central ray", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}${field("Positioning", v.position)}${field("Evaluation criteria", v.evaluation)}
- ${full ? field("Key points", v.key) + field("Purpose", v.purpose) + field("Image receptor", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid) + field("Respiration", v.respiration) + field("Precautions", v.precautions) + field("Merrill’s Atlas · PDF pages", v.sourcePages.join(", ")) : ""}</div>
+ <div class="projection">
+ <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
+ <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
+ <section class="evaluation"><strong>Evaluation criteria</strong><ul>${v.evaluation.map(line => `<li>${esc(line)}</li>`).join("")}</ul></section>
+ </div>
+ ${v.respiration?.length || v.precautions?.length ? `<div class="notes">${field("Respiration",v.respiration)}${field("Precautions",v.precautions)}</div>` : ""}
+ ${technique ? `<details class="technique"><summary>Technique details · IR &amp; collimation</summary><div class="notes">${technique}</div></details>` : ""}
+ <small class="quiz-status">Projection quiz · No questions yet</small>
  <div class="row controls"><a href="#guides/${views.at(idx - 1).id}" aria-label="Previous projection">${icon("chevron-left")} Previous</a>${button("read", icon("check") + (read ? "Reviewed" : "Mark reviewed"))}<a href="#guides/${views[(idx + 1) % views.length].id}">Next ${icon("chevron-right")}</a></div>${full && user() ? button("report", "Report a guide issue") : ""}</div>`;
 }
 function bind(v, full) {
@@ -564,7 +580,7 @@ function render() {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
       back("guides/" + start.id, "Positioning guide") +
-      `<h1>${route === "criteria" ? "Evaluation criteria" : "Projection flashcards"}</h1><section class="panel pad" id="drill"></section>`;
+      `<h1>${route === "criteria" ? "Projection quizzes" : "Projection flashcards"}</h1><section class="panel pad" id="drill"></section>`;
     drill($("#drill"), views, start, save, esc, route === "flashcards");
   } else if (route === "classes") {
     const c = classes.find((c) => codes(c).includes(code));
@@ -602,7 +618,7 @@ function render() {
     main.innerHTML =
       "<h1>Progress</h1>" +
       stats() +
-      `<p>${mastered().size} of ${views.length} projections mastered. Mastery uses your latest criteria quiz result per projection. Flashcards and guide visits do not count.</p><h2>Reviewed projections</h2>` +
+      `<p>${mastered().size} of ${views.length} projections mastered. Mastery uses your latest projection quiz result per projection. Flashcards and guide visits do not count.</p><h2>Reviewed projections</h2>` +
       progress();
   } else if (route === "bookmarks") {
     const saved = views.filter((v) => value("star:" + v.id));
@@ -627,7 +643,7 @@ function render() {
     else
       $("#quiz").innerHTML =
         "<h2>No questions published yet</h2><p>Practice and exams will be available when questions are added. You can review 111 positioning projections now.</p>" +
-        link("criteria", "Practice evaluation criteria");
+        link("criteria", "Projection quizzes");
   }
 }
 $("#shade").onclick = () => setMenu(false);
