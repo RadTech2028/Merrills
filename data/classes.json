@@ -1,0 +1,92 @@
+[
+  [
+    "Radiographic Positioning",
+    "scan-line",
+    "#84bcff",
+    {
+      "105": "Fundamentals,Upper extremity,Shoulder girdle,Lower extremity,Hip and pelvis,Chest and soft-tissue neck,Abdomen",
+      "106": "Skull,Facial bones,Mandible,Sinuses,Spine,Bony thorax,Digestive system,Pediatric and geriatric imaging",
+      "217": "Myelography,Arthrography,Vascular imaging,Urology,HSG,OR and mobile,Mammography,Vertebroplasty,Kyphoplasty"
+    }
+  ],
+  [
+    "Principles of Exposure",
+    "atom",
+    "#b59aff",
+    {
+      "101": "Math and technique,Basic radiation protection,X-ray tube,X-ray production,Prime factors,Filtration,Photon interactions,Beam restriction,Patient as beam emitter,The grid",
+      "102": "Image receptors,Digital acquisition,Technique,Image quality,Processing,Portable equipment,Tomography,Fluoroscopy"
+    }
+  ],
+  [
+    "Patient Care",
+    "heart-pulse",
+    "#ff889c",
+    {
+      "107": "Human diversity,Patient interactions,History taking,Biomechanics and ergonomics,Immobilization,Vital signs and lines,Infection control,Aseptic techniques,Medical emergencies",
+      "108": "Advanced patient care"
+    }
+  ],
+  [
+    "Intro to Radiography",
+    "book-open",
+    "#ffc076",
+    {
+      "103": "Profession and history,Professional organizations,Educational survival,Critical thinking,Clinical education,Administration,Handbook"
+    }
+  ],
+  [
+    "Radiation Protection",
+    "radiation",
+    "#f5cf66",
+    { "104": "Patient safety,Personnel safety" }
+  ],
+  [
+    "Medical Terminology",
+    "book-a",
+    "#8fceff",
+    { "219": "Health profession terminology" }
+  ],
+  [
+    "Clinical Practicum",
+    "hospital",
+    "#ff98ae",
+    {
+      "111": "General radiography,Trauma,Mobile",
+      "112": "Operating room",
+      "213": "CT and specialized procedures",
+      "214": "Competencies",
+      "215": "Case presentation"
+    }
+  ],
+  [
+    "Radiographic Physics",
+    "zap",
+    "#ffc076",
+    { "209": "Electromagnetism,X-ray circuitry,Digital imaging" }
+  ],
+  [
+    "Pathology",
+    "microscope",
+    "#b59aff",
+    { "221": "Disease processes,Cross-sectional anatomy" }
+  ],
+  [
+    "Advanced Imaging",
+    "layers",
+    "#84bcff",
+    { "216": "Fluoroscopy,Tomography,Mammography,CT,MRI,Sectional anatomy" }
+  ],
+  [
+    "Radiation Biology",
+    "activity",
+    "#ff98ae",
+    { "218": "Biological effects,Immediate and delayed responses" }
+  ],
+  [
+    "Ethics & Law",
+    "scale",
+    "#b59aff",
+    { "222": "Professional ethics,Legal concepts" }
+  ]
+]

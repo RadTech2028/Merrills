@@ -1,0 +1,60 @@
+{
+  "elbow/lateral": ["Lateral elbow..png", "Lateral elbow.xray.png"],
+  "elbow/ap": ["AP elbow..png"],
+  "elbow/ap-oblique-medial-rotation": [
+    "AP oblique elbow medial rotation..png",
+    "AP oblique elbow medial.xray.png"
+  ],
+  "elbow/ap-oblique-lateral-rotation": [
+    "AP oblique elbow lateral rotation..png"
+  ],
+  "hand/fan-lateral": ["Fan lateral hand..png", "Fan lateral hand.xray.png"],
+  "hand/lateral-in-flexion": [
+    "Lateral hand in flexion..png",
+    "Lateral hand in flexion.xray.png"
+  ],
+  "wrist/pa": ["PA wrist..png"],
+  "wrist/ap": ["AP wrist..png"],
+  "wrist/lateral": [
+    "Lateral wrist with ulnar surface to IR..png",
+    "Lateral wrist with radial surface to IR.xray.png"
+  ],
+  "wrist/ulnar-deviation": ["PA wrist in ulnar deviation..png"],
+  "wrist/radial-deviation": ["PA wrist in radial deviation..png"],
+  "shoulder/ap-external-rotation": [
+    "(A) AP shoulder, external rotation humerus, standing position. (B) AP shoulder, internal.png",
+    "AP shoulder. External rotation xray.png"
+  ],
+  "shoulder/ap-neutral-rotation": [
+    "APshoulderNeutral.png",
+    "AP shoulder. Neutral rotation humerus. xray.png"
+  ],
+  "shoulder/ap-internal-rotation": [
+    "",
+    "AP shoulder. Internal rotationxray.png"
+  ],
+  "clavicle/ap": ["AP clavicle..png", "AP clavicle.xray.png"],
+  "clavicle/ap-axial": ["", "AP axial clavicle.xray.png"],
+  "clavicle/pa": ["PA clavicle..png", "PA clavicle.xray.png"],
+  "clavicle/pa-axial": ["PA axial clavicle..png"],
+  "hip/ap": ["AP hip..png", "AP hip.xray.png"],
+  "hip/lauenstein": ["Mediolateral hip Lauenstein method..png"],
+  "knee/ap": ["AP knee..png"],
+  "knee/pa": ["PA knee..png", "PA knee.xray.png"],
+  "knee/lateral-oblique": [
+    "AP oblique knee, lateral rotation..png",
+    "AP oblique knee lateral.xray.png"
+  ],
+  "knee/medial-oblique": ["", "AP oblique knee medial.xray.png"],
+  "patella/pa": ["PA patella..png"],
+  "patella/lateral": [
+    "Lateral patella, mediolateral..png",
+    "Lateral patella, mediolateral.xray.png"
+  ],
+  "ankle/ap": ["AP ankle..png"],
+  "ankle/lateral": ["Lateral ankle, mediolateral..png"],
+  "foot/ap": ["AP foot with perpendicular CR..png"],
+  "foot/lateral": ["Lateral foot..png"],
+  "forearm/lateral": ["", "Lateral forearm.xray.png"],
+  "pelvis-proximal-femora/ap": ["AP pelvis..png"]
+}

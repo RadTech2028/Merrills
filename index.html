@@ -1,183 +1,36 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fb">
-<script src="./preferences.js?v=guides-polish-2"></script>
-<title>Positioning Lab | Radiography Practice</title>
-<meta name="description" content="Practice radiographic positioning by anatomy group, central ray, purpose, and image evaluation.">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./progress.css?v=subcategories-2">
-<link rel="stylesheet" href="./appearance.css?v=ranks-1">
-<script defer src="./app.js?v=guides-1"></script><script defer src="./catalog.js?v=2"></script><script defer src="./profile.js?v=guides-1"></script><script defer src="./progress.js?v=swift-sync-2"></script><script defer src="./builder.js?v=subcategories-2"></script>
-<link rel="stylesheet" href="./cloud-sync.css?v=swift-sync-2">
-<script defer src="./cloud-config.js?v=2"></script><script defer src="./cloud-model.js?v=1"></script><script defer src="./cloud-sync.js?v=guides-1"></script>
-<script defer src="./guides.js?v=guides-polish-2"></script>
-<link rel="stylesheet" href="./guides.css?v=guides-polish-2">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<aside class="sidebar">
- <a class="brand" href="./"><img src="./favicon.svg" alt="" width="42" height="42"><span>Positioning<span class="brand-light">LAB</span></span></a>
- <div class="sidebar-label">STUDY SPACE</div>
- <nav aria-label="Main navigation">
- <button class="nav active" data-view="practice"><span aria-hidden="true">⊞</span> Practice</button>
- <button class="nav" data-view="guides"><span aria-hidden="true">▧</span> Guides</button>
- <button class="nav" data-view="progress"><span aria-hidden="true">✓</span> My progress</button>
- <button class="nav" data-view="browse"><span aria-hidden="true">▤</span> Question bank</button>
- <button class="nav" data-view="personal"><span aria-hidden="true">▣</span> My questions</button>
- <button class="nav" data-view="builder"><span aria-hidden="true">＋</span> Question builder</button>
-
- </nav>
- <div class="sidebar-bottom"><span class="edition">RADIOGRAPHY</span><p>SUNY Orange RT Program</p><small>Class of 2028</small></div>
-</aside>
-<div class="workspace">
-<header class="topbar"><span>RADIOGRAPHIC POSITIONING</span><div class="topbar-actions"><span class="pill">Program bank <b id="bank-count">…</b></span><button class="corner-settings" id="open-settings" aria-haspopup="dialog" aria-label="Settings" title="Settings">⚙</button></div></header>
-<main id="main" tabindex="-1">
-<div id="loading" role="status" class="notice">Loading the question bank…</div>
-<div id="app" hidden>
-<div id="progress-warning" class="notice error" role="status" hidden></div>
-<section id="practice-view">
- <div class="page-heading"><p id="personal-greeting" class="personal-greeting" hidden></p><div class="eyebrow">PRACTICE / SESSION SETUP</div><h1>Know your positioning.</h1><p>Choose a category, then open “Choose parts / topics” to narrow your session.</p></div>
- <div class="setup-layout">
-  <div>
-   <div class="section-line"><h2><span class="step">01</span> Choose categories</h2><button class="text-button" id="toggle-groups">Select all</button></div>
-   <div id="group-grid" class="group-grid"></div>
-   <div class="section-line second"><h2><span class="step">02</span> Set your focus</h2></div>
-   <div id="focus-list" class="chips"></div>
-   <label class="checkline"><input type="checkbox" id="images-only"> Image questions only <span class="muted" id="image-count"></span></label>
-   <label class="checkline"><input type="checkbox" id="no-images-only"> No image questions only <span class="muted" id="no-image-count"></span></label>
-   <div class="sample-note"><span class="note-icon" aria-hidden="true">i</span><p><strong>Notice a bug or want to request a feature?</strong> Email me any suggestions at ck73@sunyorange.edu</p></div>
-  </div>
-  <aside class="session-card">
-   <div class="eyebrow">YOUR SESSION</div><div class="match-count"><strong id="match-count">0</strong><span>matching questions</span></div>
-   <hr><label for="session-source">Question source</label><select id="session-source"><option value="program">Program bank</option><option value="personal">My questions</option><option value="both">Program + my questions</option></select><label for="session-mode">Study mode</label><select id="session-mode"><option value="practice">Practice · feedback after each answer</option><option value="exam">Test · feedback at the end</option><option value="cards">Flashcards · reveal & self-check</option></select>
-   <label for="session-size">Number of questions</label><select id="session-size"><option value="10">10 questions</option><option value="20">20 questions</option><option value="50">50 questions</option><option value="custom">Choose my own number</option><option value="all">All matching questions</option></select>
-   <div id="custom-size-settings" hidden><label for="custom-session-size">How many questions?</label><input id="custom-session-size" type="number" min="1" step="1" value="25" inputmode="numeric" aria-describedby="session-hint"></div>
-   <label for="study-filter">Cards to include</label><select id="study-filter"></select>
-   <label class="checkline"><input type="checkbox" id="smart-review" checked> Smart review</label>
-   <p class="small muted">Favors new and missed questions. Correct answers appear less often for the rest of today. All matching cards can still appear, especially in longer sessions.</p>
-   <p id="setup-progress" class="small muted"></p>
-   <label class="checkline"><input type="checkbox" id="shuffle" checked> Shuffle answers (and questions when smart review is off)</label>
-   <label class="checkline"><input type="checkbox" id="timer-enabled"> Set a session timer</label><div id="timer-settings" hidden><label for="timer-minutes">Minutes (1–180)</label><input id="timer-minutes" type="number" min="1" max="180" value="10"><p class="small muted">The session ends when time runs out, including while this tab is in the background.</p></div><button class="primary start" id="start">Start practice <span aria-hidden="true">→</span></button>
-   <p id="session-hint" class="small muted"></p>
-   <div class="card-footer">Report any feedback or issues to ck73@sunyorange.edu</div>
-  </aside>
- </div>
-</section>
-<section id="guides-view" hidden aria-label="Positioning guides"></section>
-<section id="quiz-view" hidden></section>
-<section id="results-view" hidden></section>
-<section id="progress-view" hidden>
- <div class="page-heading"><div class="eyebrow">STUDY / SAVED IN THIS BROWSER</div><h1>My progress.</h1><p>Keep track of what you’ve studied and choose what needs another look.</p></div>
- <section id="study-profile" class="panel study-profile" aria-label="Study profile"></section>
- <p id="progress-summary" class="notice"></p>
- <p class="small muted">Category totals include the program bank and your personal questions.</p>
- <div id="category-progress" class="category-progress-grid" aria-label="Progress by category"></div>
- <details class="panel progress-backup"><summary>Back up or restore progress</summary>
- <p>Progress saves automatically in this browser and syncs across devices when connected to Google. Export a backup before clearing browser data or changing devices. Anyone using this same browser profile shares this history.</p>
- <div class="actions"><button id="progress-export">Export progress</button><label class="file-button" for="progress-import">Restore progress</label><input id="progress-import" type="file" accept=".json,application/json" hidden></div>
- <p class="small muted">Restoring merges histories and keeps the newer record for each card. Progress backups contain marks and statistics. Back up personal questions separately in My questions.</p>
- <p id="progress-storage" class="small muted"></p><p id="progress-status" role="status"></p>
- </details>
- <p class="small muted">Click “Mark learned” when you feel ready, or switch a card back to Learning. Progress bars count cards you marked Learned; correct answers mark cards learned when Auto-learn is enabled in Settings. “Got it” flashcards count as self-assessed correct answers. Changing a question’s wording or answer starts fresh statistics while keeping your marks.</p>
- <div class="progress-tools"><input id="progress-search" type="search" placeholder="Search questions…" aria-label="Search progress"><select id="progress-group" aria-label="Progress category"></select><select id="progress-part" aria-label="Progress subcategory"></select><select id="progress-filter" aria-label="Progress card filter"></select></div>
- <p id="progress-count" class="muted"></p><div id="progress-list"></div><button id="progress-more" hidden>Show 30 more</button>
-</section>
-<section id="browse-view" hidden>
- <div class="page-heading"><div class="eyebrow">REFERENCE / QUESTION BANK</div><h1>See what’s in the bank.</h1><p>Search a projection, question, or answer. Open a question to study it.</p></div>
- <div class="bank-tools"><input id="bank-search" type="search" placeholder="Search questions or projections…" aria-label="Search question bank"><select id="bank-source" aria-label="Question source"><option value="program">Program bank</option><option value="personal">My questions</option><option value="both">All questions</option></select><select id="bank-group" aria-label="Filter anatomy group"></select><select id="bank-part" aria-label="Filter subcategory"></select><select id="bank-topic" aria-label="Filter topic"></select></div>
- <label for="bank-progress">Card status</label><select id="bank-progress"></select>
- <div class="section-line"><p id="browse-count" class="muted"></p><button id="bank-more" class="text-button" hidden>Show 50 more</button></div><div id="bank-list"></div>
-</section>
-<section id="personal-view" hidden>
- <div class="page-heading"><div class="eyebrow">PERSONAL / SAVED ON THIS DEVICE</div><h1>My questions.</h1><p>Your own collection, separate from the program bank. Ready to study as soon as you save.</p></div>
- <div class="notice">Questions and custom categories are saved in this browser on this device. Export a backup to move them to another computer or protect them before clearing browser data.</div>
- <div class="actions"><button id="personal-new" class="primary">Create a question</button><button id="personal-study">Practice my questions</button><button id="backup-export">Export question backup</button><label class="file-button" for="backup-import">Restore questions</label><input type="file" id="backup-import" accept=".json,application/json" hidden></div>
- <p id="personal-status" role="status"></p>
- <div class="bank-tools"><input id="personal-search" type="search" aria-label="Search personal questions" placeholder="Search my questions…"><select id="personal-group" aria-label="Personal category filter"></select><select id="personal-part" aria-label="Personal subcategory filter"></select></div>
- <p id="personal-count" class="muted"></p><div id="personal-list"></div><button id="personal-more" hidden>Show 50 more</button>
-</section>
-<section id="builder-view" hidden>
- <div class="page-heading"><div class="eyebrow">CREATE / QUESTION BUILDER</div><h1>Build the next question.</h1><p>Choose a category and subcategory, then a projection or topic. Write your question and save it to My questions.</p></div>
- <div class="builder-layout">
- <form id="builder-form" class="panel">
- <h2 class="builder-step"><span class="step">01</span> Choose what to study</h2>
- <div class="form-row"><div><label for="draft-group">Category</label><select id="draft-group"></select></div><div><label for="draft-topic">Focus</label><select id="draft-topic"></select></div></div>
- <div class="form-row"><div><label for="draft-part">Subcategory / body part</label><select id="draft-part"></select></div><div id="projection-family-field"><label for="draft-orientation">Projection family</label><select id="draft-orientation"></select></div></div>
- <label for="draft-projection-select">Projection / named method / topic</label><select id="draft-projection-select"></select>
- <p id="projection-detail" class="projection-detail"></p>
- <label class="checkline"><input type="checkbox" id="custom-projection"> Enter an unlisted projection or topic</label>
- <div id="custom-projection-fields" hidden><label for="draft-projection">Custom name</label><input id="draft-projection" placeholder="Include the body part, projection, and named method"><p class="small muted">Unlisted names are marked Custom. They do not become standard choices for other students.</p></div>
- <h2 class="builder-step"><span class="step">02</span> Write the question</h2>
- <label for="draft-type">Answer format</label><select id="draft-type"><option value="mcq">Multiple choice</option><option value="short">Short answer</option></select>
- <label for="draft-prompt">Question</label><textarea id="draft-prompt" rows="3" required placeholder="What should the image demonstrate?"></textarea>
- <div id="options-fields"><p class="small muted">Enter each choice, then select the circle beside the correct answer.</p><div id="choice-editor"></div><button type="button" id="add-choice" class="text-button">＋ Add a choice</button></div>
- <div id="short-fields" hidden><label for="draft-answer">Correct answer</label><input id="draft-answer"><label for="draft-aliases">Other accepted answers · one per line</label><textarea id="draft-aliases" rows="2" placeholder="Add alternate wording students might use"></textarea></div>
- <label for="draft-explanation">Why is this correct?</label><textarea id="draft-explanation" required rows="2" placeholder="Explain the key positioning detail."></textarea>
- <label for="draft-source">Reference (optional)</label><input id="draft-source" placeholder="Textbook edition · chapter · page">
- <h2 class="builder-step"><span class="step">03</span> Add an image & save</h2>
- <details class="image-settings"><summary>Add an optional image</summary><p class="small muted">Upload a JPG, PNG, or WebP up to 5 MB, or enter an image path.</p>
- <label for="draft-image-file">Choose an image</label><input type="file" id="draft-image-file" accept="image/jpeg,image/png,image/webp">
- <label for="draft-image-path">Or use an image path / HTTPS URL</label><input id="draft-image-path" placeholder="images/shoulder/ap-external.jpg">
- <label for="draft-image-alt">Image description</label><input id="draft-image-alt" placeholder="Describe the image without giving away the answer">
- <label for="draft-image-caption">Caption (optional)</label><input id="draft-image-caption">
- <img id="draft-image-preview" class="draft-preview" alt="Question image preview" hidden>
- <button type="button" id="remove-image" class="text-button">Clear image</button></details>
- <p id="builder-message" role="status"></p>
- <div class="actions"><button type="submit" class="primary" id="save-draft">Save to My questions</button><button type="button" id="preview-question">Preview</button><button type="button" id="cancel-edit" hidden>Cancel edit</button></div>
- <p class="small muted">Saving makes this question available in your personal bank immediately. It does not change the shared program bank.</p>
- </form>
- <aside class="panel draft-panel"><div class="section-line"><h2>Personal draft bank</h2><span class="pill" id="draft-count">0</span></div><p class="small muted">Questions saved in the selected category on this device.</p>
- <div class="actions vertical"><button id="preview-drafts" class="primary">Practice this category</button><button id="export-drafts">Export category JSON</button><label class="file-button" for="import-drafts">Import question JSON</label><input id="import-drafts" type="file" accept=".json,application/json" hidden></div>
- <p id="draft-status" role="status" class="small"></p><div id="draft-list"></div>
- <details class="help"><summary>Add a category, subcategory or focus</summary>
- <label for="new-group-name">New category name</label><input id="new-group-name" placeholder="e.g., Spine"><button type="button" id="add-group">Add category</button>
- <label for="new-part-name">New subcategory in the selected category</label><input id="new-part-name" placeholder="e.g., Toes or Respiratory conditions"><button type="button" id="add-part">Add subcategory</button>
- <label for="new-focus-name">New focus name</label><input id="new-focus-name" placeholder="e.g., Respiration"><button type="button" id="add-focus">Add focus</button>
- <p id="catalog-status" role="status"></p><p class="small muted">Custom categories, subcategories and focuses are personal. Question backups include them. The program catalog can also be expanded through its data files.</p></details>
- <details class="help"><summary>Publish questions for everyone</summary><ol><li>Import the existing category JSON first if you want to keep its published questions.</li><li>Export the category, then upload the JSON into your website’s data folder.</li><li>Register categories in groups.json, subcategories and their projections/topics in projections.json, and focuses in focuses.json.</li><li>Commit changes in GitHub to publish.</li></ol><p>Publishing replaces the entire category file. A personal backup can instead be imported into another browser without changing the website.</p></details>
- </aside></div>
-</section>
-</div>
-<footer class="footer">POSITIONING LAB <span>RT Class of 2028</span></footer>
-</main></div>
-<dialog id="image-dialog"><button id="close-image">Close image ×</button><img id="large-image" alt=""></dialog>
-
-<dialog id="settings-dialog" class="preferences-dialog" aria-labelledby="settings-title">
- <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="settings-title">Settings</h2></div><button id="settings-close" type="button" aria-label="Close settings">Close</button></div>
- <p class="small muted">Changes save in this browser. Study defaults apply to your next session.</p>
- <div class="settings-section"><h3>Appearance</h3>
-  <label for="pref-theme">Theme</label><select id="pref-theme"><option value="system">Use device theme</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option></select>
-  <label for="pref-accent">Accent color</label><select id="pref-accent"><option value="blue">Blue</option><option value="teal">Teal</option><option value="purple">Purple</option><option value="amber">Amber</option></select>
-  <div class="settings-grid"><div><label for="pref-text">Text size</label><select id="pref-text"><option value="standard">Standard</option><option value="large">Large</option><option value="extra">Extra large</option></select></div><div><label for="pref-density">Spacing</label><select id="pref-density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div></div>
-  <label class="checkline"><input id="pref-motion" type="checkbox"> Reduce motion</label>
- </div>
- <div class="settings-section"><h3>Personal</h3><label for="pref-name">Display name (optional)</label><input id="pref-name" maxlength="32" autocomplete="nickname" placeholder="What should we call you?"><p class="small muted">Your display name also appears on your progress profile and syncs when connected to Google.</p></div>
- <div class="settings-section"><h3>Practice defaults</h3>
-  <label for="pref-mode">Study mode</label><select id="pref-mode"><option value="practice">Practice</option><option value="exam">Test</option><option value="cards">Flashcards</option></select>
-  <label for="pref-source">Question source</label><select id="pref-source"><option value="program">Program bank</option><option value="personal">My questions</option><option value="both">Program + my questions</option></select>
-  <label for="pref-images">Image questions</label><select id="pref-images"><option value="all">Include all questions</option><option value="only">Image questions only</option><option value="none">No image questions</option></select>
- </div>
- <div class="settings-section"><h3>Practice & guide quick tests</h3><p class="small muted">These options apply to question sessions and guide quick tests. Read and Review modes have no timer or question limit.</p>
-  <label class="checkline"><input id="pref-all" type="checkbox"> Use all matching questions</label>
-  <div id="pref-count-field"><label for="pref-count">Default number of questions</label><input id="pref-count" type="number" min="1" step="1" inputmode="numeric"></div>
-  <label class="checkline"><input id="pref-autoLearn" type="checkbox"> Automatically mark correct answers as learned</label><p class="small muted">Includes “Got it” on flashcards and guide quick tests. Showing an answer in Review mode does not mark it learned. Turn this off to mark cards manually.</p>
-  <label class="checkline"><input id="pref-smart" type="checkbox"> Smart review</label>
-  <label class="checkline"><input id="pref-shuffle" type="checkbox"> Shuffle answers and normal question order</label>
-  <label class="checkline"><input id="pref-timer" type="checkbox"> Start sessions with a timer</label>
-  <div id="pref-minutes-field"><label for="pref-minutes">Default timer (minutes)</label><input id="pref-minutes" type="number" min="1" max="180" step="1" inputmode="numeric"></div>
-  <button type="button" id="use-session-defaults">Use current session options as defaults</button>
-  <p class="small muted">You can change these options before each session. Categories and card filters are chosen in Practice.</p>
- </div>
- <div class="settings-section"><h3>Your data</h3><p class="small muted">Learning history and personal questions are saved separately. Export progress from My progress, and back up your questions from My questions.</p><div class="actions"><button id="replay-tour" type="button">Show walkthrough</button><button id="reset-preferences" type="button">Reset settings</button></div><p class="small muted">Reset settings keeps your questions, learned marks, and history.</p></div>
- <p id="preferences-status" class="small" role="status" aria-live="polite"></p>
-</dialog>
-<dialog id="welcome-dialog" class="preferences-dialog welcome-dialog" aria-labelledby="welcome-title">
- <div class="dialog-heading"><p class="eyebrow" id="welcome-step"></p><button id="welcome-skip" type="button">Skip</button></div>
- <div id="welcome-content" tabindex="-1"></div>
- <div class="tour-dots" aria-hidden="true"><span></span><span></span><span></span></div>
- <div class="tour-actions"><button id="welcome-back" type="button">Back</button><button id="welcome-next" class="primary" type="button">Next</button></div>
- <p id="welcome-status" class="small" role="status"></p>
-</dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rad Review</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="cloud-config.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="Menu"></button
+      ><a href="#home" class="brand"
+        ><img src="favicon.svg" alt="" />Rad Review</a
+      >
+      <label class="search"
+        ><input
+          type="search"
+          id="search"
+          placeholder="Search classes, topics, projections…"
+          aria-label="Search"
+        /><kbd>⌘ K</kbd></label
+      >
+      <button id="theme" aria-label="Toggle light and dark theme"></button
+      ><button id="account">Sign in</button>
+    </header>
+    <nav></nav>
+    <main>Loading Rad Review…</main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
