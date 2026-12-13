@@ -645,3 +645,176 @@ dialog button,
     display: none;
   }
 }
+
+#shade {
+  display: none;
+}
+#account span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 16vw;
+}
+#account img {
+  flex: none;
+}
+.filters label,
+.notes section,
+.course,
+.course div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse), (max-width: 910px) {
+  button,
+  .controls a,
+  .blue,
+  select,
+  form input[name="answer"]:not([type="radio"], [type="checkbox"]) {
+    min-height: 44px;
+  }
+  #menu,
+  #theme,
+  #close,
+  #star {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .search input,
+  select,
+  form input {
+    font-size: 16px;
+  }
+  kbd {
+    display: none;
+  }
+  .notes {
+    font-size: 15px;
+  }
+  .photos button img,
+  .dashboard .photos button:not(:only-child) img {
+    object-fit: contain;
+  }
+  dialog {
+    max-height: 92dvh;
+    overflow: auto;
+    padding: 16px;
+  }
+  #close {
+    margin-top: -8px;
+  }
+}
+@media (max-width: 910px) {
+  .open #shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #02081388;
+    z-index: 1;
+  }
+  .open nav {
+    width: min(280px, 83vw);
+    overscroll-behavior: contain;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  header {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .search {
+    min-width: 0;
+    flex: 1;
+    margin-inline: 12px;
+  }
+  #account {
+    padding-left: 8px;
+    gap: 6px;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px auto;
+    grid-template-rows: 44px 44px;
+    gap: 6px 2px;
+    padding-block: 8px;
+  }
+  .search {
+    grid-column: 1/-1;
+    margin: 0;
+    padding-inline: 10px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  #account {
+    max-width: none;
+  }
+  .filters,
+  .controls {
+    font-size: 14px;
+  }
+  .filters label,
+  .course {
+    font-size: 14px;
+  }
+  .photos button {
+    height: clamp(140px, 40vw, 230px);
+  }
+  .controls {
+    flex-wrap: wrap;
+  }
+  .controls a,
+  #read {
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  #read {
+    order: -1;
+    width: 100%;
+  }
+  .controls a {
+    flex: 1;
+  }
+  .controls a + a {
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 369px) {
+  #account span {
+    display: none;
+  }
+  .brand img {
+    width: 23px;
+  }
+  .course {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  .course small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  header {
+    height: 56px;
+  }
+  nav {
+    top: 56px;
+    padding-top: 8px;
+  }
+}
+@media (max-height: 500px) and (max-width: 700px) {
+  header {
+    position: relative;
+  }
+  .open header {
+    position: sticky;
+  }
+}

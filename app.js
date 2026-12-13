@@ -80,8 +80,17 @@ function theme(light) {
 }
 theme(localStorage.getItem("theme") === "light");
 $("#theme").onclick = () => theme(!document.body.classList.contains("light"));
-$("#menu").innerHTML = icon("menu");
-$("#menu").onclick = () => document.body.classList.toggle("open");
+function setMenu(open) {
+  document.body.classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", String(open));
+  $("#menu").innerHTML = icon(open ? "x" : "menu");
+}
+setMenu(false);
+$("#menu").onclick = () => setMenu(!document.body.classList.contains("open"));
+matchMedia("(max-width: 910px)").addEventListener("change", () =>
+  setMenu(false),
+);
+search.onfocus = () => setMenu(false);
 $(".search").insertAdjacentHTML("afterbegin", icon("search"));
 let status = "Saved on this device";
 window.addEventListener("sync-status", (e) => {
@@ -89,6 +98,7 @@ window.addEventListener("sync-status", (e) => {
   if ($("#status")) $("#status").textContent = status;
 });
 function account() {
+  setMenu(false);
   modal(
     `<h2>${esc(user()?.name || "Your account")}</h2><p id="status">${esc(status)}</p>${user() ? button("sync", "Sync now") + button("logout", "Sign out") : '<p>Sign in to save progress across devices. Guest activity stays separate on this browser.</p><div id="google">Loading Google sign-in…</div>'}<p><a class="blue" href="privacy.html">Privacy & storage</a></p>`,
   );
@@ -259,10 +269,12 @@ function render() {
       .join("") +
     `<div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
   $("#settings").onclick = account;
+  $("#account").setAttribute("aria-label", user()?.name || "Sign in");
   $("#account").innerHTML =
     (user()?.picture?.startsWith("https://")
       ? `<img src="${esc(user().picture)}" alt="">`
-      : icon("circle-user-round")) + esc(user()?.name || "Sign in");
+      : icon("circle-user-round")) +
+    `<span>${esc(user()?.name || "Sign in")}</span>`;
   main.className = "";
   if (q) {
     const found = classes.filter((c) =>
@@ -356,11 +368,17 @@ function render() {
         link("guides", "Open study guides");
   }
 }
+$("#shade").onclick = () => setMenu(false);
 search.oninput = render;
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "k") {
     e.preventDefault();
     search.focus();
+  }
+  if (e.key === "Escape" && document.body.classList.contains("open")) {
+    setMenu(false);
+    $("#menu").focus();
+    return;
   }
   if (e.key === "Escape" && search.value) {
     search.value = "";
@@ -370,13 +388,14 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
-  document.body.classList.remove("open");
+  setMenu(false);
   if (a.hash === location.hash) {
     search.value = "";
     render();
   }
 });
 window.onhashchange = () => {
+  setMenu(false);
   search.value = "";
   scrollTo(0, 0);
   render();
