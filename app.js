@@ -100,21 +100,27 @@ window.addEventListener("sync-status", (e) => {
 function account() {
   setMenu(false);
   modal(
-    `<h2>${esc(user()?.name || "Your account")}</h2><p id="status">${esc(status)}</p>${user() ? button("sync", "Sync now") + button("logout", "Sign out") : '<p>Sign in to save progress across devices. Guest activity stays separate on this browser.</p><div id="google">Loading Google sign-in…</div>'}<p><a class="blue" href="privacy.html">Privacy & storage</a></p>`,
+    `<h2>${esc(user()?.name || "Your account")}</h2><p id="status">${esc(status)}</p>${user() ? button("sync", "Sync now") + button("logout", "Sign out") : '<p>Sign in to save progress across devices. Guest activity stays separate on this browser.</p><div id="google" role="status"></div><p>Having trouble returning from Google? Open this page directly in Safari or Chrome, then try again.</p> <button id="retry-login">Restart sign-in</button>'}<p><a class="blue" href="privacy.html">Privacy & storage</a></p>`,
   );
   if (user()) {
     $("#sync").onclick = sync;
     $("#logout").onclick = logout;
   } else {
     const host = $("#google");
-    login(host, () => {
-      dialog.close();
-      search.value = "";
-      render();
-    }).catch((e) => (host.textContent = e.message));
+    const start = () =>
+      login(host, () => {
+        if ($("#google")) dialog.close();
+        search.value = "";
+        render();
+      });
+    $("#retry-login").onclick = start;
+    start();
   }
 }
 $("#account").onclick = account;
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && dialog.open && $("#google")) account();
+});
 function guideRow(v, caption) {
   const image = media[v.id]?.findLast(Boolean);
   return `<a class="item" href="#guides/${v.id}">${image ? `<img src="images/${esc(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;

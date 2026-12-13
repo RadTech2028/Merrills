@@ -1,7 +1,13 @@
 // The existing Apps Script endpoint verifies Google credentials and assigns a revision.
 const config = window.POSITIONING_CLOUD;
-const channel = crypto.randomUUID();
-const nonce = crypto.randomUUID();
+// Match the deployed Apps Script bridge's 48-character hex identifiers.
+function randomId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
+const nonce = randomId();
+let channel, frame;
 let bridge, credential, connecting, identity, active;
 const requests = new Map();
 const prefix = "rad-review:2:" + location.pathname.replace(/index\.html$/, "");
@@ -15,7 +21,10 @@ function connect() {
   if (bridge) return Promise.resolve();
   if (connecting) return connecting;
   connecting = new Promise((resolve, reject) => {
-    const frame = document.createElement("iframe");
+    channel = randomId();
+    frame = document.createElement("iframe");
+    frame.referrerPolicy = "no-referrer";
+    frame.title = "Google account sync";
     frame.hidden = true;
     frame.src = config.deploymentUrl + "?channel=" + channel;
     const timeout = setTimeout(() => {
@@ -59,9 +68,11 @@ window.addEventListener("message", (e) => {
 async function send(action, extra = {}) {
   await connect();
   return new Promise((resolve, reject) => {
-    const id = crypto.randomUUID();
+    const id = randomId();
     const timeout = setTimeout(() => {
       requests.delete(id);
+      frame.remove();
+      bridge = connecting = null;
       reject(Error("Sync timed out. Retry from Account."));
     }, 30000);
     requests.set(id, (result) => {
@@ -147,60 +158,114 @@ async function flush() {
   }
   signal("Synced with Google");
 }
-export async function login(host, done) {
-  if (!window.google?.accounts) {
+let initialization,
+  currentHost,
+  onSuccess,
+  signingIn = false;
+async function initializeGoogle() {
+  if (!window.google?.accounts?.id) {
     const script = document.createElement("script");
     script.src = "https://accounts.google.com/gsi/client";
     await new Promise((resolve, reject) => {
-      script.onload = resolve;
-      script.onerror = () =>
+      function fail() {
+        clearTimeout(timeout);
+        script.remove();
         reject(
           Error(
-            "Google sign-in could not load. Check browser permissions or try again.",
+            "Google sign-in could not load. Open Rad Review directly in Safari or Chrome and retry.",
           ),
         );
+      }
+      const timeout = setTimeout(fail, 12000);
+      script.onerror = fail;
+      script.onload = () => {
+        clearTimeout(timeout);
+        if (window.google?.accounts?.id) resolve();
+        else fail();
+      };
       document.head.append(script);
     });
   }
   google.accounts.id.initialize({
     client_id: config.clientId,
     nonce,
-    callback: async (result) => {
-      host.textContent = "Connecting…";
-      try {
-        credential = result.credential;
-        const cloud = await send("load");
-        if (!cloud.user?.sub) throw Error("Google account unavailable");
-        identity = cloud.user;
-        // Only use display claims after the server has authenticated this credential.
-        try {
-          const payload = credential
-            .split(".")[1]
-            .replaceAll("-", "+")
-            .replaceAll("_", "/");
-          const claims = JSON.parse(
-            new TextDecoder().decode(
-              Uint8Array.from(atob(payload), (c) => c.charCodeAt(0)),
-            ),
-          );
-          if (claims.sub === identity.sub)
-            identity = {
-              ...identity,
-              name: claims.name || identity.name,
-              picture: claims.picture || identity.picture,
-            };
-        } catch {}
-        records = merge(read(), cloud.data?.preferences?.radReview);
-        localStorage.setItem(key(), JSON.stringify(records));
-        done();
-        sync();
-      } catch (e) {
-        host.textContent = e.message;
-      }
-    },
+    ux_mode: "popup",
+    auto_select: false,
+    callback: finishLogin,
   });
-  host.replaceChildren();
-  google.accounts.id.renderButton(host, { theme: "outline", size: "large" });
+}
+
+async function finishLogin(result) {
+  if (signingIn || identity) return;
+  signingIn = true;
+  currentHost.textContent = "Connecting to your study account…";
+  try {
+    credential = result.credential;
+    if (!credential) throw Error("Google did not return a sign-in response.");
+    const cloud = await send("load");
+    if (!cloud.user?.sub) throw Error("Google account unavailable.");
+    let profile = cloud.user;
+    // Only use display claims after the server has authenticated this credential.
+    try {
+      const payload = credential
+        .split(".")[1]
+        .replaceAll("-", "+")
+        .replaceAll("_", "/");
+      const claims = JSON.parse(
+        new TextDecoder().decode(
+          Uint8Array.from(atob(payload), (c) => c.charCodeAt(0)),
+        ),
+      );
+      if (claims.sub === profile.sub)
+        profile = {
+          ...profile,
+          name: claims.name || profile.name,
+          picture: claims.picture || profile.picture,
+        };
+    } catch {}
+
+    const accountKey = prefix + profile.sub;
+    const saved = JSON.parse(localStorage.getItem(accountKey) || "{}");
+    const merged = merge(saved, cloud.data?.preferences?.radReview);
+    localStorage.setItem(accountKey, JSON.stringify(merged));
+    identity = profile;
+    records = merged;
+  } catch (error) {
+    credential = null;
+    currentHost.textContent = error.message;
+    return;
+  } finally {
+    signingIn = false;
+  }
+  onSuccess();
+  sync();
+}
+
+export async function login(host, done) {
+  currentHost = host;
+  onSuccess = done;
+  host.textContent = signingIn
+    ? "Connecting to your study account…"
+    : "Loading Google sign-in…";
+  if (signingIn) return;
+  initialization ??= initializeGoogle().catch((error) => {
+    initialization = null;
+    throw error;
+  });
+  try {
+    await initialization;
+    if (host !== currentHost || !host.isConnected || identity || signingIn)
+      return;
+    host.replaceChildren();
+    google.accounts.id.renderButton(host, {
+      theme: "outline",
+      size: "large",
+      text: "continue_with",
+      width: Math.min(320, host.clientWidth),
+    });
+  } catch (error) {
+    if (host === currentHost) currentHost.textContent = error.message;
+  }
 }
 export async function logout() {
   await active;
