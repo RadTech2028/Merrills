@@ -15,14 +15,25 @@
       cached data on the device. Clear site data after using a shared computer.
       Clearing it also removes unsynced progress.
     </p>
-    <h2>Google sign-in</h2>
+    <h2>Account and cloud storage</h2>
     <p>
-      When you choose sign-in, Google provides account identification and
-      profile details including your name and picture. Rad Review uses Google
-      Identity Services and an Apps Script service to verify your login and save
-      your study records to the site owner's private Google Sheet. The owner can
-      access cloud records. Credentials are kept in memory during the session.
-      Sign in again after reloading to resume syncing.
+      Firebase Authentication manages Google or email sign-in. This browser can
+      stay signed in across visits until you sign out. Google may supply your
+      display name and photo.
+    </p>
+    <p>
+      When signed in, your profile, optional photo, assignments, personal
+      checklist, bookmarks, activity and scores sync to Cloud Firestore. Other
+      students do not have access to your records under the site’s database
+      rules. The Firebase project owner can access stored data. Reports go to
+      the administrator. Announcements are public.
+    </p>
+    <p>
+      Guest activity stays in this browser unless you choose to import study
+      activity. For returning Google users, matching cached study records can
+      transfer on this device. Older records stored only in the former Google
+      Sheet are separate. Evaluation quizzes score your choices locally without
+      AI.
     </p>
     <p>
       Study records are for personal review. Keep patient information out of

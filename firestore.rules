@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'connorkelly1299@gmail.com';
+    }
+    match /students/{uid}/records/{record} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['time', 'value'])
+        && request.resource.data.time is int;
+    }
+    match /board/current {
+      allow get: if true;
+      allow write: if owner();
+    }
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['item','description','time'])
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 800
+        && request.resource.data.item is string
+        && request.resource.data.item.size() <= 200
+        && request.resource.data.time is int;
+      allow read, delete: if owner();
+    }
+  }
+}

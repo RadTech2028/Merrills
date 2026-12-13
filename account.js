@@ -1,278 +1,257 @@
-// The existing Apps Script endpoint verifies Google credentials and assigns a revision.
-const config = window.POSITIONING_CLOUD;
-// Match the deployed Apps Script bridge's 48-character hex identifiers.
-function randomId() {
-  return Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-}
-const nonce = randomId();
-let channel, frame;
-let bridge, credential, connecting, identity, active;
-const requests = new Map();
-const prefix = "rad-review:2:" + location.pathname.replace(/index\.html$/, "");
-const key = () => prefix + (identity?.sub || "guest");
-const read = () => JSON.parse(localStorage.getItem(key()) || "{}");
-export let records = read();
-export const user = () => identity;
-const signal = (message) =>
-  window.dispatchEvent(new CustomEvent("sync-status", { detail: message }));
-function connect() {
-  if (bridge) return Promise.resolve();
-  if (connecting) return connecting;
-  connecting = new Promise((resolve, reject) => {
-    channel = randomId();
-    frame = document.createElement("iframe");
-    frame.referrerPolicy = "no-referrer";
-    frame.title = "Google account sync";
-    frame.hidden = true;
-    frame.src = config.deploymentUrl + "?channel=" + channel;
-    const timeout = setTimeout(() => {
-      window.removeEventListener("message", ready);
-      frame.remove();
-      connecting = null;
-      reject(
-        Error("Google sync unavailable. Check your connection and retry."),
-      );
-    }, 18000);
-    function ready(e) {
-      if (
-        !/^https:\/\/([a-z0-9-]+-)?script\.googleusercontent\.com$/.test(
-          e.origin,
-        ) ||
-        e.data?.channel !== channel ||
-        e.data.type !== "ready"
-      )
-        return;
-      clearTimeout(timeout);
-      window.removeEventListener("message", ready);
-      bridge = { source: e.source, origin: e.origin };
-      resolve();
-    }
-    window.addEventListener("message", ready);
-    document.body.append(frame);
-  });
-  return connecting;
-}
-window.addEventListener("message", (e) => {
-  if (
-    !bridge ||
-    bridge.source !== e.source ||
-    bridge.origin !== e.origin ||
-    e.data?.channel !== channel ||
-    e.data.type !== "response"
-  )
-    return;
-  requests.get(e.data.id)?.(e.data.result);
+import * as sdk from "./assets/firebase.js";
+const app = sdk.initializeApp({
+  apiKey: "AIzaSyBpLHAFC2MZ_dj_sJVrSPLdsy3hIXwisfw",
+  authDomain: "radtech-3ec05.firebaseapp.com",
+  projectId: "radtech-3ec05",
+  storageBucket: "radtech-3ec05.firebasestorage.app",
+  messagingSenderId: "379667286351",
+  appId: "1:379667286351:web:a1b01fdfa7d68acfcfdd3a",
 });
-async function send(action, extra = {}) {
-  await connect();
-  return new Promise((resolve, reject) => {
-    const id = randomId();
-    const timeout = setTimeout(() => {
-      requests.delete(id);
-      frame.remove();
-      bridge = connecting = null;
-      reject(Error("Sync timed out. Retry from Account."));
-    }, 30000);
-    requests.set(id, (result) => {
-      clearTimeout(timeout);
-      requests.delete(id);
-      if (result?.ok || result?.error === "CONFLICT") resolve(result);
-      else
-        reject(
-          Error(
-            result?.error === "AUTH"
-              ? "Sign in again to resume sync."
-              : "Cloud save unavailable. Retry from Account.",
-          ),
+const auth = sdk.getAuth(app);
+const db = sdk.getFirestore(app);
+const prefix = "rad-review:2:" + location.pathname.replace(/index\.html$/, "");
+let identity = null,
+  stop,
+  session = 0;
+export const user = () => identity;
+export const owner = () =>
+  identity?.emailVerified && identity.email === "connorkelly1299@gmail.com";
+const key = () => prefix + (identity ? "firebase:" + identity.uid : "guest");
+const read = (k) => JSON.parse(localStorage.getItem(k) || "{}");
+export let records = read(key());
+const signal = (type, detail) =>
+  window.dispatchEvent(new CustomEvent(type, { detail }));
+function merge(target, other) {
+  for (const [id, row] of Object.entries(other)) {
+    if (row?.time > (target[id]?.time || 0)) target[id] = row;
+  }
+  return target;
+}
+function persist() {
+  merge(records, read(key()));
+  localStorage.setItem(key(), JSON.stringify(records));
+}
+const pending = new Map();
+const failed = new Set();
+function upload(id) {
+  if (!identity) return;
+  const version = session;
+  const row = records[id];
+  if (pending.get(id) === row.time) return;
+  pending.set(id, row.time);
+  failed.delete(id);
+  signal("sync-status", "Saving…");
+  sdk
+    .setDoc(
+      sdk.doc(db, "students", identity.uid, "records", encodeURIComponent(id)),
+      row,
+    )
+    .catch(() => {
+      if (version === session) failed.add(id);
+    })
+    .finally(() => {
+      if (version !== session || pending.get(id) !== row.time) return;
+      pending.delete(id);
+      if (!pending.size)
+        signal(
+          "sync-status",
+          failed.size
+            ? "Saved locally · cloud sync unavailable"
+            : "Saved to your account",
         );
     });
-    bridge.source.postMessage(
-      {
-        type: "request",
-        channel,
-        id,
-        request: { action, token: credential, nonce, ...extra },
-      },
-      bridge.origin,
-    );
-  });
 }
-// Each saved item has its own timestamp so edits on other devices survive retries.
-function merge(...sources) {
-  const result = Object.create(null);
-  for (const source of sources)
-    for (const [id, item] of Object.entries(source || {})) {
-      if (item?.time > (result[id]?.time || 0)) result[id] = item;
-    }
-  return result;
-}
-let dirty = false;
 export function save(id, value) {
-  records = merge(read(), records);
   const time = Date.now();
   records[id] = { time, value };
-  if (/^(read|visit|answer):/.test(id))
-    records["day:" + new Date(time).toDateString()] = { time, value: true };
-  localStorage.setItem(key(), JSON.stringify(records));
-  if (identity) sync();
+  persist();
+  upload(id);
+  if (/^(read|answer|card):/.test(id)) {
+    const day = "day:" + new Date(time).toDateString();
+    if (!records[day]) save(day, true);
+  }
+}
+export function importGuest() {
+  if (!identity) return;
+  const guest = read(prefix + "guest");
+  for (const [id, r] of Object.entries(guest)) {
+    if (!records[id] && id !== "profile" && !id.startsWith("comp:")) {
+      records[id] = r;
+      upload(id);
+    }
+  }
+  persist();
+}
+function subscribe() {
+  stop?.();
+  const version = session;
+  const uid = identity.uid;
+  signal("sync-status", "Connecting to Firestore…");
+  stop = sdk.onSnapshot(
+    sdk.collection(db, "students", uid, "records"),
+    (snapshot) => {
+      if (session !== version) return;
+      const remote = {};
+      for (const d of snapshot.docs)
+        remote[decodeURIComponent(d.id)] = d.data();
+      const previous = records.profile?.time;
+      merge(records, remote);
+      persist();
+      if (!snapshot.metadata.fromCache) {
+        for (const [id, row] of Object.entries(records)) {
+          if (row.time > (remote[id]?.time || 0) && !failed.has(id)) upload(id);
+        }
+        if (!pending.size && !failed.size)
+          signal("sync-status", "Saved to your account");
+      }
+      signal("study-update", previous !== records.profile?.time);
+    },
+    () => signal("sync-status", "Saved locally · check Firestore access"),
+  );
 }
 export function sync() {
   if (!identity) return;
-  dirty = true;
-  if (active) return active;
-  active = flush()
-    .catch((e) => signal("Saved locally · " + e.message))
-    .finally(() => (active = null));
-  return active;
+  failed.clear();
+  subscribe();
 }
-async function flush() {
-  signal("Syncing…");
-  let conflicts = 0;
-  while (dirty) {
-    dirty = false;
-    const cloud = await send("load");
-    if (cloud.user.sub !== identity.sub) throw Error("Account mismatch");
-    const data = cloud.data || {
-      schemaVersion: 1,
-      progress: {},
-      preferences: {},
-      achievements: [],
-      personal: {
-        version: 2,
-        questions: [],
-        groups: [],
-        subcategories: [],
-        focuses: {},
-      },
-    };
-    records = merge(data.preferences.radReview, records, read());
-    localStorage.setItem(key(), JSON.stringify(records));
-    data.preferences.radReview = records;
-    const result = await send("save", { baseRevision: cloud.revision, data });
-    if (result.error === "CONFLICT") {
-      if (++conflicts > 3) throw Error("Concurrent changes. Retry sync.");
-      dirty = true;
+export function watchAccounts(change) {
+  sdk.onAuthStateChanged(auth, (person) => {
+    stop?.();
+    session++;
+    pending.clear();
+    failed.clear();
+    identity = person;
+    records = read(key());
+    // Recover cached activity only for the matching verified Google provider.
+    const google = person?.providerData.find(
+      (provider) => provider.providerId === "google.com",
+    );
+    if (google) merge(records, read(prefix + google.uid));
+    if (identity) subscribe();
+    else signal("sync-status", "Saved on this device");
+    change();
+  });
+}
+window.addEventListener("online", sync);
+window.addEventListener("storage", (e) => {
+  if (e.key === key()) {
+    merge(records, read(key()));
+    signal("study-update", true);
+  }
+});
+export const logout = () => sdk.signOut(auth);
+export function login(host) {
+  host.innerHTML = `<button id="google">Continue with Google</button>
+ <form class="signin"><label>Email<input type="email" autocomplete="email" name="email" required></label>
+ <label>Password<input type="password" autocomplete="current-password" name="password" minlength="6" required></label>
+ <div class="row"><button>Sign in</button><button name="create" value="yes">Create account</button></div>
+ <button type="button" id="reset">Reset password</button></form><p role="status"></p>`;
+  const form = host.querySelector("form");
+  const email = () => form.elements.email.value.trim();
+  const message = host.querySelector("[role=status]");
+  async function run(action, success) {
+    message.textContent = "Connecting…";
+    try {
+      await action();
+      message.textContent = success || "";
+    } catch (error) {
+      const notices = {
+        "auth/popup-blocked":
+          "Open Rad Review directly in Safari or Chrome, or sign in by email.",
+        "auth/popup-closed-by-user": "Sign-in canceled. You can try again.",
+        "auth/invalid-credential": "Check your email and password.",
+        "auth/unauthorized-domain":
+          "Add this host in Firebase Authentication → Authorized domains.",
+        "auth/operation-not-allowed":
+          "This sign-in method needs enabling in Firebase.",
+      };
+      message.textContent =
+        notices[error.code] ||
+        "Try again. " + (error.code || "Connection failed.");
     }
   }
-  signal("Synced with Google");
-}
-let initialization,
-  currentHost,
-  onSuccess,
-  signingIn = false;
-async function initializeGoogle() {
-  if (!window.google?.accounts?.id) {
-    const script = document.createElement("script");
-    script.src = "https://accounts.google.com/gsi/client";
-    await new Promise((resolve, reject) => {
-      function fail() {
-        clearTimeout(timeout);
-        script.remove();
-        reject(
-          Error(
-            "Google sign-in could not load. Open Rad Review directly in Safari or Chrome and retry.",
-          ),
-        );
-      }
-      const timeout = setTimeout(fail, 12000);
-      script.onerror = fail;
-      script.onload = () => {
-        clearTimeout(timeout);
-        if (window.google?.accounts?.id) resolve();
-        else fail();
-      };
-      document.head.append(script);
+  host.querySelector("#google").onclick = () =>
+    run(() => sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider()));
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const create = e.submitter?.value === "yes";
+    run(async () => {
+      const method = create
+        ? sdk.createUserWithEmailAndPassword
+        : sdk.signInWithEmailAndPassword;
+      const result = await method(auth, email(), form.elements.password.value);
+      if (create) await sdk.sendEmailVerification(result.user);
     });
-  }
-  google.accounts.id.initialize({
-    client_id: config.clientId,
-    nonce,
-    ux_mode: "popup",
-    auto_select: false,
-    callback: finishLogin,
-  });
-}
-
-async function finishLogin(result) {
-  if (signingIn || identity) return;
-  signingIn = true;
-  currentHost.textContent = "Connecting to your study account…";
-  try {
-    credential = result.credential;
-    if (!credential) throw Error("Google did not return a sign-in response.");
-    const cloud = await send("load");
-    if (!cloud.user?.sub) throw Error("Google account unavailable.");
-    let profile = cloud.user;
-    // Only use display claims after the server has authenticated this credential.
-    try {
-      const payload = credential
-        .split(".")[1]
-        .replaceAll("-", "+")
-        .replaceAll("_", "/");
-      const claims = JSON.parse(
-        new TextDecoder().decode(
-          Uint8Array.from(atob(payload), (c) => c.charCodeAt(0)),
-        ),
+  };
+  host.querySelector("#reset").onclick = () => {
+    if (form.elements.email.reportValidity())
+      run(
+        () => sdk.sendPasswordResetEmail(auth, email()),
+        "Check your inbox for a password reset link.",
       );
-      if (claims.sub === profile.sub)
-        profile = {
-          ...profile,
-          name: claims.name || profile.name,
-          picture: claims.picture || profile.picture,
-        };
-    } catch {}
-
-    const accountKey = prefix + profile.sub;
-    const saved = JSON.parse(localStorage.getItem(accountKey) || "{}");
-    const merged = merge(saved, cloud.data?.preferences?.radReview);
-    localStorage.setItem(accountKey, JSON.stringify(merged));
-    identity = profile;
-    records = merged;
-  } catch (error) {
-    credential = null;
-    currentHost.textContent = error.message;
-    return;
-  } finally {
-    signingIn = false;
-  }
-  onSuccess();
-  sync();
+  };
 }
-
-export async function login(host, done) {
-  currentHost = host;
-  onSuccess = done;
-  host.textContent = signingIn
-    ? "Connecting to your study account…"
-    : "Loading Google sign-in…";
-  if (signingIn) return;
-  initialization ??= initializeGoogle().catch((error) => {
-    initialization = null;
-    throw error;
+const board = sdk.doc(db, "board", "current");
+let cachedNotice;
+export async function announcement() {
+  if (!cachedNotice)
+    cachedNotice = sdk
+      .getDoc(board)
+      .then((d) => d.data()?.text || "")
+      .catch((error) => {
+        cachedNotice = null;
+        throw error;
+      });
+  return cachedNotice;
+}
+export async function report(item, description) {
+  if (!identity) throw Error("Sign in to report an issue.");
+  await sdk.addDoc(sdk.collection(db, "reports"), {
+    item,
+    description,
+    time: Date.now(),
   });
+}
+export async function admin(host, esc) {
+  if (!owner()) return;
+  host.innerHTML =
+    "<h1>Administration</h1><p>Loading announcements and reports…</p>";
   try {
-    await initialization;
-    if (host !== currentHost || !host.isConnected || identity || signingIn)
-      return;
-    host.replaceChildren();
-    google.accounts.id.renderButton(host, {
-      theme: "outline",
-      size: "large",
-      text: "continue_with",
-      width: Math.min(320, host.clientWidth),
-    });
-  } catch (error) {
-    if (host === currentHost) currentHost.textContent = error.message;
+    const [text, reports] = await Promise.all([
+      announcement(),
+      sdk.getDocs(sdk.collection(db, "reports")),
+    ]);
+    if (!owner() || !host.isConnected) return;
+    host.innerHTML = `<h1>Administration</h1><form class="panel pad"><h2>Dashboard announcement</h2><textarea aria-label="Announcement" maxlength="800">${esc(text)}</textarea><button class="primary">Publish</button><p role="status"></p></form><h2>Content reports · ${reports.size}</h2>`;
+    const form = host.querySelector("form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await sdk.setDoc(board, {
+          text: form.querySelector("textarea").value.trim(),
+        });
+        cachedNotice = null;
+        form.querySelector("p").textContent = "Published";
+      } catch {
+        form.querySelector("p").textContent =
+          "Publication failed. Check permissions.";
+      }
+    };
+    for (const d of reports.docs) {
+      const row = document.createElement("div");
+      row.className = "panel pad";
+      row.innerHTML = `<strong>${esc(d.data().item)}</strong><p>${esc(d.data().description)}</p><button>Resolve</button>`;
+      row.querySelector("button").onclick = async () => {
+        try {
+          await sdk.deleteDoc(d.ref);
+          row.remove();
+        } catch {
+          row.querySelector("button").textContent = "Retry";
+        }
+      };
+      host.append(row);
+    }
+  } catch {
+    host.textContent = "Check your Firestore permissions and connection.";
   }
 }
-export async function logout() {
-  await active;
-  google.accounts.id.disableAutoSelect();
-  location.reload();
-}
-window.addEventListener("online", () => sync());
-window.addEventListener("storage", (e) => {
-  if (e.key === key()) records = merge(records, read());
-});

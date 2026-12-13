@@ -1,4 +1,18 @@
-import { records, save, user, login, logout, sync } from "./account.js";
+import { drill } from "./drill.js";
+import { locations, profileForm, clinical, colors } from "./student.js";
+import {
+  records,
+  save,
+  user,
+  login,
+  logout,
+  watchAccounts,
+  owner,
+  admin,
+  report,
+  announcement,
+  importGuest,
+} from "./account.js";
 import { quiz } from "./quiz.js";
 const $ = (selector) => document.querySelector(selector);
 const main = $("main"),
@@ -20,8 +34,11 @@ const routes = {
   home: ["house", "Home"],
   classes: ["layers", "Classes"],
   guides: ["book-open", "Study Guides"],
+  criteria: ["list-checks", "Criteria Quiz"],
+  flashcards: ["copy", "Flashcards"],
   practice: ["target", "Practice Questions"],
   exams: ["clipboard-check", "Exams"],
+  clinical: ["hospital", "Clinical"],
   progress: ["chart-no-axes-column", "Progress"],
   bookmarks: ["bookmark", "Bookmarks"],
 };
@@ -52,6 +69,8 @@ const find = (id) => views.find((v) => v.id === id);
 const first = "elbow/lateral";
 const last = () => find(entries("visit:")[0]?.slice(6)) || find(first);
 const title = (v) => esc(v.part.name + " · " + v.name);
+const back = (url, label) =>
+  `<a class="blue" href="#${url}">${icon("arrow-left")}${label}</a>`;
 const link = (url, label) =>
   `<a class="blue" href="#${url}">${label}${icon("arrow-right")}</a>`;
 const button = (id, label) => `<button id="${id}">${label}</button>`;
@@ -82,53 +101,110 @@ theme(localStorage.getItem("theme") === "light");
 $("#theme").onclick = () => theme(!document.body.classList.contains("light"));
 function setMenu(open) {
   document.body.classList.toggle("open", open);
+  if (!narrow.matches) return;
   $("#menu").setAttribute("aria-expanded", String(open));
   $("#menu").innerHTML = icon(open ? "x" : "menu");
 }
-setMenu(false);
-$("#menu").onclick = () => setMenu(!document.body.classList.contains("open"));
-matchMedia("(max-width: 910px)").addEventListener("change", () =>
-  setMenu(false),
-);
-search.onfocus = () => setMenu(false);
+const narrow = matchMedia("(max-width: 910px)");
+function updateMenu() {
+  setMenu(false);
+  if (!narrow.matches) {
+    const compact = localStorage.getItem("compact") === "true";
+    document.body.classList.toggle("compact", compact);
+    $("#menu").setAttribute("aria-expanded", String(!compact));
+    $("#menu").innerHTML = icon("panel-left");
+  }
+}
+updateMenu();
+$("#menu").onclick = () => {
+  if (narrow.matches) setMenu(!document.body.classList.contains("open"));
+  else {
+    localStorage.setItem(
+      "compact",
+      String(!document.body.classList.contains("compact")),
+    );
+    updateMenu();
+  }
+};
+narrow.addEventListener("change", updateMenu);
+search.onfocus = () => updateMenu();
 $(".search").insertAdjacentHTML("afterbegin", icon("search"));
 let status = "Saved on this device";
 window.addEventListener("sync-status", (e) => {
   status = e.detail;
   if ($("#status")) $("#status").textContent = status;
+  showSyncError();
 });
+const student = () => value("profile") || {};
+const displayName = () => student().name || user()?.displayName || "";
+function avatar() {
+  const photo = student().picture || user()?.photoURL;
+  if (
+    !student().initials &&
+    /^(https:\/\/|data:image\/jpeg;base64,)/.test(photo)
+  )
+    return `<img src="${esc(photo)}" alt="">`;
+  const initials = displayName()
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
+  return initials
+    ? `<b class="initials">${esc(initials.toUpperCase())}</b>`
+    : icon("circle-user-round");
+}
 function account() {
-  setMenu(false);
-  modal(
-    `<h2>${esc(user()?.name || "Your account")}</h2><p id="status">${esc(status)}</p>${user() ? button("sync", "Sync now") + button("logout", "Sign out") : '<p>Sign in to save progress across devices. Guest activity stays separate on this browser.</p><div id="google" role="status"></div><p>Having trouble returning from Google? Open this page directly in Safari or Chrome, then try again.</p> <button id="retry-login">Restart sign-in</button>'}<p><a class="blue" href="privacy.html">Privacy & storage</a></p>`,
-  );
+  updateMenu();
+  modal(`<h2>${esc(displayName() || "Your account")}</h2><p id="status">${esc(status)}</p>
+ <a href="#profile" class="blue">Edit profile & clinical sites</a>
+ ${user() ? button("import", "Import guest study activity") + button("logout", "Sign out") : '<div id="signin"></div><p>Continue as a guest by closing this window.</p>'}
+ <p><a class="blue" href="privacy.html">Privacy & storage</a></p>`);
   if (user()) {
-    $("#sync").onclick = sync;
     $("#logout").onclick = logout;
-  } else {
-    const host = $("#google");
-    const start = () =>
-      login(host, () => {
-        if ($("#google")) dialog.close();
-        search.value = "";
+    $("#import").onclick = () => {
+      if (
+        confirm(
+          "Import this browser’s guest answers, bookmarks and review history into your account?",
+        )
+      ) {
+        importGuest();
+        dialog.close();
         render();
-      });
-    $("#retry-login").onclick = start;
-    start();
-  }
+      }
+    };
+  } else login($("#signin"));
 }
 $("#account").onclick = account;
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted && dialog.open && $("#google")) account();
-});
+function showSyncError() {
+  const warning = $("#sync-warning");
+  if (!warning) return;
+  warning.hidden = !status.startsWith("Saved locally");
+  warning.textContent = status;
+}
+function banner() {
+  const name = displayName();
+  return `<section class="banner" style="--accent:${colors[student().color] || colors.Blue}">
+ <a href="#profile" class="identity">${avatar()}<div>${esc(name || "Guest profile")}<small>SUNY Orange · Radiologic Technology${student().year ? " · Class of " + esc(student().year) : ""}</small></div></a>
+ <h1>Ready to study${name ? ", " + esc(name.split(" ")[0]) : ""}?</h1>${stats()}
+ <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
+}
 function guideRow(v, caption) {
   const image = media[v.id]?.findLast(Boolean);
   return `<a class="item" href="#guides/${v.id}">${image ? `<img src="images/${esc(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
 }
+function mastered() {
+  const recent = new Map();
+  for (const id of entries("answer:")) {
+    const attempt = value(id);
+    if (attempt.mode && !recent.has(attempt.id))
+      recent.set(attempt.id, attempt.correct);
+  }
+  return new Set([...recent].filter(([, ok]) => ok).map(([id]) => id));
+}
 function stats() {
   const days = new Set(
     Object.entries(records)
-      .filter(([key, r]) => r.value && /^(visit|answer|read|day):/.test(key))
+      .filter(([key, r]) => r.value && /^(answer|read|day|card):/.test(key))
       .map(([, r]) => new Date(r.time).toDateString()),
   );
   let streak = 0;
@@ -148,7 +224,22 @@ function stats() {
   return `<div class="stats panel">${[
     ["flame", streak, "Day streak"],
     ["target", accuracy, "Accuracy"],
-    ["book-open", entries("read:").length, "Reviewed"],
+    [
+      "circle-check",
+      attempts.filter(
+        (id) =>
+          new Date(records[id].time).toDateString() ===
+          new Date().toDateString(),
+      ).length +
+        " / " +
+        (student().goal || 10),
+      "Today's goal",
+    ],
+    [
+      "chart-no-axes-column",
+      Math.round((100 * mastered().size) / views.length) + "%",
+      "Projection mastery",
+    ],
   ]
     .map(([i, n, l]) => `<div>${icon(i)}<b>${n}</b><small>${l}</small></div>`)
     .join("")}</div>`;
@@ -167,8 +258,7 @@ function side() {
   const recent = entries("visit:")
     .map((k) => find(k.slice(6)))
     .filter(Boolean);
-  return `<aside><h2>${user() ? `Welcome back, ${esc(user().name?.split(" ")[0] || "student")}` : "Your progress"}</h2>${stats()}
- <h3>${recent.length ? "Continue studying" : "Start studying"}</h3><div class="panel">${guideRow(last())}</div>
+  return `<aside><div class="row"><h3>My clinical sites</h3>${link("clinical", "Clinical")}</div><div class="panel">${locations(student(), esc)}</div>
  <h3>${recent.length ? "Recently studied" : "Explore projections"}</h3><div class="panel">${(recent.length
    ? recent.slice(0, 5)
    : [
@@ -179,7 +269,16 @@ function side() {
      ].map(find)
  )
    .filter(Boolean)
-   .map((v) => guideRow(v))
+   .map((v) =>
+     guideRow(
+       v,
+       recent.length
+         ? v.name +
+             " · " +
+             new Date(records["visit:" + v.id].time).toLocaleDateString()
+         : v.name,
+     ),
+   )
    .join("")}</div>
  <div class="row"><h3>Guide progress</h3>${link("progress", "View all")}</div>
  <div class="panel pad">${progress([last().part, ...parts.filter((p) => p !== last().part)].slice(0, 3))}</div></aside>`;
@@ -198,17 +297,33 @@ function guide(v, full) {
   const idx = views.indexOf(v);
   const saved = value("star:" + v.id),
     read = value("read:" + v.id);
-  return `<div class="row"><h2>${full ? "Radiographic Positioning" : "Study guide"}</h2>${full ? link("home", "Home") : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><h3>${icon("book-open")} Radiographic Positioning</h3>
+  return `${full ? back("home", "Home") : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
+ <div class="panel guide"><div class="row"><a class="blue" href="#criteria/${v.id}">${icon("list-checks")} Quiz this projection</a>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters"><label>Region<select id="region">${parts.map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
  <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
  <div class="photos">${files.map((file, i) => (file ? `<button data-photo="${esc(file)}"><img alt="${title(v)}" src="images/${esc(file)}"><span>${i ? "Radiograph" : "Patient position"}</span>${icon("expand")}</button>` : "")).join("")}</div>
  <div class="notes">${field("Central ray", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}${field("Positioning", v.position)}${field("Evaluation criteria", v.evaluation)}
  ${full ? field("Key points", v.key) + field("Purpose", v.purpose) + field("Image receptor", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid) + field("Respiration", v.respiration) + field("Precautions", v.precautions) + field("Merrill’s Atlas · PDF pages", v.sourcePages.join(", ")) : ""}</div>
- <div class="row controls"><a href="#guides/${views.at(idx - 1).id}" aria-label="Previous projection">${icon("chevron-left")} Previous</a>${button("read", icon("check") + (read ? "Reviewed" : "Mark reviewed"))}<a href="#guides/${views[(idx + 1) % views.length].id}">Next ${icon("chevron-right")}</a></div></div>`;
+ <div class="row controls"><a href="#guides/${views.at(idx - 1).id}" aria-label="Previous projection">${icon("chevron-left")} Previous</a>${button("read", icon("check") + (read ? "Reviewed" : "Mark reviewed"))}<a href="#guides/${views[(idx + 1) % views.length].id}">Next ${icon("chevron-right")}</a></div>${full && user() ? button("report", "Report a guide issue") : ""}</div>`;
 }
 function bind(v, full) {
+  if ($("#report"))
+    $("#report").onclick = () => {
+      modal(
+        '<form id="issue"><h2>Report a guide issue</h2><textarea required maxlength="800" placeholder="Describe the problem without patient details"></textarea><button class="primary">Send report</button><p role="status"></p></form>',
+      );
+      $("#issue").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await report(v.id, e.target.querySelector("textarea").value);
+          dialog.close();
+        } catch {
+          e.target.querySelector("p").textContent =
+            "Check your connection and retry.";
+        }
+      };
+    };
   function choose(id) {
     if (full) location.hash = "guides/" + id;
     else {
@@ -228,19 +343,46 @@ function bind(v, full) {
     save("read:" + v.id, !value("read:" + v.id));
     render();
   };
-  document
-    .querySelectorAll("[data-photo]")
-    .forEach(
-      (b) =>
-        (b.onclick = () =>
-          modal(
-            `<h3>${title(v)}</h3><img class="large" src="images/${esc(b.dataset.photo)}" alt="${title(v)}">`,
-          )),
-    );
+  document.querySelectorAll("[data-photo]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        modal(`<h3>${title(v)}</h3>
+    <div id="viewer"><img src="images/${esc(b.dataset.photo)}" alt="${title(v)}"></div>
+    <div class="adjust"><label>Zoom<input type="range" min="100" max="400" value="100"></label>
+    <label>Brightness<input type="range" min="30" max="220" value="100"></label>
+    <label>Contrast<input type="range" min="30" max="220" value="100"></label>
+    <button>Reset</button></div>`);
+        const [zoom, brightness, contrast] =
+          document.querySelectorAll(".adjust input");
+        const viewer = $("#viewer");
+        const photo = viewer.querySelector("img");
+        function adjust() {
+          photo.style.width = zoom.value + "%";
+          photo.style.height = zoom.value + "%";
+          photo.style.filter =
+            "brightness(" +
+            brightness.value +
+            "%) contrast(" +
+            contrast.value +
+            "%)";
+        }
+        $(".adjust").oninput = adjust;
+        $(".adjust button").onclick = () => {
+          for (const field of [zoom, brightness, contrast]) field.value = 100;
+          adjust();
+        };
+        viewer.onwheel = (e) => {
+          if (e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          zoom.value = Number(zoom.value) - Math.sign(e.deltaY) * 20;
+          adjust();
+        };
+      }),
+  );
 }
 function course(c) {
   return (
-    link("classes", "All classes") +
+    back("classes", "All classes") +
     `<h1>${alias(c)}</h1>` +
     codes(c)
       .map(
@@ -263,24 +405,34 @@ function course(c) {
 function render() {
   const [page = "home", code, unit] = location.hash.slice(1).split("/");
   const route =
-    page === "topics" ? "classes" : Object.hasOwn(routes, page) ? page : "home";
+    page === "profile" || (page === "admin" && owner())
+      ? page
+      : page === "topics"
+        ? "classes"
+        : Object.hasOwn(routes, page)
+          ? page
+          : "home";
   const q = search.value.trim().toLowerCase();
   const matches = (text) => text.toLowerCase().includes(q);
   $("nav").innerHTML =
-    Object.entries(routes)
+    Object.entries(
+      owner() ? { ...routes, admin: ["shield-plus", "Admin"] } : routes,
+    )
       .map(
         ([id, [i, label]]) =>
-          `<a class="${route === id && !q ? "active" : ""}" href="#${id}">${icon(i)}${label}</a>`,
+          `<a title="${label}" aria-label="${label}" class="${route === id && !q ? "active" : ""}" href="#${id}">${icon(i)}${label}</a>`,
       )
       .join("") +
     `<div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
+  $("#settings").setAttribute("aria-label", "Account settings");
+  $("#settings").title = "Account settings";
   $("#settings").onclick = account;
-  $("#account").setAttribute("aria-label", user()?.name || "Sign in");
+  $("#account").setAttribute("aria-label", displayName() || "Sign in");
   $("#account").innerHTML =
-    (user()?.picture?.startsWith("https://")
-      ? `<img src="${esc(user().picture)}" alt="">`
-      : icon("circle-user-round")) +
-    `<span>${esc(user()?.name || "Sign in")}</span>`;
+    avatar() +
+    "<span>" +
+    esc(user() ? displayName() || "Account" : "Sign in") +
+    "</span>";
   main.className = "";
   if (q) {
     const found = classes.filter((c) =>
@@ -297,7 +449,9 @@ function render() {
     );
     main.innerHTML =
       "<h1>Search results</h1>" +
+      (found.length ? "<h2>Classes</h2>" : "") +
       cards(found) +
+      (results.length ? "<h2>Projections</h2>" : "") +
       results.map((v) => guideRow(v)).join("") +
       (!found.length && !results.length
         ? "<p>No matches. Try a region or course code.</p>"
@@ -307,15 +461,44 @@ function render() {
   if (route === "home") {
     main.className = "dashboard";
     main.innerHTML =
-      `<div class="center"><div class="row"><h2>Classes</h2>${link("classes", "View all classes")}</div>${cards(classes.slice(0, 6))}${guide(last(), false)}</div>` +
+      banner() +
+      `<div class="center"><h2>Classes</h2>${cards(classes)}${guide(last(), false)}</div>` +
       side();
     bind(last(), false);
+    showSyncError();
+    const notice = $("#notice");
+    announcement()
+      .then((text) => {
+        if (text) {
+          notice.textContent = text;
+          notice.hidden = false;
+        }
+      })
+      .catch(() => {});
+  } else if (route === "profile") {
+    profileForm(main, { ...student(), name: displayName() }, esc, (profile) => {
+      save("profile", profile);
+      location.hash = "home";
+    });
+    main.querySelector("form").oninput = (e) =>
+      (e.currentTarget.dataset.changed = "true");
+  } else if (route === "clinical") {
+    clinical(main, student(), entries, value, save, esc);
+  } else if (route === "admin") {
+    main.innerHTML = '<div id="admin"></div>';
+    admin($("#admin"), esc);
+  } else if (route === "criteria" || route === "flashcards") {
+    const start = find(code + "/" + unit) || last();
+    main.innerHTML =
+      back("guides/" + start.id, "Positioning guide") +
+      `<h1>${route === "criteria" ? "Evaluation criteria" : "Projection flashcards"}</h1><section class="panel pad" id="drill"></section>`;
+    drill($("#drill"), views, start, save, esc, route === "flashcards");
   } else if (route === "classes") {
     const c = classes.find((c) => codes(c).includes(code));
     const topic = decodeURIComponent(unit || "");
     if (page === "topics" && Object.hasOwn(groups, topic)) {
       main.innerHTML =
-        link("classes/105", "Positioning I") +
+        back("classes/105", "Positioning I") +
         "<h1>" +
         esc(topic) +
         "</h1>" +
@@ -346,7 +529,7 @@ function render() {
     main.innerHTML =
       "<h1>Progress</h1>" +
       stats() +
-      "<h2>Reviewed projections</h2>" +
+      `<p>${mastered().size} of ${views.length} projections mastered. Mastery uses your latest criteria quiz result per projection. Flashcards and guide visits do not count.</p><h2>Reviewed projections</h2>` +
       progress();
   } else if (route === "bookmarks") {
     const saved = views.filter((v) => value("star:" + v.id));
@@ -371,12 +554,20 @@ function render() {
     else
       $("#quiz").innerHTML =
         "<h2>No questions published yet</h2><p>Practice and exams will be available when questions are added. You can review 111 positioning projections now.</p>" +
-        link("guides", "Open study guides");
+        link("criteria", "Practice evaluation criteria");
   }
 }
 $("#shade").onclick = () => setMenu(false);
 search.oninput = render;
 document.addEventListener("keydown", (e) => {
+  if (
+    !dialog.open &&
+    location.hash.startsWith("#guides") &&
+    !e.target.closest("select,input,textarea,button")
+  ) {
+    if (e.key === "ArrowLeft") $(".controls a:first-child")?.click();
+    if (e.key === "ArrowRight") $(".controls a:last-child")?.click();
+  }
   if ((e.metaKey || e.ctrlKey) && e.key === "k") {
     e.preventDefault();
     search.focus();
@@ -394,16 +585,38 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
-  setMenu(false);
+  if (dialog.open) dialog.close();
+  updateMenu();
   if (a.hash === location.hash) {
     search.value = "";
     render();
   }
 });
 window.onhashchange = () => {
-  setMenu(false);
+  updateMenu();
   search.value = "";
   scrollTo(0, 0);
   render();
 };
-render();
+
+let firstAuth = true;
+watchAccounts(() => {
+  if (dialog.open) dialog.close();
+  if (!firstAuth && user() && !value("profile")) location.hash = "profile";
+  if (!firstAuth && !user()) location.hash = "home";
+  firstAuth = false;
+  render();
+});
+window.addEventListener("study-update", (e) => {
+  if (dialog.open) return;
+  if (
+    e.detail &&
+    location.hash === "#profile" &&
+    !main.querySelector("form[data-changed]")
+  ) {
+    render();
+    return;
+  }
+  if (["", "home", "progress", "bookmarks"].includes(location.hash.slice(1)))
+    render();
+});

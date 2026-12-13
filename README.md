@@ -10,4 +10,8 @@ Projection summaries live in data/guides/projections.json. In data/media.json ea
 
 ## Accounts
 
-The Google client in cloud-config.js requires an authorized JavaScript origin for the Pages host. The existing Apps Script deployment must accept Google credentials, validate audience and nonce, isolate users by subject, and support revision-checked load/save with preferences.radReview preserved. Confirm on a signed-in browser by bookmarking a guide and checking it on another device. See privacy.html for storage details.
+Use the RadTech project, enable Google and email/password authentication, authorize radtech2028.github.io, and publish [firestore.rules](firestore.rules) to the default Firestore database. GitHub Pages deploys the web files only. The rules limit records to their owner and reserve report review and announcements for the verified administrator. Confirm account persistence and cross-device saves with a test account. See privacy.html for storage details.
+
+The static browser SDK in assets/firebase.js is Firebase 11.10.0 bundled with esbuild 0.28.2 as minified ESM. To rebuild it in a temporary directory, install those packages there, re-export the Firebase app, auth and firestore functions referenced by account.js, and bundle the entry with esbuild --bundle --minify --format=esm --legal-comments=eof. No project install is needed at runtime.
+
+Criteria practice and flashcards use guide data directly. Editing the study bank is independent of these activities. Check any changed criteria for unambiguous word choices and alternate statements before publishing.
