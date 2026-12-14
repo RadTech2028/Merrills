@@ -1,5 +1,5 @@
 import { flashcards, session } from "./review.js?v=13";
-import { quiz } from "./quiz.js?v=13";
+import { quiz } from "./quiz.js?v=14";
 import { states } from "./mastery.js";
 
 export function selectStudy({
@@ -163,7 +163,7 @@ export function selectStudy({
     }
     const list=region?.value?eligible.filter(q=>q.region===region.value):eligible;
     if (!exam) {
-      const max=cards?Math.min(100,list.length):list.length;
+      const max=Math.min(100,list.length);
       length.min = list.length ? 1 : 0;
       length.max = max;
       length.value = all ? max : Math.min(size,max);
@@ -175,7 +175,7 @@ export function selectStudy({
         "<h2>No matching items</h2><p>Choose another class, set or review status.</p>";
       return;
     }
-    const limit = Math.min(list.length, Number(length.value));
+    const limit = Math.min(100,list.length, Number(length.value));
     if (exam) {
       host.innerHTML = `<h2>${limit} questions</h2><button class="primary">Start exam</button>`;
       host.querySelector("button").onclick = () =>

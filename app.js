@@ -1,4 +1,5 @@
-import {selectStudy} from "./selector.js?v=13";
+import {lab} from "./math/lab.js";
+import {selectStudy} from "./selector.js?v=14";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -6,12 +7,12 @@ import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
 import { catalog } from "./catalog.js";
-import { trackActivity } from "./activity.js?v=12";
+import { trackActivity } from "./activity.js?v=14";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
 import { rate, flashcards, due } from "./review.js?v=13";
 import { drill } from "./drill.js";
-import { locations, profileForm, colors, sites } from "./student.js?v=13";
+import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
   records,
   save,
@@ -25,7 +26,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=12";
-import { quiz,selectable } from "./quiz.js?v=13";
+import { quiz,selectable } from "./quiz.js?v=14";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -53,6 +54,7 @@ const routes = {
   criteria: ["list-checks", "Projection quizzes"],
   flashcards: ["copy", "Flashcards"],
   practice: ["target", "Practice Questions"],
+  math: ["scale", "Math Lab"],
   exams: ["clipboard-check", "Exams"],
   clinical: ["hospital", "Clinical"],
   progress: ["chart-no-axes-column", "Progress"],
@@ -455,7 +457,7 @@ function side() {
   const recent = entries("visit:")
     .map((k) => find(k.slice(6)))
     .filter(Boolean);
-  return `<aside><div class="row"><h3>My clinical sites</h3>${link("clinical", "Clinical")}</div>${locations(student(), esc)}
+  return `<aside><div class="row"><h3><a class="site-heading" href="#clinical">My clinical sites</a></h3></div>${locations(student(), esc)}
  <h3>${recent.length ? "Recently studied" : "Explore projections"}</h3><div class="panel">${(recent.length
    ? recent.slice(0, 5)
    : [
@@ -506,8 +508,8 @@ function guideTabs(region) {
   return `<div role="navigation" class="guide-tabs" aria-label="Study guides">
     <a href="#guides" ${region?'aria-current="page"':""}>Positioning</a>
     <a href="#guides/anatomy" ${region?"":'aria-current="page"'}>Anatomy &amp; osteology</a>
-    ${Object.hasOwn(anatomy,topic)?`<a class="related" href="#${anatomyRoute(topic)}">${esc(topic)} anatomy ↗</a>`:""}
-  </div>`;
+  </div>
+    ${Object.hasOwn(anatomy,topic)?`<a class="related" href="#${anatomyRoute(topic)}">${esc(topic)} anatomy</a>`:""}`;
 }
 function showAnatomy(unit) {
   const topic = routeText(unit || "");
@@ -802,8 +804,8 @@ function course(c) {
   const attempted = attemptedIds();
   return back("classes","All classes")+`<h1>${esc(alias(c))}</h1>`+codes(c).map((code,i)=>{
     const pool=classroom.filter(q=>inCourse(q,code));
-    return `<section class="panel pad block course-level"><h2>${esc(level(c,i))} · RAD ${code}</h2>
-      ${completion(pool,attempted)}
+    return `<section class="panel pad block course-level"><details><summary><h2>${esc(level(c,i))} · RAD ${code}</h2>
+      ${completion(pool,attempted)}</summary>
       ${code==="111" ? link("clinical/semester","RAD 111 semester tracker") : ""}
       <div class="study-actions">${link("practice/"+code,"Practice")}${link("flashcards/"+code,"Flashcards")}${link("exams/"+code,"Exam")}</div>
       ${c[3][code].split(",").map(unit=>{
@@ -812,7 +814,7 @@ function course(c) {
         return `<div class="unit-row"><div><strong>${esc(unit)}</strong>${completion(pool.filter(q=>matchesUnit(q,code,unit)),attempted)}</div>
           <div class="study-actions">${anatomyLink(unit)}${code==="105" && groups[unit]?link("topics/"+path,"Guides"):""}
           ${link("practice/"+path,"Practice")}${link("flashcards/"+path,"Flashcards ("+count+")")}</div></div>`;
-      }).join("")}</section>`;
+      }).join("")}</details></section>`;
   }).join("");
 }
 function studyPage(mode,code,unit) {
@@ -857,7 +859,26 @@ for(const [name,rows] of Object.entries(anatomy)){
 for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
 for(const q of deck)indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),q.course+" "+q.unit+" "+q.back);
 for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
-function render() {
+function render(){
+  const selectors=["nav a.active",".clinical-tabs [aria-current]",".guide-tabs [aria-current]"];
+  const before=selectors.map(sel=>$(sel)?.getBoundingClientRect());
+  const scroll=$("nav").scrollTop;
+  drawPage();
+  $("nav").scrollTop=scroll;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  selectors.forEach((sel,i)=>{
+    const a=before[i], node=$(sel);
+    if(!a?.width || !node)return;
+    const b=node.getBoundingClientRect();
+    if(!b.width || (a.x===b.x && a.y===b.y))return;
+    const slide=document.createElement("span");
+    slide.className="glide";
+    node.prepend(slide);
+    const motion=slide.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:"none"}],{duration:320,easing:"cubic-bezier(.2,.82,.24,1)"});
+    motion.onfinish=()=>slide.remove();
+  });
+}
+function drawPage() {
   rollover();
   if(!search.value.trim()){
     latest=Object.create(null);
@@ -973,6 +994,8 @@ function render() {
     );
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
+  } else if (route === "math") {
+    lab(main,{code,unit,entries,value,save,esc});
   } else if (route === "clinical") {
     tracker(main,code,requirements,entries,value,save,esc,locations,locked,student(),sites);
   } else if (route === "admin") {
@@ -1027,7 +1050,7 @@ function render() {
     bind(v, true);
   } else if (route === "progress") {
     main.innerHTML =
-      "<h1>Progress</h1>" +
+      '<h1>Progress</h1><a class="blue" href="#math/progress">Math Lab progress</a>' +
       stats() +
       `<div class="overview study-summary"><section class="panel pad"><h3>Practice questions</h3>
         ${completion(classroom,attemptedIds(),false)}${breakdown(classroom,"practice")}${link("practice","Open practice")}</section>

@@ -17,7 +17,7 @@ export function locations(profile, esc) {
     const directions = destination
       ? `<a class="blue" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}"><svg aria-hidden="true"><use href="assets/icons.svg#navigation"/></svg> Directions</a>`
       : "<small>Location pending</small>";
-    return `<article class="site panel"><div class="facility">${site.photo ? `<img src="${esc(site.photo)}" alt="">` : '<svg aria-hidden="true"><use href="assets/icons.svg#hospital"/></svg>'}<b>${role}</b><h3>${esc(site.name)}</h3></div>
+    return `<article class="site panel"><a class="facility" title="View place on Google Maps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destination)}">${site.photo ? `<img src="${esc(site.photo)}" alt="">` : '<svg aria-hidden="true"><use href="assets/icons.svg#hospital"/></svg>'}<b>${role}</b><h3>${esc(site.name)}</h3></a>
   <div class="site-actions"><small>${esc(site.address || site.town)}</small>${site.note ? `<small>${esc(site.note)}</small>` : ""}${directions}<a class="routine" href="#routines/${encodeURIComponent(name)}">Routine projections <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></a></div></article>`;
   }
   const rows = (profile.rotations || []).filter((r) => r.primary || r.offsite);

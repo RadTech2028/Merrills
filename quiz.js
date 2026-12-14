@@ -16,7 +16,7 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
     const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
-  if (limit) items.splice(limit);
+  items.splice(Math.min(100,limit || 100));
   const results = [];
   const normalize = (s) =>
     String(s)

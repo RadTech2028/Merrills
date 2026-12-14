@@ -1818,3 +1818,70 @@ a.tone:hover{filter:brightness(1.25)}
   .clinical-tabs a.blue{font-size:13px}
 }
 @media(max-width:580px){.clinical-top .assignment{grid-template-columns:minmax(0,1fr)}}
+:is(nav,.guide-tabs,.clinical-tabs) a:has(.glide){position:relative;isolation:isolate;background:transparent}
+.glide{position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--hover);border-radius:inherit;transform-origin:top left}
+.clinical-tabs .glide{background:var(--blue)}
+.clinical-tabs a:has(.glide){animation:ink .32s}
+@keyframes ink{from{color:var(--text)}}
+a.related{display:inline-flex;color:var(--blue);margin:-10px 0 12px;font-weight:600}
+.site-heading:hover{text-decoration:underline;color:var(--blue)}
+a.facility:hover img{filter:brightness(1.18)}
+.course-level summary{cursor:pointer;list-style:none}
+.course-level summary::-webkit-details-marker{display:none}
+.course-level summary h2{display:flex;justify-content:space-between;align-items:center}
+.course-level summary h2:after{content:"";border:solid var(--blue);border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(45deg);margin:0 6px 4px}
+.course-level details[open] h2:after{transform:rotate(225deg)}
+@media(prefers-reduced-motion:no-preference){
+.course-level details[open]>:not(summary){animation:unfold .22s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-7px)}}
+}
+.lab{max-width:1160px;margin:auto;overflow-wrap:anywhere}
+.lab h1{margin:4px 0 16px}
+.lab h2{margin:24px 0 12px}
+.lab h3,.lab .panel h2:first-child{margin:0}
+.lab p{color:var(--muted);margin:10px 0 16px}
+.lablinks{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:16px 0}
+.lablinks a,.lab button,.labgrid article>a{background:var(--panel);color:var(--blue);border:1px solid var(--line);padding:9px 13px;border-radius:9px;font-weight:600;min-height:40px}
+.lablinks a[aria-current],.lab button.primary{background:var(--blue);color:var(--base)}
+.lablinks a:hover,.lab button:hover{border-color:var(--blue)}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:14px 0}
+.labgrid article{display:flex;flex-direction:column;align-items:start}
+.labgrid article small{margin-top:auto}
+.labgrid article .lablinks{margin-bottom:0}
+.labgrid article a{background:var(--base)}
+.lab details,.lab .equation{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.8}
+.lab summary{font-weight:650;cursor:pointer;color:var(--blue)}
+.lab .formula,.lab .visual,.lab .equation div{color:var(--blue);font-variant-numeric:tabular-nums;font-size:16px}
+.lab .formula,.lab .visual{background:var(--base);border-radius:10px;padding:16px;margin:18px 0}
+.lab .visual svg{display:block;width:100%;max-width:440px;height:auto;fill:currentColor;margin:auto}
+.lab .visual{text-align:center}
+.lab .numbers{overflow:auto;margin:14px 0}
+.lab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.lab :is(th,td){text-align:left;border-bottom:1px solid var(--line);padding:9px 7px}
+.lab th{background:var(--hover)}
+.lab label{display:block;font-size:14px;color:var(--text)}
+.lab label:has(input[type=checkbox]),.lab label.answer{display:flex;align-items:center;gap:10px}
+.lab input:not([type=checkbox],[type=range]),.lab select{padding:12px;background:var(--base);color:var(--text);border:1px solid var(--line);border-radius:9px;max-width:100%;min-width:0}
+.lab input[type=range]{width:100%}
+.lab .answer{margin:16px 0;font-size:17px}
+.lab .answer input{width:min(65%,260px)}
+.lab #study{max-width:850px;margin:20px auto}
+.lab #order>div{background:var(--base);padding:6px 14px;cursor:grab;border-radius:9px}
+.lab #order b{margin-right:auto}
+.lab #feedback h3{color:var(--blue);margin-top:18px}
+.lab [hidden]{display:none!important}
+@media(max-width:600px){
+.lab>.lablinks{flex-wrap:nowrap;overflow:auto;padding-bottom:6px}
+.lab>.lablinks a{white-space:nowrap}
+.lab :is(td,th){font-size:12px;padding:7px 4px}
+.lab button,.lablinks a{min-height:44px}
+}
+@media print{
+body:has(.sheet){--text:black;--muted:black;--blue:black;--panel:white;--base:white;--hover:white;background:white;color:black;display:block}
+body:has(.sheet) :is(header,nav,.lablinks,#shade,.foot,#menu){display:none!important}
+body:has(.sheet) main{margin:0;padding:0;width:100%}
+.sheet{columns:2;font-size:10pt}
+.sheet .equation,.sheet table{break-inside:avoid;padding:4px 0}
+.sheet .equation div{font-size:10pt}
+}
+.lab #study{scroll-margin-top:124px}
