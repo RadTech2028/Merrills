@@ -252,6 +252,16 @@ function banner() {
  <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
 }
 // The catalog survives edits to guide text. New views can also supply their own files.
+const figureNotes = {
+  "figures/5.47.jpg": "A · Robert  /  B · Long–Rafert  /  C · Lewis",
+  "figures/5.48.jpg": "A · Optimal view  /  B · Repeat example",
+  "figures/5.50.jpg": "A · Burman  /  B · CT comparison",
+  "figures/5.140.jpg": "A · Coyle 90°  /  B · Coyle 80°",
+  "figures/6.29.jpg": "A · Lawrence  /  B · Rafert modification  /  C · MRI",
+  "figures/7.102.jpg": "A · Correct mortise  /  B · Positioning error",
+  "figures/7.106.jpg": "Neutral position before stress",
+  "figures/7.108.jpg": "A · Eversion  /  B · Inversion",
+};
 function photosFor(v) {
   const pair = media[v.mediaKey || v.id] || [];
   return ["patient", "xray"].map((kind, index) =>
@@ -378,8 +388,12 @@ function guide(v, full) {
     const rest = position[0].slice(prefix.length + 2);
     position[0] = rest.charAt(0).toUpperCase() + rest.slice(1);
   }
+  const photoLabel = (group, label) => {
+    const count = group.length > 1 ? " · 1 of " + group.length : "";
+    return esc((figureNotes[group[0]] || label) + count);
+  };
   const photo = (group, label) => group.length ?
-    `<button class="${group === files[0] ? "patient" : "radiograph"}" data-photo="${esc(group[0])}"><img alt="${title(v)} · ${label}" src="${imagePath(group[0])}"><span>${label}${group.length > 1 ? " · 1 of " + group.length : ""}</span>${icon("expand")}</button>` : "";
+    `<button class="${group === files[0] ? "patient" : "radiograph"}" data-photo="${esc(group[0])}"><img alt="${title(v)} · ${label}" src="${imagePath(group[0])}"><span>${photoLabel(group, label)}</span>${icon("expand")}</button>` : "";
   const technique = field("Purpose", v.purpose) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? back("home", "Home") : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
  <div class="panel guide"><div class="row"><div class="postures">${positions.length ? "Pt position" : ""}${positions.map(name => `<b>${esc(name)}</b>`).join("")}</div>
@@ -439,6 +453,7 @@ function bind(v, full) {
         let index = 0;
         modal(`<h3>${title(v)}</h3>
     ${group.length > 1 ? '<div class="row"><button id="prev-image">Previous image</button><small aria-live="polite" id="counter">1 of ' + group.length + '</small><button id="next-image">Next image</button></div>' : ""}
+    <small id="figure-note">${esc(figureNotes[group[0]])}</small>
     <div id="viewer"><img src="${imagePath(group[0])}" alt="${title(v)}"></div>
     <div class="adjust"><label>Zoom<input type="range" min="100" max="400" value="100"></label>
     <label>Brightness<input type="range" min="30" max="220" value="100"></label>
@@ -467,6 +482,7 @@ function bind(v, full) {
           const move = step => {
             index = (index + step + group.length) % group.length;
             photo.src = imagePath(group[index]);
+            $("#figure-note").textContent = figureNotes[group[index]] || "";
             $("#counter").textContent = (index + 1) + " of " + group.length;
             $(".adjust button").click();
           };
