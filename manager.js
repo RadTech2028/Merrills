@@ -186,6 +186,8 @@ export function manager(
       $("output").textContent = "Copied";
     } catch {
       show(text);
+      const panel = $("pre")?.closest("details");
+      if (panel) panel.open = true;
       $("output").textContent = "Select and copy the preview below.";
     }
   }
@@ -354,17 +356,18 @@ export function manager(
     }
     panel.insertAdjacentHTML(
       "afterbegin",
-      `<h2>Content manager</h2><div class="filters study-filters"><label>Library<select id="kind">${Object.keys(
+      `<h2>Content manager</h2><div class="library-row"><label>Library<select id="kind">${Object.keys(
         library,
       )
         .map((x) => `<option>${x}</option>`)
         .join("")}</select></label>
-      ${["course", "chapter", "unit", "region", "topic", "deck"].map((k) => `<label>${k}<select data-filter="${k}"></select></label>`).join("")}
-      <label>Find item<input id="find"></label></div><label>Preview or select one<select id="one"></select></label><p id="total"></p>`,
+      <label>Search library<input type="search" id="find" placeholder="Search by text or ID"></label></div>
+      <div class="library-filters">${["course", "chapter", "unit", "region", "topic", "deck"].map((k) => `<label>${k}<select data-filter="${k}"></select></label>`).join("")}
+      </div><label>Preview or select one<select id="one"></select></label><p id="total"></p>`,
     );
     panel.insertAdjacentHTML(
       "beforeend",
-      '<h3>Compare revised JSON</h3><p>Keep the same selection. The comparison runs locally and does not publish changes.</p><input type="file" accept=".json"><p id="diff"></p><div id="changes"></div>',
+      '<details id="bulk"><summary>Download collections</summary><div class="study-actions"></div></details><details id="templates"><summary>Templates and examples</summary><div class="study-actions"></div></details><details id="compare"><summary>Compare revised JSON</summary><p>Keep the same selection. The comparison runs locally and does not publish changes.</p><input type="file" accept=".json"><p id="diff"></p><div id="changes"></div><div class="study-actions"></div></details>',
     );
     let selection = [],
       kind,
@@ -411,7 +414,7 @@ export function manager(
         (first?.region ? paths.Projections : "data/flashcards.json");
       $("#total").innerHTML =
         selection.length +
-        ` selected · <a target="_blank" rel="noopener" class="blue" href="${source + path}">Open first source ↗</a>`;
+        ` selected <a target="_blank" rel="noopener" class="blue" href="${source + path}">Open first source ↗</a>`;
       show(json(selection.slice(0, 1)));
       report = null;
       $("#changes").replaceChildren();
@@ -426,7 +429,11 @@ export function manager(
     $("#find").oninput = () => draw(fields.length);
     $("#one").onchange = () => draw(fields.length + 1);
     draw();
-    action("Preview", () => show(json(selection)));
+    const preview=document.createElement("details");
+    preview.innerHTML="<summary>JSON preview</summary>";
+    $("pre").before(preview);
+    preview.append($("pre"));
+    action("Preview",()=>{show(json(selection));preview.open=true;});
     action("Copy JSON", () => copy(json(selection)));
     action("Download JSON", () => download(kind + ".json", json(selection)));
     action("Copy AI instructions", () =>
@@ -439,7 +446,7 @@ export function manager(
         }. Improve accuracy and clarity. Preserve each ID, revision, organization and JSON structure. Return only the complete JSON array. Keep flashcards concise with one answer, no choices, citations or separate explanation. Flag uncertainties separately instead of guessing.`,
       ),
     );
-    action("Copy schema example", () => copy(json(selection.slice(0, 1))));
+    action("Copy schema example", () => copy(json(selection.slice(0, 1))),$("#templates div"));
     action("Blank template", () =>
       download(
         kind + "-template.json",
@@ -458,7 +465,7 @@ export function manager(
           ),
         ]),
       ),
-    );
+    $("#templates div"));
     for (const group of [
       "Flashcards",
       "Questions",
@@ -487,11 +494,11 @@ export function manager(
             ] = strToU8(json(rows));
         }
         download(group + ".zip", zipSync(entries));
-      });
+      },$("#bulk div"));
     action("Download comparison", () => {
       if (!report) throw Error("Compare a file first");
       download("changes.json", json(report));
-    });
+    },$("#compare .study-actions"));
     $("input[type=file]").onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;

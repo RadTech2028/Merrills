@@ -1,4 +1,4 @@
-import {selectStudy} from "./selector.js";
+import {selectStudy} from "./selector.js?v=13";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -7,11 +7,11 @@ import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
 import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=12";
-import { tracker, documents } from "./clinical.js?v=12";
+import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
-import { rate, flashcards, due } from "./review.js?v=12";
+import { rate, flashcards, due } from "./review.js?v=13";
 import { drill } from "./drill.js";
-import { locations, profileForm, clinical, colors, sites } from "./student.js?v=12";
+import { locations, profileForm, colors, sites } from "./student.js?v=13";
 import {
   records,
   save,
@@ -25,7 +25,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=12";
-import { quiz,selectable } from "./quiz.js?v=12";
+import { quiz,selectable } from "./quiz.js?v=13";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -662,7 +662,7 @@ function guide(v, full) {
  </div>
  ${sharedReference(v)}
  <details class="technique"><summary>Other details ${v.precautions?.length?" · ⚠ Precautions":""}</summary><div class="notes">${technique}</div></details>
- ${due({id:"guide:"+v.id},value)?'<div id="confidence">How well do you know this?</div>':`<p class="saved-rating">✓ Reviewed · Next review ${new Date(value("review:guide:"+v.id).due).toLocaleString()}</p>`}
+ ${due({id:"guide:"+v.id},value)?'<div id="confidence">How well do you know this?</div>':`<p class="saved-rating">✓ Reviewed · Next review ${new Date(value("review:guide:"+v.id).due).toLocaleString()} <button class="blue" id="undo-review">Undo</button></p>`}
  <div class="row controls"><a href="#guides/${views.at(idx-1).id}" aria-label="Previous projection">← Previous</a><a href="#guides/${views[(idx+1)%views.length].id}">Next →</a></div></div>
  ${button("report","Report an issue")}`;
 }
@@ -713,6 +713,12 @@ function bind(v, full) {
   $("#projection").onchange = (e) => choose(e.target.value);
   $("#star").onclick = () => {
     save("star:" + v.id, !value("star:" + v.id));
+    render();
+  };
+  if($("#undo-review"))$("#undo-review").onclick=e=>{
+    if(!e.currentTarget.isConnected)return;
+    save("review:guide:"+v.id,null);
+    save("read:"+v.id,false);
     render();
   };
   if($("#confidence"))rate($("#confidence"),{id:"guide:"+v.id},value,save,()=>{
@@ -796,7 +802,7 @@ function course(c) {
   const attempted = attemptedIds();
   return back("classes","All classes")+`<h1>${esc(alias(c))}</h1>`+codes(c).map((code,i)=>{
     const pool=classroom.filter(q=>inCourse(q,code));
-    return `<section class="panel pad block"><h2>${esc(level(c,i))} · RAD ${code}</h2>
+    return `<section class="panel pad block course-level"><h2>${esc(level(c,i))} · RAD ${code}</h2>
       ${completion(pool,attempted)}
       ${code==="111" ? link("clinical/semester","RAD 111 semester tracker") : ""}
       <div class="study-actions">${link("practice/"+code,"Practice")}${link("flashcards/"+code,"Flashcards")}${link("exams/"+code,"Exam")}</div>
@@ -968,12 +974,11 @@ function render() {
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "clinical") {
-    tracker(main,code,requirements,entries,value,save,esc,body =>
-      clinical(body, student(), entries, value, save, esc,locked),locked,student(),sites);
+    tracker(main,code,requirements,entries,value,save,esc,locations,locked,student(),sites);
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=12").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:12,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
+    import("./manager.js?v=13").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =

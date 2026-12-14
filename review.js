@@ -75,7 +75,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-      if (limit) deck.splice(limit);
+      deck.splice(Math.min(limit || 100, 100));
       let index = 0;
       function show() {
         const item = deck[index];

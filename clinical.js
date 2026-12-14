@@ -3,7 +3,6 @@ const tabs = {
   program: "Program",
   semester: "Evaluations",
   repeats: "Repeats",
-  sites: "Sites & custom list",
 };
 const reasons = {
   OE: "Overexposed",
@@ -48,13 +47,19 @@ export function tracker(
   value,
   save,
   esc,
-  custom,
+  locations,
   locked,
   profile,
   sites,
 ) {
   if (!Object.hasOwn(tabs, tab)) tab = "program";
-  host.innerHTML = `<h1>Clinical</h1>${documents()}<div class="study-actions">${Object.entries(
+  host.innerHTML = `<h1>Clinical</h1>
+    <div class="clinical-top">
+      <section class="panel pad"><div class="row"><h2>My sites</h2>${profile.rotations?.length?'<a class="blue" href="#edit">Edit sites</a>':""}</div>
+      ${locations(profile,esc)}</section>
+      <section class="panel pad">${documents()}</section>
+    </div>
+    <div class="clinical-tabs" role="navigation" aria-label="Clinical tracker">${Object.entries(
     tabs,
   )
     .map(
@@ -64,14 +69,12 @@ export function tracker(
     .join("")}</div>
     <div id="clinical-body"></div>`;
   const body = host.querySelector("#clinical-body");
-  if (tab === "sites") return custom(body);
   const rows = (prefix) =>
     entries(prefix)
       .map((key) => ({ ...value(key), key }))
       .sort((a, b) => a.date.localeCompare(b.date));
   const passed = () => rows("evaluation:").filter((r) => r.outcome === "pass");
   const procedure = (id) => items.find((item) => item.id === id);
-  const intro = `<p>Personal tracker only. Keep official forms up to date. Never enter patient details.</p>`;
   const terms = [
     "Clinical I",
     "Clinical II",
@@ -121,7 +124,6 @@ export function tracker(
       [...body.querySelectorAll("details[open]")].map((el) => el.dataset.group),
     );
     body.innerHTML =
-      intro +
       grades() +
       `<div class="clinical-counts">
       ${progress("Mandatory", 35, (i) => i.kind === "MC")}${progress("Elective", 17, (i) => i.kind === "EC")}
@@ -171,7 +173,6 @@ export function tracker(
       (r) => term(r) === "Clinical I" && r.outcome === "iso",
     ).length;
     body.innerHTML =
-      intro +
       grades() +
       (repeat
         ? `<p>Log indirect-supervision repeats on your golden sheet. A qualified radiographer must be present for every repeat and sign the paper sheet. Carry it at clinical and submit it at semester end.</p><h3>${all.length} repeats recorded</h3>`
@@ -206,7 +207,7 @@ export function tracker(
       <label>Instructor initials (optional)<input name="initials" maxlength="6"></label>
       <label>Performance (optional)<input name="performance" type="number" step="0.01" min="0"></label>
       <label>Image (optional)<input name="image" type="number" step="0.01" min="0"></label>
-      <label>Personal notes · no patient details<input name="notes" maxlength="250"></label>
+      <label>Personal notes (optional)<input name="notes" maxlength="250"></label>
       <label>Overall grade (optional)<input name="grade" type="number" min="0" step="0.01"></label>
       <label><input type="checkbox" name="remediated"> Remediation completed if applicable</label>`
       }

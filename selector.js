@@ -1,5 +1,5 @@
-import { flashcards, session } from "./review.js?v=12";
-import { quiz } from "./quiz.js?v=12";
+import { flashcards, session } from "./review.js?v=13";
+import { quiz } from "./quiz.js?v=13";
 import { states } from "./mastery.js";
 
 export function selectStudy({
@@ -35,7 +35,7 @@ export function selectStudy({
     <p>${cards ? "Reveal the answer and rate your recall." : exam ? "Choice questions only. Review your score and answers at the end." : "Check each answer and schedule your next review."}</p>
     <fieldset id="builder" class="panel pad">
     <label>Class<select id="class-filter"><option value="">All classes</option>${available.map((c) => `<option value="${codes(c)[0]}" ${c === selected ? "selected" : ""}>${esc(c[0])}</option>`).join("")}</select></label>
-    <div id="levels" class="checks"></div><div id="sets"></div>
+    <div id="level-heading" class="row"></div><div id="levels" class="checks"></div><div id="sets"></div>
     <div class="study-options">${
       exam
         ? '<label>Exam length<select id="length"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>'
@@ -75,11 +75,11 @@ export function selectStudy({
             n === code,
           ),
         )
-        .join("") + toggle("every", "All");
+        .join("");
+    $("#level-heading").innerHTML="<strong>Course levels</strong>"+toggle("every","Select all");
     $("#every").onclick = () => {
-      main
-        .querySelectorAll("#levels input")
-        .forEach((el) => (el.checked = true));
+      const on=checked("#levels").length!==codes(selected).length;
+      main.querySelectorAll("#levels input").forEach(el=>el.checked=on);
       sets();
     };
     $("#levels").onchange = () => sets();
@@ -90,6 +90,7 @@ export function selectStudy({
         ? codes(selected)
         : checked("#levels")
       : [];
+    if($("#every"))$("#every").textContent=levels.length===codes(selected).length?"Clear all":"Select all";
     const matches = (q) =>
       !selected ||
       (levels.includes("217") ? codes(selected) : levels).some((n) =>
@@ -121,16 +122,9 @@ export function selectStudy({
           ? check("supplement", "Include supplemental material", false)
           : "");
     if (cards && selected && pool.some((q) => q.region)) {
-      const regions = [
-        ...new Map(
-          pool
-            .filter((q) => q.region)
-            .map((q) => [q.region, q.front.split(" · ")[0]]),
-        ).entries(),
-      ];
       $("#extras").insertAdjacentHTML(
         "beforeend",
-        `<label>Projection cards<select id="part-filter"><option value="">All material</option>${regions.map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join("")}</select></label>`,
+        `<label>Projection cards<select id="part-filter"></select></label>`,
       );
     }
     start();
@@ -148,26 +142,33 @@ export function selectStudy({
     const units = checked("#units"),
       extras = checked("#extras"),
       status = $("#status-filter")?.value,
-      part = $("#part-filter")?.value;
+      region = $("#part-filter");
     if ($("#toggle"))
       $("#toggle").textContent =
         units.length === main.querySelectorAll("#units input").length
           ? "Clear all"
           : "Select all";
-    const list = pool.filter(
+    const eligible = pool.filter(
       (q) =>
         (!$("#units") || units.includes(q.unit)) &&
-        (!part || part === q.region) &&
         (standard(q) || extras.includes("supplement")) &&
         (!extras.includes("numbers") || q.focus === "Exact numbers") &&
         (!status || state(q, mode) === status),
     );
+    if(region){
+      const previous=region.value;
+      const options=new Map(eligible.filter(q=>q.region).map(q=>[q.region,q.front.split(" · ")[0]]));
+      region.replaceChildren(new Option("All material",""),...[...options].map(([id,name])=>new Option(name,id,false,id===previous)));
+      region.parentElement.hidden=!options.size;
+    }
+    const list=region?.value?eligible.filter(q=>q.region===region.value):eligible;
     if (!exam) {
+      const max=cards?Math.min(100,list.length):list.length;
       length.min = list.length ? 1 : 0;
-      length.max = list.length;
-      length.value = all ? list.length : Math.min(size, list.length);
+      length.max = max;
+      length.value = all ? max : Math.min(size,max);
       length.disabled = list.length < 2;
-      $("output").textContent = length.value + " / " + list.length;
+      $("output").textContent = length.value + " / " + max;
     }
     if (!list.length) {
       host.innerHTML =

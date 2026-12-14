@@ -1757,3 +1757,64 @@ a.tone:hover{filter:brightness(1.25)}
   #builder .checks:not(:empty){grid-template-columns:1fr}
   #builder .checks label:has(input){font-size:14px}
 }
+
+/* Shared course rows use the same action column regardless of link count. */
+.course-level {container-type:inline-size}
+.course-level .unit-row {display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:24px}
+.course-level .study-actions {gap:7px}
+.course-level .unit-row .study-actions {justify-content:end}
+.course-level .study-actions a,#builder :is(#toggle,#every),#undo-review {
+  display:inline-flex;justify-content:center;align-items:center;
+  background:var(--base);border:1px solid var(--line);border-radius:9px;
+  color:var(--blue);padding:9px 12px;min-height:40px;font-size:13px;font-weight:600;
+}
+.course-level .study-actions a svg {display:none}
+.course-level .study-actions a:hover,#builder :is(#toggle,#every):hover,#undo-review:hover {background:var(--hover);border-color:var(--blue)}
+.course-level .segments{margin-bottom:0}
+.course-level .unit-row strong {color:var(--text)}
+@container (max-width:780px){
+  .course-level .unit-row {grid-template-columns:minmax(0,1fr);gap:14px}
+  .course-level .unit-row .study-actions {justify-content:start}
+  .course-level .study-actions a {min-height:44px;flex:1 1 40%}
+}
+#builder #level-heading:empty,#builder #extras label[hidden]{display:none}
+#builder :is(#level-heading,#sets .row){margin:18px 0 8px;justify-content:space-between}
+#builder :is(#toggle,#every){min-width:96px}
+.saved-rating {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.clinical-top {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:16px;margin:22px 0;align-items:start}
+.clinical-top h2 {margin:0;font-size:19px}
+.clinical-top .row{margin:0}
+.clinical-top .sheets{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 0}
+.clinical-top .sheets a{background:var(--base)}
+.clinical-top .assignment {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:0}
+.clinical-top .assignment>.site:only-of-type,.clinical-top .assignment>small {grid-column:1/-1}
+.clinical-top .site {margin:0;display:flex;flex-direction:column;background:var(--base)}
+.clinical-top .facility {min-height:152px;flex:1}
+.clinical-top .site-actions {min-height:0;padding:12px;gap:8px}
+.clinical-top .site-actions small {overflow-wrap:anywhere}
+.clinical-tabs {display:grid;grid-template-columns:repeat(3,1fr);padding:5px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:20px 0}
+.clinical-tabs a.blue {margin:0;border-radius:10px;min-height:46px;justify-content:center;color:var(--muted);font-weight:650}
+.clinical-tabs a:hover {background:var(--hover)}
+.clinical-tabs a[aria-current]{background:var(--blue);color:var(--base)}
+#tools .library-row,#tools .library-filters {display:grid;gap:14px;margin:16px 0;grid-template-columns:1fr 2fr}
+#tools .library-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+#tools:has(#kind) label {display:grid;gap:6px;color:var(--muted);font-size:13px}
+#tools:has(#kind) label[hidden]{display:none}
+#tools #find,#tools:has(#kind) select {font:inherit;font-size:14px;min-height:44px;color:var(--text);border:1px solid var(--line);border-radius:9px;background:var(--base);padding:10px}
+#tools #total {display:flex;gap:10px;align-items:center;justify-content:space-between}
+#tools #total a {border:0;padding:0}
+#tools details {border-top:1px solid var(--line);padding:14px 0}
+#tools summary {cursor:pointer;font-weight:600}
+#tools #changes:empty {display:none}
+#tools:has(#kind) .study-actions {gap:8px}
+#tools:has(#kind) .study-actions button {min-height:42px;background:var(--base);justify-content:center}
+#tools:has(#kind) .study-actions button:hover {border-color:var(--blue)}
+#tools:has(#kind)>.study-actions button:nth-child(3){background:var(--blue);color:var(--base)}
+@media(max-width:1050px){.clinical-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  #tools .library-row{grid-template-columns:1fr}
+  #tools .library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tools:has(#kind) .study-actions button{flex:1 1 40%}
+  .clinical-tabs a.blue{font-size:13px}
+}
+@media(max-width:580px){.clinical-top .assignment{grid-template-columns:minmax(0,1fr)}}

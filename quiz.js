@@ -4,7 +4,7 @@ export const selectable = (q) =>
   q.choices.length > 1 &&
   [q.answer].flat().every((a) => q.choices.includes(a));
 import { studyText } from "./study-text.js";
-import { rate } from "./review.js?v=12";
+import { rate } from "./review.js?v=13";
 export function quiz(host, pool, exam, esc, save, value, limit) {
   const items = pool.filter(selectable);
   if (!items.length) {
