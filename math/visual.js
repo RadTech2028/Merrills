@@ -1,4 +1,4 @@
-import { gridName, fmt, voltage } from "./engine.js?v=15";
+import { gridName, fmt, voltage } from "./engine.js?v=16";
 import { grid } from "./topics.js";
 
 const mint = "var(--mint)",
@@ -31,6 +31,62 @@ export function diagram(q, done = false) {
     body,
     key = "";
   switch (s.type) {
+    case "plot": {
+      title = s.title;
+      caption = s.caption;
+      body = s.values
+        .map(
+          (v, j) =>
+            label(250, 66 + 120 * j, s.labels[j] + " · " + v, j ? mint : ink) +
+            rect(
+              50,
+              90 + 120 * j,
+              (400 * v) / Math.max(...s.values),
+              28,
+              j ? mint : ink,
+            ),
+        )
+        .join("");
+      break;
+    }
+    case "flow": {
+      title = s.title;
+      caption = s.caption;
+      const w = 500 / s.parts.length;
+      body = s.parts
+        .map(
+          (v, i) =>
+            label(
+              w * (i + 0.5),
+              155,
+              v,
+              i === s.parts.length - 1 ? mint : ink,
+              Math.min(24, (w - 24) / (0.64 * String(v).length)),
+            ) + (i ? label(w * i, 155, "→", mint, 21) : ""),
+        )
+        .join("");
+      break;
+    }
+    case "tiles": {
+      title = "Square array";
+      caption = `${s.n} rows of ${s.n} tiles. Count the tiles along one edge.`;
+      const size = 218 / s.n;
+      body =
+        repeat(s.n, (j) =>
+          repeat(s.n, (i) =>
+            rect(
+              141 + size * i,
+              44 + size * j,
+              size - 3,
+              size - 3,
+              j ? ink : mint,
+            ),
+          ),
+        ) +
+        label(250, 30, s.n, mint) +
+        label(117, 155, s.n);
+      break;
+    }
     case "beam": {
       title = "Beam spread";
       caption =
@@ -50,7 +106,7 @@ export function diagram(q, done = false) {
           h = (87 * z) / far,
           color = i ? mint : ink;
         // Stagger nearby labels without moving either measurement plane.
-        const shift = close && z < far ? 95 : 0;
+        const shift = close && (z < far || (a === b && !i)) ? 95 : 0;
         const val = i ? (done ? (y ?? q.fields[0].rounded) : "?") : x;
         body += rect(X - 2.5, 150 - h, 5, 2 * h, color);
         if (shift)
@@ -149,7 +205,10 @@ export function diagram(q, done = false) {
         rect(50, 116, s.p * 4, 62) +
         label(250, 86, s.label + " · " + s.p + "%", mint, 23) +
         label(55, 211, "0%") +
-        label(450, 211, "100%");
+        label(450, 211, "100%") +
+        (s.tenths
+          ? repeat(9, (i) => rect(89 + 40 * i, 116, 2, 62, "var(--deep)"))
+          : "");
       break;
     }
     case "bars": {
@@ -217,23 +276,45 @@ export function diagram(q, done = false) {
   return `<div class="scene-heading"><strong>${title}</strong><span>${key}</span></div><svg role="img" aria-label="${title}. ${caption}" viewBox="0 0 500 300">${body}</svg><div class="scene-note">${caption}</div>`;
 }
 
+function basicHint(prompt) {
+  const [x, y, z] = prompt.match(/\d+/g).map(Number);
+  if (prompt.includes("√")) {
+    const lower = Math.max(1, Math.floor((Math.sqrt(x) - 1) / 5) * 5);
+    return `Which whole number times itself makes ${x}? Try ${lower} × ${lower} = ${lower ** 2}. ${x > lower ** 2 ? "Try a larger number next." : "Check the product."}`;
+  }
+  if (prompt.startsWith("Square"))
+    return `Write ${x} twice with a multiplication sign between the numbers. Doubling would give a different operation.`;
+  if (prompt.startsWith("Solve"))
+    return `How many times does ${y} fit into ${z}? Multiply ${x} by that same amount.`;
+  if (prompt.startsWith("Evaluate"))
+    return `Add ${x} and ${y} first. Multiply that sum by itself before dividing by 2.`;
+  if (prompt.startsWith("Convert"))
+    return `Split ${x} into ${y} equal shares. The bottom number tells you what to divide by.`;
+  if (prompt.includes("10³"))
+    return "Move the decimal point three places to the right. Fill empty places with zeros.";
+  if (prompt.startsWith("Find"))
+    return `Write ${x}% as ${x / 100}, then multiply by ${y}.`;
+  return `First find ${y}% of ${x}. Then ${prompt.startsWith("Increase") ? "add that amount to" : "subtract that amount from"} ${x}.`;
+}
 export function guidance(q) {
   const f = q.fields[0],
     j = q.kind;
   const rules = {
-    basic: q.prompt.startsWith("Solve")
-      ? "Multiply the opposite corners, then divide by the known denominator."
-      : q.prompt.startsWith("Convert")
-        ? "Decimal = top number ÷ bottom number"
-        : q.prompt.includes("√")
-          ? "Find the positive number that multiplies by itself to give the value under the root."
-          : q.prompt.includes("%")
-            ? q.prompt.startsWith("Find")
-              ? "Part = total × percentage ÷ 100"
-              : "Change = starting value × percentage ÷ 100. Add or subtract the change."
-            : q.prompt.includes("10³")
-              ? "Multiply by 1,000."
-              : "To square a number, multiply it by itself.",
+    basic: q.prompt.startsWith("Evaluate")
+      ? "Add inside the parentheses, square the sum, then divide by two."
+      : q.prompt.startsWith("Solve")
+        ? "Multiply the opposite corners, then divide by the known denominator."
+        : q.prompt.startsWith("Convert")
+          ? "Decimal = top number ÷ bottom number"
+          : q.prompt.includes("√")
+            ? "Find the positive number that multiplies by itself to give the value under the root."
+            : q.prompt.includes("%")
+              ? q.prompt.startsWith("Find")
+                ? "Part = total × percentage ÷ 100"
+                : "Change = starting value × percentage ÷ 100. Add or subtract the change."
+              : q.prompt.includes("10³")
+                ? "Multiply by 1,000."
+                : "To square a number, multiply it by itself.",
     mas: [
       "mAs = current × seconds",
       "Current = mAs ÷ seconds",
@@ -308,8 +389,39 @@ export function guidance(q) {
       j === 4
         ? "Start at the given voltage and apply one 15% change at a time."
         : q.hint,
-    basic:
-      "Identify the operation first. Work inside parentheses before powers, multiplication or division.",
+    basic: q.topic === "basic" ? basicHint(q.prompt) : "",
+    units:
+      q.topic === "units"
+        ? q.steps[0].includes("÷")
+          ? "You are converting to a larger unit. The number should get smaller."
+          : "You are converting to a smaller unit. The number should get larger."
+        : "",
+    filter: [
+      "Both parts contribute to the total.",
+      "Take the built-in filtration away from the total.",
+      "Take the added filtration away from the total.",
+      "How much is missing from the current total?",
+    ][j],
+    reciprocity:
+      "Find the starting mAs first. Keep that same amount for the second exposure.",
+    heat:
+      j === 0
+        ? "Calculate mAs from current and seconds before using the generator factor."
+        : j === 1
+          ? "Each heat unit gives less than one joule here."
+          : "How many groups of 0.78 J fit into the energy given?",
+    direct:
+      "Find the factor of change in the two known values. Apply that same factor to the starting amount.",
+    grid: "Look up both grid factors in the table below. A higher factor calls for more mAs.",
+    path:
+      f.unit === "mAs"
+        ? "Find the extra mAs first, then add it to the original."
+        : "Find the reduction first, then subtract it from the original kVp.",
+    big: "Change one thing at a time. Start with the distance change, then look up both grid factors.",
+    mixed:
+      "Work out what keeps exposure steady first. Then apply the requested increase or decrease.",
+    combined:
+      "Check which factors increase exposure and which reduce it. A larger grid factor lets less through.",
     photon: [
       "Use the maximum possible energy for a single photon.",
       "Find how much energy the electron lost.",
@@ -333,6 +445,53 @@ export function guidance(q) {
           ? "Work backward by doubling once per layer."
           : q.hint,
   };
+  if (["big", "mixed", "combined"].includes(q.topic)) {
+    const [head, old, next] = q.table;
+    const predict = q.topic === "combined",
+      lines = [];
+    if (old[4] === "?")
+      lines.push(
+        head[3].includes("ms")
+          ? "Divide milliseconds by 1,000. Multiply seconds by mA to get mAs."
+          : "Multiply mA by seconds to get mAs.",
+      );
+    if (predict)
+      lines.push("Multiply the starting exposure by new mAs ÷ old mAs.");
+    if (old[5] !== next[5])
+      lines.push(
+        predict
+          ? "Multiply by old SID ÷ new SID twice."
+          : "Multiply by new SID ÷ old SID twice.",
+      );
+    if (old[6] !== next[6])
+      lines.push(
+        predict
+          ? "Multiply by old grid factor ÷ new grid factor."
+          : "Multiply by new grid factor ÷ old grid factor.",
+      );
+    if (+old[1] !== +next[1])
+      lines.push(
+        (+next[1] > +old[1] === predict ? "Double" : "Halve") +
+          " the result for each 15% step.",
+      );
+    if (q.topic === "mixed")
+      lines.push(
+        q.prompt.includes("double")
+          ? "Double the result for the new target."
+          : "Halve the result for the new target.",
+      );
+    if (q.fields.length > 1)
+      lines.push(
+        next[2] === "?"
+          ? "Divide unrounded mAs by time in seconds to find current."
+          : "Divide unrounded mAs by current to find seconds.",
+      );
+    rules[q.topic] = lines.join("\n");
+    hints[q.topic] =
+      old[4] === "?"
+        ? "Find the original mAs first. Check the time unit in the table."
+        : "Compare the two rows. Ignore any factor that stayed the same.";
+  }
   return {
     formula: rules[q.topic] || q.formula,
     hint: hints[q.topic] || q.hint,

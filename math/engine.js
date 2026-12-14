@@ -419,21 +419,48 @@ export function generate(
         (seconds < 0.005 || Math.abs(+fmt(seconds) * current - result) > 1e-10)
       )
         return generate(id, d, (seed + 1) >>> 0, variant);
+      const msTime = source && extra !== 1 && seed % 2 === 0;
+      const duration = (seconds) => fmt(seconds * (msTime ? 1000 : 1));
       q.table = [
-        ["Setup", "kVp", "Loading", "SID", "Grid"],
+        [
+          "Setup",
+          "kVp",
+          "mA",
+          msTime ? "Time (ms)" : "Time (s)",
+          "mAs",
+          "SID",
+          "Grid",
+        ],
         [
           "Original",
           k,
-          source ? ma + " mA × " + time : M + " mAs",
+          source ? ma : 100,
+          duration(source ? t : M / 100),
+          source ? "?" : M,
           a + " in",
           gridName(g),
         ],
-        ["New", N ? v : k, exposure ? l + " mAs" : "?", B + " in", gridName(G)],
+        [
+          "New",
+          N ? v : k,
+          exposure ? 100 : extra === 1 ? current : extra === 2 ? "?" : "—",
+          exposure
+            ? duration(l / 100)
+            : extra === 2
+              ? duration(seconds)
+              : extra === 1
+                ? "?"
+                : "—",
+          exposure ? l : "?",
+          B + " in",
+          gridName(G),
+        ],
       ];
       q.prompt = exposure
         ? `Original IR exposure is ${i} mR. Calculate the new receptor exposure.`
-        : `Find new mAs for ${target === 1 ? "unchanged" : target === 2 ? "double" : "half"} receptor exposure.${extra === 1 ? " Also find time at " + current + " mA (4 decimals)." : extra === 2 ? " Also find current for " + fmt(seconds) + " s." : ""}`;
-      if (source) q.steps.push(convert + `${ma} × ${t} = ${M} mAs`);
+        : `Find new mAs for ${target === 1 ? "unchanged" : target === 2 ? "double" : "half"} receptor exposure.${extra === 1 ? " Also find time in seconds at " + current + " mA (4 decimals)." : extra === 2 ? " Also find current for " + duration(seconds) + (msTime ? " ms." : " s.") : ""}`;
+      if (source)
+        q.steps.push((msTime ? convert : "") + `${ma} × ${t} = ${M} mAs`);
       if (exposure)
         ask(
           q.prompt,
@@ -738,7 +765,7 @@ export function generate(
     };
 
   if (["big", "mixed", "combined"].includes(id)) {
-    const end = parseInt(q.table[2][3]);
+    const end = parseInt(q.table[2][5]);
     q.scene =
       end === a
         ? { type: "grids", g, h }

@@ -6,7 +6,7 @@ export function trackActivity(value,save) {
   let pending={ms:0,cards:0,rated:0,exams:0,best:0};
   function studying(){
     return document.hasFocus() && !document.hidden && !document.querySelector("dialog[open]") &&
-      document.querySelector(".guide:not(.dashboard .guide), #references, #study .flip, .math-study, #study form, #study .verdict");
+      document.querySelector(".guide:not(.dashboard .guide), #references, #study .flip, #study:not(.math-study) form, #study .verdict");
   }
   let active=false;
   function tick(flush=false) {

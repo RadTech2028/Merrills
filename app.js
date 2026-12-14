@@ -1,4 +1,3 @@
-import {lab} from "./math/lab.js?v=15";
 import {selectStudy} from "./selector.js?v=14";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
@@ -7,7 +6,7 @@ import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
 import { catalog } from "./catalog.js";
-import { trackActivity } from "./activity.js?v=14";
+import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
 import { rate, flashcards, due } from "./review.js?v=13";
@@ -995,7 +994,14 @@ function drawPage() {
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "math") {
-    lab(main,{code,unit,entries,value,save,esc});
+    const holder=document.createElement("div");
+    holder.textContent="Loading Math Lab…";
+    main.replaceChildren(holder);
+    import("./math/lab.js?v=16").then(({lab})=>{
+      if(holder.isConnected)lab(main,{code,unit,account:user()?.uid || "guest",esc});
+    }).catch(()=>{
+      if(holder.isConnected)holder.textContent="Math Lab could not load. Reload to try again.";
+    });
   } else if (route === "clinical") {
     tracker(main,code,requirements,entries,value,save,esc,locations,locked,student(),sites);
   } else if (route === "admin") {
@@ -1050,7 +1056,7 @@ function drawPage() {
     bind(v, true);
   } else if (route === "progress") {
     main.innerHTML =
-      '<h1>Progress</h1><a class="blue" href="#math/progress">Math Lab progress</a>' +
+      '<h1>Progress</h1>' +
       stats() +
       `<div class="overview study-summary"><section class="panel pad"><h3>Practice questions</h3>
         ${completion(classroom,attemptedIds(),false)}${breakdown(classroom,"practice")}${link("practice","Open practice")}</section>

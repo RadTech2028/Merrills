@@ -1934,12 +1934,6 @@ body:has(.sheet) main{margin:0;padding:0;width:100%}
 .lab .comparison{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(17px,2.3cqw,24px);font-weight:600;line-height:1.45;margin:12px 0;gap:12px}
 .comparison>div+div{border-left:1px solid var(--border,var(--line));padding-left:12px}
 .lab .comparison small{display:block;font-size:13px;font-weight:500}
-.lab dialog.math-help{width:min(440px,92vw);height:min(300px,80dvh);background:var(--water);border:1px solid var(--border);padding:20px;border-radius:20px;color:var(--text)}
-.lab .math-help .lablinks{margin:0 0 24px}
-.lab .math-help button:not(#close){margin:0;color:var(--text);border:0;background:var(--deep)}
-.lab .math-help button[aria-pressed=true]:not(#close){color:var(--deep);background:var(--mint)}
-.lab .math-help button:last-child:not(#close){margin-left:auto}
-.lab .math-help p{font-size:17px;color:var(--text);line-height:1.6}
 @media(max-width:1000px){
  .lab #problem.illustrated{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "scene" "task"}
  #scene{height:282px;grid-template-rows:24px minmax(0,1fr) 45px;padding:8px 12px 0}
@@ -1955,3 +1949,96 @@ body:has(.sheet) main{margin:0;padding:0;width:100%}
 #problem .statement{min-height:clamp(165px,18cqw,196px)}
 @media(max-width:1000px){#problem .statement{min-height:0}}
 @media(max-width:720px){.lab #study.visual-session{scroll-margin-top:122px}}
+/* Math Lab uses its own palette while keeping the site navigation. */
+body:has(main .lab){
+ --base:#091923;--panel:#102631;--nav:#0b202a;--line:#22434d;--hover:#143c41;
+ --blue:#59e3d1;--muted:#a0bec8;--text:#effafb;
+}
+body.light:has(main .lab){
+ --base:#eff8f7;--panel:white;--nav:#fbffff;--line:#cce0e0;--hover:#d1f3ed;
+ --blue:#006f62;--muted:#4c686c;--text:#0e3138;
+}
+.lab{--mint:var(--blue);--water:var(--panel);--deep:var(--base);--border:var(--line)}
+.lab-top,.lab-tabs,.lesson-nav,.session-title,.pick-heading,.session-settings{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lab-top{border-bottom:1px solid var(--line);padding-bottom:19px;margin:4px 0 25px}
+.lab-top h1{display:flex;gap:12px;align-items:center;margin:0;font-size:26px;letter-spacing:-1px}
+.lab-top h1 span{display:grid;place-items:center;color:var(--base);background:var(--blue);width:38px;height:38px;border-radius:12px;font-size:25px}
+.lab-top small{min-width:145px;text-align:right}
+.lab-tabs{gap:3px;background:var(--panel);padding:4px;border-radius:14px;border:1px solid var(--line)}
+.lab-tabs a{font-weight:620;color:var(--muted);justify-content:center;min-width:106px;padding:10px 17px;border-radius:10px}
+.lab-tabs a[aria-current],.lab #tips [aria-pressed=true]{background:var(--blue);color:var(--base)}
+.lab .topic-group h2{font-size:17px;letter-spacing:-.3px;margin:25px 0 11px}
+.lab .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr));gap:10px}
+.topic,.lab label.pick{display:flex;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:13px;cursor:pointer}
+.topic{flex-direction:column;gap:6px;padding:17px;position:relative}
+.topic b{color:var(--blue);font-weight:620}
+.topic small{line-height:1.5;font-size:13px}
+.topic:hover,.lab label.pick:hover,.topic:focus-visible{border-color:var(--blue)}
+.topic:only-child{max-width:360px}
+.lab .lesson-nav a{color:var(--blue);font-weight:600;min-height:42px}
+.lab .lesson-nav a:last-child{background:var(--hover);padding:10px 14px;border-radius:10px}
+.lab h2.lesson-title{font-size:28px;margin:20px 0}
+.lesson-layout{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start;container-type:inline-size}
+.lesson-layout #scene{grid-area:auto}
+.lesson-layout h2{font-weight:620;letter-spacing:-.5px;font-size:23px;margin:5px 0 14px;line-height:1.35}
+.lesson-layout p,.lesson-layout output{font-size:17px;line-height:1.65}
+.lesson-layout output{display:block;font-variant-numeric:tabular-nums;color:var(--blue);background:var(--hover);padding:13px 16px;border-radius:12px;font-weight:660}
+.adjust{margin-top:20px;display:grid;gap:11px}
+.adjust label b{float:right;color:var(--blue)}
+.adjust input{display:block;min-height:24px;accent-color:var(--blue);margin:3px 0}
+.lab select{width:100%;display:block;margin-top:6px}
+.lab .quick-guide,.lab .grid-drawer{margin:26px 0;border-top:1px solid var(--line)}
+.lab .quick-guide .topics{grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr))}
+.lab .equation{padding:16px;background:var(--panel);border-radius:12px}
+.lab .equation b{color:var(--blue)}
+.lab .equation p{margin:4px 0}
+.lab .pick-heading h2{margin:0;font-size:22px}
+.lab label.pick{align-items:center;padding:12px 13px;min-height:50px;gap:10px;font-weight:520}
+.lab label.pick:has(:checked){background:var(--hover);border-color:color-mix(in srgb,var(--blue) 48%,var(--panel))}
+.lab .pick input{accent-color:var(--blue);width:17px;height:17px;margin:0;flex:none}
+.session-settings{margin-top:24px;align-items:end;padding-top:18px;border-top:1px solid var(--line)}
+.session-settings label{flex:1 1 140px}
+.lab .session-settings .primary{padding:15px 25px;margin:0;min-height:50px}
+.lab button:disabled{cursor:default;opacity:.5}
+.lab .session-title{margin-bottom:12px}
+.lab #tips{padding:12px 0;border-top:1px solid var(--line);min-height:164px}
+.lab #tips button{margin-right:6px;padding:7px 15px;min-height:38px}
+.lab #tips p{font-size:16px;line-height:1.55;color:var(--text);margin:12px 0 0}
+.lab #problem:has(table) .numbers{overflow-x:auto}
+.lab #problem table{font-size:13px}
+.lab #problem :is(td,th){padding:9px 4px;overflow-wrap:normal}
+.lab .visual-session #problem:has(table){grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "scene" "task"}
+.lab #problem:has(table) #scene{height:275px}
+.lab #problem:has(table) .statement{min-height:0}
+@media(max-width:850px){
+ .lesson-layout{grid-template-columns:1fr;gap:18px}
+ .lab-top small{min-width:0}
+ .lab-top{margin-bottom:15px}
+ .lab .lesson-layout #scene{height:275px}
+}
+@media(max-width:620px){
+ .lab-top h1{font-size:21px;gap:8px}
+ .lab-top h1 span{width:30px;height:30px;font-size:20px}
+ .lab-top small{display:none}
+ .lab-tabs a{min-width:0;font-size:13px;padding:10px 12px}
+ .lab .topic-group .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab .topic{padding:13px}
+ .lab .topic small{font-size:12px}
+ .lab .topic-group .pick{padding:9px;font-size:13px;gap:6px}
+ .lab .pick-heading h2{font-size:17px}
+ .lab h2.lesson-title{font-size:23px}
+ .lab .session-settings button{width:100%}
+ .lab .lesson-layout h2{font-size:20px}
+ .lab .lesson-nav a{font-size:13px}
+ .lab #problem:has(table) :is(td,th){padding:7px 4px;font-size:12px}
+}
+@media print{
+ .lab-top,.lab>div>.topic-group,.quick-guide>summary,.quick-guide>button{display:none}
+ .lab .sheet .topics{display:block}
+ .lab .sheet .equation{background:white;color:black}
+}
+.lab #tips button{display:inline-flex}
+.lab #tips p,.lab .equation{white-space:pre-line}
+.lab #tips p{line-height:1.75}
+.lab .topics:has(.pick:only-child){max-width:340px}
+@media(max-width:620px){.lab .topics:has(.pick:only-child){max-width:none}}

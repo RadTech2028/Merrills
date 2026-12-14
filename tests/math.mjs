@@ -137,17 +137,27 @@ for (const id in topics)
             (n) => +fmt(voltage(a[1], n), 0) === +b[1],
           );
           assert(Number.isInteger(n));
-          const factor = (row) => grid.indexOf(parseInt(row[4]) || 0) + 1;
-          const m = a[2].includes("×")
-            ? (parseFloat(a[2]) * parseFloat(a[2].split("×")[1])) / 1000
-            : parseFloat(a[2]);
+          const factor = (row) => grid.indexOf(parseInt(row[6]) || 0) + 1;
+          eq(q.table[0][2], "mA");
+          const multiplier = q.table[0][3] === "Time (ms)" ? 1000 : 1;
+          const m = (a[2] * Number(a[3])) / multiplier;
+          assert(m > 0 && a[3] / multiplier <= 5);
+          if (id === "combined") eq((+b[3] * b[2]) / multiplier, b[4]);
+          if (q.fields.length > 1) {
+            const [loading, unknown] = q.fields;
+            const product =
+              b[2] === "?"
+                ? (unknown.exact * b[3]) / multiplier
+                : b[2] * unknown.exact;
+            assert(Math.abs(product - loading.exact) < 1e-8);
+          }
           const ratio =
             ((2 ** n * factor(a)) / factor(b)) *
-            (parseInt(a[3]) / parseInt(b[3])) ** 2;
+            (parseInt(a[5]) / parseInt(b[5])) ** 2;
           if (id === "combined")
             eq(
               fmt(
-                (+q.prompt.match(/(\d+) mR/)[1] * ratio * parseFloat(b[2])) / m,
+                (+q.prompt.match(/(\d+) mR/)[1] * ratio * parseFloat(b[4])) / m,
                 2,
               ),
               q.fields[0].rounded,
@@ -181,3 +191,22 @@ for (const id of ["maintain", "inverse"]) {
   }
   assert(ratios.size > 8);
 }
+import { lessons } from "../math/learn.js";
+for (const topic of Object.keys(topics)) {
+  const [, controls, build] = lessons[topic];
+  for (const edge of ["min", "value", "max"]) {
+    const args = controls.map((c) =>
+      c.items ? (edge === "max" ? c.items.length - 1 : c.value) : c[edge],
+    );
+    const [title, body, answer, scene] = build(...args);
+    const svg = diagram({ topic, scene }, true);
+    assert(svg.includes("<svg"));
+    assert(!/NaN|undefined|Infinity/.test([title, body, answer, svg].join("")));
+  }
+}
+assert.match(lessons.basic[2](3, 11)[2], /√121 = 11/);
+assert.match(
+  guidance({ topic: "basic", fields: [{}], prompt: "Find √121." }).hint,
+  /10 × 10 = 100/,
+);
+console.log("All interactive lessons and square root help passed");
