@@ -1,0 +1,200 @@
+import { flashcards, session } from "./review.js?v=12";
+import { quiz } from "./quiz.js?v=12";
+import { states } from "./mastery.js";
+
+export function selectStudy({
+  main,
+  mode,
+  code,
+  topic,
+  classes,
+  codes,
+  level,
+  inCourse,
+  items,
+  deck,
+  esc,
+  value,
+  save,
+  state,
+  standard,
+}) {
+  const cards = mode === "flashcards",
+    exam = mode === "exams";
+  const selected = classes.find((c) => codes(c).includes(code));
+  const available = classes.filter((c) =>
+    codes(c).some((n) => deck.concat(items).some((q) => inCourse(q, n))),
+  );
+  const initial = location.hash.split("/")[3];
+  const $ = (s) => main.querySelector(s);
+  const checked = (s) =>
+    [...main.querySelectorAll(s + " input:checked")].map((el) => el.value);
+  const check = (v, name, on) =>
+    `<label><input type="checkbox" value="${esc(v)}" ${on ? "checked" : ""}>${esc(name)}</label>`;
+  main.innerHTML = `<h1>${cards ? "Flashcards" : exam ? "Exams" : "Practice questions"}</h1>
+    <p>${cards ? "Reveal the answer and rate your recall." : exam ? "Choice questions only. Review your score and answers at the end." : "Check each answer and schedule your next review."}</p>
+    <fieldset id="builder" class="panel pad">
+    <label>Class<select id="class-filter"><option value="">All classes</option>${available.map((c) => `<option value="${codes(c)[0]}" ${c === selected ? "selected" : ""}>${esc(c[0])}</option>`).join("")}</select></label>
+    <div id="levels" class="checks"></div><div id="sets"></div>
+    <div class="study-options">${
+      exam
+        ? '<label>Exam length<select id="length"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>'
+        : `
+      <label>Review status<select id="status-filter"><option value="">All statuses</option>${Object.entries(
+        states,
+      )
+        .map(
+          ([k, n]) =>
+            `<option value="${k}" ${initial === k ? "selected" : ""}>${n}</option>`,
+        )
+        .join("")}</select></label>
+      <label>Session size <output></output><input id="length" type="range" min="1"></label>`
+    }</div>
+    <div id="extras" class="checks"></div></fieldset><section class="panel pad study" id="study"></section>`;
+  const host = $("#study"),
+    length = $("#length");
+  let pool = [],
+    size = 20,
+    all = false;
+  const toggle = (id, label) =>
+    `<button type="button" class="blue" id="${id}">${label}</button>`;
+  $("#class-filter").onchange = (e) => {
+    const target = "#" + mode + (e.target.value ? "/" + e.target.value : "");
+    if (location.hash === target) location.hash = mode;
+    else location.hash = target;
+  };
+  if (selected && codes(selected).length > 1) {
+    $("#levels").innerHTML =
+      codes(selected)
+        .map((n, i) =>
+          check(
+            n,
+            n === "217"
+              ? "Positioning III · Comprehensive"
+              : level(selected, i) + " · RAD " + n,
+            n === code,
+          ),
+        )
+        .join("") + toggle("every", "All");
+    $("#every").onclick = () => {
+      main
+        .querySelectorAll("#levels input")
+        .forEach((el) => (el.checked = true));
+      sets();
+    };
+    $("#levels").onchange = () => sets();
+  }
+  function sets(preselect = "") {
+    const levels = selected
+      ? codes(selected).length === 1
+        ? codes(selected)
+        : checked("#levels")
+      : [];
+    const matches = (q) =>
+      !selected ||
+      (levels.includes("217") ? codes(selected) : levels).some((n) =>
+        inCourse(q, n),
+      );
+    pool = items.filter(matches);
+    const units = [...new Set(pool.map((q) => q.unit))];
+    const chosen = units.find(
+      (u) => u.toLowerCase() === preselect.toLowerCase(),
+    );
+    $("#sets").innerHTML =
+      selected && !exam && units.length
+        ? `<div class="row"><strong>Study sets</strong>${toggle("toggle", "Clear all")}</div><div id="units" class="checks">${units.map((u) => check(u, u, !chosen || chosen === u)).join("")}</div>`
+        : "";
+    if ($("#toggle"))
+      $("#toggle").onclick = () => {
+        const on = checked("#units").length !== units.length;
+        main
+          .querySelectorAll("#units input")
+          .forEach((el) => (el.checked = on));
+        start();
+      };
+    $("#extras").innerHTML = exam
+      ? ""
+      : (selected && pool.some((q) => q.focus === "Exact numbers")
+          ? check("numbers", "Exact numbers only", false)
+          : "") +
+        (pool.some((q) => !standard(q))
+          ? check("supplement", "Include supplemental material", false)
+          : "");
+    if (cards && selected && pool.some((q) => q.region)) {
+      const regions = [
+        ...new Map(
+          pool
+            .filter((q) => q.region)
+            .map((q) => [q.region, q.front.split(" · ")[0]]),
+        ).entries(),
+      ];
+      $("#extras").insertAdjacentHTML(
+        "beforeend",
+        `<label>Projection cards<select id="part-filter"><option value="">All material</option>${regions.map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join("")}</select></label>`,
+      );
+    }
+    start();
+    if (
+      !pool.length &&
+      selected &&
+      levels.length &&
+      !cards &&
+      deck.some(matches)
+    ) {
+      host.innerHTML = `<h2>No choice questions in this class yet</h2><a class="blue" href="#flashcards/${levels[0]}">Study flashcards instead →</a>`;
+    }
+  }
+  function start() {
+    const units = checked("#units"),
+      extras = checked("#extras"),
+      status = $("#status-filter")?.value,
+      part = $("#part-filter")?.value;
+    if ($("#toggle"))
+      $("#toggle").textContent =
+        units.length === main.querySelectorAll("#units input").length
+          ? "Clear all"
+          : "Select all";
+    const list = pool.filter(
+      (q) =>
+        (!$("#units") || units.includes(q.unit)) &&
+        (!part || part === q.region) &&
+        (standard(q) || extras.includes("supplement")) &&
+        (!extras.includes("numbers") || q.focus === "Exact numbers") &&
+        (!status || state(q, mode) === status),
+    );
+    if (!exam) {
+      length.min = list.length ? 1 : 0;
+      length.max = list.length;
+      length.value = all ? list.length : Math.min(size, list.length);
+      length.disabled = list.length < 2;
+      $("output").textContent = length.value + " / " + list.length;
+    }
+    if (!list.length) {
+      host.innerHTML =
+        "<h2>No matching items</h2><p>Choose another class, set or review status.</p>";
+      return;
+    }
+    const limit = Math.min(list.length, Number(length.value));
+    if (exam) {
+      host.innerHTML = `<h2>${limit} questions</h2><button class="primary">Start exam</button>`;
+      host.querySelector("button").onclick = () =>
+        quiz(host, list, true, esc, save, value, limit);
+    } else if (cards) flashcards(host, list, esc, save, value, limit);
+    else
+      session(
+        host,
+        list,
+        value,
+        (ready) => quiz(host, ready, false, esc, save, value, limit),
+        limit,
+      );
+  }
+  for (const id of ["#sets", "#extras", "#status-filter"])
+    if ($(id)) $(id).onchange = start;
+  length.oninput = () => {
+    size = Number(length.value);
+    all = length.value === length.max;
+    start();
+  };
+  sets(topic);
+}

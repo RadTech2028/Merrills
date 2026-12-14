@@ -3,7 +3,7 @@ export function trackActivity(value,save) {
   const device = localStorage.getItem("study-device") || crypto.randomUUID();
   localStorage.setItem("study-device",device);
   let last=Date.now(), interaction=last, checkpoint=last;
-  let pending={ms:0,cards:0,exams:0,best:0};
+  let pending={ms:0,cards:0,rated:0,exams:0,best:0};
   function studying(){
     return document.hasFocus() && !document.hidden && !document.querySelector("dialog[open]") &&
       document.querySelector(".guide:not(.dashboard .guide), #references, #study .flip, #study form, #study .verdict");
@@ -16,16 +16,17 @@ export function trackActivity(value,save) {
     active=!!studying();
     if(!flush && now-checkpoint<300000) return;
     checkpoint=now;
-    if(!pending.ms && !pending.cards && !pending.exams) return;
+    if(!pending.ms && !pending.cards && !pending.rated && !pending.exams) return;
     const id="activity:"+device+":"+new Date().toDateString();
     const prior=value(id)||{};
-    for(const field of ["ms","cards","exams"]) pending[field]+=prior[field]||0;
+    for(const field of ["ms","cards","rated","exams"]) pending[field]+=prior[field]||0;
     pending.best=Math.max(pending.best,prior.best||0);
     save(id,pending);
-    pending={ms:0,cards:0,exams:0,best:0};
+    pending={ms:0,cards:0,rated:0,exams:0,best:0};
   }
   for(const event of ["pointerdown","keydown","scroll","focus"])
     window.addEventListener(event,()=>{tick(); interaction=last;},{passive:true});
+  window.addEventListener("card-rated",()=>{pending.rated++;tick();});
   window.addEventListener("card-view",()=>{pending.cards++; tick();});
   window.addEventListener("exam-score",e=>{
     pending.exams++;

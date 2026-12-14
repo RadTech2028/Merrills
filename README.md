@@ -22,7 +22,7 @@ When adding or revising projections, check the workspace Projection-image-index.
 
 Use Anki's Notes in Plain Text export with exactly two tab-separated fields, front and back, without HTML, tags or metadata columns. Run `python3 tools/import_anki.py path/to/export.txt 101 "Prime factors" "Midterm"` with the course number, exact unit and deck name. Review data/flashcards.json before publishing. Re-importing the same prompt in the same deck updates the answer and preserves review history. Convert cloze, media and packaged .apkg decks separately.
 
-Practice questions produce linked cards unless marked flashcard false or classified as math/calculation. Imported notes can be self-reviewed from Practice without affecting graded accuracy. New items and items whose due date has passed appear in the due queue. Practice and flashcards share review dates for the same question ID. Again schedules ten minutes, Hard, Good and Easy start at one, three and seven days. Study all bypasses the due filter. Exams never change review dates.
+Practice questions produce linked cards unless marked flashcard false or classified as math/calculation. Imported notes are reviewed in Flashcards. New items and items whose due date has passed appear in the due queue. Practice and flashcards track separate review dates for the same question ID. Again schedules ten minutes, Hard, Good and Easy are fixed at one, three and seven days. Study all bypasses the due filter. Exams never change review dates.
 
 ### Supplemental figures
 
@@ -51,3 +51,7 @@ The verified owner can use Administration to export course data, copy a review p
 Junior profiles transition on September 1 of the year before graduation. Without a graduation year the fallback is the September after the saved junior profile date. The transition archives junior rotations and makes earlier clinical entries read-only in the interface. It does not change database permissions. Clinical IV and V are senior rotations. Grade summaries average entered overall grades only, without weighting.
 
 Gray indicates unseen material, red indicates an incorrect response or Again, yellow means Hard, orange marks due items, and green means Good or Easy. Run `node tests/study.mjs` for status, rollover and comparison checks.
+
+### Review and practice
+
+Guide, card and practice rating intervals are fixed at 10 minutes, 1 day, 3 days and 7 days. Legacy review dates are normalized at read time from the original timestamp. Guide ratings stay hidden until due. Written items stay in the source banks and eligible flashcards, while practice and exams use only items with selectable answers. Positioning III includes all positioning levels. Flags use the verified owner's private progress records. Run `node tests/reviews.mjs` to check the interval limits and choice filter.

@@ -18,7 +18,8 @@ const links = {
   Forms: repo + "/tree/main/forms",
   Rules: source + "firestore.rules",
   Firebase: firebase + "overview",
-  Usage: firebase + "firestore/usage",
+  Usage:
+    "https://console.firebase.google.com/u/2/project/radtech-3ec05/firestore/databases/-default-/usage/prev-24h",
   Authentication: firebase + "authentication/users",
 };
 const json = (x) => JSON.stringify(x, null, 2);
@@ -74,6 +75,9 @@ export function manager(
   host,
   {
     owner,
+    entries,
+    value,
+    save,
     esc,
     deck,
     questions,
@@ -157,6 +161,7 @@ export function manager(
     "GitHub & Firebase",
     "Testing",
     "Announcements & reports",
+    "Flagged content",
   ];
   host.innerHTML = `<h1>Administration</h1><div class="guide-tabs">${tabs.map((t) => `<button>${t}</button>`).join("")}</div><section class="panel pad" id="tools"></section>`;
   const panel = host.querySelector("#tools");
@@ -185,7 +190,8 @@ export function manager(
     }
   }
   function show(text) {
-    $("pre").textContent = text;
+    if ($("pre")) $("pre").textContent = text;
+    else $("output").textContent = text;
   }
   function page(i) {
     if (!owner()) return;
@@ -194,8 +200,55 @@ export function manager(
       .forEach((b, k) => b.classList.toggle("selected", i === k));
     panel.innerHTML =
       '<div class="study-actions"></div><output></output><pre></pre>';
+    if (i === 5) {
+      const flags = entries("flag:").map((key) => ({ key, ...value(key) }));
+      const rows = flags.map(({ kind, id }) => {
+        const item = (kind === "card" ? deck : questions).find(
+          (x) => x.id === id,
+        );
+        if (!item) return { kind, id, missing: true };
+        if (kind === "card")
+          return {
+            kind,
+            id,
+            course: item.course,
+            unit: item.unit,
+            front: item.front,
+            back: item.back,
+          };
+        return { kind, ...item };
+      });
+      action("Export flagged JSON", () => download("flagged.json", json(rows)));
+      action("Copy flagged JSON", () => copy(json(rows)));
+      $("pre").remove();
+      panel.insertAdjacentHTML(
+        "beforeend",
+        `<h2>Flagged content · ${rows.length}</h2>` +
+          rows
+            .map(
+              (r, n) => `<article class="marked">
+        <small>${esc([r.kind, r.course, r.unit, r.id].filter(Boolean).join(" · "))}</small>
+        <h3>${esc(r.front || r.question || "No longer in this library")}</h3>
+        <p>${esc(r.back || r.answer || "")}</p>
+        <div class="study-actions"><button class="flag" data-clear="${n}">Unflag</button>
+        ${r.missing ? "" : `<a class="blue" href="#${r.kind === "card" ? "flashcards" : "practice"}/item/${encodeURIComponent(r.id)}">Open item</a>`}</div></article>`,
+            )
+            .join(""),
+      );
+      panel.querySelectorAll("[data-clear]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (!owner()) return;
+            save(flags[b.dataset.clear].key, null);
+            page(5);
+          }),
+      );
+      return;
+    }
     if (i === 4) {
-      admin(panel, esc);
+      const reports = document.createElement("div");
+      panel.replaceChildren(reports);
+      admin(reports, esc);
       return;
     }
     if (i === 3) {

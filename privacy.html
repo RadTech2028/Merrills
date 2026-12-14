@@ -1,49 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Privacy · Rad Review</title>
-  <link rel="stylesheet" href="styles.css" />
-  <main>
-    <a class="blue" href="./">Back to Rad Review</a>
-    <h1>Privacy & storage</h1>
-    <h2>On this device</h2>
-    <p>
-      Rad Review saves theme, guide history, bookmarks, review dates and
-      question results in browser storage. Guest activity and each signed-in
-      account use separate records. Signing out clears your session and leaves
-      cached data on the device. Clear site data after using a shared computer.
-      Clearing it also removes unsynced progress.
-    </p>
-    <h2>Account and cloud storage</h2>
-    <p>
-      Firebase Authentication manages Google or email sign-in. This browser can
-      stay signed in across visits until you sign out. Google may supply your
-      display name and photo.
-    </p>
-    <p>
-      When signed in, your profile, optional profile and banner photos,
-      assignments, personal checklist, clinical evaluation and repeat logs, bookmarks, active study time, card views and scores sync to
-      Cloud Firestore. Other students do not have access to your records under
-      the site’s database rules. The Firebase project owner can access stored
-      data. Reports go to the administrator. Announcements are public.
-    </p>
-    <p>
-      Guest activity stays in this browser unless you choose to import study
-      activity. For returning Google users, matching cached study records can
-      transfer on this device. Older records stored only in the former Google
-      Sheet are separate. Evaluation quizzes score your choices locally without
-      AI.
-    </p>
-    <p>
-      Study records are for personal review. Keep patient information out of
-      answers and clinical logs. Guest clinical records stay on the device and are excluded from study imports. To request deletion of a cloud record, contact the site owner.
-    </p>
-    <a class="blue" href="mailto:connorkelly1299@gmail.com"
-      >connorkelly1299@gmail.com</a
-    >
-    <a class="blue" href="https://policies.google.com/privacy"
-      >Google Privacy Policy</a
-    >
-  </main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; storage · Rad Review</title>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <style>
+    main.privacy{max-width:880px;margin:0 auto;padding:clamp(18px,5vw,54px);line-height:1.7;overflow-wrap:anywhere}
+    .privacy h1{font-size:clamp(28px,5vw,42px);margin:28px 0 4px}
+    .privacy h2{font-size:21px;margin:0 0 8px}
+    .privacy section{margin:16px 0;padding:clamp(16px,4vw,28px)}
+    .privacy .notice{border-left:4px solid var(--blue);padding:12px 20px;background:var(--panel)}
+    .privacy a{color:var(--blue);min-height:44px}
+    .privacy p:last-child{margin-bottom:0}
+  </style>
+</head>
+<body>
+<script>if(localStorage.getItem("theme")==="light")document.body.classList.add("light");</script>
+<main class="privacy">
+  <a href="./#home">← Rad Review</a>
+  <h1>Privacy &amp; storage</h1>
+  <small>Last updated December 14, 2026</small>
+  <p>Rad Review saves your progress so you can return to a study session’s results and see what’s due next.</p>
+  <p class="notice"><strong>Protect patient privacy.</strong> Keep patient names, identifiers, clinical images and identifying details out of your profile, notes and reports. Clinical logs are personal study aids. Keep using your program’s official forms.</p>
+  <section class="panel">
+    <h2>What stays in this browser</h2>
+    <p>Browser storage holds preferences, tutorial settings and separate caches for guests and signed-in accounts. Guest progress stays here unless you choose to import it. Guest clinical entries and profile details are excluded from that import.</p>
+    <p>Clearing site data removes local settings, guest records and any changes that haven’t synced. It leaves your cloud records in place.</p>
+  </section>
+  <section class="panel">
+    <h2>What syncs when you sign in</h2>
+    <p>Firebase Authentication handles Google and email sign-in. Google may provide your display name and picture. A session can stay signed in across visits.</p>
+    <p>Cloud Firestore stores profile settings, uploaded photos and banners, assignments, clinical records and grades, bookmarks, answers, review schedules and study activity. Activity includes estimated active time, cards viewed and rated, and exam results.</p>
+    <p>The browser saves changes locally and retries pending uploads when you reconnect or return on the same browser. Matching progress cached under an older Google login may transfer when you sign in. Older Google Sheet records remain separate.</p>
+  </section>
+  <section class="panel">
+    <h2>Who can see your information</h2>
+    <p>Database rules restrict account records to the signed-in owner. The Firebase project owner has administrative access. The site administrator receives the projection name, ID, report text and submission time when you report an issue.</p>
+    <p>Study materials and dashboard announcements are public. GitHub Pages hosts the website. Google provides authentication and cloud storage.</p>
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement ↗</a>
+    <a href="https://policies.google.com/privacy">Google privacy policy ↗</a>
+  </section>
+  <section class="panel">
+    <h2>Using a shared device</h2>
+    <ol><li>Check that your account says “Saved to your account.”</li><li>Sign out in Account settings.</li><li>Clear site data in the browser. Signing out alone leaves cached records on the device.</li></ol>
+  </section>
+  <section class="panel">
+    <h2>Access, corrections and deletion</h2>
+    <p>Edit your profile and current clinical logs in the app. To request access, corrections to archived records or deletion of cloud data, contact the site owner from your account email. Include no patient information.</p>
+    <a href="mailto:connorkelly1299@gmail.com">connorkelly1299@gmail.com</a>
+  </section>
+</main>
+</body>
 </html>

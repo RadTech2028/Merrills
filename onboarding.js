@@ -2,58 +2,29 @@ const desktop = () =>
   matchMedia("(any-hover:hover) and (any-pointer:fine)").matches;
 const steps = [
   [
-    "home",
-    ".banner",
-    "Welcome to Rad Review",
-    "Track your goal, accuracy and current mastery here.",
+    ".banner .identity",
+    "Your dashboard",
+    "Open your profile here to edit your picture, daily goal and clinical assignments.",
   ],
   [
-    "classes",
-    ".courses a",
+    ".banner .stats",
+    "Today’s activity",
+    "Follow your goal, accuracy, card reviews, exams and active time. Streak and mastery carry over between days.",
+  ],
+  [
+    ".center .cards",
     "Find your class",
-    "Open a class to choose a unit, practice questions or cards.",
+    "Choose a class to study specific units, review flashcards or take a practice exam.",
   ],
   [
-    "guides",
-    ".anatomy-filter",
-    "Browse projections",
-    "Choose a section, region and projection. Tap either image to enlarge it.",
+    ".center .anatomy-filter",
+    "Positioning guide",
+    "Switch sections, regions and projections here. Select an image to enlarge it.",
   ],
   [
-    "flashcards",
-    "#study",
-    "Review flashcards",
-    "Start a session, reveal the answer and rate your recall.",
-  ],
-  [
-    "practice",
-    "#study",
-    "Practice or take an exam",
-    "Practice gives immediate feedback. Exams save feedback until the end.",
-  ],
-  [
-    "clinical",
-    ".sheets",
-    "Track clinical work",
-    "Find the handbook and forms here. Log your competencies under Evaluations.",
-  ],
-  [
-    "progress",
-    ".study-summary",
-    "Find your next review",
-    "Pick a color to review difficult, overdue or unseen items.",
-  ],
-  [
-    "profile",
-    ".hero",
-    "Personalize your profile",
-    "Edit your picture, daily goal and site assignments here.",
-  ],
-  [
-    "home",
-    ".banner",
-    "Ready to study",
-    "Signed-in progress syncs automatically. Replay this tour from Settings.",
+    "aside",
+    "Clinical sites and progress",
+    "Open Clinical for your forms and evaluations. Your recent projections and review progress are here too.",
   ],
 ];
 const $ = (s) => document.querySelector(s);
@@ -61,14 +32,21 @@ export function tour(index = 0) {
   localStorage.setItem("tour11", "seen");
   $("dialog[open]")?.close();
   $("#tour")?.remove();
-  const [route, target, title, copy] = steps[index];
+  const [target, title, copy] = steps[index];
+  if (!index) {
+    if ($("#search").value) {
+      $("#search").value = "";
+      $("#search").dispatchEvent(new Event("input"));
+    }
+    if (location.hash !== "#home") location.hash = "home";
+  }
   const box = document.createElement("dialog");
   box.id = "tour";
   box.innerHTML = `<small>${index + 1} / ${steps.length}</small><h2>${title}</h2><p>${copy}</p>
   <div class="study-actions"><button id="exit-tour">Exit</button>${index ? '<button id="prev-tour">Previous</button>' : ""}<button class="primary">${index === steps.length - 1 ? "Finish" : "Next"}</button></div>`;
   document.body.append(box);
   box.showModal();
-  location.hash = route;
+
   const exit = () => {
     box.remove();
     $(".spotlight")?.classList.remove("spotlight");
@@ -88,10 +66,16 @@ export function tour(index = 0) {
     if (!box.isConnected) return;
     const el = $(target);
     el?.classList.add("spotlight");
-    el?.scrollIntoView({ block: "center" });
+    el?.scrollIntoView({ block: "center", behavior: "instant" });
     const rect = el?.getBoundingClientRect();
-    box.style.top = rect && rect.top > box.offsetHeight + 25 ? "12px" : "auto";
-    box.style.bottom = box.style.top === "auto" ? "12px" : "auto";
+    const header = $("header").getBoundingClientRect().bottom;
+    const above = rect && rect.top > box.offsetHeight + 18;
+    if (rect && !above && rect.top < header + 8)
+      window.scrollBy(0, rect.top - header - 8);
+    if (rect && !above && rect.bottom > innerHeight - box.offsetHeight - 20)
+      window.scrollBy(0, el.getBoundingClientRect().top - header - 10);
+    box.style.top = above ? "12px" : "auto";
+    box.style.bottom = above ? "auto" : "12px";
   }, 100);
 }
 export function shortcuts(modal, force = false) {
@@ -122,6 +106,7 @@ export function keyboard(modal) {
       e.altKey ||
       e.metaKey ||
       $("dialog[open]") ||
+      e.target.closest("#builder") ||
       e.target.closest(
         "textarea,select,[contenteditable],input:not([type=radio],[type=checkbox])",
       )

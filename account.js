@@ -109,6 +109,9 @@ export function login(host) {
   const email = () => form.elements.email.value.trim();
   const message = host.querySelector("[role=status]");
   async function run(action, success) {
+    if(host.dataset.pending)return;
+    host.dataset.pending="true";
+    host.querySelectorAll("button").forEach(b=>b.disabled=true);
     message.textContent = "Connecting…";
     try {
       await action();
@@ -127,6 +130,9 @@ export function login(host) {
       message.textContent =
         notices[error.code] ||
         "Try again. " + (error.code || "Connection failed.");
+    } finally {
+      delete host.dataset.pending;
+      host.querySelectorAll("button").forEach(b=>b.disabled=false);
     }
   }
   host.querySelector("#google").onclick = () =>
@@ -196,6 +202,9 @@ export async function admin(host, esc) {
     const form = host.querySelector("form");
     form.onsubmit = async (e) => {
       e.preventDefault();
+      const publish=form.querySelector("button");
+      if(publish.disabled)return;
+      publish.disabled=true;
       try {
         await sdk.setDoc(board, {
           text: form.querySelector("textarea").value.trim(),
@@ -204,7 +213,7 @@ export async function admin(host, esc) {
         form.querySelector("p").textContent = "Published";
       } catch (error) {
         form.querySelector("p").textContent = diagnostic(error);
-      }
+      } finally {publish.disabled=false;}
     };
   }
   if (reportResult.status === "rejected") {
@@ -217,10 +226,12 @@ export async function admin(host, esc) {
       row.className = "panel pad";
       row.innerHTML = `<strong>${esc(d.data().item)}</strong><p>${esc(d.data().description)}</p><button>Resolve</button>`;
       row.querySelector("button").onclick = async () => {
+        row.querySelector("button").disabled=true;
         try {
           await sdk.deleteDoc(d.ref);
           row.remove();
         } catch {
+          row.querySelector("button").disabled=false;
           row.querySelector("button").textContent = "Retry";
         }
       };

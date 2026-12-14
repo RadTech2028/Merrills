@@ -1704,3 +1704,56 @@ a.tone:hover{filter:brightness(1.25)}
 #tools select,#tools input{width:100%;min-width:0}
 #tools output{display:block;margin-top:14px}
 @media(max-width:760px){.anatomy-filter{grid-template-columns:1fr}.guide .controls a{padding:10px 5px}.procedure .blue{font-size:12px}}
+
+/* Dashboard and study setup */
+.banner .stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:8px}
+.banner .stats div {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;padding:14px 4px;min-width:0}
+.banner .stats b {font-size:clamp(17px,1.3vw,23px);overflow-wrap:anywhere}
+.banner .stats small {width:100%;font-size:12px;line-height:1.4}
+.banner .stats svg {width:16px;height:16px}
+.banner .identity {align-self:end}
+.banner h1 {align-self:start}
+#tour .study-actions{display:flex;align-items:center;gap:8px;margin:22px 0 0;flex-wrap:nowrap}
+#tour .study-actions button{margin:0;min-height:42px;padding:9px 12px;justify-content:center;line-height:1.3}
+#tour #exit-tour{margin-right:auto;background:none;color:var(--muted)}
+#tour #prev-tour{background:var(--base);color:var(--text)}
+#tour h2{margin:12px 0}
+#tour p{line-height:1.6}
+#builder {min-width:0;margin:20px 0;border:1px solid var(--line)}
+#builder[hidden]{display:none}
+#builder label{display:grid;gap:8px;min-width:0;font-weight:550}
+#builder select{width:100%;min-width:0;text-overflow:ellipsis}
+#builder .checks:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:14px 0}
+#builder .checks label:has(input){display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:11px;border-radius:10px;background:var(--base);cursor:pointer;min-height:46px}
+#builder .checks label:has(:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--base))}
+#builder input {accent-color:var(--blue)}
+#builder input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+#builder .row button,#builder #every{min-height:44px;justify-content:center}
+#builder output{color:var(--blue);font-weight:650}
+#builder input[type=range]{width:100%;padding:0;min-height:28px;cursor:pointer}
+.study-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;align-items:center;padding-top:14px;border-top:1px solid var(--line);margin-top:18px}
+#builder #units{max-height:310px;overflow:auto;padding:3px}
+#builder #units label{font-size:13px}
+#builder label:has(output){grid-template-columns:1fr auto}
+#builder label:has(output) input{grid-column:1/-1}
+#study .study-actions button{border:1px solid var(--line);padding:12px 18px;border-radius:9px}
+#study .study-actions button:not(.primary){color:var(--blue)}
+#study button.flag,.marked button.flag{background:var(--base);border:1px solid #e6697c;color:#ff8296;font-weight:600;padding:8px 14px;border-radius:8px;min-height:42px}
+#study button.flag[aria-pressed=true]{background:#a02342;color:white}
+.light #study button.flag:not([aria-pressed=true]),.light .marked button.flag{color:#af193c}
+.marked{border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+#end-exam,#report{color:var(--blue);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:46px}
+#issue textarea{width:100%;min-height:140px;background:var(--base);color:var(--text);font:inherit;padding:14px;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+.saved-rating{text-align:center;color:var(--blue);margin:24px auto 12px}
+.region-progress summary{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+@media(max-width:700px){
+  .banner .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .banner .stats div{padding:10px 4px}
+  .banner .stats small{margin-top:3px}
+  #report{width:100%;justify-content:center}
+  #tour{padding:16px}
+  #tour .study-actions button{padding:8px 10px;font-size:13px}
+  #study .row{flex-wrap:wrap}
+  #builder .checks:not(:empty){grid-template-columns:1fr}
+  #builder .checks label:has(input){font-size:14px}
+}

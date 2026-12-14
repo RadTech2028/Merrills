@@ -1,14 +1,17 @@
-import {tour,shortcuts,keyboard} from "./onboarding.js";
+import {selectStudy} from "./selector.js";
+import {configureFlags} from "./flags.js";
+import {bounded} from "./intervals.js";
+import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
 import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
 import { catalog } from "./catalog.js";
-import { trackActivity } from "./activity.js";
-import { tracker, documents } from "./clinical.js?v=11";
+import { trackActivity } from "./activity.js?v=12";
+import { tracker, documents } from "./clinical.js?v=12";
 import { recallCard } from "./study-text.js";
-import { rate, session, flashcards, due } from "./review.js?v=11";
+import { rate, flashcards, due } from "./review.js?v=12";
 import { drill } from "./drill.js";
-import { locations, profileForm, clinical, colors, sites } from "./student.js?v=11";
+import { locations, profileForm, clinical, colors, sites } from "./student.js?v=12";
 import {
   records,
   save,
@@ -21,8 +24,11 @@ import {
   report,
   announcement,
   importGuest,
-} from "./account.js?v=11";
-import { quiz } from "./quiz.js?v=11";
+} from "./account.js?v=12";
+import { quiz,selectable } from "./quiz.js?v=12";
+function routeText(part=""){
+  try{return decodeURIComponent(part);}catch{return "";}
+}
 const $ = (selector) => document.querySelector(selector);
 const main = $("main"),
   dialog = $("dialog"),
@@ -34,7 +40,8 @@ const esc = (value) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll('"', "&quot;");
-const value = (id) => records[id]?.value;
+const value = id => id.startsWith("review:")?bounded(records[id])?.value:records[id]?.value;
+configureFlags(owner,value,save);
 const entries = (prefix) =>
   Object.keys(records)
     .filter((k) => k.startsWith(prefix) && value(k))
@@ -67,7 +74,8 @@ const [classes, { parts }, media, banks] = await Promise.all(
 const [requirements, ...loadedBanks] = await Promise.all([json("competencies.json"), ...banks.map(json)]);
 const questions = catalog(loadedBanks.flat());
 const standard = item => !item.studyScope || item.studyScope === "class";
-const classroom = questions.filter(standard);
+const choices=questions.filter(selectable);
+const classroom = choices.filter(standard);
 let customCards = [];
 try {
   customCards = await json("flashcards.json");
@@ -188,6 +196,7 @@ function avatar() {
     : icon("circle-user-round");
 }
 const desktop=keyboard(modal);
+let retryAfter=0;
 function account() {
   updateMenu();
   modal(`<div class="preferences"><h2>Settings</h2>
@@ -211,7 +220,20 @@ function account() {
     updateMenu(); refresh();
   };
   if (user()) {
-    $("#sync-now").onclick = sync;
+    const retry=$("#sync-now");
+    function enableRetry(){
+      const remaining=retryAfter-Date.now();
+      retry.disabled=remaining>0;
+      retry.textContent=remaining>0?"Sync requested":"Retry sync";
+      if(remaining>0)setTimeout(enableRetry,remaining);
+    }
+    enableRetry();
+    retry.onclick=()=>{
+      if(Date.now()<retryAfter)return;
+      retryAfter=Date.now()+15000;
+      enableRetry();
+      sync();
+    };
     $("#logout").onclick = logout;
     $("#import").onclick = async () => {
       if (
@@ -237,15 +259,6 @@ function profilePage() {
   const active = profile.rotations?.at(-1);
   const stage =
     profile.stage && profile.stage !== "Choose year" ? profile.stage : "—";
-  const known = mastered();
-  const scores = parts
-    .map((part) => ({
-      part,
-      count: part.views.filter((v) => known.has(part.id + "/" + v.id)).length,
-    }))
-    .filter((x) => x.count)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 4);
   main.innerHTML =
     back("home", "Home") +
     `<section class="hero">
@@ -264,7 +277,7 @@ function profilePage() {
  <div class="profilegrid"><div><div class="row"><h2>Clinical assignments</h2>${link("clinical", "Competency sheet")}</div>${locations(profile, esc)}${documents()}</div>
  <div><h2>Study activity</h2>${stats()}${activitySummary()}
  <div class="panel pad"><div class="row"><h3>Projection mastery</h3>${link("progress", "Progress")}</div>
- ${scores.length ? scores.map(({ part, count }) => `<a href="#guides/${part.id}/${part.views[0].id}" class="meter">${esc(part.name)}<small>${count} / ${part.views.length}</small><progress value="${count}" max="${part.views.length}"></progress></a>`).join("") : link("criteria", "Projection quizzes")}</div>
+ ${breakdown(views,"guides")}${Object.entries(groups).map(([name,list])=>`<details class="region-progress"><summary>${esc(name)} · ${views.filter(v=>list.includes(v.part)&&state(v,"guides")==="good").length} / ${views.filter(v=>list.includes(v.part)).length} confident</summary>${progress(list)}</details>`).join("")}</div>
  <div class="panel pad"><h3>Account</h3><p id="status">${esc(status)}</p><div class="row"><a class="blue" href="privacy.html">Privacy & storage</a>${button("profile-account", user() ? "Account settings" : "Sign in")}</div></div></div></div>`;
   const hero = $(".hero");
   hero.style.setProperty("--accent", colors[profile.color] || colors.Blue);
@@ -273,7 +286,7 @@ function profilePage() {
   $("#profile-account").onclick = account;
 }
 function routines(code) {
-  const name = decodeURIComponent(code);
+  const name = routeText(code);
   if (!Object.hasOwn(sites, name)) {
     main.innerHTML = back("clinical", "Clinical");
     return;
@@ -300,7 +313,7 @@ function banner() {
   const name = displayName();
   return `<section class="banner" style="--accent:${colors[student().color] || colors.Blue}">
  <a href="#profile" class="identity">${avatar()}<div>${esc(name || "Guest profile")}<small>SUNY Orange · Radiologic Technology${student().year ? " · Class of " + esc(student().year) : ""}</small></div></a>
- <h1>Ready to study${name ? ", " + esc(name.split(" ")[0]) : ""}?</h1>${stats()}
+ <h1>Ready to study${name ? ", " + esc(name.split(" ")[0]) : ""}?</h1>${stats(true)}
  <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
 }
 // The catalog survives edits to guide text. New views can also supply their own files.
@@ -334,13 +347,13 @@ function guideRow(v, caption) {
 let latest={};
 function state(item,mode="practice"){
   const id=item.id;
-  if(mode==="guides") return masteryStatus(records["review:guide:"+id] || (value("read:"+id)?records["read:"+id]:null));
+  if(mode==="guides") return masteryStatus(bounded(records["review:guide:"+id]) || (value("read:"+id)?records["read:"+id]:null));
   const review=records["review:"+id];
   if(mode==="flashcards"){
     const legacy=value("card:"+id)?records["card:"+id]:null;
-    return masteryStatus(review?.value.cardRating || (review?.value.cardSeen?review:legacy));
+    return masteryStatus(bounded(review?.value.cardRating) || (review?.value.cardSeen?bounded(review):legacy));
   }
-  return masteryStatus(latest[id]?(review?.value.practiceRating || (review?.value.cardSeen?null:review)):null,latest[id]);
+  return masteryStatus(latest[id]?(bounded(review?.value.practiceRating) || (review?.value.cardSeen?null:bounded(review))):null,latest[id]);
 }
 function mastered(){
   return new Set(views.filter(v=>state(v,"guides")==="good").map(v=>v.id));
@@ -370,7 +383,7 @@ function activitySummary() {
   ];
   return `<div class="metrics">${metrics.map(([label,n])=>`<div class="panel"><b>${n}</b><small>${label}</small></div>`).join("")}</div>`;
 }
-function stats() {
+function stats(home=false) {
   const days = new Set(
     Object.entries(records)
       .filter(([key, r]) => r.value && /^(answer|read|day|card):/.test(key))
@@ -390,9 +403,16 @@ function stats() {
           attempts.length,
       ) + "%"
     : "—";
+  const today=new Date().toDateString();
+  const daily=attempts.filter(k=>new Date(records[k].time).toDateString()===today);
+  const exams=daily.filter(k=>value(k).exam);
+  const logs=entries("activity:").filter(k=>k.endsWith(":"+today)).map(value);
+  const sum=k=>logs.reduce((n,r)=>n+(r[k]||0),0);
+  const correct=list=>list.filter(k=>value(k).correct).length;
+  const minutes=Math.floor(sum("ms")/60000);
   return `<div class="stats panel">${[
     ["flame", streak, "Day streak"],
-    ["target", accuracy, "Accuracy"],
+    ["target", accuracy, "All-time accuracy"],
     [
       "circle-check",
       attempts.filter(
@@ -409,6 +429,14 @@ function stats() {
       Math.round((100 * mastered().size) / views.length) + "%",
       "Projection mastery",
     ],
+    ...(home?[
+      ["copy",sum("rated"),"Cards rated today"],
+      ["target",daily.length?Math.round(100*correct(daily)/daily.length)+"%":"—","Today’s accuracy"],
+      ["clipboard-check",sum("exams"),"Exams today"],
+      ["chart-no-axes-column",minutes?minutes+"m":sum("ms")?"<1m":"0m","Active today"],
+      ["copy",sum("cards"),"Cards viewed today"],
+      ["circle-check",correct(exams)+" / "+exams.length,"Exam answers right today"]
+    ]:[]),
   ]
     .map(([i, n, l]) => `<div>${icon(i)}<b>${n}</b><small>${l}</small></div>`)
     .join("")}</div>`;
@@ -482,7 +510,7 @@ function guideTabs(region) {
   </div>`;
 }
 function showAnatomy(unit) {
-  const topic = decodeURIComponent(unit || "");
+  const topic = routeText(unit || "");
   const sections = Object.keys(anatomy);
   const active = Object.hasOwn(anatomy,topic);
   main.innerHTML = guideTabs() + `
@@ -626,7 +654,7 @@ function guide(v, full) {
  <div class="panel guide"><div class="row"><div class="postures">${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
- <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, ({good:"🟢",due:"🟠",again:"🔴",hard:"🟡",new:"⚪"})[state({id:v.part.id+"/"+x.id},"guides")]+" "+x.name, x.name === v.name)).join("")}</select></label></div>
+ <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
  <div class="purpose">${field("Purpose",v.purpose)}</div><div class="projection">
  <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
  <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
@@ -634,28 +662,42 @@ function guide(v, full) {
  </div>
  ${sharedReference(v)}
  <details class="technique"><summary>Other details ${v.precautions?.length?" · ⚠ Precautions":""}</summary><div class="notes">${technique}</div></details>
- <div id="confidence">How well do you know this? <small>${states[state(v,"guides")]}</small></div>
+ ${due({id:"guide:"+v.id},value)?'<div id="confidence">How well do you know this?</div>':`<p class="saved-rating">✓ Reviewed · Next review ${new Date(value("review:guide:"+v.id).due).toLocaleString()}</p>`}
  <div class="row controls"><a href="#guides/${views.at(idx-1).id}" aria-label="Previous projection">← Previous</a><a href="#guides/${views[(idx+1)%views.length].id}">Next →</a></div></div>
- ${full && user()?button("report","Report an issue"):""}`;
+ ${button("report","Report an issue")}`;
 }
+const pendingReports=new Set();
 function bind(v, full) {
   const ref = references.shared[v.mediaKey || v.id];
   if (ref) $("#shared-ref").onclick = () =>
     openViewer("Shared reference · "+title(v), [ref.file], 0, () => ref.caption);
   if ($("#report"))
     $("#report").onclick = () => {
-      modal(
-        '<form id="issue"><h2>Report a guide issue</h2><textarea required maxlength="800" placeholder="Describe the problem without patient details"></textarea><button class="primary">Send report</button><p role="status"></p></form>',
-      );
-      $("#issue").onsubmit = async (e) => {
+      if(!user()){
+        modal(`<h2>Report an issue</h2><p>${title(v)}</p><p>Sign in to send your report.</p><button id="sign-report">Sign in</button>`);
+        $("#sign-report").onclick=account;
+        return;
+      }
+      const item=v.part.name+" · "+v.name+" ("+v.id+")";
+      modal(`<form id="issue"><h2>Report an issue</h2><p>${title(v)}</p><textarea required maxlength="800" placeholder="Describe the problem"></textarea><button class="primary">Send report</button><p role="status"></p></form>`);
+      $("#issue").onsubmit=async e=>{
         e.preventDefault();
-        try {
-          await report(v.id, e.target.querySelector("textarea").value);
-          dialog.close();
-        } catch {
-          e.target.querySelector("p").textContent =
-            "Check your connection and retry.";
-        }
+        const form=e.target,submit=form.querySelector("button"),message=form.querySelector("p[role]");
+        const text=form.querySelector("textarea").value.trim();
+        if(submit.disabled || !text)return;
+        const key="reported:"+user().uid+":"+v.id;
+        if(pendingReports.has(key)){message.textContent="This report is already sending.";return;}
+        if(Date.now()-Number(localStorage.getItem(key))<60000){message.textContent="Please wait a minute before reporting this guide again.";return;}
+        submit.disabled=true;
+        try{
+          pendingReports.add(key);
+          await report(item,text);
+          localStorage.setItem(key,Date.now());
+          if(form.isConnected)form.innerHTML="<h2>Report sent</h2><p>Thank you for helping improve this guide.</p>";
+        }catch{
+          submit.disabled=false;
+          message.textContent="Check your connection and retry.";
+        }finally{pendingReports.delete(key);}
       };
     };
   function choose(id) {
@@ -673,7 +715,7 @@ function bind(v, full) {
     save("star:" + v.id, !value("star:" + v.id));
     render();
   };
-  rate($("#confidence"),{id:"guide:"+v.id},value,save,()=>{
+  if($("#confidence"))rate($("#confidence"),{id:"guide:"+v.id},value,save,()=>{
     save("read:"+v.id,true);
     render();
   });
@@ -770,7 +812,7 @@ function course(c) {
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
   if(code==="item"){
-    const item=(cards?deck:questions).find(i=>i.id===decodeURIComponent(unit));
+    const item=(cards?deck:choices).find(i=>i.id===routeText(unit));
     main.innerHTML='<section class="panel pad study" id="study"></section>';
     if(!item){main.textContent="This item is no longer available.";return;}
     if(cards){
@@ -779,97 +821,7 @@ function studyPage(mode,code,unit) {
     }else quiz($("#study"),[item],false,esc,save,value,1);
     return;
   }
-  const topic = decodeURIComponent(unit || "");
-  const items = cards ? deck : exam ? questions : [...questions,...customCards];
-  const imported = new Set(customCards);
-  const courses = classes.flatMap(c=>codes(c).map((id,i)=>[id,level(c,i)]));
-  const available = items.filter(item=>matchesUnit(item,code,""));
-  const units = new Set(available.map(item=>item.unit));
-  if (topic) units.add(topic);
-  const pool = available.filter(item=>matchesUnit(item,code,topic));
-  const chapters = new Map(pool.filter(q=>q.chapter && q.chapterTitle)
-    .sort((a,b)=>a.chapter-b.chapter).map(q=>[String(q.chapter),q.chapterTitle]));
-  const priorities = {
-    "101":[["numbers","Exact numbers"],["historical","Historical · 2008"],["carlton","Carlton"],["bushong","Bushong"]],
-    "105":[["registry","ARRT 2027 · listed & general"],["arrt-only","Registry only"],["supplemental","Supplemental"],["all","All reviewed sets"]],
-    "106":[["first_pass","First pass"],["next_pass","Next pass"],["later_review","Later review"]],
-  }[code] || [];
-  const sets = [...new Set(pool.map(item=>item.deck).filter(Boolean))];
-  const regions = parts.filter(part=>pool.some(item=>item.region===part.id));
-  main.innerHTML = `${code ? back("classes/"+code,"Class") : ""}<h1>${routes[mode][1]}</h1>
-    <p>${cards ? "Reveal the answer, then rate your recall to schedule the next review." :
-      exam ? "Exam mode · Review answers and explanations after the last question." :
-      "Practice · Get feedback after each question and schedule your next review."}</p>
-    <div class="filters"><label>Class<select id="class-filter">${option("","All classes",!code)}
-      ${courses.map(([id,name])=>option(id,name+" · RAD "+id,id===code)).join("")}</select></label>
-    <label>Study set<select id="unit-filter">${option("","All units",!topic)}${[...units].map(u=>option(u,u,u===topic)).join("")}</select></label></div>
-    <div class="filters study-filters">
-    ${code && chapters.size ? `<label>Chapter<select id="chapter-filter">${option("","All chapters",true)}${[...chapters].map(([n,title])=>option(n,n+" · "+title,false)).join("")}</select></label>` : ""}
-    ${priorities.length ? `<label>Focus<select id="scope-filter">${option("",code==="105"?"Classroom":"All",true)}${priorities.map(([id,name])=>option(id,name,false)).join("")}</select></label>` : ""}
-    ${exam?"":`<label>Review status<select id="status-filter"><option value="">All statuses</option>${Object.entries(states).map(([k,n])=>option(k,n,location.hash.split("/")[3]===k)).join("")}</select></label>`}
-    <label>Session size<select id="size-filter"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="0">Entire set</option></select></label>
-    </div>
-    ${sets.length ? `<label>Deck<select id="deck-filter">${option("","All decks",true)}${sets.map(name=>option(name,name,false)).join("")}</select></label>` : ""}
-    ${regions.length ? `<label>Projection region<select id="part-filter">${option("","All in this set",true)}${regions.map(p=>option(p.id,p.name,false)).join("")}</select></label>` : ""}
-    <section class="panel pad block study" id="study"></section>`;
-  $("#class-filter").onchange=e=>location.hash=mode+"/"+e.target.value;
-  $("#unit-filter").onchange=e=>location.hash=mode+"/"+(code||"")+"/"+encodeURIComponent(e.target.value);
-  const host=$("#study");
-  function start() {
-    const part=$("#part-filter")?.value;
-    const selected=$("#deck-filter")?.value;
-    const scope=$("#scope-filter")?.value;
-    const chapter=$("#chapter-filter")?.value;
-    const limit=Number($("#size-filter").value);
-    const focus = item => {
-      if (chapter && String(item.chapter)!==chapter) return false;
-      if (scope==="registry") return ["listed-projection","general-content"].includes(item.arrt2027Relevance);
-      if (scope==="all") return true;
-      if (scope==="numbers") return item.focus==="Exact numbers";
-      if (scope==="historical") return item.tags?.includes("historical-2008");
-      if (scope==="bushong" || scope==="carlton") return item.sourceBook?.toLowerCase().includes(scope);
-      return scope ? item.studyScope===scope || item.studyPriority===scope : standard(item);
-    };
-    const selectedState=$("#status-filter")?.value;
-    if(selectedState){
-      latest={};
-      for(const key of entries("answer:"))latest[value(key).id]??=records[key];
-    }
-    const filtered=pool.filter(item=>(!selectedState||state(item,mode)===selectedState)&&focus(item)&&(!part || item.region===part) && (!selected || item.deck===selected));
-    const notes=filtered.filter(item=>imported.has(item));
-    const list=cards ? filtered : filtered.filter(item=>!imported.has(item));
-    if (!cards && notes.length && (selected || !list.length)) {
-      flashcards(host,notes,esc,save,value,limit);
-      return;
-    }
-    if (!list.length) {
-      host.innerHTML = `<h2>No ${cards?"flashcards":"questions"} match this selection</h2>`+
-        link((cards?"practice":"flashcards")+"/"+(code||"")+"/"+(unit||""),cards?"Practice questions":"Flashcards");
-    } else if (cards) flashcards(host,list,esc,save,value,limit);
-    else if (exam) {
-      host.innerHTML=`<h2>${Math.min(limit||list.length,list.length)} of ${list.length} questions</h2><button class="primary">Start exam</button>`;
-      host.querySelector("button").onclick=()=>quiz(host,list,true,esc,save,value,limit);
-    } else {
-      session(host,list,value,items=>quiz(host,items,false,esc,save,value,limit),limit);
-      if (notes.length) {
-        const review = document.createElement("button");
-        review.className = "blue";
-        review.textContent = "Review imported cards (" + notes.length + ")";
-        review.onclick = () => flashcards(host,notes,esc,save,value,limit);
-        host.append(review);
-      }
-    }
-  }
-  document.querySelectorAll(".study-filters select").forEach(input=>input.onchange=start);
-  for (const filter of ["#part-filter","#deck-filter"]) {
-    const input=$(filter);
-    if (input) input.onchange=()=>{
-      const other=$(filter==="#part-filter" ? "#deck-filter" : "#part-filter");
-      if (other) other.value="";
-      start();
-    };
-  }
-  start();
+  selectStudy({main,mode,code,topic:routeText(unit||""),classes,codes,level,inCourse,items:cards?deck:choices,deck,esc,value,save,state,standard});
 }
 function locked(id){
   return !!student().lockedBefore && records[id]?.time<student().lockedBefore;
@@ -898,11 +850,13 @@ for(const [name,rows] of Object.entries(anatomy)){
 }
 for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
 for(const q of deck)indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),q.course+" "+q.unit+" "+q.back);
-for(const q of questions)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
+for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
 function render() {
   rollover();
-  latest={};
-  for(const id of entries("answer:"))latest[value(id).id]??=records[id];
+  if(!search.value.trim()){
+    latest=Object.create(null);
+    for(const id of entries("answer:"))latest[value(id).id]??=records[id];
+  }
   const [page = "home", code, unit] = location.hash.slice(1).split("/");
   const route =
     ["profile", "edit", "routines"].includes(page) ||
@@ -1019,7 +973,7 @@ function render() {
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=11").then(({manager})=>manager(host,{owner,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:11,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
+    import("./manager.js?v=12").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:12,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
@@ -1028,7 +982,7 @@ function render() {
     drill($("#drill"), views, start, save, esc);
   } else if (route === "classes") {
     const c = classes.find((c) => codes(c).includes(code));
-    const topic = decodeURIComponent(unit || "");
+    const topic = routeText(unit || "");
     if (page === "topics" && Object.hasOwn(groups, topic)) {
       main.innerHTML =
         back("classes/105", "Positioning I") +
@@ -1128,7 +1082,37 @@ const flushActivity=trackActivity(value,save);
 window.addEventListener("focus",()=>{
   if(!$("dialog[open]") && ["#progress","#classes"].includes(location.hash))render();
 });
+let activeExam=null;
+function examMode(active){
+  activeExam=active?location.hash:null;
+  search.disabled=active;
+  if($("#builder"))$("#builder").hidden=active;
+  if(!active)$("#end-exam")?.remove();
+  else {
+    const end=document.createElement("button");
+    end.id="end-exam";
+    end.textContent="Leave exam";
+    end.onclick=()=>{if(leaveExam())render();};
+    $("#study").before(end);
+  }
+}
+function leaveExam(){
+  if(!activeExam)return true;
+  if(!confirm("Leave this exam? Your submitted answers are saved, but you’ll lose this exam session."))return false;
+  examMode(false);
+  return true;
+}
+window.addEventListener("exam-start",()=>examMode(true));
+window.addEventListener("exam-end",()=>examMode(false));
+window.addEventListener("beforeunload",e=>{
+  if(activeExam){e.preventDefault();e.returnValue=true;}
+});
+document.addEventListener("click",e=>{
+  if(!activeExam||!e.target.closest("a"))return;
+  if(!leaveExam()){e.preventDefault();e.stopImmediatePropagation();}
+},true);
 window.onhashchange = () => {
+  if(activeExam && !leaveExam()){history.replaceState(null,"",activeExam);return;}
   flushActivity();
   updateMenu();
   search.value = "";
@@ -1138,6 +1122,7 @@ window.onhashchange = () => {
 
 let firstAuth = true;
 watchAccounts(() => {
+  if(activeExam)examMode(false);
   if (dialog.open) dialog.close();
   if (!firstAuth && user() && !value("profile")) location.hash = "edit";
   if (!firstAuth && !user()) {document.body.classList.remove("as-student"); location.hash = "home";}

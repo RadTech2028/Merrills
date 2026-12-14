@@ -1,24 +1,20 @@
+import { flag } from "./flags.js";
+import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
 const day = 86400000;
 const key = (item) => "review:" + item.id;
 function schedule(item, value, card) {
   const saved = value(key(item));
   const row = card ? saved?.cardRating : saved?.practiceRating;
-  if (row)
-    return { ...row.value, due: Math.min(row.value.due, row.time + 14 * day) };
+  if (row) return bounded(row)?.value;
   return !!saved?.cardSeen === card ? saved : null;
 }
 export function due(item, value, card = false) {
   return !(schedule(item, value, card)?.due > Date.now());
 }
 export function rate(host, item, value, save, next, card = false) {
-  const previous = schedule(item, value, card)?.interval || 0;
-  const choices = [
-    ["Again", 600000],
-    ["Hard", Math.max(day, Math.round((previous * 1.2) / day) * day)],
-    ["Good", Math.max(3 * day, Math.round((previous * 2.5) / day) * day)],
-    ["Easy", Math.max(7 * day, Math.round((previous * 4) / day) * day)],
-  ];
+  const choices = Object.entries(intervals);
+  let submitted = false;
   const row = document.createElement("div");
   row.className = "ratings";
   for (const [label, interval] of choices) {
@@ -29,6 +25,9 @@ export function rate(host, item, value, save, next, card = false) {
       (interval < day ? "10 min" : interval / day + "d") +
       "</small>";
     button.onclick = () => {
+      if (submitted || !row.isConnected) return;
+      submitted = true;
+      row.remove();
       const previous = value(key(item)) || {};
       const rating = { interval, due: Date.now() + interval, label };
       const channel = card ? "cardRating" : "practiceRating";
@@ -39,6 +38,7 @@ export function rate(host, item, value, save, next, card = false) {
         [channel]: { time: Date.now(), value: rating },
       });
 
+      if (card) window.dispatchEvent(new Event("card-rated"));
       next();
     };
     row.append(button);
@@ -90,6 +90,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span>Show answer</span></button>`;
+        flag(host.querySelector(".row"), item, "card");
         window.dispatchEvent(new Event("card-view"));
         const flip = host.querySelector(".flip");
         flip.focus({ preventScroll: true });
