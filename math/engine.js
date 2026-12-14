@@ -1,4 +1,5 @@
-import { topics, grid, conversions } from "./topics.js";
+import { comparison, exposureProblem } from "./techniques.js?v=17";
+import { topics, grid, conversions } from "./topics.js?v=17";
 export const loading = (ma, t) => ma * t;
 export const missingFactor = (product, known) => product / known;
 export const distance = (a, i, j) => a * Math.sqrt(i / j);
@@ -24,7 +25,7 @@ export const fmt = (x, p) =>
   p == null
     ? String(+x.toPrecision(13))
     : (Math.round((x + Number.EPSILON * x * 4) * 10 ** p) / 10 ** p).toFixed(p);
-export const voltage = (k, n) => k * (n > 0 ? 1.15 : 0.85) ** Math.abs(n);
+export const voltage = (k, n) => k * 1.15 ** n;
 export const intensity = (i, a, b) => i * (a / b) ** 2;
 export const adjust = (m, a, b, g, h, n) => (m * (b / a) ** 2 * h) / g / 2 ** n;
 export const receive = (i, m, l, a, b, g, h, n) =>
@@ -33,10 +34,15 @@ export const score = (ma, t, n, d, g) => (ma * t * 2 ** n) / (d * d * g);
 export const gridName = (g) => (grid[g - 1] ? grid[g - 1] + ":1" : "No grid");
 export function grade(f, input, strict = false) {
   const s = String(input).trim();
-  if (f.order) return { ok: s === f.rounded };
+  if (f.fraction && /^\d+ *\/ *\d+$/.test(s)) {
+    const [a, b] = s.split("/").map(Number);
+    return { ok: b > 0 && Math.abs(a / b - f.exact) < 1e-12 };
+  }
+  if (f.order || f.options) return { ok: s === f.rounded };
   if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s) || !Number.isFinite(+s))
     return { ok: false, note: "Enter a positive number without units." };
-  const extra = f.p != null && (s.split(".")[1]?.length || 0) > f.p;
+  const extra =
+    +s !== +f.rounded && f.p != null && (s.split(".")[1]?.length || 0) > f.p;
   if (+s === +f.rounded || (extra && fmt(+s, f.p) === f.rounded)) {
     const note = extra
       ? `Round to ${f.p} decimal places. Enter ${f.rounded} ${f.unit}.`
@@ -102,11 +108,11 @@ export function generate(
     a = pick(distances),
     b = other(distances, a),
     i = num(5, 50) * 4,
-    u = pick(["mR", "R", "mGy", "µGy"]);
+    u = pick(["mR", "µGy"]);
   const g = num(1, 6),
     h = other([1, 2, 3, 4, 5, 6], g),
     n = pick(d < 2 ? [-1, 1] : [-2, -1, 1, 2]),
-    k = pick([65, 70, 75, 80, 85, 90]),
+    k = pick([60, 80, 100]),
     v = fmt(voltage(k, n), 0),
     F = 2 ** n;
   const ms = "Convert milliseconds to seconds first.",
@@ -161,6 +167,23 @@ export function generate(
       break;
     }
     case "units": {
+      if (pick([0, 1])) {
+        const e = pick([-1, 1]) * num(1, 3 + d * 2),
+          x = num(1, 9);
+        ask(
+          `Write ${x} × 10^(${e}) as a decimal.`,
+          `Move the decimal ${Math.abs(e)} places ${e > 0 ? "right" : "left"}.`,
+          x * 10 ** e,
+          "",
+          Math.max(0, -e),
+        );
+        q.advice = {
+          hint: e > 0 ? "The value grows." : "The value gets smaller.",
+          formula:
+            "Each positive step multiplies by 10. Each negative step divides by 10.",
+        };
+        break;
+      }
       const [from, to, f] = pick(conversions),
         x = num(1, 100) / 10,
         back = d && pick([true, false]),
@@ -176,7 +199,27 @@ export function generate(
       break;
     }
     case "mas": {
-      const j = form([0], [0, 1, 2]),
+      if (variant == null && num(1, 5) === 1) {
+        const ms = pick([true, false]),
+          x = num(1, 500);
+        ask(
+          ms
+            ? `Convert ${x} ms to seconds.`
+            : `Convert ${x / 1000} seconds to milliseconds.`,
+          ms ? `${x} ÷ 1000` : `${x / 1000} × 1000`,
+          ms ? x / 1000 : x,
+          ms ? "s" : "ms",
+        );
+        q.title = "Convert time";
+        q.advice = {
+          hint: ms
+            ? "A second is larger than a millisecond."
+            : "There are many milliseconds in one second.",
+          formula: "1 second = 1,000 milliseconds",
+        };
+        break;
+      }
+      const j = form([0, 1, 2], [0, 1, 2]),
         mt = +fmt(loading(ma, t));
       if (j === 0)
         ask(
@@ -204,6 +247,28 @@ export function generate(
       break;
     }
     case "reciprocity": {
+      if (variant == null && pick([true, false])) {
+        const equal = pick([true, false]),
+          y = equal ? t / 2 : t;
+        q.prompt = `Compare ${ma} mA for ${t} s with ${ma * 2} mA for ${y * 1000} ms. Are their mAs equal?`;
+        q.steps = [
+          `${y * 1000} ÷ 1000 = ${y} s.`,
+          `${ma} × ${t} = ${fmt(ma * t)} mAs. ${ma * 2} × ${y} = ${fmt(ma * 2 * y)} mAs.`,
+        ];
+        q.fields = [
+          {
+            label: "Equal mAs",
+            options: ["Yes", "No"],
+            rounded: equal ? "Yes" : "No",
+            unit: "",
+          },
+        ];
+        q.advice = {
+          hint: "Convert the second time to seconds.",
+          formula: "Compare mA × seconds for each technique.",
+        };
+        break;
+      }
       const x = pick([0.5, 2]),
         s = `Maintain ${ma} mA × ${time}`;
       if (form([0], [0, 1]))
@@ -318,41 +383,51 @@ export function generate(
       break;
     }
     case "kv": {
-      const j = form([0], [0, 1, 3, 4], [1, 2, 3, 4]),
-        change = `${Math.abs(n)} successive 15% ${n > 0 ? "increase" : "decrease"}(s)`;
-      q.scene = { type: "kv", k, n, after: j === 4 };
-      if (j === 4)
-        ask(
-          `${k} to ${v} kVp. How many 15% steps, ignoring direction?`,
-          `${k} × ${n > 0 ? 1.15 : 0.85}^${Math.abs(n)} ≈ ${v}`,
-          Math.abs(n),
-          "steps",
-          0,
+      const j = form([0, 1], [0, 1, 3, 4], [1, 2, 3, 4]);
+      const ladder = Array.from(
+        { length: Math.abs(n) + 1 },
+        (_, z) => +fmt(voltage(k, z), 0),
+      );
+      if (n < 0) ladder.reverse();
+      const start = ladder[0],
+        end = ladder.at(-1);
+      q.scene = { type: "kv", k: start, n, ladder, after: j === 4 };
+      q.prompt =
+        j === 4
+          ? `${start} to ${end} kVp. How many 15% steps?`
+          : j === 3
+            ? `${i} mR at ${start} kVp. Find exposure at ${end} kVp with all else fixed.`
+            : `${start} kVp and ${m} mAs. Move ${Math.abs(n)} step(s) ${n > 0 ? "up" : "down"} the 15% ladder. Find ${["new kVp", "mAs for constant exposure", "both kVp and mAs for constant exposure"][j]}.`;
+      if (j === 0 || j === 2) field(end, "kVp");
+      if (j === 1 || j === 2) field(m / F, "mAs");
+      if (j === 3) field(i * F, "mR");
+      if (j === 4) field(Math.abs(n), "steps", 0);
+      q.steps = ladder
+        .slice(1)
+        .map(
+          (v, z) =>
+            `${ladder[z]} → ${v} kVp (${n > 0 ? "×" : "÷"} 1.15, displayed to whole kVp). ${j === 3 ? (n > 0 ? "Double" : "Halve") + " exposure → " + fmt(i * 2 ** ((z + 1) * Math.sign(n))) + " mR." : j === 4 ? "Step " + (z + 1) : (n > 0 ? "Halve" : "Double") + " mAs to maintain exposure → " + fmt(m / 2 ** ((z + 1) * Math.sign(n))) + " mAs."}`,
         );
-      else if (j === 3)
-        ask(
-          `${i} mR at ${k} kVp. Find receptor exposure at ${v} kVp with other factors fixed.`,
-          `${i} × ${F}`,
-          i * F,
-          "mR",
-        );
-      else {
-        q.prompt = `${k} kVp and ${m} mAs. Apply ${change}. Find ${["new kVp", "mAs for constant IR exposure", "both values for constant IR exposure"][j]}.`;
-        q.steps.push(
-          `${k} × ${n > 0 ? 1.15 : 0.85}^${Math.abs(n)} = ${fmt(voltage(k, n))} kVp`,
-        );
-        if (j !== 1) field(voltage(k, n), "kVp");
-        if (j) {
-          q.steps.push(`Exposure factor ${F}. ${m} ÷ ${F}`);
-          field(m / F, "mAs", 1, [
-            [m * F, "Divide by the exposure factor."],
-            [m / 2 ** Math.sign(n), "Apply both steps. " + hint],
-          ]);
-        }
-      }
       break;
     }
     case "ratio": {
+      if (variant == null && pick([true, false])) {
+        const length = d ? num(2, 10) : 1,
+          freq = num(3, 8) * 10;
+        q.title = "Find grid frequency";
+        ask(
+          `A grid has ${freq * length} strips across ${length} cm. Find strips per cm.`,
+          `${freq * length} ÷ ${length}`,
+          freq,
+          "strips/cm",
+          0,
+        );
+        q.advice = {
+          hint: "Count strips along the grid, not their height.",
+          formula: "Frequency = number of strips ÷ length",
+        };
+        break;
+      }
       const j = form([0], [1, 2, 3], [1, 2, 3, 4]);
       q.scene = { type: "ratio", r, w, H, after: j === 1 || j === 2 };
       if (j === 1)
@@ -378,6 +453,21 @@ export function generate(
       break;
     }
     case "grid":
+      if (d >= 2 && pick([true, false])) {
+        const initial = g * m,
+          final = h * m;
+        ask(
+          `A switch from ${gridName(g)} to ${gridName(h)} leaves exposure unchanged at ${final} mAs with the new grid. Find the original mAs.`,
+          `To reverse the switch, start with ${final} mAs. Divide by ${h}, then multiply by ${g}.`,
+          initial,
+          "mAs",
+        );
+        q.advice = {
+          hint: "Start at the known technique and work backward.",
+          formula: "Original mAs = new mAs × original factor ÷ new factor",
+        };
+        break;
+      }
       q.scene = { type: "grids", g, h };
       ask(
         `${m} mAs with ${gridName(g)}. Switch to ${gridName(h)}. Maintain receptor exposure.`,
@@ -391,146 +481,118 @@ export function generate(
         ],
       );
       break;
+
+    case "rank":
+      comparison(q, {
+        d,
+        k,
+        pick,
+        num,
+        fmt,
+        voltage,
+        gridName,
+        field,
+        variant,
+      });
+      break;
+    case "combined":
+      if (
+        !exposureProblem(q, {
+          d,
+          pick,
+          num,
+          gridName,
+          fmt,
+          field,
+          a,
+          b,
+          k,
+          i,
+          variant,
+        })
+      )
+        return generate(id, d, (seed + 1) >>> 0, variant);
+      break;
     case "big":
-    case "mixed":
-    case "combined": {
-      const exposure = id === "combined",
-        j = form([0], [0, 1, 2], [3], [3]),
-        B = j === 2 ? a : b,
-        G = j === 1 ? g : h,
-        N = j === 0 ? 0 : n;
-      const target = id === "mixed" ? pick([0.5, 2]) : 1,
-        source = d === 3,
-        M = source ? +fmt(ma * t) : m;
-      const result = adjust(M, a, B, g, G, N) * target;
-      const extra = !exposure && d === 3 ? pick([1, 2]) : 0;
+    case "mixed": {
+      const timeOnly = d === 1 && pick([true, false]),
+        solveTime = timeOnly || d === 3;
+      const N = d === 0 ? 0 : n,
+        D = timeOnly ? a : b,
+        G = d < 2 ? g : h;
+      const ladder = Array.from(
+        { length: Math.abs(N) + 1 },
+        (_, j) => +fmt(voltage(k, j), 0),
+      );
+      if (N < 0) ladder.reverse();
+      const originalCurrent = pick([100, 200, 400]),
+        result = adjust(m, a, D, g, G, N),
+        current = pick([200, 250, 300, 400, 500]),
+        seconds = result / current;
       if (
-        !exposure &&
-        (result < 0.5 ||
-          result > 120 ||
-          (extra === 2 &&
-            Math.abs(result * 10 - Math.round(result * 10)) > 1e-8))
+        result < 1 ||
+        result > 180 ||
+        (solveTime &&
+          (seconds < 0.005 ||
+            Math.abs(seconds * 10000 - Math.round(seconds * 10000)) > 1e-7))
       )
         return generate(id, d, (seed + 1) >>> 0, variant);
-      const current = pick([100, 200, 400]),
-        seconds = extra === 2 ? result / current : 0;
-      if (
-        extra === 2 &&
-        (seconds < 0.005 || Math.abs(+fmt(seconds) * current - result) > 1e-10)
-      )
-        return generate(id, d, (seed + 1) >>> 0, variant);
-      const msTime = source && extra !== 1 && seed % 2 === 0;
-      const duration = (seconds) => fmt(seconds * (msTime ? 1000 : 1));
       q.table = [
-        [
-          "Setup",
-          "kVp",
-          "mA",
-          msTime ? "Time (ms)" : "Time (s)",
-          "mAs",
-          "SID",
-          "Grid",
-        ],
+        ["Setup", "kVp", "mA", "Time (s)", "SID (in)", "Grid"],
         [
           "Original",
-          k,
-          source ? ma : 100,
-          duration(source ? t : M / 100),
-          source ? "?" : M,
-          a + " in",
+          ladder[0],
+          originalCurrent,
+          m / originalCurrent,
+          a,
           gridName(g),
         ],
-        [
-          "New",
-          N ? v : k,
-          exposure ? 100 : extra === 1 ? current : extra === 2 ? "?" : "—",
-          exposure
-            ? duration(l / 100)
-            : extra === 2
-              ? duration(seconds)
-              : extra === 1
-                ? "?"
-                : "—",
-          exposure ? l : "?",
-          B + " in",
-          gridName(G),
-        ],
+        ["New", ladder.at(-1), current, "?", D, gridName(G)],
       ];
-      q.prompt = exposure
-        ? `Original IR exposure is ${i} mR. Calculate the new receptor exposure.`
-        : `Find new mAs for ${target === 1 ? "unchanged" : target === 2 ? "double" : "half"} receptor exposure.${extra === 1 ? " Also find time in seconds at " + current + " mA (4 decimals)." : extra === 2 ? " Also find current for " + duration(seconds) + (msTime ? " ms." : " s.") : ""}`;
-      if (source)
-        q.steps.push((msTime ? convert : "") + `${ma} × ${t} = ${M} mAs`);
-      if (exposure)
-        ask(
-          q.prompt,
-          `${i} × (${l}/${M}) × (${a}/${B})² × (${g}/${G}) × ${2 ** N}`,
-          receive(i, M, l, a, B, g, G, N),
-          "mR",
-        );
-      else {
-        const sid = adjust(M, a, B, 1, 1, 0);
+      q.prompt =
+        "Maintain receptor exposure. " +
+        (solveTime
+          ? "Find the new time in seconds (up to four decimals)."
+          : "Find the required mAs.") +
+        (N ? " Follow " + ladder.join(" → ") + " kVp." : "");
+      let x = m;
+      q.steps = [`${originalCurrent} × ${m / originalCurrent} = ${m} mAs.`];
+      ladder.slice(1).forEach((v, j) => {
+        x *= N > 0 ? 0.5 : 2;
         q.steps.push(
-          `SID adjustment = ${M} × (${B}/${a})² ≈ ${fmt(sid)} mAs`,
-          `Grid adjustment = SID adjustment × ${G}/${g} ≈ ${fmt((sid * G) / g)} mAs`,
-          `Divide by ${2 ** N} for kVp and multiply by ${target} for the target. Keep full precision throughout.`,
+          `${ladder[j]} → ${v} kVp. ${N > 0 ? "Halve" : "Double"} mAs → ${fmt(x)}.`,
         );
-        field(result, "mAs");
-        if (extra) {
-          q.steps.push(
-            `Unrounded mAs ÷ ${extra === 1 ? current : fmt(seconds)}`,
-          );
-          field(
-            extra === 1 ? result / current : current,
-            extra === 1 ? "s" : "mA",
-            extra === 1 ? 4 : 0,
-          );
-        }
-      }
-      break;
-    }
-    case "rank": {
-      const desc = pick([true, false]),
-        rows = [],
-        size = d < 2 ? 3 : num(3, 5);
-      for (let j = 0; j < size; j++) {
-        const A = pick([100, 200, 300, 400]),
-          T = pick([0.05, 0.1, 0.2]),
-          N = num(0, d < 2 ? 1 : 2),
-          D = pick(distances),
-          G = num(1, 6),
-          label = "ABCDE"[j];
-        rows.push({
-          label,
-          x: score(A, T, N, D, G),
-          row: [label, fmt(voltage(k, N), 0), A, T, D, gridName(G)],
-        });
+      });
+      if (a !== D)
         q.steps.push(
-          `${label} = ${A} × ${T} × ${2 ** N} ÷ (${D}² × ${G}) ≈ ${score(A, T, N, D, G).toPrecision(6)}`,
+          `Distance × (${D} ÷ ${a})² → about ${fmt(x * (D / a) ** 2)} mAs.`,
         );
-      }
-      q.table = [
-        ["ID", "kVp", "mA", "s", "in", "Grid"],
-        ...rows.map((x) => x.row),
-      ];
-      for (const row of rows) field(row.x, "Score " + row.label, 6);
-      rows.sort((x, y) => x.x - y.x);
-      if (rows.some((x, j) => j && x.x < rows[j - 1].x * 1.04))
-        return generate(id, d, (seed + 1) >>> 0);
-      if (desc) rows.reverse();
-      q.prompt = `Rank IR exposure from ${desc ? "highest to lowest" : "lowest to highest"}. Reference ${k} kVp. Enter each relative score to six decimal places, then arrange the letters.`;
-      const order = rows.map((x) => x.label).join("");
-      q.fields.push({ order: true, exact: order, rounded: order, unit: "" });
-      const shuffled = [...order];
-      for (let i = size - 1; i > 0; i--) {
-        const j = num(0, i);
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      q.start = shuffled.join("");
-      if (q.start === order) q.start = order.slice(1) + order[0];
+      if (g !== G)
+        q.steps.push(`Grid × (${G} ÷ ${g}) → about ${fmt(result)} mAs.`);
+      if (solveTime) {
+        q.steps.push(
+          `Divide unrounded mAs by ${current} mA to get ${fmt(seconds)} seconds (${fmt(seconds * 1000)} ms).`,
+        );
+        field(seconds, "s", 4);
+      } else field(result, "mAs");
+      if (a !== D) q.scene = { type: "beam", a, b: D, unit: "" };
       break;
     }
     case "hvl": {
+      if (d && pick([true, false])) {
+        const thickness = num(2, 5);
+        ask(
+          `A monoenergetic beam starts at ${i} mGy. One half-value layer is ${thickness} mm Al. What remains after ${count * thickness} mm Al?`,
+          `${count * thickness} ÷ ${thickness} = ${count} layers. ${Array.from({ length: count + 1 }, (_, j) => i / 2 ** j).join(" → ")} mGy.`,
+          i / 2 ** count,
+          "mGy",
+        );
+        q.advice = {
+          hint: "Divide total thickness by one layer’s thickness.",
+          formula: "Halve intensity once for each constant HVL.",
+        };
+        break;
+      }
       const j = form([0, 3], [0, 1, 2, 3, 4, 6], [1, 2, 4, 5, 6]),
         y = i * 2 ** count;
       q.scene = { type: "hvl", count, after: [2, 5].includes(j) };
@@ -720,7 +782,7 @@ export function generate(
       break;
     }
     case "heat": {
-      const j = form([0], [0, 1, 2]),
+      const j = form([0, 1, 2], [0, 1, 2]),
         [name, f] = pick([
           ["Single-phase", 1],
           ["Three-phase", 1.35],
@@ -751,11 +813,6 @@ export function generate(
       ? "A wider beam spreads the same output over more area. Greater distance gives lower intensity."
       : "Increasing distance spreads the beam, so increasing mAs compensates for that loss at the IR.";
   }
-  if (id === "big" || id === "combined" || id === "mixed") {
-    const first = q.table[1],
-      last = q.table[2];
-    q.why = `The SID ${first[3] === last[3] ? "stays constant" : parseInt(first[3]) < parseInt(last[3]) ? "increases, spreading the beam" : "decreases, concentrating the beam"}. ${id === "combined" ? "Apply the changes directly to IR exposure." : "Compensate for each change to reach the requested IR exposure."}`;
-  }
   if (id === "direct")
     q.scene = {
       type: "bars",
@@ -764,13 +821,7 @@ export function generate(
       unit: q.kind ? "mR" : "mAs",
     };
 
-  if (["big", "mixed", "combined"].includes(id)) {
-    const end = parseInt(q.table[2][5]);
-    q.scene =
-      end === a
-        ? { type: "grids", g, h }
-        : { type: "beam", a, b: end, unit: "" };
-  }
+  if (id === "hvl") q.prompt += " Assume a constant half-value layer.";
   q.template = q.prompt.replace(/[0-9.]+/g, "#");
   return q;
 }

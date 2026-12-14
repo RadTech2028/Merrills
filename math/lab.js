@@ -1,9 +1,14 @@
-import { teach, lessons } from "./learn.js?v=16";
-import { diagram, guidance } from "./visual.js?v=16";
-import { topics, levels, groups, conversions, grid } from "./topics.js";
-import { generate, grade, gridName } from "./engine.js?v=16";
-const ids = Object.keys(topics);
-const name = (id) => topics[id][0];
+import { course, pool } from "./course.js?v=17";
+import { classroom } from "./techniques.js?v=17";
+import { teach, lessons } from "./learn.js?v=17";
+import { diagram, guidance } from "./visual.js?v=17";
+import { topics, levels, groups, conversions, grid } from "./topics.js?v=17";
+import { generate, grade, gridName } from "./engine.js?v=17";
+const ids = Object.keys(course);
+const name = (id) =>
+  course[
+    { reciprocity: "mas", direct: "combined", filter: "hvl" }[id] || id
+  ]?.[0] ?? topics[id][0];
 const link = (path, label) => `<a href="#math/${path}">${label}</a>`;
 const table = (rows) =>
   rows
@@ -28,10 +33,10 @@ function compare(q, answers, esc) {
     values
       .map((v, i) => {
         const f = q.fields[i];
-        return `<div>${esc(v)}${f.unit === ":1" ? ":1" : " " + f.unit}</div>`;
+        return `<div>${esc(f.order ? v.split("").join(" → ") : v)}${f.unit === ":1" ? ":1" : " " + f.unit}</div>`;
       })
       .join("") || "Skipped";
-  return `<div class="comparison"><div><small>Your answer</small>${list(answers)}</div><div><small>Correct answer</small>${list(q.fields.map((f) => f.rounded))}</div></div>`;
+  return `<div class="comparison"><div><small>Your answer</small>${list(answers)}</div><div><small>Correct answer</small>${list(q.fields.map((f) => f.fraction || f.rounded))}</div></div>`;
 }
 
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
@@ -47,44 +52,17 @@ const gridDrawer = () =>
   `<details class="grid-drawer"><summary>Grid conversion factors</summary>${grids()}</details>`;
 const grouped = (render) =>
   groups
+    .slice(0, 3)
     .map(
       (title, n) =>
         `<section class="topic-group"><h2>${title}</h2><div class="topics">${ids
-          .filter((id) => topics[id][1] === n)
+          .filter((id) => Math.floor(ids.indexOf(id) / 4) === n)
           .map(render)
           .join("")}</div></section>`,
     )
     .join("");
 function reference() {
-  const tips = {
-    basic: "25% means one quarter. To find 25% of 80, divide 80 by 4.",
-    units:
-      "Seconds to milliseconds → multiply by 1,000.\nMilliseconds to seconds → divide by 1,000.",
-    mas: "Multiply current by seconds to get mAs. Divide mAs by current to find seconds.",
-    reciprocity: "Keep mAs steady. Twice the current needs half the time.",
-    direct:
-      "Twice the mAs gives twice the exposure when everything else stays the same.",
-    inverse:
-      "Divide old distance by new distance. Multiply the original intensity by that number twice.",
-    maintain:
-      "Divide new SID by old SID. Multiply the original mAs by that number twice.",
-    kv: "Raise kVp by 15% → halve mAs.\nLower kVp by 15% → double mAs.",
-    ratio: "Divide strip height by gap width. Use the same unit for both.",
-    grid: "Divide mAs by the old grid factor. Multiply by the new factor.",
-    big: "Adjust mAs for distance, then the grid, then kVp. Round once at the end.",
-    combined:
-      "Start with the original exposure. More mAs raises it. More distance or a stronger grid lowers it.",
-    mixed:
-      "Find the mAs for constant exposure first. Then double or halve it as requested.",
-    rank: "Compare one change at a time. Rank the resulting scores in the requested direction.",
-    hvl: "Each layer halves what remains. After two layers, a quarter remains.",
-    filter: "Add inherent and added filtration to get total filtration.",
-    photon:
-      "A slowing electron releases the energy it loses. Subtract the energy left from the starting energy.",
-    path: "Find the stated percentage of the original value. Add it for an increase or subtract it for a decrease.",
-    protect: "Multiply dose per exposure by the number of equal exposures.",
-    heat: "Multiply kVp by mAs, then by the supplied generator factor and exposure count.",
-  };
+  const tips = Object.fromEntries(ids.map((id) => [id, course[id][2]]));
   return `<details class="quick-guide"><summary>Quick reference</summary><div class="lablinks"><button type="button" id="print-math">Print reference</button></div><div class="sheet">
  ${grouped((id) => `<div class="equation"><b>${name(id)}</b><p>${tips[id]}</p></div>`)}
  <div class="labgrid"><section><h3>15% changes</h3>${table([["Steps", "Exposure", "Adjust mAs"], ...[-2, -1, 0, 1, 2].map((i) => [i, 2 ** i + "×", 2 ** -i + "×"])])}</section>
@@ -99,7 +77,11 @@ function reference() {
 }
 export function lab(main, { code, unit, account, esc }) {
   const practicing = ["practice", "mixed", "exam"].includes(code);
-  const topic = ids.includes(unit) ? unit : null;
+  const topic = ids.includes(unit)
+    ? unit
+    : { basic: "units", reciprocity: "mas", direct: "combined", filter: "hvl" }[
+        unit
+      ] || null;
   const key = "rad:math:attempts:" + account;
   const total = () => Number(localStorage.getItem(key)) || 0;
   main.innerHTML = `<div class="lab"><div class="lab-top"><h1><span aria-hidden="true">÷</span> Math Lab</h1><div class="lab-tabs"><a href="#math" ${practicing ? "" : 'aria-current="page"'}>Learn</a><a href="#math/practice" ${practicing ? 'aria-current="page"' : ""}>Practice</a></div><small id="local-total"></small></div><div id="workspace"></div></div>`;
@@ -113,19 +95,57 @@ export function lab(main, { code, unit, account, esc }) {
   if (practicing) setup();
   else if (code === "learn" && topic) {
     host.innerHTML = `<div class="lesson-nav">${link("", "‹ All lessons")}${link("practice/" + topic, "Practice this topic →")}</div><h2 class="lesson-title">${name(topic)}</h2><section id="teach"></section>${needsGrid(topic) ? gridDrawer() : ""}`;
-    teach($("#teach"), topic);
+
+    const [, parts, rule, example, caution] = course[topic];
+    const target = $("#teach");
+    target.innerHTML = `<div class="lablinks parts">${parts.length > 1 ? parts.map((id) => `<button data-part="${id}">${lessons[id][0]}</button>`).join("") : ""}</div><p class="rule">${rule}</p>
+ ${topic === "rank" ? table([["ID", "kVp", "mA", "Time (s)", "SID (in)", "Grid"], ...classroom.map((row) => [...row.slice(0, 5), gridName(row[5])])]) : ""}
+ <section id="interactive"></section><div id="extra"></div>
+ <div class="example"><b>Worked example</b><p>${example}</p><b>Watch for</b><p>${caution}</p></div>`;
+    function show(id) {
+      target
+        .querySelectorAll("[data-part]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.part === id)),
+        );
+      teach($("#interactive"), id);
+      $("#extra").innerHTML =
+        id === "science"
+          ? table([
+              ["Prefix", "Power of ten", "Value"],
+              ["mega (M)", "10⁶", "1,000,000"],
+              ["kilo (k)", "10³", "1,000"],
+              ["base", "10⁰", "1"],
+              ["centi (c)", "10⁻²", "0.01"],
+              ["milli (m)", "10⁻³", "0.001"],
+              ["micro (µ)", "10⁻⁶", "0.000001"],
+              ["nano (n)", "10⁻⁹", "0.000000001"],
+            ])
+          : id === "units"
+            ? table([
+                ["Quantity", "Equivalent"],
+                ...conversions.map(([a, b, x]) => ["1 " + a, x + " " + b]),
+              ])
+            : "";
+    }
+    target
+      .querySelectorAll("[data-part]")
+      .forEach((b) => (b.onclick = () => show(b.dataset.part)));
+    show(
+      parts.includes(unit) ? (unit === "units" ? parts[0] : unit) : parts[0],
+    );
   } else {
     host.innerHTML =
       grouped(
         (id) =>
-          `<a class="topic" href="#math/learn/${id}"><b>${name(id)}</b><small>${lessons[id][0]}</small></a>`,
+          `<a class="topic" href="#math/learn/${id}"><b>${name(id)}</b><small>${lessons[course[id][1][0]][0]}</small></a>`,
       ) + reference();
     $("#print-math").onclick = () => window.print();
     if (["reference", "grid"].includes(code)) $(".quick-guide").open = true;
   }
   function setup() {
-    host.innerHTML = `<form id="options"><div class="pick-heading"><h2>Choose one or more topics</h2><button type="button" id="toggleTopics"></button></div>
- ${grouped((id) => `<label class="pick"><input type="checkbox" name="topic" value="${id}" ${(topic ? topic === id : id !== "heat") ? "checked" : ""}>${name(id)}</label>`)}
+    host.innerHTML = `<form id="options"><div class="pick-heading"><h2>${topic === "mixed" ? "Comprehensive Mixed Practice" : "Choose one or more topics"}</h2><button type="button" id="toggleTopics"></button></div>
+ ${grouped((id) => (id === "mixed" ? "" : `<label class="pick"><input type="checkbox" name="topic" value="${id}" ${(topic && topic !== "mixed" ? topic === id : true) ? "checked" : ""}>${name(id)}</label>`))}
  <div class="session-settings"><label>Difficulty<select name="difficulty">${levels.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
  <label>Questions<select name="count">${[5, 10, 15, 20, 30, 50, 100].map((x) => `<option ${x === 10 ? "selected" : ""}>${x}</option>`).join("")}<option value="0">Unlimited</option></select></label>
  <label class="pick"><input type="checkbox" name="strict">Strict rounding</label>
@@ -146,11 +166,11 @@ export function lab(main, { code, unit, account, esc }) {
     $("#options").onsubmit = (e) => {
       e.preventDefault();
       const data = new FormData(e.target),
-        pool = data.getAll("topic");
-      if (!pool.length) return;
+        chosen = data.getAll("topic").flatMap(pool);
+      if (!chosen.length) return;
       e.target.remove();
       run(
-        pool,
+        chosen,
         +data.get("count"),
         +data.get("difficulty"),
         data.has("strict"),
@@ -218,6 +238,13 @@ export function lab(main, { code, unit, account, esc }) {
       $("#position").textContent =
         `${levels[d]} · Question ${number + 1} / ${count || "∞"}`;
       const advice = guidance(q);
+      const precision = q.fields
+        .filter((f) => f.p != null && f.p <= 2 && !f.fraction)
+        .map(
+          (f) =>
+            `${f.unit || "Answer"} to ${["whole numbers", "tenths", "hundredths"][f.p]}`,
+        )
+        .join(" · ");
       const graphic = diagram(q);
       const heading =
         q.title ||
@@ -247,12 +274,13 @@ export function lab(main, { code, unit, account, esc }) {
         "Solve the problem";
       root.innerHTML = `<div class="problem-head"><strong>${name(id)}</strong><button id="visual-toggle" role="switch" aria-controls="scene" hidden>Visual</button></div>
        <div id="scene" hidden></div>
-       <div class="task"><div class="statement"><h2>${heading}</h2><p>${q.prompt.replace(/(\d+(?:\.\d+)? (?:inches|mAs|mA|kVp|mR|µGy|mGy|mm|ms|s)\b)/g, "<b>$1</b>")}</p>${table(q.table)}</div>
+       <div class="task"><div class="statement"><h2>${heading}</h2><p>${q.prompt.replace(/(\d+(?:\.\d+)? (?:inches|mAs|mA|kVp|mR|µGy|mGy|mm|ms|s)\b)/g, "<b>$1</b>")}</p>${table(q.table)}${precision ? `<small>${precision}</small>` : ""}</div>
  <form>${q.fields
    .filter((f) => !f.order)
-   .map(
-     (f) =>
-       `<label class="answer"><input inputmode="decimal" required maxlength="20" pattern="[0-9]*[.]?[0-9]+" autocomplete="off" placeholder="Enter answer"> ${f.unit || "Answer"}</label>`,
+   .map((f) =>
+     f.options
+       ? `<label class="answer">${f.label}<select required><option value="">Choose</option>${f.options.map((x) => `<option>${x}</option>`).join("")}</select></label>`
+       : `<label class="answer"><input inputmode="${f.fraction ? "text" : "decimal"}" required maxlength="32" autocomplete="off" placeholder="Enter answer"> ${f.unit || "Answer"}</label>`,
    )
    .join("")}${order ? '<div id="order"></div>' : ""}
  <div class="lablinks task-actions"><button type="button" id="need-help" aria-expanded="false" aria-controls="tips">Need help? ＋</button><button type="button" id="skip">Skip</button><button class="primary">Check answer</button></div></form>
@@ -295,41 +323,102 @@ export function lab(main, { code, unit, account, esc }) {
         trigger.textContent = tips.hidden ? "Need help? ＋" : "Hide help −";
         if (!tips.hidden) selectHint(controls[0]);
       };
-      function reorder() {
-        $("#order").innerHTML = order
-          .map(
-            (s, i) =>
-              `<div draggable="true" class="lablinks"><b>⠿ &nbsp; ${s}</b><button type="button" aria-label="Move ${s} up" ${i ? "" : "disabled"}>↑</button><button type="button" aria-label="Move ${s} down" ${i === order.length - 1 ? "disabled" : ""}>↓</button></div>`,
-          )
-          .join("");
-        const rows = [...$("#order").children];
-        function move(from, to) {
-          if (locked || from < 0 || from >= rows.length) return;
-          order.splice(to, 0, ...order.splice(from, 1));
-          reorder();
-          $("#order")
-            .children[to].querySelector("button:not(:disabled)")
-            .focus();
-        }
-        rows.forEach((el, i) => {
-          el.ondragstart = (e) =>
-            e.dataTransfer.setData("text/plain", order[i]);
-          el.ondragover = (e) => e.preventDefault();
-          el.ondrop = (e) => {
-            e.preventDefault();
-            move(order.indexOf(e.dataTransfer.getData("text/plain")), i);
-          };
-          el.children[1].onclick = () => move(i, i - 1);
-          el.children[2].onclick = () => move(i, i + 1);
-        });
+
+      if (q.comparison) {
+        const scratch = document.createElement("details");
+        scratch.innerHTML =
+          `<summary>Calculation table · optional</summary><p>Choose one reference for every row. Only your final answer is graded.</p><label>Reference kVp, SID and grid <input placeholder="Voltage, distance, grid"></label>` +
+          table([
+            ["ID", "mAs", "After kVp", "After SID", "After grid"],
+            ...q.comparison.rows.map(([id]) => [
+              id,
+              ...["mAs", "voltage", "distance", "grid"].map(
+                (x) =>
+                  `<input inputmode="decimal" aria-label="${id} ${x}" size="6">`,
+              ),
+            ]),
+          ]);
+        $(".statement").after(scratch);
       }
-      if (order) reorder();
+      if (order) {
+        const box = $("#order");
+        box.insertAdjacentHTML(
+          "beforebegin",
+          "<small>Least → greatest · Drag rows, tap two to swap or use arrow keys.</small>",
+        );
+        let picked = null,
+          from = null;
+        function draw() {
+          box.innerHTML = order
+            .map(
+              (id, j) =>
+                `<button type="button" data-pos="${j}" aria-pressed="${picked === j}">⠿　${j + 1}　Technique ${id}</button>`,
+            )
+            .join("");
+        }
+        function move(i, j, swap = false) {
+          if (i == null || j == null || j < 0 || j >= order.length || locked)
+            return;
+          if (swap) [order[i], order[j]] = [order[j], order[i]];
+          else order.splice(j, 0, ...order.splice(i, 1));
+          picked = null;
+          draw();
+          box.children[j].focus({ preventScroll: true });
+        }
+        const pos = (e) => {
+          const el = document
+            .elementFromPoint(e.clientX, e.clientY)
+            ?.closest("[data-pos]");
+          return el ? +el.dataset.pos : null;
+        };
+        box.onpointerdown = (e) => {
+          from = pos(e);
+          if (from != null) box.setPointerCapture(e.pointerId);
+        };
+        box.onpointermove = (e) => {
+          if (from != null)
+            Array.from(box.children).forEach((b, j) =>
+              b.classList.toggle("over", j === pos(e)),
+            );
+        };
+        box.onpointercancel = () => {
+          from = null;
+          draw();
+        };
+        function tap(i) {
+          if (picked == null) {
+            picked = i;
+            draw();
+            box.children[i].focus({ preventScroll: true });
+          } else move(picked, i, true);
+        }
+        box.onpointerup = (e) => {
+          const i = from,
+            j = pos(e);
+          from = null;
+          if (i != null && i === j) tap(i);
+          else if (j != null) move(i, j);
+          else draw();
+        };
+        box.onclick = (e) => {
+          if (!e.detail && e.target.dataset.pos != null)
+            tap(+e.target.dataset.pos);
+        };
+        box.onkeydown = (e) => {
+          if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+            e.preventDefault();
+            const i = +e.target.dataset.pos;
+            move(i, i + (e.key === "ArrowUp" ? -1 : 1));
+          }
+        };
+        draw();
+      }
       function submit(skip) {
         if (locked || !root.isConnected) return;
 
         const answers = skip
           ? []
-          : [...root.querySelectorAll("input")]
+          : [...root.querySelectorAll(".answer input,.answer select")]
               .map((x) => x.value)
               .concat(order ? [order.join("")] : []);
         const checks = answers.map((x, i) => grade(q.fields[i], x, strict));

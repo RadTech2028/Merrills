@@ -1,4 +1,5 @@
-import { diagram } from "./visual.js?v=16";
+import { classroom, standardize } from "./techniques.js?v=17";
+import { diagram } from "./visual.js?v=17";
 import {
   gridName,
   fmt,
@@ -6,8 +7,8 @@ import {
   adjust,
   receive,
   intensity,
-} from "./engine.js?v=16";
-import { grid, conversions } from "./topics.js";
+} from "./engine.js?v=17";
+import { grid, conversions } from "./topics.js?v=17";
 
 // Each lesson uses a concrete example. Changing a control updates the
 // diagram, the worked arithmetic and the result together.
@@ -101,25 +102,9 @@ const basic = (kind, n) => {
       : kind < 4
         ? { type: "tiles", n }
         : kind === 4
-          ? plot(
-              "Equal groups",
-              "Each pack adds four markers.",
-              ["One pack", n + " packs"],
-              [4, n * 4],
-            )
-          : kind === 5
-            ? {
-                type: "flow",
-                parts: [n, n * 10, n * 100, n * 1000],
-                title: "Multiply by ten",
-                caption: "Read from left to right.",
-              }
-            : plot(
-                "Two steps",
-                "Add first, then double.",
-                ["Sum", "Double"],
-                [n + 3, 2 * (n + 3)],
-              );
+          ? { type: "packs", n }
+          : null;
+  if (kind === 5) return scientific(n);
   return [...examples[kind], scene];
 };
 export const lessons = {
@@ -143,12 +128,7 @@ export const lessons = {
         "One measurement can have two names.",
         `One ${a} equals ${f} ${b}. Multiply by ${f} to go from ${a} to ${b}. Divide to go back.`,
         `${n} ${a} = ${fmt(n * f)} ${b}`,
-        {
-          type: "flow",
-          title: "Same amount",
-          caption: "Only the unit changes.",
-          parts: [n + " " + a, fmt(n * f) + " " + b],
-        },
+        null,
       ];
     },
   ],
@@ -189,7 +169,7 @@ export const lessons = {
       "Double the mAs and you double exposure if everything else stays the same.",
       `Here, 10 mAs gives 50 mR. Each mAs adds 5 mR.`,
       `${x} × 5 = ${x * 5} mR`,
-      { type: "bars", x: 50, y: x * 5, unit: "mR" },
+      { type: "rays", x: 10, y: x },
     ],
   ],
   inverse: [
@@ -260,12 +240,17 @@ export const lessons = {
   ],
   hvl: [
     "Halve the remaining intensity one layer at a time",
-    [range("Layers", 3, 1, 6)],
-    (count) => [
+    [
+      range("Layers", 3, 1, 6),
+      range("Initial intensity (mGy)", 12, 1, 40),
+      range("One HVL (mm Al)", 3, 1, 6),
+    ],
+    (count, initial = 12, mm = 3) => [
       "Each half-value layer lets half of what reaches it through.",
-      `Start with 160 mR. Divide by 2 once for each layer.`,
-      Array.from({ length: count + 1 }, (_, i) => 160 / 2 ** i).join(" → ") +
-        " mR",
+      `One HVL is ${mm} mm Al. ${count * mm} mm Al gives ${count} layers. Start at ${initial} mGy and halve once per layer. Changing the initial intensity alone leaves the HVL unchanged.`,
+      Array.from({ length: count + 1 }, (_, i) =>
+        i === count ? fmt(initial / 2 ** i, 2) : initial / 2 ** i,
+      ).join(" → ") + " mGy",
       { type: "hvl", count },
     ],
   ],
@@ -332,58 +317,115 @@ export const lessons = {
       ),
     ],
   ],
-  rank: [
-    "Compare two techniques on the same scale",
-    [range("Second current (mA)", 300, 100, 500, 50)],
+
+  science: ["Powers of ten", [range("Exponent", -3, -9, 9)], scientific],
+  current: [
+    "Find current",
+    [load, time],
+    (m, t) => [
+      "How much current?",
+      "Divide milliseconds by 1,000. Then divide mAs by seconds.",
+      `${m} ÷ ${t / 1000} ≈ ${rounded((m * 1000) / t)} mA`,
+    ],
+  ],
+  time: [
+    "Seconds & milliseconds",
+    [load, ma],
+    (m, a) => [
+      "Find exposure time.",
+      "Divide mAs by current. Multiply seconds by 1,000 for milliseconds.",
+      `${m} ÷ ${a} ≈ ${rounded(m / a)} s or ${rounded((m * 1000) / a)} ms`,
+    ],
+  ],
+  equal: [
+    "Equivalent techniques",
+    [ma],
     (a) => [
-      "When distance, grid and kVp match, compare mAs directly.",
-      `Both exposures last 0.1 seconds. Multiply each current by 0.1. The higher mAs gives more exposure.`,
-      a === 200
-        ? "The exposures match"
-        : a > 200
-          ? "B gives more exposure"
-          : "A gives more exposure",
-      plot(
-        "Tube loading",
-        "For different setups, also account for distance, grid and kVp.",
-        ["A (mAs)", "B (mAs)"],
-        [20, a / 10],
+      "Which two settings match?",
+      "Compare each mA × time product. Doubling current and halving time keeps mAs unchanged.",
+      `${a} × 0.1 s = ${2 * a} × 0.05 s = ${fmt(a * 0.1, 1)} mAs`,
+    ],
+  ],
+  frequency: [
+    "Grid frequency",
+    [range("Strips", 120, 40, 240, 10), range("Length (cm)", 3, 1, 5)],
+    (x, y) => [
+      "Count strips per centimeter.",
+      "Divide strip count by the length measured.",
+      `${x} ÷ ${y} = ${x / y} strips/cm`,
+    ],
+  ],
+  rank: [
+    "Change the reference",
+    [
+      select("Reference kVp", [60, 69], 1),
+      range("Reference SID (in)", 72, 36, 80),
+      select(
+        "Reference grid",
+        grid.map((_, i) => gridName(i + 1)),
       ),
+    ],
+    (j, d, g) => {
+      const calc = standardize(classroom, [60, 69], [60, 69][j], d, g + 1);
+      return [
+        "One reference for every technique.",
+        "Change the reference below. Equivalent mAs change for every row, but the order stays the same.",
+        calc
+          .sort((a, b) => a.result - b.result)
+          .map((r) => r.id)
+          .join(" → "),
+      ];
+    },
+  ],
+  combined: [
+    "Measured and relative exposure",
+    [range("New distance (in)", 40, 36, 100)],
+    (b) => [
+      "What reaches the receptor?",
+      `Start with 400 mR at 72 inches. Multiply by (72 ÷ ${b})².`,
+      fmt(intensity(400, 72, b), 2) +
+        " mR · " +
+        fmt(intensity(100, 72, b), 2) +
+        "% of original",
+      beam(72, b, 400, fmt(intensity(400, 72, b), 2), "mR"),
+    ],
+  ],
+  big: [
+    "Voltage, distance and grid",
+    [range("New SID (in)", 72, 36, 80), gridSelect],
+    (d, g) => [
+      "Maintain receptor exposure.",
+      `Start at 10 mAs, 40 inches and 8:1. Going from 60 to 69 kVp halves mAs to 5. Multiply by (${d} ÷ 40)², then by ${g + 1} ÷ 4.`,
+      fmt(adjust(10, 40, d, 4, g + 1, 1), 1) + " mAs",
+      beam(40, d, 10, fmt(adjust(10, 40, d, 4, g + 1, 1), 1), "mAs"),
+    ],
+  ],
+  timing: [
+    "Voltage and time",
+    [range("New current (mA)", 400, 100, 600, 50)],
+    (a) => [
+      "Find the new time.",
+      "300 mA × 0.6 seconds gives 180 mAs. Going from 80 to 92 kVp halves this to 90 mAs.",
+      `90 ÷ ${a} ≈ ${rounded(90 / a)} s or ${rounded(90000 / a)} ms`,
+    ],
+  ],
+  mixed: [
+    "Choose the right distance ratio",
+    [range("New distance (in)", 72, 36, 80)],
+    (b) => [
+      "Two questions, opposite ratios.",
+      "Start at 36 inches and 10 mAs. Compare the intensity change with the adjustment to keep intensity steady.",
+      `${fmt(intensity(100, 36, b), 2)}% intensity at fixed mAs. Use ${fmt(10 * (b / 36) ** 2, 1)} mAs to maintain exposure.`,
     ],
   ],
 };
-for (const id of ["big", "combined", "mixed"]) {
-  const predict = id === "combined",
-    mixed = id === "mixed";
-  lessons[id] = [
-    predict
-      ? "Predict exposure after several changes"
-      : mixed
-        ? "Adjust a technique for a new exposure target"
-        : "Work through a distance, grid and kVp change",
-    [
-      range("New SID (in)", 72, 36, 80),
-      gridSelect,
-      range("15% steps", 1, -1, 1),
-    ],
-    (b, g, n) => {
-      const y = predict
-        ? receive(100, 10, 10, 40, b, 4, g + 1, n)
-        : adjust(10, 40, b, 4, g + 1, n) * (mixed ? 2 : 1);
-      return [
-        predict
-          ? "Keep 10 mAs and predict the new exposure."
-          : mixed
-            ? "Aim for twice the original exposure."
-            : "Keep the exposure constant by adjusting one thing at a time.",
-        `Start at 40 inches with an 8:1 grid and 60 kVp. Change to ${fmt(voltage(60, n), 0)} kVp. ` +
-          (predict
-            ? `Start with 100 mR. Multiply by 40 ÷ ${b} twice, then 4 ÷ ${g + 1}, then ${2 ** n}.`
-            : `Multiply 10 mAs by ${b} ÷ 40 twice, then ${g + 1} ÷ 4. Divide by ${2 ** n} for kVp.${mixed ? " Double the result." : ""}`),
-        predict ? fmt(y, 2) + " mR" : fmt(y, 1) + " mAs",
-        { type: "grids", g: 4, h: g + 1 },
-      ];
-    },
+function scientific(e) {
+  return [
+    "Move the decimal one place per step.",
+    e === 0
+      ? "Ten to the zero power equals one."
+      : `Move ${Math.abs(e)} places ${e > 0 ? "right" : "left"}. One gray equals 100 cGy or 1,000 mGy.`,
+    `1 × 10^(${e}) = ${(10 ** e).toFixed(Math.max(0, -e))}`,
   ];
 }
 export function teach(host, id) {
@@ -394,7 +436,13 @@ export function teach(host, id) {
     const controls = [...host.querySelectorAll("select,input")];
     if (id === "basic") {
       const num = controls[1];
-      num.max = [2, 3].includes(+controls[0].value) ? 15 : 10;
+      num.min = +controls[0].value === 5 ? -9 : 1;
+      num.max =
+        +controls[0].value === 5
+          ? 9
+          : [2, 3].includes(+controls[0].value)
+            ? 15
+            : 10;
       num.parentElement.firstChild.textContent =
         [
           "Tenths",
@@ -402,7 +450,7 @@ export function teach(host, id) {
           "Side length",
           "Side length",
           "Packs",
-          "Starting number",
+          "Exponent",
           "Starting number",
         ][controls[0].value] + " ";
     }
@@ -414,6 +462,14 @@ export function teach(host, id) {
     find("h2").textContent = title;
     find("p").textContent = body;
     find("output").textContent = result;
+    if (id === "rank") {
+      const [j, d, g] = args;
+      const rows = standardize(classroom, [60, 69], [60, 69][j], d, g + 1);
+      const breakdown = `<div class="numbers" id="breakdown"><table><tr><th>ID</th><th>mAs</th><th>After kVp</th><th>After SID</th><th>Equivalent mAs</th></tr>${rows.map((r) => `<tr><td>${r.id}</td><td>${r.initial}</td><td>${r.volts.at(-1)}</td><td>${fmt(r.distance, 2)}</td><td>${fmt(r.result, 2)}</td></tr>`).join("")}</table><small>Displayed to hundredths. The ranking uses unrounded values.</small></div>`;
+      find("#breakdown")?.remove();
+      host.insertAdjacentHTML("beforeend", breakdown);
+    }
+    find("#scene").hidden = !scene;
     find("#scene").innerHTML = diagram({ topic: id, scene }, true);
   }
   host.oninput = update;

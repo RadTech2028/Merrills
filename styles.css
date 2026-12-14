@@ -2042,3 +2042,18 @@ body.light:has(main .lab){
 .lab #tips p{line-height:1.75}
 .lab .topics:has(.pick:only-child){max-width:340px}
 @media(max-width:620px){.lab .topics:has(.pick:only-child){max-width:none}}
+
+.lab .parts button[aria-pressed=true],.lab #order :is(.over,[aria-pressed=true]){background:var(--mint);color:var(--deep)}
+.lab .rule,.lab .example{max-width:76ch;font-size:17px;line-height:1.65;margin-block:24px}
+.lab .example{padding:18px 22px;border-left:3px solid var(--mint);background:var(--panel);border-radius:0 12px 12px 0}
+.lab .example b{color:var(--mint)}
+.lab .lesson-layout:has(#scene[hidden]){display:block}
+.lab .lesson-layout #scene[hidden]{display:none}
+.lab #order{display:grid;gap:6px;margin:10px 0}
+.lab #order button{text-align:left;cursor:grab;touch-action:none;user-select:none}
+.lab #order button:active{cursor:grabbing}
+.lab #problem .numbers input{min-width:84px}
+.lab #problem .numbers{max-width:100%;overflow-x:auto}
+.lab #interactive{margin-block:18px}
+.lab .comparison>div{overflow-wrap:anywhere}
+.lab #problem .answer select{flex:1;min-width:0}

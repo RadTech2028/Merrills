@@ -997,7 +997,7 @@ function drawPage() {
     const holder=document.createElement("div");
     holder.textContent="Loading Math Lab…";
     main.replaceChildren(holder);
-    import("./math/lab.js?v=16").then(({lab})=>{
+    import("./math/lab.js?v=17").then(({lab})=>{
       if(holder.isConnected)lab(main,{code,unit,account:user()?.uid || "guest",esc});
     }).catch(()=>{
       if(holder.isConnected)holder.textContent="Math Lab could not load. Reload to try again.";

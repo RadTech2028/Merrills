@@ -1,5 +1,5 @@
-import { gridName, fmt, voltage } from "./engine.js?v=16";
-import { grid } from "./topics.js";
+import { gridName, fmt, voltage } from "./engine.js?v=17";
+import { grid } from "./topics.js?v=17";
 
 const mint = "var(--mint)",
   ink = "var(--text)";
@@ -122,18 +122,54 @@ export function diagram(q, done = false) {
       });
       break;
     }
+    case "packs": {
+      title = "Equal groups";
+      caption = "Each pack holds four markers.";
+      body = repeat(s.n, (j) => {
+        const x = 35 + (j % 5) * 90,
+          y = 50 + Math.floor(j / 5) * 110;
+        return (
+          rect(x, y, 74, 85, "var(--line)") +
+          repeat(4, (i) => rect(x + 10 + i * 15, y + 12, 8, 60))
+        );
+      });
+      break;
+    }
+    case "rays": {
+      title = "Beam quantity";
+      caption = "Same distance and kVp. More mAs sends more photons.";
+      body = [s.x, s.y]
+        .map((v, i) => {
+          const y = 80 + i * 140;
+          return (
+            rect(30, y - 14, 32, 28, ink) +
+            repeat(
+              Math.round(v),
+              (j) =>
+                `<path d="M62 ${y} L325 ${y - 52 + (104 * (j + 0.5)) / v}" stroke="${mint}" />`,
+            ) +
+            rect(325, y - 54, 4, 108, ink) +
+            label(410, y + 5, v + " mAs")
+          );
+        })
+        .join("");
+      break;
+    }
     case "ratio": {
       title = "Grid cross section";
       key = "Side view";
       caption = "The gap is measured between the edges of two strips.";
-      const gap = 176 / s.r,
+      const height = Math.min(176, s.H * 54),
+        gap = height / s.r,
         pitch = gap + 8;
-      body = repeat(7, (i) => rect(249 + (i - 3) * pitch - 4, 62, 8, 176, ink));
+      body = repeat(7, (i) =>
+        rect(249 + (i - 3) * pitch - 4, 238 - height, 8, height, ink),
+      );
       const left = 249 - 3 * pitch - 18;
       body +=
-        `<path d="M${left} 62h-10v176h10 M253 54v-9h${gap}v9" fill="none" stroke="${mint}" stroke-width="2"/>` +
-        label(left - 57, 155, s.H + " mm", mint) +
-        label(253 + gap / 2, 30, s.w + " mm", mint) +
+        `<path d="M${left} ${238 - height}h-10v${height}h10 M253 ${230 - height}v-9h${gap}v9" fill="none" stroke="${mint}" stroke-width="2"/>` +
+        label(left - 47, 238 - height / 2, s.H + " mm", mint) +
+        label(253 + gap / 2, 207 - height, s.w + " mm", mint) +
         label(249, 272, "Lead strips", ink, 16);
       break;
     }
@@ -155,18 +191,25 @@ export function diagram(q, done = false) {
     case "hvl": {
       title = "Half-value layers";
       caption = "Each layer cuts the remaining intensity in half.";
-      const space = 396 / (s.count + 1);
-      body = repeat(
-        s.count + 1,
-        (j) =>
-          rect(
-            52 + j * space,
-            238 - 184 / 2 ** j,
-            space * 0.67,
-            184 / 2 ** j,
-            j ? mint : ink,
-          ) + label(52 + (j + 0.335) * space, 264, j ? j : "Start", ink, 16),
-      );
+      const space = 376 / (s.count + 1);
+      body =
+        rect(15, 118, 60, 55, ink) +
+        label(45, 103, "Tube") +
+        repeat(s.count + 1, (j) => {
+          const x = 78 + j * space;
+          return (
+            rect(
+              x,
+              119,
+              space,
+              54,
+              `color-mix(in srgb, var(--mint) ${100 / 2 ** j}%, var(--deep))`,
+            ) +
+            (j ? rect(x - 3, 66, 6, 160, ink) : "") +
+            label(x + space / 2, 255, j ? j : "Start", ink, 16)
+          );
+        }) +
+        label(260, 35, "Constant HVL model", mint);
       break;
     }
     case "layers": {
@@ -243,7 +286,7 @@ export function diagram(q, done = false) {
     }
     case "kv": {
       title = "Voltage changes";
-      caption = "Apply each change to the previous value before rounding.";
+      caption = "Each step up doubles exposure at fixed mAs.";
       const steps = Math.abs(s.n);
       body = repeat(steps + 1, (j) => {
         const x = 70 + (j * 360) / steps,
@@ -253,8 +296,11 @@ export function diagram(q, done = false) {
           label(
             x,
             y - 14,
-            (j ? (done ? fmt(voltage(s.k, j * Math.sign(s.n))) : "?") : s.k) +
-              " kVp",
+            (j
+              ? done
+                ? (s.ladder?.[j] ?? fmt(voltage(s.k, j * Math.sign(s.n)), 0))
+                : "?"
+              : s.k) + " kVp",
             j ? mint : ink,
             16,
           ) +
@@ -262,7 +308,7 @@ export function diagram(q, done = false) {
             ? label(
                 x + 180 / steps,
                 y - 32 * Math.sign(s.n),
-                s.n > 0 ? "+15%" : "−15%",
+                s.n > 0 ? "+15%" : "÷ 1.15",
                 mint,
               )
             : "")
@@ -297,6 +343,26 @@ function basicHint(prompt) {
   return `First find ${y}% of ${x}. Then ${prompt.startsWith("Increase") ? "add that amount to" : "subtract that amount from"} ${x}.`;
 }
 export function guidance(q) {
+  if (q.advice) return q.advice;
+  if (q.comparison || q.topic === "big" || q.topic === "mixed")
+    return {
+      hint: "Multiply mA by seconds first. Use the same target for every row.",
+      formula:
+        "Halve mAs per kVp step up, double per step down. Multiply by (target SID ÷ original SID)² and target grid factor ÷ original factor. For time divide by new mA.",
+    };
+  if (q.relative)
+    return {
+      hint: "Compare the rows and use only the factors that changed.",
+      formula:
+        "Multiply new mAs ÷ old mAs by (old SID ÷ new SID)² and old grid factor ÷ new factor. Double per voltage step up, halve per step down. " +
+        ({
+          maintain: "Divide new mAs by this factor to restore exposure.",
+          measured: "Multiply by the starting reading.",
+          percent: "Multiply by 100.",
+          direction: "Compare with 1.",
+        }[q.relative.kind] || ""),
+    };
+
   const f = q.fields[0],
     j = q.kind;
   const rules = {
@@ -334,11 +400,11 @@ export function guidance(q) {
           : "Grid ratio = strip height ÷ gap width",
     grid: "New mAs = old mAs × new grid factor ÷ old grid factor",
     kv: [
-      "For each increase multiply kVp by 1.15. For each decrease multiply by 0.85.",
+      "For each increase multiply kVp by 1.15. For each decrease divide by 1.15.",
       "Halve mAs for each increase. Double it for each decrease.",
-      "Each step up multiplies kVp by 1.15 and halves mAs. Each step down multiplies kVp by 0.85 and doubles mAs.",
+      "Each step up multiplies kVp by 1.15 and halves mAs. Each step down divides kVp by 1.15 and doubles mAs.",
       "Each step up doubles exposure. Each step down halves exposure.",
-      "Multiply kVp by 1.15 going up or 0.85 going down. Count the steps to the target.",
+      "Multiply kVp by 1.15 going up or divide by 1.15 going down. Count the steps to the target.",
     ][j],
     hvl: [
       "Remaining = original ÷ 2 for each layer",
@@ -377,12 +443,7 @@ export function guidance(q) {
       "Joules = heat units × 0.78",
       "Heat units = joules ÷ 0.78",
     ][j],
-    rank: "Multiply current by seconds. Adjust for kVp, then divide by SID twice and by the grid factor.",
-    combined:
-      "Scale the starting exposure by new mAs ÷ old mAs, then by (old SID ÷ new SID)² and old grid factor ÷ new factor. Double per kVp step up, halve per step down.",
   };
-  rules.big = rules.mixed =
-    "Start with mAs. Multiply by (new SID ÷ old SID)², then by new grid factor ÷ old factor. Halve for each kVp step up or double for each step down. Apply the target exposure multiplier.";
   const hints = {
     ratio: j === 3 ? "Convert the height to millimeters first." : q.hint,
     kv:
@@ -417,11 +478,6 @@ export function guidance(q) {
       f.unit === "mAs"
         ? "Find the extra mAs first, then add it to the original."
         : "Find the reduction first, then subtract it from the original kVp.",
-    big: "Change one thing at a time. Start with the distance change, then look up both grid factors.",
-    mixed:
-      "Work out what keeps exposure steady first. Then apply the requested increase or decrease.",
-    combined:
-      "Check which factors increase exposure and which reduce it. A larger grid factor lets less through.",
     photon: [
       "Use the maximum possible energy for a single photon.",
       "Find how much energy the electron lost.",
@@ -445,53 +501,6 @@ export function guidance(q) {
           ? "Work backward by doubling once per layer."
           : q.hint,
   };
-  if (["big", "mixed", "combined"].includes(q.topic)) {
-    const [head, old, next] = q.table;
-    const predict = q.topic === "combined",
-      lines = [];
-    if (old[4] === "?")
-      lines.push(
-        head[3].includes("ms")
-          ? "Divide milliseconds by 1,000. Multiply seconds by mA to get mAs."
-          : "Multiply mA by seconds to get mAs.",
-      );
-    if (predict)
-      lines.push("Multiply the starting exposure by new mAs ÷ old mAs.");
-    if (old[5] !== next[5])
-      lines.push(
-        predict
-          ? "Multiply by old SID ÷ new SID twice."
-          : "Multiply by new SID ÷ old SID twice.",
-      );
-    if (old[6] !== next[6])
-      lines.push(
-        predict
-          ? "Multiply by old grid factor ÷ new grid factor."
-          : "Multiply by new grid factor ÷ old grid factor.",
-      );
-    if (+old[1] !== +next[1])
-      lines.push(
-        (+next[1] > +old[1] === predict ? "Double" : "Halve") +
-          " the result for each 15% step.",
-      );
-    if (q.topic === "mixed")
-      lines.push(
-        q.prompt.includes("double")
-          ? "Double the result for the new target."
-          : "Halve the result for the new target.",
-      );
-    if (q.fields.length > 1)
-      lines.push(
-        next[2] === "?"
-          ? "Divide unrounded mAs by time in seconds to find current."
-          : "Divide unrounded mAs by current to find seconds.",
-      );
-    rules[q.topic] = lines.join("\n");
-    hints[q.topic] =
-      old[4] === "?"
-        ? "Find the original mAs first. Check the time unit in the table."
-        : "Compare the two rows. Ignore any factor that stayed the same.";
-  }
   return {
     formula: rules[q.topic] || q.formula,
     hint: hints[q.topic] || q.hint,

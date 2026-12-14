@@ -31,12 +31,12 @@ eq(fmt(adjust(10, 40, 72, 1, 1, 0), 1), "32.4");
 eq(fmt(adjust(4, 72, 36, 1, 1, 0), 1), "1.0");
 for (const [k, n, v] of [
   [80, 1, 92],
-  [80, -1, 68],
+  [80, -1, 70],
   [80, 2, 106],
   [70, 1, 81],
   [70, 2, 93],
   [90, 2, 119],
-  [100, -2, 72],
+  [100, -2, 76],
 ])
   eq(fmt(voltage(k, n), 0), String(v));
 for (const [m, g, h, n, out] of [
@@ -102,83 +102,92 @@ for (const id in topics)
       for (const a of q.fields) {
         assert(grade(a, a.rounded, true).ok);
         assert(!grade(a, "999999999").ok);
-        if (!a.order) {
+        if (!a.order && !a.options) {
           assert(Number.isFinite(a.exact) && +a.rounded > 0);
           if (a.p != null) eq((a.rounded.split(".")[1] || "").length, a.p);
         }
       }
+
       if (q.table) {
-        for (const row of q.table.slice(1))
-          assert(
-            ["No grid", ...grid.slice(1).map((n) => n + ":1")].includes(
-              row.at(-1),
-            ),
-          );
-        if (id === "rank") {
-          const base = Number(q.prompt.match(/Reference (\d+)/)[1]);
-          const scores = q.table
-            .slice(1)
-            .map(([label, v, ma, t, sid, g], j) => {
-              const n = [0, 1, 2].find((n) => fmt(voltage(base, n), 0) === v);
-              const x =
-                (ma * t * 2 ** n) /
-                sid ** 2 /
-                (grid.indexOf(parseInt(g) || 0) + 1);
-              eq(fmt(x, 6), q.fields[j].rounded);
-              return { label, x };
-            });
-          const expected = scores.sort((a, b) => a.x - b.x).map((r) => r.label);
-          if (q.prompt.includes("highest to lowest")) expected.reverse();
-          eq(q.fields.at(-1).rounded, expected.join(""));
-          assert.notEqual(q.start, expected.join(""));
-        } else {
-          const [, a, b] = q.table;
-          const n = [-2, -1, 0, 1, 2].find(
-            (n) => +fmt(voltage(a[1], n), 0) === +b[1],
-          );
-          assert(Number.isInteger(n));
-          const factor = (row) => grid.indexOf(parseInt(row[6]) || 0) + 1;
-          eq(q.table[0][2], "mA");
-          const multiplier = q.table[0][3] === "Time (ms)" ? 1000 : 1;
-          const m = (a[2] * Number(a[3])) / multiplier;
-          assert(m > 0 && a[3] / multiplier <= 5);
-          if (id === "combined") eq((+b[3] * b[2]) / multiplier, b[4]);
-          if (q.fields.length > 1) {
-            const [loading, unknown] = q.fields;
-            const product =
-              b[2] === "?"
-                ? (unknown.exact * b[3]) / multiplier
-                : b[2] * unknown.exact;
-            assert(Math.abs(product - loading.exact) < 1e-8);
-          }
-          const ratio =
-            ((2 ** n * factor(a)) / factor(b)) *
-            (parseInt(a[5]) / parseInt(b[5])) ** 2;
-          if (id === "combined")
-            eq(
-              fmt(
-                (+q.prompt.match(/(\d+) mR/)[1] * ratio * parseFloat(b[4])) / m,
-                2,
-              ),
-              q.fields[0].rounded,
+        assert(!q.table[0].includes("mAs"));
+        const gcf = (x) => grid.indexOf(parseInt(x) || 0) + 1;
+        const value = ([, k, a, t, d, g]) =>
+          (a * t * 2 ** Math.round(Math.log(k / 60) / Math.log(1.15))) /
+          parseFloat(d) ** 2 /
+          gcf(g);
+        const f = q.fields[0];
+        if (q.comparison) {
+          const { ladder, rows, kind } = q.comparison;
+          const sorted = q.table.slice(1).sort((a, b) => value(a) - value(b));
+          const order = sorted.map((r) => r[0]).join("");
+          for (const ref of ladder) {
+            const scores = standardize(rows, ladder, ref, 40, 4).sort(
+              (a, b) => a.result - b.result,
             );
+            eq(scores.map((s) => s.id).join(""), order);
+            scores
+              .slice(1)
+              .forEach((v, j) => assert(v.result > scores[j].result * 1.05));
+          }
+          if (kind === "rank") {
+            eq(f.rounded, order);
+            assert.notEqual(q.start, order);
+          } else if (kind === "factor")
+            eq(f.rounded, fmt(value(sorted.at(-1)) / value(sorted[0]), 2));
           else
             eq(
-              fmt(
-                (m *
-                  (q.prompt.includes("double")
-                    ? 2
-                    : q.prompt.includes("half")
-                      ? 0.5
-                      : 1)) /
-                  ratio,
-                1,
-              ),
-              q.fields[0].rounded,
+              q.fields.map((x) => x.rounded).join(""),
+              kind === "both"
+                ? order[0] + order.at(-1)
+                : kind === "min"
+                  ? order[0]
+                  : order.at(-1),
             );
+        } else {
+          const [, x, y] = q.table;
+          if (q.relative) {
+            const r = value(y) / value(x);
+            assert(Math.abs(r - q.relative.factor) < 1e-9);
+            if (f.fraction) assert(grade(f, f.fraction).ok);
+            const { kind, initial } = q.relative;
+            if (kind === "direction")
+              eq(
+                f.rounded,
+                Math.abs(r - 1) < 1e-8
+                  ? "Unchanged"
+                  : r > 1
+                    ? "Increase"
+                    : "Decrease",
+              );
+            else
+              assert(
+                Math.abs(
+                  f.exact -
+                    ({
+                      measured: r * initial,
+                      percent: 100 * r,
+                      maintain: (y[2] * y[3]) / r,
+                    }[kind] ?? r),
+                ) < 1e-8,
+              );
+          } else {
+            const target = [...y];
+            target[3] = f.unit === "s" ? f.exact : f.exact / y[2];
+            assert(Math.abs(value(x) - value(target)) < 1e-9);
+          }
         }
       }
     }
+import { standardize, classroom } from "../math/techniques.js";
+assert.deepEqual(
+  standardize(classroom, [60, 69]).map((r) => fmt(r.result, 2)),
+  ["8.10", "3.33", "6.00", "32.40"],
+);
+eq(fmt(adjust(20, 40, 60, 4, 5, 2), 1), "14.1");
+eq(adjust(180, 40, 40, 1, 1, 1) / 400, 0.225);
+eq(fmt(intensity(400, 72, 40), 2), "1296.00");
+eq(fmt(attenuate(12, 9 / 3), 2), "1.50");
+assert(grade(f, "0.5000", true).ok);
 console.log(count, "seeded math problems and reference cases passed");
 for (const id of ["maintain", "inverse"]) {
   const ratios = new Set();
@@ -192,7 +201,7 @@ for (const id of ["maintain", "inverse"]) {
   assert(ratios.size > 8);
 }
 import { lessons } from "../math/learn.js";
-for (const topic of Object.keys(topics)) {
+for (const topic of Object.keys(lessons)) {
   const [, controls, build] = lessons[topic];
   for (const edge of ["min", "value", "max"]) {
     const args = controls.map((c) =>
@@ -200,7 +209,7 @@ for (const topic of Object.keys(topics)) {
     );
     const [title, body, answer, scene] = build(...args);
     const svg = diagram({ topic, scene }, true);
-    assert(svg.includes("<svg"));
+    if (scene) assert(svg.includes("<svg"));
     assert(!/NaN|undefined|Infinity/.test([title, body, answer, svg].join("")));
   }
 }
