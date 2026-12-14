@@ -283,11 +283,13 @@ function banner() {
  <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
 }
 // The catalog survives edits to guide text. New views can also supply their own files.
+const [references, anatomy] = await Promise.all([json("references.json"), json("anatomy.json")]);
 const figureNotes = {
-  "figures/5.47.jpg": "A · Robert  /  B · Long–Rafert  /  C · Lewis",
+  ...references.notes,
+  "figures/5.47.jpg": "Shared · A Robert / B Long–Rafert / C Lewis",
   "figures/5.48.jpg": "A · Optimal view  /  B · Repeat example",
   "figures/5.50.jpg": "A · Burman  /  B · CT comparison",
-  "figures/5.140.jpg": "A · Coyle 90°  /  B · Coyle 80°",
+  "figures/5.140.jpg": "Shared · A Coyle 90° / B Coyle 80°",
   "figures/6.29.jpg": "A · Lawrence  /  B · Rafert modification  /  C · MRI",
   "figures/7.102.jpg": "A · Correct mortise  /  B · Positioning error",
   "figures/7.106.jpg": "Neutral position before stress",
@@ -408,8 +410,142 @@ const field = (name, lines) =>
         .map((t) => `<div>${esc(t)}</div>`)
         .join("")}</section>`
     : "";
+const anatomyRoute = name => "guides/anatomy/" + encodeURIComponent(name);
+const anatomyLinks = {
+  Fundamentals: "General anatomy",
+  "Chest and soft-tissue neck": "Respiratory System",
+  Spine: "Vertebral column",
+  Skull: "Cranium",
+};
+function anatomyLink(name) {
+  const topic = anatomyLinks[name] || name;
+  return Object.hasOwn(anatomy, topic) ? link(anatomyRoute(topic), "Anatomy") : "";
+}
+
+function showAnatomy(unit) {
+  const topic = decodeURIComponent(unit || "");
+  const sections = Object.keys(anatomy);
+  const active = Object.hasOwn(anatomy,topic);
+  main.innerHTML = back("guides", "Positioning guide") + `
+    <h1>Anatomy &amp; osteology</h1>
+    <div class="filters">
+      <label>Study section<select id="reference-topic">
+        ${option("", "All sections", !active)}
+        ${sections.map(name=>option(name,name,name===topic)).join("")}
+      </select></label>
+      <label>Find a figure<input id="reference-find" type="search" placeholder="Search captions or figure numbers"></label>
+    </div>
+    <p class="ref-count" aria-live="polite"></p><div id="references"></div>`;
+  $("#reference-topic").onchange = e => location.hash = anatomyRoute(e.target.value);
+  const host = $("#references");
+  function draw() {
+    const query = $("#reference-find").value.trim().toLowerCase();
+    const matches = [];
+    host.innerHTML = (active ? [topic] : sections).map(name => {
+      const figures = anatomy[name].filter(r =>
+        (name+" "+r.caption+" "+r.figure).toLowerCase().includes(query));
+      if (!figures.length) return "";
+      const tiles = figures.map(r => {
+        const index = matches.push({...r,name}) - 1;
+        return `<button class="panel reference" data-index="${index}">
+          <img loading="lazy" src="${imagePath(r.file)}" alt="">
+          <small>${r.figure ? "Fig. "+esc(r.figure) : esc(name)}</small>
+          <span>${esc(r.caption)}</span></button>`;
+      }).join("");
+      return `<section><h2>${esc(name)}</h2><div class="ref-grid">${tiles}</div></section>`;
+    }).join("");
+    $(".ref-count").textContent = matches.length + " figures · Merrill’s Atlas, 15th edition";
+    host.onclick = e => {
+      const tile = e.target.closest("[data-index]");
+      if (!tile) return;
+      openViewer("Anatomy &amp; osteology", matches.map(r=>r.file), Number(tile.dataset.index),
+        i => {
+          const r = matches[i];
+          return r.name + (r.figure ? " · Fig. "+r.figure : "") + " — " + r.caption;
+        });
+    };
+  }
+  $("#reference-find").oninput = draw;
+  draw();
+}
+
+function sharedReference(v) {
+  const ref = references.shared[v.mediaKey || v.id];
+  return ref ? `<button id="shared-ref"><img src="${imagePath(ref.file)}" alt="">
+    <span><strong>Shared reference</strong>${esc(ref.caption)}</span>${icon("expand")}</button>` : "";
+}
+
+function openViewer(heading, group, index, caption, onMove = () => {}, src = "") {
+  modal(`<h3>${heading}</h3>
+  ${group.length > 1 ? '<div class="row"><button id="prev-image">Previous image</button><small aria-live="polite" id="counter">' + (index+1) + ' of ' + group.length + '</small><button id="next-image">Next image</button></div>' : ""}
+  <small id="figure-note">${esc(caption(index))}</small>
+  <div id="viewer"><img src="${esc(src || imagePath(group[index]))}" alt="${heading}"></div>
+  <div class="adjust"><label>Zoom<input type="range" min="100" max="400" value="100"></label>
+  <label>Brightness<input type="range" min="30" max="220" value="100"></label>
+  <label>Contrast<input type="range" min="30" max="220" value="100"></label>
+  <button>Reset</button></div>`);
+  const [zoom, brightness, contrast] =
+    document.querySelectorAll(".adjust input");
+  const viewer = $("#viewer");
+  const photo = viewer.querySelector("img");
+  let scale = 1;
+  function adjust(x = viewer.clientWidth/2, y = viewer.clientHeight/2) {
+    const ratio = Number(zoom.value)/100/scale;
+    const left = (viewer.scrollLeft+x)*ratio-x;
+    const top = (viewer.scrollTop+y)*ratio-y;
+    scale = Number(zoom.value)/100;
+    photo.style.width = zoom.value + "%";
+    photo.style.height = zoom.value + "%";
+    viewer.scrollTo(left, top);
+    viewer.classList.toggle("zoomed",scale > 1);
+    photo.style.filter =
+      "brightness(" +
+      brightness.value +
+      "%) contrast(" +
+      contrast.value +
+      "%)";
+  }
+  $(".adjust").oninput = () => adjust();
+  photo.draggable = false;
+  let drag;
+  viewer.onpointerdown = e => {
+    if (scale <= 1 || e.button !== 0) return;
+    viewer.setPointerCapture(e.pointerId);
+    drag = [e.clientX + viewer.scrollLeft, e.clientY + viewer.scrollTop];
+  };
+  viewer.onpointermove = e => {
+    if (drag && viewer.hasPointerCapture(e.pointerId))
+      viewer.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);
+  };
+  viewer.onlostpointercapture = () => drag = null;
+  $(".adjust button").onclick = () => {
+    for (const field of [zoom, brightness, contrast]) field.value = 100;
+    adjust();
+  };
+  if (group.length > 1) {
+    const move = step => {
+      index = (index + step + group.length) % group.length;
+      onMove(step);
+      photo.src = imagePath(group[index]);
+      $("#figure-note").textContent = caption(index);
+      $("#counter").textContent = (index + 1) + " of " + group.length;
+      $(".adjust button").click();
+    };
+    $("#prev-image").onclick = () => move(-1);
+    $("#next-image").onclick = () => move(1);
+  }
+  viewer.onwheel = (e) => {
+    if (e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    zoom.value = Number(zoom.value) - Math.sign(e.deltaY) * 20;
+    const rect = viewer.getBoundingClientRect();
+    adjust(e.clientX-rect.left,e.clientY-rect.top);
+  };
+}
+
 function guide(v, full) {
   const files = photosFor(v);
+  const region = Object.keys(groups).find(name=>groups[name].includes(v.part));
   const idx = views.indexOf(v);
   const saved = value("star:" + v.id),
     read = value("read:" + v.id);
@@ -428,6 +564,7 @@ function guide(v, full) {
     </div>` : "";
   const technique = field("Purpose", v.purpose) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? back("home", "Home") : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
+ ${full ? `<div class="study-actions">${link("guides/anatomy","Anatomy &amp; osteology")}${link(anatomyRoute(region),esc(region)+" anatomy")}</div>` : ""}
  <div class="panel guide"><div class="row"><div class="postures">${positions.length ? "Pt position" : ""}${positions.map(name => `<b>${esc(name)}</b>`).join("")}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters"><label>Region<select id="region">${parts.map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
@@ -437,12 +574,16 @@ function guide(v, full) {
  <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
  <section class="evaluation"><strong>Evaluation criteria</strong><ul>${v.evaluation.map(line => `<li>${esc(line)}</li>`).join("")}</ul></section>
  </div>
+ ${sharedReference(v)}
  ${v.respiration?.length || v.precautions?.length ? `<div class="notes">${field("Respiration",v.respiration)}${field("Precautions",v.precautions)}</div>` : ""}
  ${technique ? `<details class="technique"><summary>Technique details · IR &amp; collimation</summary><div class="notes">${technique}</div></details>` : ""}
  <small class="quiz-status">Projection quiz · No questions yet</small>
  <div class="row controls"><a href="#guides/${views.at(idx - 1).id}" aria-label="Previous projection">${icon("chevron-left")} Previous</a>${button("read", icon("check") + (read ? "Reviewed" : "Mark reviewed"))}<a href="#guides/${views[(idx + 1) % views.length].id}">Next ${icon("chevron-right")}</a></div>${full && user() ? button("report", "Report a guide issue") : ""}</div>`;
 }
 function bind(v, full) {
+  const ref = references.shared[v.mediaKey || v.id];
+  if (ref) $("#shared-ref").onclick = () =>
+    openViewer("Shared reference · "+title(v), [ref.file], 0, () => ref.caption);
   if ($("#report"))
     $("#report").onclick = () => {
       modal(
@@ -511,70 +652,7 @@ function bind(v, full) {
           img.src = imagePath(group[index])+"?retry="+Date.now();
           return;
         }
-        modal(`<h3>${title(v)}</h3>
-    ${group.length > 1 ? '<div class="row"><button id="prev-image">Previous image</button><small aria-live="polite" id="counter">' + (index+1) + ' of ' + group.length + '</small><button id="next-image">Next image</button></div>' : ""}
-    <small id="figure-note">${esc(figureNotes[group[index]])}</small>
-    <div id="viewer"><img src="${esc(img.getAttribute("src"))}" alt="${title(v)}"></div>
-    <div class="adjust"><label>Zoom<input type="range" min="100" max="400" value="100"></label>
-    <label>Brightness<input type="range" min="30" max="220" value="100"></label>
-    <label>Contrast<input type="range" min="30" max="220" value="100"></label>
-    <button>Reset</button></div>`);
-        const [zoom, brightness, contrast] =
-          document.querySelectorAll(".adjust input");
-        const viewer = $("#viewer");
-        const photo = viewer.querySelector("img");
-        let scale = 1;
-        function adjust(x = viewer.clientWidth/2, y = viewer.clientHeight/2) {
-          const ratio = Number(zoom.value)/100/scale;
-          const left = (viewer.scrollLeft+x)*ratio-x;
-          const top = (viewer.scrollTop+y)*ratio-y;
-          scale = Number(zoom.value)/100;
-          photo.style.width = zoom.value + "%";
-          photo.style.height = zoom.value + "%";
-          viewer.scrollTo(left, top);
-          viewer.classList.toggle("zoomed",scale > 1);
-          photo.style.filter =
-            "brightness(" +
-            brightness.value +
-            "%) contrast(" +
-            contrast.value +
-            "%)";
-        }
-        $(".adjust").oninput = () => adjust();
-        photo.draggable = false;
-        let drag;
-        viewer.onpointerdown = e => {
-          if (scale <= 1 || e.button !== 0) return;
-          viewer.setPointerCapture(e.pointerId);
-          drag = [e.clientX + viewer.scrollLeft, e.clientY + viewer.scrollTop];
-        };
-        viewer.onpointermove = e => {
-          if (drag && viewer.hasPointerCapture(e.pointerId))
-            viewer.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);
-        };
-        viewer.onlostpointercapture = () => drag = null;
-        $(".adjust button").onclick = () => {
-          for (const field of [zoom, brightness, contrast]) field.value = 100;
-          adjust();
-        };
-        if (group.length > 1) {
-          const move = step => {
-            select(step);
-            photo.src = imagePath(group[index]);
-            $("#figure-note").textContent = figureNotes[group[index]] || "";
-            $("#counter").textContent = (index + 1) + " of " + group.length;
-            $(".adjust button").click();
-          };
-          $("#prev-image").onclick = () => move(-1);
-          $("#next-image").onclick = () => move(1);
-        }
-        viewer.onwheel = (e) => {
-          if (e.ctrlKey || e.shiftKey) return;
-          e.preventDefault();
-          zoom.value = Number(zoom.value) - Math.sign(e.deltaY) * 20;
-          const rect = viewer.getBoundingClientRect();
-          adjust(e.clientX-rect.left,e.clientY-rect.top);
-        };
+        openViewer(title(v), group, index, i => figureNotes[group[i]] || "", select, img.getAttribute("src"));
       };
     },
   );
@@ -620,7 +698,7 @@ function course(c) {
         const path=code+"/"+encodeURIComponent(unit);
         const count=deck.filter(item=>matchesUnit(item,code,unit)).length;
         return `<div class="unit-row"><div><strong>${esc(unit)}</strong>${completion(pool.filter(q=>matchesUnit(q,code,unit)),attempted)}</div>
-          <div class="study-actions">${code==="105" && groups[unit]?link("topics/"+path,"Guides"):""}
+          <div class="study-actions">${anatomyLink(unit)}${code==="105" && groups[unit]?link("topics/"+path,"Guides"):""}
           ${link("practice/"+path,"Practice")}${link("flashcards/"+path,"Flashcards ("+count+")")}</div></div>`;
       }).join("")}</section>`;
   }).join("");
@@ -798,6 +876,7 @@ function render() {
         "<h1>" +
         esc(topic) +
         "</h1>" +
+        anatomyLink(topic) +
         groups[topic]
           .map((p) =>
             guideRow(
@@ -810,6 +889,8 @@ function render() {
       return;
     }
     main.innerHTML = c ? course(c) : "<h1>Classes</h1>" + classOverview();
+  } else if (route === "guides" && code === "anatomy") {
+    showAnatomy(unit);
   } else if (route === "guides") {
     const v = find(code + "/" + unit) || last();
     if (

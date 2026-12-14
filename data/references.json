@@ -1,0 +1,35 @@
+{
+  "notes": {
+    "supplements/fixes/Long-Rafert CMC - positioning CR illustration -- Fig 5.47 -- p0268.png": "Long–Rafert · CR illustration",
+    "supplements/fixes/Lewis CMC - positioning CR illustration -- Fig 5.47 -- p0268.png": "Lewis · CR illustration",
+    "supplements/panels-1/PA oblique hand with digits on sponge to show open joints -- Fig 5.58 Panel A -- p0279.png": "Digits supported",
+    "supplements/panels-1/PA oblique hand without support sponge, showing fracture (arrow). IP joints (arrowheads) are not ent -- Fig 5.58 Panel B -- p0279.png": "Digits unsupported",
+    "supplements/panels-1/Lateral recumbent humerus, showing healing fracture (arrow) -- Fig 5.159 Panel A -- p0363.png": "Trauma · Healing fracture",
+    "supplements/panels-1/Lateral recumbent humerus showing comminuted fracture. Radiograph had to be obtained using lateral r -- Fig 5.159 Panel B -- p0363.png": "Trauma · Comminuted fracture",
+    "supplements/panels-1/Lateral second toe -- Fig 7.30 Panel A -- p0472.png": "Second toe",
+    "supplements/panels-1/Lateral fifth toe -- Fig 7.33 Panel A -- p0474.png": "Fifth toe",
+    "supplements/panels-1/Weight-bearing AP both feet, standing. Correct position of both feet on the IR -- Fig 7.57 Panel A -- p0493.png": "Standing · Both feet",
+    "supplements/panels-1/Weight-bearing AP both feet, standing. Lateral perspective of same projection shows position of feet -- Fig 7.57 Panel B -- p0493.png": "Side view of AP setup",
+    "supplements/panels-1/Eversion stress. No damage to medial ligament is indicated -- Fig 7.108 Panel A -- p0532.png": "Eversion stress",
+    "supplements/panels-1/Inversion stress. Change in joint and rupture of lateral ligament (arrow) are seen -- Fig 7.108 Panel B -- p0532.png": "Inversion stress",
+    "supplements/panels-1/Tangential patella and patellofemoral joint- Merchant method. Note the use of the Axial Viewer devic -- Fig 7.154 Panel A -- p0570.png": "CR plate",
+    "supplements/panels-1/Tangential patella and patellofemoral joint- Merchant method. Note the use of the Axial Viewer devic -- Fig 7.154 Panel B -- p0570.png": "DR detector",
+    "supplements/panels-1/Feet and lower limbs medially rotated 15 to 20 degrees, correctly placed with upper femora in correc -- Fig 8.14 Panel B -- p0611.png": "Foot rotation · AP pelvis",
+    "supplements/panels-1/AP oblique projection, Judet method, right hip. LPO -- Fig 8.43 Panel A -- p0638.png": "Right hip · LPO",
+    "supplements/panels-1/AP oblique projection, Judet method, right hip. RPO. (From Long BW, Rafert JA. Orthopedic Radiograph -- Fig 8.43 Panel B -- p0638.png": "Right hip · RPO"
+  },
+  "shared": {
+    "hand/lateral-mediolateral": {
+      "file": "supplements/fixes/Hand lateral mediolateral - shared lateral extension radiograph -- Fig 5.62 -- p0283.jpg",
+      "caption": "Shared lateral hand radiograph · Beam direction unspecified. Both extension views use this reference."
+    },
+    "hand/lateral-lateromedial": {
+      "file": "supplements/fixes/Hand lateral lateromedial - shared lateral extension radiograph -- Fig 5.62 -- p0283.jpg",
+      "caption": "Shared lateral hand radiograph · Beam direction unspecified. Both extension views use this reference."
+    },
+    "hip/hickey": {
+      "file": "supplements/fixes/Hip Hickey - shared Lauenstein body position ONLY - CR differs -- Fig 8.30 -- p0626.jpg",
+      "caption": "Shared body position only · This photo shows Lauenstein at 0°. For Hickey, use 20–25° cephalad and center 1 in inferior to the Lauenstein point."
+    }
+  }
+}
