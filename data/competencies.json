@@ -1,0 +1,482 @@
+[
+  {
+    "id": "chest-thorax-chest-pa-lateral",
+    "group": "Chest & thorax",
+    "name": "Chest (PA & lateral)",
+    "kind": "MC"
+  },
+  {
+    "id": "chest-thorax-ap-lateral-chest-wheelchair-or-stretcher",
+    "group": "Chest & thorax",
+    "name": "AP & lateral chest — wheelchair or stretcher",
+    "kind": "MC"
+  },
+  {
+    "id": "chest-thorax-ribs",
+    "group": "Chest & thorax",
+    "name": "Ribs",
+    "kind": "MC"
+  },
+  {
+    "id": "chest-thorax-chest-lateral-decubitus",
+    "group": "Chest & thorax",
+    "name": "Chest (lateral decubitus)",
+    "kind": "EC"
+  },
+  {
+    "id": "chest-thorax-upper-airway-soft-tissue-neck",
+    "group": "Chest & thorax",
+    "name": "Upper airway (soft-tissue neck)",
+    "kind": "EC"
+  },
+  {
+    "id": "chest-thorax-sternum",
+    "group": "Chest & thorax",
+    "name": "Sternum",
+    "kind": "EC"
+  },
+  {
+    "id": "chest-thorax-sternoclavicular-joints",
+    "group": "Chest & thorax",
+    "name": "Sternoclavicular joints",
+    "kind": "EC"
+  },
+  {
+    "id": "upper-extremities-finger-or-thumb",
+    "group": "Upper extremities",
+    "name": "Finger or thumb",
+    "kind": "MC"
+  },
+  {
+    "id": "upper-extremities-hand",
+    "group": "Upper extremities",
+    "name": "Hand",
+    "kind": "MC"
+  },
+  {
+    "id": "upper-extremities-wrist",
+    "group": "Upper extremities",
+    "name": "Wrist",
+    "kind": "MC"
+  },
+  {
+    "id": "upper-extremities-forearm",
+    "group": "Upper extremities",
+    "name": "Forearm",
+    "kind": "MC"
+  },
+  {
+    "id": "upper-extremities-elbow",
+    "group": "Upper extremities",
+    "name": "Elbow",
+    "kind": "MC"
+  },
+  {
+    "id": "shoulder-humerus-humerus",
+    "group": "Shoulder & humerus",
+    "name": "Humerus",
+    "kind": "MC"
+  },
+  {
+    "id": "shoulder-humerus-shoulder",
+    "group": "Shoulder & humerus",
+    "name": "Shoulder",
+    "kind": "MC"
+  },
+  {
+    "id": "shoulder-humerus-clavicle",
+    "group": "Shoulder & humerus",
+    "name": "Clavicle",
+    "kind": "MC"
+  },
+  {
+    "id": "shoulder-humerus-scapula",
+    "group": "Shoulder & humerus",
+    "name": "Scapula",
+    "kind": "EC"
+  },
+  {
+    "id": "shoulder-humerus-acromioclavicular-joints",
+    "group": "Shoulder & humerus",
+    "name": "Acromioclavicular joints",
+    "kind": "EC"
+  },
+  {
+    "id": "lower-extremities-foot",
+    "group": "Lower extremities",
+    "name": "Foot",
+    "kind": "MC"
+  },
+  {
+    "id": "lower-extremities-ankle",
+    "group": "Lower extremities",
+    "name": "Ankle",
+    "kind": "MC"
+  },
+  {
+    "id": "lower-extremities-lower-leg-tibia-fibula",
+    "group": "Lower extremities",
+    "name": "Lower leg (tibia-fibula)",
+    "kind": "MC"
+  },
+  {
+    "id": "lower-extremities-knee",
+    "group": "Lower extremities",
+    "name": "Knee",
+    "kind": "MC"
+  },
+  {
+    "id": "lower-extremities-toes",
+    "group": "Lower extremities",
+    "name": "Toes",
+    "kind": "EC"
+  },
+  {
+    "id": "lower-extremities-patella",
+    "group": "Lower extremities",
+    "name": "Patella",
+    "kind": "EC"
+  },
+  {
+    "id": "lower-extremities-calcaneus-os-calcis",
+    "group": "Lower extremities",
+    "name": "Calcaneus (os calcis)",
+    "kind": "EC"
+  },
+  {
+    "id": "hip-femur-femur",
+    "group": "Hip & femur",
+    "name": "Femur",
+    "kind": "MC"
+  },
+  {
+    "id": "hip-femur-hip",
+    "group": "Hip & femur",
+    "name": "Hip",
+    "kind": "MC"
+  },
+  {
+    "id": "hip-femur-pelvis",
+    "group": "Hip & femur",
+    "name": "Pelvis",
+    "kind": "MC"
+  },
+  {
+    "id": "spine-cervical-spine",
+    "group": "Spine",
+    "name": "Cervical spine",
+    "kind": "MC"
+  },
+  {
+    "id": "spine-thoracic-spine",
+    "group": "Spine",
+    "name": "Thoracic spine",
+    "kind": "MC"
+  },
+  {
+    "id": "spine-lumbar-spine",
+    "group": "Spine",
+    "name": "Lumbar spine",
+    "kind": "MC"
+  },
+  {
+    "id": "spine-sacrum-and-or-coccyx",
+    "group": "Spine",
+    "name": "Sacrum and/or coccyx",
+    "kind": "EC"
+  },
+  {
+    "id": "spine-scoliosis-series",
+    "group": "Spine",
+    "name": "Scoliosis series",
+    "kind": "EC"
+  },
+  {
+    "id": "spine-sacroiliac-joints",
+    "group": "Spine",
+    "name": "Sacroiliac joints",
+    "kind": "EC"
+  },
+  {
+    "id": "spine-thoracolumbar-spine",
+    "group": "Spine",
+    "name": "Thoracolumbar spine",
+    "kind": "EC"
+  },
+  {
+    "id": "abdomen-abdomen-supine-kub",
+    "group": "Abdomen",
+    "name": "Abdomen supine (KUB)",
+    "kind": "MC"
+  },
+  {
+    "id": "abdomen-abdomen-flat-upright",
+    "group": "Abdomen",
+    "name": "Abdomen flat & upright",
+    "kind": "MC"
+  },
+  {
+    "id": "abdomen-nasogastric-enteric-or-orogastric-enteric-tube",
+    "group": "Abdomen",
+    "name": "Nasogastric/enteric or orogastric/enteric tube",
+    "kind": "EC"
+  },
+  {
+    "id": "abdomen-abdomen-decubitus",
+    "group": "Abdomen",
+    "name": "Abdomen decubitus",
+    "kind": "EC"
+  },
+  {
+    "id": "abdomen-intravenous-urography",
+    "group": "Abdomen",
+    "name": "Intravenous urography",
+    "kind": "EC"
+  },
+  {
+    "id": "pediatric-age-6-or-younger-chest-routine",
+    "group": "Pediatric (age 6 or younger)",
+    "name": "Chest routine",
+    "kind": "EC"
+  },
+  {
+    "id": "pediatric-age-6-or-younger-upper-or-lower-extremity",
+    "group": "Pediatric (age 6 or younger)",
+    "name": "Upper or lower extremity",
+    "kind": "EC"
+  },
+  {
+    "id": "pediatric-age-6-or-younger-abdomen",
+    "group": "Pediatric (age 6 or younger)",
+    "name": "Abdomen",
+    "kind": "EC"
+  },
+  {
+    "id": "pediatric-age-6-or-younger-mobile-study",
+    "group": "Pediatric (age 6 or younger)",
+    "name": "Mobile study",
+    "kind": "EC"
+  },
+  {
+    "id": "geriatric-chest-routine",
+    "group": "Geriatric",
+    "name": "Chest routine",
+    "kind": "MC"
+  },
+  {
+    "id": "geriatric-upper-or-lower-extremity",
+    "group": "Geriatric",
+    "name": "Upper or lower extremity",
+    "kind": "MC"
+  },
+  {
+    "id": "geriatric-hip-or-spine",
+    "group": "Geriatric",
+    "name": "Hip or spine",
+    "kind": "EC"
+  },
+  {
+    "id": "portable-mobile-portable-chest",
+    "group": "Portable & mobile",
+    "name": "Portable chest",
+    "kind": "MC"
+  },
+  {
+    "id": "portable-mobile-portable-abdomen",
+    "group": "Portable & mobile",
+    "name": "Portable abdomen",
+    "kind": "MC"
+  },
+  {
+    "id": "portable-mobile-portable-upper-or-lower-extremity",
+    "group": "Portable & mobile",
+    "name": "Portable upper or lower extremity",
+    "kind": "MC"
+  },
+  {
+    "id": "fluoroscopy-upper-gi-series-or-double-contrast",
+    "group": "Fluoroscopy",
+    "name": "Upper GI series or double contrast",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-contrast-enema-single-or-double-contrast",
+    "group": "Fluoroscopy",
+    "name": "Contrast enema (single or double contrast)",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-small-bowel-series",
+    "group": "Fluoroscopy",
+    "name": "Small bowel series",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-esophagram-routine-study",
+    "group": "Fluoroscopy",
+    "name": "Esophagram (routine study)",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-cystography-cystourethrography",
+    "group": "Fluoroscopy",
+    "name": "Cystography/cystourethrography",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-ercp",
+    "group": "Fluoroscopy",
+    "name": "ERCP",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-myelography-lumbar-puncture-epidural-injections",
+    "group": "Fluoroscopy",
+    "name": "Myelography/lumbar puncture/epidural injections",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-arthrography",
+    "group": "Fluoroscopy",
+    "name": "Arthrography",
+    "kind": "EC"
+  },
+  {
+    "id": "fluoroscopy-hysterosalpingography",
+    "group": "Fluoroscopy",
+    "name": "Hysterosalpingography",
+    "kind": "EC"
+  },
+  {
+    "id": "advanced-trauma-trauma-lower-extremity",
+    "group": "Advanced & trauma",
+    "name": "Trauma lower extremity",
+    "kind": "MC"
+  },
+  {
+    "id": "advanced-trauma-trauma-upper-extremity-non-shoulder",
+    "group": "Advanced & trauma",
+    "name": "Trauma upper extremity (non-shoulder)",
+    "kind": "MC"
+  },
+  {
+    "id": "advanced-trauma-trauma-shoulder-or-humerus",
+    "group": "Advanced & trauma",
+    "name": "Trauma shoulder or humerus",
+    "kind": "MC"
+  },
+  {
+    "id": "advanced-trauma-cross-table-lateral-hip",
+    "group": "Advanced & trauma",
+    "name": "Cross-table lateral hip",
+    "kind": "MC"
+  },
+  {
+    "id": "advanced-trauma-cross-table-lateral-spine",
+    "group": "Advanced & trauma",
+    "name": "Cross-table lateral spine",
+    "kind": "EC"
+  },
+  {
+    "id": "critical-thinking-multiple-competency-evaluation",
+    "group": "Critical thinking",
+    "name": "Multiple competency evaluation",
+    "kind": "MC"
+  },
+  {
+    "id": "mobile-c-arm-c-arm-manipulation-for-more-than-one-projection",
+    "group": "Mobile C-arm",
+    "name": "C-arm manipulation for more than one projection",
+    "kind": "MC"
+  },
+  {
+    "id": "mobile-c-arm-surgical-c-arm-manipulation-around-a-sterile-field",
+    "group": "Mobile C-arm",
+    "name": "Surgical C-arm manipulation around a sterile field",
+    "kind": "MC"
+  },
+  {
+    "id": "head-skull",
+    "group": "Head",
+    "name": "Skull",
+    "kind": "EC"
+  },
+  {
+    "id": "head-paranasal-sinuses",
+    "group": "Head",
+    "name": "Paranasal sinuses",
+    "kind": "EC"
+  },
+  {
+    "id": "head-facial-bones",
+    "group": "Head",
+    "name": "Facial bones",
+    "kind": "EC"
+  },
+  {
+    "id": "head-orbits",
+    "group": "Head",
+    "name": "Orbits",
+    "kind": "EC"
+  },
+  {
+    "id": "head-nasal-bones",
+    "group": "Head",
+    "name": "Nasal bones",
+    "kind": "EC"
+  },
+  {
+    "id": "head-mandible",
+    "group": "Head",
+    "name": "Mandible",
+    "kind": "EC"
+  },
+  {
+    "id": "head-temporomandibular-joints",
+    "group": "Head",
+    "name": "Temporomandibular joints",
+    "kind": "EC"
+  },
+  {
+    "id": "computed-tomography-non-contrast-abdomen-brain-or-chest",
+    "group": "Computed tomography",
+    "name": "Non-contrast abdomen, brain or chest",
+    "kind": "MC"
+  },
+  {
+    "id": "general-patient-care-vital-signs",
+    "group": "General patient care",
+    "name": "Vital signs",
+    "kind": "Care"
+  },
+  {
+    "id": "general-patient-care-sterile-and-medical-aseptic-technique",
+    "group": "General patient care",
+    "name": "Sterile and medical aseptic technique",
+    "kind": "Care"
+  },
+  {
+    "id": "general-patient-care-venipuncture",
+    "group": "General patient care",
+    "name": "Venipuncture",
+    "kind": "Care"
+  },
+  {
+    "id": "general-patient-care-assisted-patient-transfer",
+    "group": "General patient care",
+    "name": "Assisted patient transfer",
+    "kind": "Care"
+  },
+  {
+    "id": "general-patient-care-care-of-patient-medical-equipment",
+    "group": "General patient care",
+    "name": "Care of patient medical equipment",
+    "kind": "Care"
+  },
+  {
+    "id": "general-patient-care-cpr-bls-or-acls-certification",
+    "group": "General patient care",
+    "name": "CPR/BLS or ACLS certification",
+    "kind": "Care"
+  }
+]

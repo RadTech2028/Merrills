@@ -5,7 +5,7 @@
     "#84bcff",
     {
       "105": "Fundamentals,Upper extremity,Shoulder girdle,Lower extremity,Hip and pelvis,Chest and soft-tissue neck,Abdomen",
-      "106": "Skull,Facial bones,Mandible,Sinuses,Spine,Bony thorax,Digestive system,Pediatric and geriatric imaging",
+      "106": "Skull,Facial bones,Mandible,Sinuses,Spine,Bony thorax,Digestive system,Pediatric and geriatric imaging,Trauma radiography,Contrast arthrography,Myelography,Urinary system and venipuncture,Reproductive system,Mobile radiography,Surgical radiography",
       "217": "Myelography,Arthrography,Vascular imaging,Urology,HSG,OR and mobile,Mammography,Vertebroplasty,Kyphoplasty"
     }
   ],
@@ -23,7 +23,7 @@
     "heart-pulse",
     "#ff889c",
     {
-      "107": "Human diversity,Patient interactions,History taking,Biomechanics and ergonomics,Immobilization,Vital signs and lines,Infection control,Aseptic techniques,Medical emergencies",
+      "107": "Human diversity,Patient interactions,History taking,Biomechanics and ergonomics,Immobilization,Vital signs and lines,Infection control,Aseptic techniques,Medical emergencies,Clinical communication",
       "108": "Advanced patient care"
     }
   ],
@@ -32,20 +32,24 @@
     "book-open",
     "#ffc076",
     {
-      "103": "Profession and history,Professional organizations,Educational survival,Critical thinking,Clinical education,Administration,Handbook"
+      "103": "Profession and history,Professional organizations,Educational survival,Critical thinking,Clinical education,Administration,Handbook,Clinical communication"
     }
   ],
   [
     "Radiation Protection",
     "radiation",
     "#f5cf66",
-    { "104": "Patient safety,Personnel safety" }
+    {
+      "104": "Patient safety,Personnel safety"
+    }
   ],
   [
     "Medical Terminology",
     "book-a",
     "#8fceff",
-    { "219": "Health profession terminology" }
+    {
+      "219": "Health profession terminology"
+    }
   ],
   [
     "Clinical Practicum",
@@ -63,30 +67,40 @@
     "Radiographic Physics",
     "zap",
     "#ffc076",
-    { "209": "Electromagnetism,X-ray circuitry,Digital imaging" }
+    {
+      "209": "Electromagnetism,X-ray circuitry,Digital imaging"
+    }
   ],
   [
     "Pathology",
     "microscope",
     "#b59aff",
-    { "221": "Disease processes,Cross-sectional anatomy" }
+    {
+      "221": "Disease processes,Cross-sectional anatomy"
+    }
   ],
   [
     "Advanced Imaging",
     "layers",
     "#84bcff",
-    { "216": "Fluoroscopy,Tomography,Mammography,CT,MRI,Sectional anatomy" }
+    {
+      "216": "Fluoroscopy,Tomography,Mammography,CT,MRI,Sectional anatomy"
+    }
   ],
   [
     "Radiation Biology",
     "activity",
     "#ff98ae",
-    { "218": "Biological effects,Immediate and delayed responses" }
+    {
+      "218": "Biological effects,Immediate and delayed responses"
+    }
   ],
   [
     "Ethics & Law",
     "scale",
     "#b59aff",
-    { "222": "Professional ethics,Legal concepts" }
+    {
+      "222": "Professional ethics,Legal concepts"
+    }
   ]
 ]

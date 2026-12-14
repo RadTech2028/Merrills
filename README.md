@@ -27,3 +27,9 @@ Practice questions produce linked cards unless marked flashcard false or classif
 ### Supplemental figures
 
 Study Guides → Anatomy & osteology uses data/anatomy.json. Regional links use the section names in that catalog. Keep beam-direction and method comparisons separate from exact projection images. Use data/references.json for clearly labeled shared references, and data/media.json for verified images only. Retain the existing filenames and catalog entries when adding views. The workspace Supplement-review.csv maps each original archive and index row to its destination. Reserve ZIPs are private workspace files with the original independent indexes and a list of retained files.
+
+### Course imports and clinical records
+
+The five normalized course files in data/courses use the original question IDs. RAD 105 class questions are the default. ARRT-only and supplemental sets are opt-in. Do not publish the 155 RAD 105 source-check-pending records until reviewed. Keep PRE audit exclusions and combined inspection exports outside the public bank. RAD 106 follows the uploaded chapter assignments. RAD 103 clinical communication items cross-list in 107 with one shared history.
+
+Clinical forms are unmodified PDFs. The tracker uses the printed yellow targets and lists every row, including the discrepancy between the 35/36 summary and 36/38 labeled rows. Keep competency IDs stable for saved records. The 6 care items count separately. RAD 111 passes link to program rows. No signatures are collected.

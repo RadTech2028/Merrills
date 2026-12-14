@@ -158,8 +158,8 @@ export function profileForm(host, profile, esc, commit) {
 export function clinical(host, profile, entries, value, save, esc) {
   function draw() {
     const keys = entries("comp:");
-    host.innerHTML = `<h1>Clinical</h1><div class="panel pad"><div class="row"><h2>My sites</h2><a class="blue" href="#edit">Edit assignments</a></div>${locations(profile, esc)}</div>
- <div class="panel pad block"><h2>Competency checklist</h2><p>Personal tracking only. Use procedure names without patient details. Your program verifies completion.</p><p>August 2026 handbook §13.11 · Cumulative minimums for Clinical I–IV are 3, 16, 26 and 39. Complete remaining requirements in Clinical V. Use your Program Requirement Sheet for procedure categories.</p>
+    host.innerHTML = `<div class="panel pad"><div class="row"><h2>My sites</h2><a class="blue" href="#edit">Edit assignments</a></div>${locations(profile, esc)}</div>
+ <div class="panel pad block"><h2>Custom checklist</h2><p>Personal tracking only. Use procedure names without patient details. Your program verifies completion.</p><p>August 2026 handbook §13.11 · Cumulative minimums for Clinical I–IV are 3, 16, 26 and 39. Complete remaining requirements in Clinical V. Use your Program Requirement Sheet for procedure categories.</p>
  <form class="row"><input name="procedure" required maxlength="100" aria-label="Procedure" placeholder="Procedure name"><select name="kind" aria-label="Category"><option>Mandatory</option><option>Elective</option><option>Other</option></select><button class="primary">Add</button></form>
  <div id="checks"></div></div>`;
     const form = host.querySelector("form");

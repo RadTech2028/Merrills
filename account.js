@@ -75,7 +75,7 @@ export function importGuest() {
   if (!identity) return;
   const guest = read(prefix + "guest");
   for (const [id, r] of Object.entries(guest)) {
-    if (!records[id] && id !== "profile" && !id.startsWith("comp:")) {
+    if (!records[id] && id !== "profile" && !/^(comp|requirement|evaluation|repeat):/.test(id)) {
       records[id] = r;
       upload(id);
     }

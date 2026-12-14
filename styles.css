@@ -1580,3 +1580,23 @@ progress::-moz-progress-bar { background:var(--blue); }
 #shared-ref svg { margin-left:auto; flex-shrink:0; }
 #shared-ref:hover, .reference:hover { border-color:var(--blue); }
 #figure-note:not(:empty) { display:block; line-height:1.5; margin-top:10px; }
+
+.study-filters { margin:0 0 16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); }
+.study .item { padding:14px 8px; cursor:pointer; line-height:1.5; }
+.study .item:has(:checked) { background:var(--hover); border-radius:8px; }
+.study input[name=answer]:not([type]) { padding:14px; }
+.study form, .study section { overflow-wrap:anywhere; }
+.study section { padding:16px 0; line-height:1.6; border-bottom:1px solid var(--line); }
+.study section small { display:block; margin-top:12px; }
+.study .flip strong { font-size:clamp(16px,1.6vw,21px); }
+.study-actions [aria-current=page] { color:var(--text); border-bottom:2px solid var(--blue); padding-block:8px; }
+.clinical-counts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:12px; margin:18px 0; }
+.clinical-counts small,.clinical-counts strong,#clinical-body .item small { display:block; margin-block:6px; }
+#clinical-body label.item { padding:10px 0; cursor:pointer; }
+#clinical-body label.item:has(:checked) { color:var(--blue); }
+#clinical-body input[type=checkbox] { flex-shrink:0; accent-color:var(--blue); }
+.log-form { margin:16px 0; }
+.log-form .filters { grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.log-form label { min-width:0; }
+#clinical-body article { margin-top:12px; }
+#clinical-body p { line-height:1.6; }

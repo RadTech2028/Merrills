@@ -25,7 +25,7 @@ export function rate(host, item, value, save, next) {
   }
   host.append(row);
 }
-export function session(host, pool, value, start) {
+export function session(host, pool, value, start, limit) {
   function choose() {
     const ready = pool.filter(item => due(item,value));
     const later = pool.filter(item => !due(item,value));
@@ -33,19 +33,20 @@ export function session(host, pool, value, start) {
     host.innerHTML = `<h2>${ready.length} due or new</h2>
       <p>${pool.length} total${next ? " · Next review " + next.toLocaleString() : ""}</p>
       <div class="study-actions">${ready.length ? '<button class="primary" data-ready>Study due & new</button>' : ""}
-      <button data-all>Study all</button></div>`;
+      <button data-all>${limit && pool.length>limit ? "Random "+limit : "Study all"}</button></div>`;
     if (ready.length) host.querySelector("[data-ready]").onclick = () => start(ready, choose);
     host.querySelector("[data-all]").onclick = () => start(pool, choose);
   }
   choose();
 }
-export function flashcards(host, pool, esc, save, value) {
+export function flashcards(host, pool, esc, save, value, limit) {
   session(host,pool,value,(items,back) => {
     const deck = [...items];
     for (let i=deck.length-1;i>0;i--) {
       const j = Math.floor(Math.random()*(i+1));
       [deck[i],deck[j]] = [deck[j],deck[i]];
     }
+    if (limit) deck.splice(limit);
     let index = 0;
     function show() {
       const item = deck[index];
@@ -73,5 +74,5 @@ export function flashcards(host, pool, esc, save, value) {
       };
     }
     show();
-  });
+  }, limit);
 }

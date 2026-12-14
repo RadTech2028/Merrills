@@ -1,6 +1,7 @@
-import { session, flashcards, due } from "./review.js";
+import { tracker } from "./clinical.js";
+import { session, flashcards, due } from "./review.js?v=8";
 import { drill } from "./drill.js";
-import { locations, profileForm, clinical, colors, sites } from "./student.js?v=6";
+import { locations, profileForm, clinical, colors, sites } from "./student.js?v=8";
 import {
   records,
   save,
@@ -13,8 +14,8 @@ import {
   report,
   announcement,
   importGuest,
-} from "./account.js?v=6";
-import { quiz } from "./quiz.js?v=6";
+} from "./account.js?v=8";
+import { quiz } from "./quiz.js?v=8";
 const $ = (selector) => document.querySelector(selector);
 const main = $("main"),
   dialog = $("dialog"),
@@ -56,7 +57,10 @@ const [classes, { parts }, media, banks] = await Promise.all(
   main.textContent = "Library unavailable. Reload to retry.";
   throw error;
 });
-const questions = (await Promise.all(banks.map(json))).flat();
+const [requirements, ...loadedBanks] = await Promise.all([json("competencies.json"), ...banks.map(json)]);
+const questions = loadedBanks.flat();
+const standard = item => !item.studyScope || item.studyScope === "class";
+const classroom = questions.filter(standard);
 let customCards = [];
 try {
   customCards = await json("flashcards.json");
@@ -668,7 +672,11 @@ const deck = [
     back:v.evaluation.join("\n\n"), region:v.part.id
   })),
   ...questions.filter(q=>q.flashcard !== false && !/math|calculat/i.test([q.type,q.focus,q.unit].join(" ")))
-    .map(q=>({...q,front:q.question,back:[q.answer].flat().join(", ")+"\n\n"+(q.explanation || "")})),
+    .map(q=>{
+      const answer=[q.answer].flat().join(" / ");
+      return {...q,front:q.question+(q.choices?.length>2?"\n\n"+q.choices.map((v,i)=>String.fromCharCode(65+i)+". "+v).join("\n"):""),
+        back:[answer,q.explanation!==answer && q.explanation,q.source].filter(Boolean).join("\n\n")};
+    }),
   ...customCards,
 ];
 function completion(pool, attempted) {
@@ -676,12 +684,13 @@ function completion(pool, attempted) {
   const count = pool.filter(q=>attempted.has(q.id)).length;
   return `<small>${Math.round(100*count/pool.length)}% complete · ${count} of ${pool.length} questions attempted</small><progress max="${pool.length}" value="${count}"></progress>`;
 }
+const standardDeck = deck.filter(standard);
 const attemptedIds = () => new Set(entries("answer:").map(id=>value(id).id));
 function classOverview() {
   const attempted = attemptedIds();
   return '<div class="overview">'+classes.map(c=>{
-    const pool=questions.filter(q=>codes(c).some(code=>inCourse(q,code)));
-    const count=deck.filter(q=>codes(c).some(code=>inCourse(q,code))).length;
+    const pool=classroom.filter(q=>codes(c).some(code=>inCourse(q,code)));
+    const count=deck.filter(q=>standard(q)&&codes(c).some(code=>inCourse(q,code))).length;
     return `<a class="panel pad" href="#classes/${codes(c)[0]}"><span style="color:${c[2]}">${icon(c[1])} RAD ${codes(c).join(" / ")}</span>
       <h3>${esc(c[0])}</h3>${completion(pool,attempted)}
       <small>${count} flashcards · ${Object.values(c[3]).join(",").split(",").length} units</small></a>`;
@@ -690,13 +699,14 @@ function classOverview() {
 function course(c) {
   const attempted = attemptedIds();
   return back("classes","All classes")+`<h1>${esc(alias(c))}</h1>`+codes(c).map((code,i)=>{
-    const pool=questions.filter(q=>inCourse(q,code));
+    const pool=classroom.filter(q=>inCourse(q,code));
     return `<section class="panel pad block"><h2>${esc(level(c,i))} · RAD ${code}</h2>
       ${completion(pool,attempted)}
+      ${code==="111" ? link("clinical/semester","RAD 111 semester tracker") : ""}
       <div class="study-actions">${link("practice/"+code,"Practice")}${link("flashcards/"+code,"Flashcards")}${link("exams/"+code,"Exam")}</div>
       ${c[3][code].split(",").map(unit=>{
         const path=code+"/"+encodeURIComponent(unit);
-        const count=deck.filter(item=>matchesUnit(item,code,unit)).length;
+        const count=deck.filter(item=>standard(item)&&matchesUnit(item,code,unit)).length;
         return `<div class="unit-row"><div><strong>${esc(unit)}</strong>${completion(pool.filter(q=>matchesUnit(q,code,unit)),attempted)}</div>
           <div class="study-actions">${anatomyLink(unit)}${code==="105" && groups[unit]?link("topics/"+path,"Guides"):""}
           ${link("practice/"+path,"Practice")}${link("flashcards/"+path,"Flashcards ("+count+")")}</div></div>`;
@@ -713,6 +723,13 @@ function studyPage(mode,code,unit) {
   const units = new Set(available.map(item=>item.unit));
   if (topic) units.add(topic);
   const pool = available.filter(item=>matchesUnit(item,code,topic));
+  const chapters = new Map(pool.filter(q=>q.chapter && q.chapterTitle)
+    .sort((a,b)=>a.chapter-b.chapter).map(q=>[String(q.chapter),q.chapterTitle]));
+  const priorities = {
+    "101":[["numbers","Exact numbers"],["historical","Historical · 2008"],["carlton","Carlton"],["bushong","Bushong"]],
+    "105":[["registry","ARRT 2027 · listed & general"],["arrt-only","Registry only"],["supplemental","Supplemental"],["all","All reviewed sets"]],
+    "106":[["first_pass","First pass"],["next_pass","Next pass"],["later_review","Later review"]],
+  }[code] || [];
   const sets = [...new Set(pool.map(item=>item.deck).filter(Boolean))];
   const regions = parts.filter(part=>pool.some(item=>item.region===part.id));
   main.innerHTML = `${code ? back("classes/"+code,"Class") : ""}<h1>${routes[mode][1]}</h1>
@@ -722,6 +739,11 @@ function studyPage(mode,code,unit) {
     <div class="filters"><label>Class<select id="class-filter">${option("","All classes",!code)}
       ${courses.map(([id,name])=>option(id,name+" · RAD "+id,id===code)).join("")}</select></label>
     <label>Study set<select id="unit-filter">${option("","All units",!topic)}${[...units].map(u=>option(u,u,u===topic)).join("")}</select></label></div>
+    <div class="filters study-filters">
+    ${code && chapters.size ? `<label>Chapter<select id="chapter-filter">${option("","All chapters",true)}${[...chapters].map(([n,title])=>option(n,n+" · "+title,false)).join("")}</select></label>` : ""}
+    ${priorities.length ? `<label>Focus<select id="scope-filter">${option("",code==="105"?"Classroom":"All",true)}${priorities.map(([id,name])=>option(id,name,false)).join("")}</select></label>` : ""}
+    <label>Session size<select id="size-filter"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="0">Entire set</option></select></label>
+    </div>
     ${sets.length ? `<label>Deck<select id="deck-filter">${option("","All decks",true)}${sets.map(name=>option(name,name,false)).join("")}</select></label>` : ""}
     ${regions.length ? `<label>Projection region<select id="part-filter">${option("","All in this set",true)}${regions.map(p=>option(p.id,p.name,false)).join("")}</select></label>` : ""}
     <section class="panel pad block study" id="study"></section>`;
@@ -731,31 +753,44 @@ function studyPage(mode,code,unit) {
   function start() {
     const part=$("#part-filter")?.value;
     const selected=$("#deck-filter")?.value;
-    const filtered=pool.filter(item=>(!part || item.region===part) && (!selected || item.deck===selected));
+    const scope=$("#scope-filter")?.value;
+    const chapter=$("#chapter-filter")?.value;
+    const limit=Number($("#size-filter").value);
+    const focus = item => {
+      if (chapter && String(item.chapter)!==chapter) return false;
+      if (scope==="registry") return ["listed-projection","general-content"].includes(item.arrt2027Relevance);
+      if (scope==="all") return true;
+      if (scope==="numbers") return item.focus==="Exact numbers";
+      if (scope==="historical") return item.tags?.includes("historical-2008");
+      if (scope==="bushong" || scope==="carlton") return item.sourceBook?.toLowerCase().includes(scope);
+      return scope ? item.studyScope===scope || item.studyPriority===scope : standard(item);
+    };
+    const filtered=pool.filter(item=>focus(item)&&(!part || item.region===part) && (!selected || item.deck===selected));
     const notes=filtered.filter(item=>imported.has(item));
     const list=cards ? filtered : filtered.filter(item=>!imported.has(item));
     if (!cards && notes.length && (selected || !list.length)) {
-      flashcards(host,notes,esc,save,value);
+      flashcards(host,notes,esc,save,value,limit);
       return;
     }
     if (!list.length) {
-      host.innerHTML = `<h2>No ${cards?"flashcards":"questions"} published yet</h2>`+
+      host.innerHTML = `<h2>No ${cards?"flashcards":"questions"} match this selection</h2>`+
         link((cards?"practice":"flashcards")+"/"+(code||"")+"/"+(unit||""),cards?"Practice questions":"Flashcards");
-    } else if (cards) flashcards(host,list,esc,save,value);
+    } else if (cards) flashcards(host,list,esc,save,value,limit);
     else if (exam) {
-      host.innerHTML=`<h2>${list.length} questions</h2><button class="primary">Start exam</button>`;
-      host.querySelector("button").onclick=()=>quiz(host,list,true,esc,save,value);
+      host.innerHTML=`<h2>${Math.min(limit||list.length,list.length)} of ${list.length} questions</h2><button class="primary">Start exam</button>`;
+      host.querySelector("button").onclick=()=>quiz(host,list,true,esc,save,value,limit);
     } else {
-      session(host,list,value,items=>quiz(host,items,false,esc,save,value));
+      session(host,list,value,items=>quiz(host,items,false,esc,save,value,limit),limit);
       if (notes.length) {
         const review = document.createElement("button");
         review.className = "blue";
         review.textContent = "Review imported cards (" + notes.length + ")";
-        review.onclick = () => flashcards(host,notes,esc,save,value);
+        review.onclick = () => flashcards(host,notes,esc,save,value,limit);
         host.append(review);
       }
     }
   }
+  document.querySelectorAll(".study-filters select").forEach(input=>input.onchange=start);
   for (const filter of ["#part-filter","#deck-filter"]) {
     const input=$(filter);
     if (input) input.onchange=()=>{
@@ -857,7 +892,8 @@ function render() {
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "clinical") {
-    clinical(main, student(), entries, value, save, esc);
+    tracker(main,code,requirements,entries,value,save,esc,body =>
+      clinical(body, student(), entries, value, save, esc));
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     admin($("#admin"), esc);
@@ -907,9 +943,9 @@ function render() {
       "<h1>Progress</h1>" +
       stats() +
       `<div class="overview study-summary"><section class="panel pad"><h3>Practice questions</h3>
-        ${completion(questions,attemptedIds())}${link("practice","Open practice")}</section>
+        ${completion(classroom,attemptedIds())}${link("practice","Open practice")}</section>
         <section class="panel pad"><h3>Flashcards</h3>
-        <p>${deck.filter(item=>value("card:"+item.id)).length} of ${deck.length} reviewed · ${deck.filter(item=>due(item,value)).length} due or new</p>
+        <p>${standardDeck.filter(item=>value("card:"+item.id)).length} of ${standardDeck.length} reviewed · ${standardDeck.filter(item=>due(item,value)).length} due or new</p>
         ${link("flashcards","Study cards")}</section></div>
         <h2>Reviewed projections · ${views.filter(v=>value("read:"+v.id)).length} / ${views.length}</h2>
         <div class="overview regions">${Object.entries(groups).map(([name,list])=>`<section class="panel pad"><h3>${name}</h3>${progress(list)}</section>`).join("")}</div>`;
@@ -975,8 +1011,15 @@ watchAccounts(() => {
   firstAuth = false;
   render();
 });
+main.addEventListener("input", e => {
+  if (location.hash.startsWith("#clinical") && e.target.form) e.target.form.dataset.changed = "true";
+});
 window.addEventListener("study-update", (e) => {
   if (dialog.open) return;
+  if (location.hash.startsWith("#clinical") && !main.querySelector("form[data-changed]")) {
+    render();
+    return;
+  }
   if (
     e.detail &&
     location.hash === "#edit" &&
