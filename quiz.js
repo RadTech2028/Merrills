@@ -1,4 +1,5 @@
-import { rate } from "./review.js?v=8";
+import { studyText } from "./study-text.js";
+import { rate } from "./review.js?v=10";
 export function quiz(host, pool, exam, esc, save, value, limit) {
   const items = [...pool];
   for (let i = items.length - 1; i > 0; i--) {
@@ -12,15 +13,33 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
     const q = items[results.length];
     if (results.length) host.scrollIntoView({block:"nearest"});
     if (!q) {
-      host.innerHTML =
-        `<h2>${results.filter((r) => r.correct).length} / ${results.length} correct</h2>` +
-        results.map((r) => r.feedback).join("");
+        window.dispatchEvent(new Event("study-complete"));
+      const right = results.filter(r=>r.correct).length;
+      const percent = 100 * right / results.length;
+      host.innerHTML = `<div class="score"><small>${exam?"Exam":"Practice"} complete</small>
+        <b>${Math.round(percent)}%</b><strong>${right} of ${results.length} correct</strong>
+        <button class="blue">Try again</button></div>` + results.map(r=>r.feedback).join("");
+      host.querySelector("button").onclick=()=>quiz(host,pool,exam,esc,save,value,limit);
+      host.scrollIntoView({block:"start"});
+      if (exam) {
+        window.dispatchEvent(new CustomEvent("exam-score",{detail:percent}));
+        if (percent>85 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          for(let i=0;i<54;i++) {
+            const dot=document.createElement("i");
+            dot.style.left=Math.random()*100+"%";
+            dot.style.background=["#79c2ff","#ffcc66","#ac98ff","#70e3ba"][i%4];
+            host.querySelector(".score").append(dot);
+            dot.animate([{transform:"translateY(-12px)"},{transform:"translateY(240px) rotate(480deg)",opacity:0}],
+              {duration:1300+Math.random()*800,delay:Math.random()*450,fill:"both"}).onfinish=()=>dot.remove();
+          }
+        }
+      }
       return;
     }
     const options = q.choices || [],
       multi = q.type === "multiple-select";
-    host.innerHTML = `<p>${results.length + 1} of ${items.length} · ${esc(q.course)} · ${esc(q.topic)}</p><h2>${esc(q.question)}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
- <form>${options.length ? options.map((c) => `<label class="item"><input type="${multi ? "checkbox" : "radio"}" name="answer" value="${esc(c)}">${esc(c)}</label>`).join("") : '<input name="answer" placeholder="Your answer" required>'}<button class="primary">${exam ? "Submit" : "Check answer"}</button></form>`;
+    host.innerHTML = `<p>${results.length + 1} of ${items.length} · ${esc(q.course)} · ${esc(q.topic)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
+ <form>${options.length ? options.map((c) => `<label class="item option"><input type="${multi ? "checkbox" : "radio"}" name="answer" value="${esc(c)}">${esc(c)}</label>`).join("") : '<input name="answer" placeholder="Your answer" required>'}<button class="primary">${exam ? "Submit" : "Check answer"}</button></form>`;
     host.querySelector("form").onsubmit = (e) => {
       e.preventDefault();
       const submitted = new FormData(e.target).getAll("answer");
@@ -34,10 +53,35 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
         (!multi || answers.length === response.length);
       const key="answer:"+crypto.randomUUID();
       save(key, { id: q.id, correct });
-      const feedback = `<section><strong>${correct ? "Correct" : "Incorrect"} · ${esc(q.question)}</strong><p>Your answer — ${esc(submitted.join(", "))}<br>Answer — ${esc(answers.join(multi?", ":" / "))}</p>${esc(q.explanation!==q.answer && !answers.includes(q.explanation) ? q.explanation : "")}<small>${esc(q.source)}</small></section>`;
-      results.push({ correct, feedback });
+      const answer=answers.map(studyText).join(multi?", ":" / ");
+      const explanation=studyText(q.explanation);
+      const note=explanation && !answers.some(a=>normalize(studyText(a))===normalize(explanation))
+        ? `<p>${esc(explanation)}</p>` : "";
+      function review(ok) {
+        return `<section><b class="${ok?"right":"wrong"}">${ok?"✓ Correct":"✕ Incorrect"}</b>
+          <h3>${esc(studyText(q.question))}</h3>
+          ${ok?"":`<p class="wrong">✕ ${esc(submitted.join(", "))}</p>`}
+          <div class="right">✓ ${esc(answer)}</div>${note}</section>`;
+      }
+      results.push({ correct, feedback:review(correct) });
       if (exam) return step();
-      host.innerHTML = feedback + "<p>How did that feel?</p>";
+      const form=e.target;
+      form.onsubmit=event=>event.preventDefault();
+      form.querySelector("button").remove();
+      for (const input of form.querySelectorAll("input")) {
+        input.disabled=true;
+        if (!options.length) continue;
+        const right=answers.map(normalize).includes(normalize(input.value));
+        if (!right && !input.checked) continue;
+        const label=input.closest("label");
+        label.classList.add(right?"right":"wrong");
+        const mark=document.createElement("b");
+        mark.textContent=right?(input.checked?"✓":"✓ Correct answer"):"✕";
+        label.append(mark);
+      }
+      form.insertAdjacentHTML("afterend",`<div class="verdict" role="status">
+        <strong class="${correct?"right":"wrong"}">${correct?"✓ Correct":"✕ Incorrect"}</strong>
+        ${!options.length&&!correct?`<p>Accepted answer · ${esc(answer)}</p>`:""}${note}</div>`);
       if (!options.length && !correct) {
         const accept=document.createElement("button");
         accept.className="blue";
@@ -46,13 +90,16 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
           save(key,{id:q.id,correct:true,selfChecked:true});
           const result=results.at(-1);
           result.correct=true;
-          result.feedback=feedback.replace("Incorrect","Correct (self-checked)");
-          host.querySelector("strong").textContent="Correct (self-checked) · "+q.question;
+          result.feedback=review(true);
+          const status=host.querySelector(".verdict strong");
+          status.className="right";
+          status.textContent="✓ Correct (self-checked)";
           accept.remove();
         };
-        host.querySelector("section").append(accept);
+        host.querySelector(".verdict").append(accept);
       }
       rate(host, q, value, save, step);
+      host.querySelector(".ratings").scrollIntoView({block:"nearest"});
     };
   }
   step();

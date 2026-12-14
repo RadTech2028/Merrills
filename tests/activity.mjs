@@ -1,0 +1,20 @@
+import {trackActivity} from '../activity.js';
+import assert from 'node:assert/strict';
+let ms=0,focus=true,callback;
+Date.now=()=>ms;
+globalThis.window=new EventTarget();
+globalThis.document=Object.assign(new EventTarget(),{hasFocus:()=>focus,querySelector:s=>!s.startsWith('dialog')});
+globalThis.localStorage={getItem:()=>1,setItem:()=>{}};
+globalThis.setInterval=fn=>callback=fn;
+let saved,writes=0;
+const flush=trackActivity(()=>saved,(id,row)=>{saved=row;writes++});
+window.dispatchEvent(new Event('card-view'));
+for(let i=0;i<30;i++){ms+=10000;callback()}
+assert.equal(writes,1);assert.equal(saved.ms,90000);assert.equal(saved.cards,1);
+focus=false;window.dispatchEvent(new Event("blur"));
+ms+=5000;flush();assert.equal(saved.ms,90000);
+focus=true;window.dispatchEvent(new Event("focus"));
+ms+=5000;flush();assert.equal(saved.ms,95000);
+document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));
+ms+=20000;flush();assert.equal(saved.ms,95000);
+console.log('Timer checks passed');

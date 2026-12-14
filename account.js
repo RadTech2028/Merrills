@@ -1,4 +1,6 @@
-import * as sdk from "./assets/firebase.js";
+import {connect,merge,newer} from "./sync.js";
+import {load,persist} from "./cache.js";
+import * as sdk from "./assets/firebase.js?v=10";
 const app = sdk.initializeApp({
   apiKey: "AIzaSyBpLHAFC2MZ_dj_sJVrSPLdsy3hIXwisfw",
   authDomain: "radtech-3ec05.firebaseapp.com",
@@ -10,135 +12,92 @@ const app = sdk.initializeApp({
 const auth = sdk.getAuth(app);
 const db = sdk.getFirestore(app);
 const prefix = "rad-review:2:" + location.pathname.replace(/index\.html$/, "");
-let identity = null,
-  stop,
-  session = 0;
+let identity = null, cloud, session=0;
 export const user = () => identity;
 export const owner = () =>
   identity?.emailVerified && identity.email === "connorkelly1299@gmail.com";
 const key = () => prefix + (identity ? "firebase:" + identity.uid : "guest");
-const read = (k) => JSON.parse(localStorage.getItem(k) || "{}");
-export let records = read(key());
 const signal = (type, detail) =>
   window.dispatchEvent(new CustomEvent(type, { detail }));
-function merge(target, other) {
-  for (const [id, row] of Object.entries(other)) {
-    if (row?.time > (target[id]?.time || 0)) target[id] = row;
-  }
-  return target;
-}
-function persist() {
-  merge(records, read(key()));
-  localStorage.setItem(key(), JSON.stringify(records));
-}
-const pending = new Map();
-const failed = new Set();
-function upload(id) {
-  if (!identity) return;
-  const version = session;
-  const row = records[id];
-  if (pending.get(id) === row.time) return;
-  pending.set(id, row.time);
-  failed.delete(id);
-  signal("sync-status", "Saving…");
-  sdk
-    .setDoc(
-      sdk.doc(db, "students", identity.uid, "records", encodeURIComponent(id)),
-      row,
-    )
-    .catch(() => {
-      if (version === session) failed.add(id);
-    })
-    .finally(() => {
-      if (version !== session || pending.get(id) !== row.time) return;
-      pending.delete(id);
-      if (!pending.size)
-        signal(
-          "sync-status",
-          failed.size
-            ? "Saved locally · cloud sync unavailable"
-            : "Saved to your account",
-        );
-    });
-}
-export function save(id, value) {
-  const time = Date.now();
-  records[id] = { time, value };
-  persist();
-  upload(id);
-  if (/^(read|answer|card):/.test(id)) {
-    const day = "day:" + new Date(time).toDateString();
-    if (!records[day]) save(day, true);
-  }
-}
-export function importGuest() {
-  if (!identity) return;
-  const guest = read(prefix + "guest");
-  for (const [id, r] of Object.entries(guest)) {
-    if (!records[id] && id !== "profile" && !/^(comp|requirement|evaluation|repeat):/.test(id)) {
-      records[id] = r;
-      upload(id);
+export let records=await load(key());
+const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("rad-study"):null;
+function store(rows,broadcast=true) {
+  const account=key(), local=records;
+  persist(account,rows,()=>{
+    try {
+      merge(local,JSON.parse(localStorage.getItem(account)||"{}"));
+      localStorage.setItem(account,JSON.stringify(local));
+    } catch {
+      if(account===key()) signal("sync-status","Device storage full · keep this page open");
     }
-  }
-  persist();
+  });
+  if(broadcast) channel?.postMessage({account,rows});
 }
-function subscribe() {
-  stop?.();
-  const version = session;
-  const uid = identity.uid;
-  signal("sync-status", "Connecting to Firestore…");
-  stop = sdk.onSnapshot(
-    sdk.collection(db, "students", uid, "records"),
-    (snapshot) => {
-      if (session !== version) return;
-      const remote = {};
-      for (const d of snapshot.docs)
-        remote[decodeURIComponent(d.id)] = d.data();
-      const previous = records.profile?.time;
-      merge(records, remote);
-      persist();
-      if (!snapshot.metadata.fromCache) {
-        for (const [id, row] of Object.entries(records)) {
-          if (row.time > (remote[id]?.time || 0) && !failed.has(id)) upload(id);
-        }
-        if (!pending.size && !failed.size)
-          signal("sync-status", "Saved to your account");
-      }
-      signal("study-update", previous !== records.profile?.time);
-    },
-    () => signal("sync-status", "Saved locally · check Firestore access"),
-  );
+function receive(rows,broadcast=true) {
+  const changes={};
+  for(const [id,row] of Object.entries(rows)) {
+    if(newer(row,records[id])) changes[id]=row;
+  }
+  if(!Object.keys(changes).length) return;
+  Object.assign(records,changes);
+  store(changes,broadcast);
+  signal("study-update",!!changes.profile);
+}
+if(channel) channel.onmessage=({data})=>{
+  if(data.account===key()) receive(data.rows,false);
+};
+export function save(id, value) {
+  const time=Math.max(Date.now(),(records[id]?.time||0)+1);
+  records[id]={time,value};
+  const changes={[id]:records[id]};
+  if (/^(read|answer|card|review):/.test(id)) {
+    const day = "day:" + new Date(time).toDateString();
+    if (!records[day]) changes[day]=records[day]={time,value:true};
+  }
+  store(changes);
+  cloud?.changed(id==="profile" || /^(evaluation|repeat|requirement|activity):/.test(id));
+}
+export async function importGuest() {
+  if(!identity) return;
+  const version=session, guest=await load(prefix+"guest");
+  if(version!==session) return;
+  const rows={};
+  for (const [id,row] of Object.entries(guest)) {
+    if (!records[id] && id !== "profile" && !/^(comp|requirement|evaluation|repeat):/.test(id))
+      rows[id]=row;
+  }
+  receive(rows);
+  cloud?.flush();
 }
 export function sync() {
-  if (!identity) return;
-  failed.clear();
-  subscribe();
+  cloud?.close();
+  cloud=identity?connect(sdk,db,identity.uid,records,receive,
+    message=>signal("sync-status",message)):null;
 }
-export function watchAccounts(change) {
-  sdk.onAuthStateChanged(auth, (person) => {
-    stop?.();
-    session++;
-    pending.clear();
-    failed.clear();
-    identity = person;
-    records = read(key());
-    // Recover cached activity only for the matching verified Google provider.
-    const google = person?.providerData.find(
-      (provider) => provider.providerId === "google.com",
-    );
-    if (google) merge(records, read(prefix + google.uid));
-    if (identity) subscribe();
-    else signal("sync-status", "Saved on this device");
+export function watchAccounts(change,flushActivity) {
+  sdk.onAuthStateChanged(auth, async person=>{
+    flushActivity();
+    cloud?.close(); cloud=null;
+    const version=++session;
+    const account=prefix+(person?"firebase:"+person.uid:"guest");
+    const local=await load(account);
+    if(version!==session) return;
+    if(account===key()) merge(local,records);
+    identity=person;
+    records=local;
+    const google=person?.providerData.find(p=>p.providerId==="google.com");
+    if(google) merge(records,JSON.parse(localStorage.getItem(prefix+google.uid)||"{}"));
+    if(identity) sync();
+    else signal("sync-status","Saved on this device");
     change();
   });
+  const flush=()=>{flushActivity();cloud?.flush();};
+  window.addEventListener("pagehide",flush);
+  window.addEventListener("hashchange",flush);
+  window.addEventListener("study-complete",flush);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden) flush();});
 }
-window.addEventListener("online", sync);
-window.addEventListener("storage", (e) => {
-  if (e.key === key()) {
-    merge(records, read(key()));
-    signal("study-update", true);
-  }
-});
+window.addEventListener("online",sync);
 export const logout = () => sdk.signOut(auth);
 export function login(host) {
   host.innerHTML = `<button id="google">Continue with Google</button>

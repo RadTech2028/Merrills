@@ -5,9 +5,20 @@ const outcomes = { pass:"Passed", pending:"Pending grade", failed:"Failed", iso:
 const files = {
   program:"Program_Requirements_Yellow", semester:"RAD_111_Semester_Requirements_Pink", repeats:"Repeat_Sheet_Golden"
 };
+export function documents() {
+  const sheets=[
+    [files.semester,"Pink sheet","RAD 111","#ffa8cd"],
+    [files.program,"Yellow sheet","Program","#f5df75"],
+    [files.repeats,"Golden sheet","Repeats","#ffab52"],
+    ["Handbook","Handbook","Program","#80bcff"]
+  ];
+  return `<h2>Clinical documents</h2><div class="sheets">${sheets.map(([file,name,label,color])=>
+    `<a target="_blank" rel="noopener" href="forms/${file}.pdf" style="--paper:${color}">
+    <i aria-hidden="true"></i><b>${name}</b><small>${label} · PDF ↗</small></a>`).join("")}</div>`;
+}
 export function tracker(host, tab, items, entries, value, save, esc, custom) {
   if (!Object.hasOwn(tabs,tab)) tab="program";
-  host.innerHTML = `<h1>Clinical</h1><div class="study-actions">${Object.entries(tabs).map(([id,name])=>
+  host.innerHTML = `<h1>Clinical</h1>${documents()}<div class="study-actions">${Object.entries(tabs).map(([id,name])=>
     `<a class="blue" ${id===tab?'aria-current="page"':""} href="#clinical/${id}">${name}</a>`).join("")}</div>
     <div id="clinical-body"></div>`;
   const body=host.querySelector("#clinical-body");
@@ -15,9 +26,7 @@ export function tracker(host, tab, items, entries, value, save, esc, custom) {
   const rows = prefix => entries(prefix).map(key=>({...value(key),key})).sort((a,b)=>a.date.localeCompare(b.date));
   const passed = () => rows("evaluation:").filter(r=>r.outcome==="pass");
   const procedure = id => items.find(item=>item.id===id);
-  const pdf = `<a class="blue" target="_blank" rel="noopener" href="forms/${files[tab]}.pdf">Open original ${{program:"yellow",semester:"pink",repeats:"golden"}[tab]} form ↗</a>`;
-  const intro = `<div class="panel pad"><h2>${tabs[tab]}</h2>${pdf}
-    <p>Personal study tracker only. Keep the official forms up to date. Never enter patient details.</p></div>`;
+  const intro = `<p>Personal tracker only. Keep official forms up to date. Never enter patient details.</p>`;
   function program() {
     const fromSemester = new Set(passed().map(r=>r.procedure));
     const done = item=>fromSemester.has(item.id)||value("requirement:"+item.id);
@@ -26,17 +35,18 @@ export function tracker(host, tab, items, entries, value, save, esc, custom) {
       const count=items.filter(item=>done(item)&&test(item)).length;
       return `<div class="panel pad"><strong>${label}</strong><small>${count} / ${goal}</small><progress value="${Math.min(goal,count)}" max="${goal}"></progress></div>`;
     };
+    const opened=new Set([...body.querySelectorAll("details[open]")].map(el=>el.dataset.group));
     body.innerHTML=intro+`<div class="clinical-counts">
       ${progress("Mandatory",35,i=>i.kind==="MC")}${progress("Elective",17,i=>i.kind==="EC")}
       ${progress("Fluoroscopy",2,i=>i.group==="Fluoroscopy")}${progress("Head",1,i=>i.group==="Head")}
       ${progress("Patient care",6,i=>i.kind==="Care")}</div>
-      <p>Only clinical instructors may complete the official yellow form. Its August 2027 summary specifies 35 mandatory and 17 of 36 electives, including two fluoroscopy and one head exam. The rows list 36 mandatory and 38 elective procedures. Confirm the applicable version and any remaining requirements with your instructor.</p>
-      <div class="overview regions">${groups.map(group=>{
+      <details data-group="notes"><summary>How requirements are counted</summary><p>Only clinical instructors may complete the official yellow form. Its August 2027 summary specifies 35 mandatory and 17 of 36 electives, including two fluoroscopy and one head exam. The rows list 36 mandatory and 38 elective procedures. Confirm the applicable version and any remaining requirements with your instructor.</p></details>
+      <div class="requirements">${groups.map(group=>{
         const groupItems=items.filter(i=>i.group===group);
-        return `<section class="panel pad"><h3>${esc(group)} · ${groupItems.filter(done).length}/${groupItems.length}</h3>${groupItems.map(i=>{
+        return `<details class="panel" data-group="${esc(group)}" ${opened.has(group)?"open":""}><summary>${esc(group)} <small>${groupItems.filter(done).length} / ${groupItems.length}</small></summary>${groupItems.map(i=>{
           const linked=fromSemester.has(i.id);
-          return `<label class="item"><input type="checkbox" value="${i.id}" ${done(i)?"checked":""} ${linked?"disabled":""}><span>${esc(i.name)}<small>${i.kind}${linked?" · Recorded in RAD 111":""}</small></span></label>`;
-        }).join("")}</section>`;
+          return `<label class="item"><input type="checkbox" value="${i.id}" ${done(i)?"checked":""} ${linked?"disabled":""}><span>${esc(i.name)}${linked?" · Recorded in RAD 111":""}</span><small>${i.kind}</small></label>`;
+        }).join("")}</details>`;
       }).join("")}</div>`;
     body.onchange=e=>{
       if (e.target.type!=="checkbox") return;

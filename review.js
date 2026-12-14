@@ -4,7 +4,7 @@ const key = item => "review:" + item.id;
 export function due(item, value) {
   return !(value(key(item))?.due > Date.now());
 }
-export function rate(host, item, value, save, next) {
+export function rate(host, item, value, save, next, card = false) {
   const previous = value(key(item))?.interval || 0;
   const choices = [
     ["Again", 600000],
@@ -18,7 +18,7 @@ export function rate(host, item, value, save, next) {
     const button = document.createElement("button");
     button.innerHTML = label + "<small>" + (interval < day ? "10 min" : interval/day + "d") + "</small>";
     button.onclick = () => {
-      save(key(item), { interval, due: Date.now()+interval, label });
+      save(key(item), { cardSeen: card || !!value(key(item))?.cardSeen, interval, due: Date.now()+interval, label });
       next();
     };
     row.append(button);
@@ -51,6 +51,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
     function show() {
       const item = deck[index];
       if (!item) {
+        window.dispatchEvent(new Event("study-complete"));
         host.innerHTML = '<h2>Session complete</h2><button class="primary">Return to deck</button>';
         host.querySelector("button").onclick = back;
         return;
@@ -59,6 +60,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span>Show answer</span></button>`;
+      window.dispatchEvent(new Event("card-view"));
       const flip = host.querySelector(".flip");
       flip.focus({preventScroll:true});
       flip.onclick = () => {
@@ -67,10 +69,9 @@ export function flashcards(host, pool, esc, save, value, limit) {
         flip.querySelector("span").textContent = reveal ? item.back : "Show answer";
         host.querySelector(".ratings")?.remove();
         if (reveal) rate(host,item,value,save,() => {
-          save("card:"+item.id,true);
           index++;
           show();
-        });
+        }, true);
       };
     }
     show();

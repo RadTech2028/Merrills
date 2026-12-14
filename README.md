@@ -33,3 +33,13 @@ Study Guides → Anatomy & osteology uses data/anatomy.json. Regional links use 
 The five normalized course files in data/courses use the original question IDs. RAD 105 class questions are the default. ARRT-only and supplemental sets are opt-in. Do not publish the 155 RAD 105 source-check-pending records until reviewed. Keep PRE audit exclusions and combined inspection exports outside the public bank. RAD 106 follows the uploaded chapter assignments. RAD 103 clinical communication items cross-list in 107 with one shared history.
 
 Clinical forms are unmodified PDFs. The tracker uses the printed yellow targets and lists every row, including the discrepancy between the 35/36 summary and 36/38 labeled rows. Keep competency IDs stable for saved records. The 6 care items count separately. RAD 111 passes link to program rows. No signatures are collected.
+
+### Progress and question updates
+
+Keep permanent IDs across all question banks, even when moving a question to a new class or editing its wording. Never recycle a retired ID. Add new items with fresh IDs. For a substantive correction, set `"revision": 2` on the question and increment it again for later corrections. This gives both modes a new scheduling and completion key. Historical answers remain part of lifetime accuracy. Removed items stop contributing to current course completion. Reinstating the same ID and revision restores its previous progress. Run `node tests/cards.mjs` before publishing a catalog update.
+
+The browser merges the existing localStorage history with account-specific IndexedDB records. On the first signed-in connection, the app reads legacy records once, merges individual timestamped changes into JSON pages under the same private Firestore records path, then writes the migration marker. Old documents remain as backups. Reload older open tabs after deployment so they use the new format. An old client writing only to legacy paths after migration must be refreshed on that device to import its latest local edits.
+
+The listener watches only the new pages. A new connection reads the marker and the matching pages, plus the home announcement if opened. Transaction reads, retries, and listener updates also count. Active sessions batch changes for up to a minute. Route changes, hiding the page and session completion request earlier saves. Offline changes retry from the same browser. Independent records merge, and the latest device timestamp wins on the same record, including edits to the profile. Keep device clocks synchronized.
+
+Run `node tests/sync.mjs` and `node tests/activity.mjs` for simulated migration and timer checks. The bundled SDK also exports query, where, documentId and runTransaction. The existing owner-only Firestore rules apply.

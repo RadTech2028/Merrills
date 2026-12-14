@@ -10,7 +10,7 @@ images/positioning/rad-105/upper-extremity/wrist/
 Create one record per question. Use relatedCourses for cross-listing. I handle publication through GitHub.
 
 OUTPUT
-Return a downloadable JSON file when possible, otherwise just the JSON array. Follow this template, replacing placeholders. Use unique IDs within the batch. Preserve IDs when revising existing questions.
+Return a downloadable JSON file when possible, otherwise just the JSON array. Follow this template, replacing placeholders. Use permanent IDs unique across all banks. Preserve IDs when editing wording, reordering or moving a question. Never renumber or reuse deleted IDs. For changed answers or substantially changed concepts, increase the integer revision field (default 1) so the item is due again. Use a new ID for an unrelated replacement.
 
 [
   {
