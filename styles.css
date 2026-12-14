@@ -2057,3 +2057,46 @@ body.light:has(main .lab){
 .lab #interactive{margin-block:18px}
 .lab .comparison>div{overflow-wrap:anywhere}
 .lab #problem .answer select{flex:1;min-width:0}
+.math-brand{display:inline-flex;align-items:center;font-size:15px;white-space:nowrap;color:#55e2cc;background:#103234;border:1px solid #275856;border-radius:10px;padding:9px 12px;font-weight:680}
+.light .math-brand{color:#006258;background:#e0f8f4;border-color:#b3e4dc}
+.math-brand:hover{border-color:currentColor}
+.lab-tabs a[aria-current]:has(.glide){position:relative;isolation:isolate;background:transparent}
+.lab-tabs .glide{background:var(--mint)}
+.lab .topic-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.lab .topic-nav a{display:grid;align-content:center;padding:12px 15px;min-height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:620;overflow-wrap:anywhere}
+.lab .topic-nav a:hover{border-color:var(--mint)}
+.lab .topic-nav small{color:var(--muted);font-size:12px;margin-bottom:4px}
+.lab .topic-nav a:last-child{text-align:right}
+.lab .topic-nav.bottom a:last-child{background:var(--mint);color:var(--base)}
+.lab .notation{display:block;min-width:0;margin:10px auto;font-size:20px;line-height:1.4}
+.lab math{font-family:math;math-style:normal}
+.lab .notation math{margin:14px auto}
+.lab .math-sheet{margin-block:16px}
+.lab #order button{position:relative;transition:transform .16s ease}
+.lab #order .lifted{transition:none;z-index:1;background:var(--water);border-color:var(--mint);box-shadow:0 9px 22px #0005;cursor:grabbing}
+#review summary{color:var(--mint)}
+.lab #review,.lab #review details,.lab #tips,.lab .statement{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ header{grid-template-columns:40px minmax(0,1fr) auto 40px 42px}
+ header .search{grid-row:2}
+ header #account span{display:none}
+ .math-brand{padding:8px;font-size:13px}
+ header .brand{font-size:16px}
+ header .brand img{width:24px}
+ .lab .topic-nav a{padding:10px;font-size:14px}
+ .lab .notation{font-size:17px}
+ .lab .numbers table{table-layout:fixed;width:100%;font-size:12px}
+ .lab .numbers :is(td,th){padding:7px 2px;overflow-wrap:anywhere}
+ .lab #problem .numbers input{min-width:0;width:100%;padding:8px 2px}
+}
+@media(max-width:370px){header .brand img{display:none}}
+@media(prefers-reduced-motion:reduce){.lab #order button{transition:none}}
+.lab .sheet .topic-group .topics{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.lab .topic-nav a{align-content:start}
+.lab .topic-nav small{line-height:1.4}
+.lab .parts:empty{display:none}
+.lab .notation{container-type:inline-size}
+.lab .notation math{font-size:min(1em,5.7cqi)}
+.lab #problem .answer input{min-width:0}
+.lab .lab-tabs a{position:relative}
+@media(max-width:700px){.lab .sheet .topic-group .topics{grid-template-columns:minmax(0,1fr)}}

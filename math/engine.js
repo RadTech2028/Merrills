@@ -1,9 +1,21 @@
-import { comparison, exposureProblem } from "./techniques.js?v=17";
-import { topics, grid, conversions } from "./topics.js?v=17";
-export const loading = (ma, t) => ma * t;
-export const missingFactor = (product, known) => product / known;
-export const distance = (a, i, j) => a * Math.sqrt(i / j);
-export const gridRatio = (height, gap) => height / gap;
+import { comparison, exposureProblem } from "./techniques.js?v=18";
+import { topics, grid, conversions } from "./topics.js?v=18";
+export const loading = (ma, t) => {
+  positive(ma, t);
+  return ma * t;
+};
+export const missingFactor = (product, known) => {
+  positive(product, known);
+  return product / known;
+};
+export const distance = (a, i, j) => {
+  positive(a, i, j);
+  return a * Math.sqrt(i / j);
+};
+export const gridRatio = (height, gap) => {
+  positive(height, gap);
+  return height / gap;
+};
 export const attenuate = (i, n) => i / 2 ** n;
 export const filtration = (x, y) => x + y;
 export const photon = (x, y) => x - y;
@@ -25,22 +37,90 @@ export const fmt = (x, p) =>
   p == null
     ? String(+x.toPrecision(13))
     : (Math.round((x + Number.EPSILON * x * 4) * 10 ** p) / 10 ** p).toFixed(p);
-export const voltage = (k, n) => k * 1.15 ** n;
-export const intensity = (i, a, b) => i * (a / b) ** 2;
-export const adjust = (m, a, b, g, h, n) => (m * (b / a) ** 2 * h) / g / 2 ** n;
-export const receive = (i, m, l, a, b, g, h, n) =>
-  ((i * (l / m) * (a / b) ** 2 * g) / h) * 2 ** n;
-export const score = (ma, t, n, d, g) => (ma * t * 2 ** n) / (d * d * g);
-export const gridName = (g) => (grid[g - 1] ? grid[g - 1] + ":1" : "No grid");
+
+function positive(...xs) {
+  if (!xs.every((x) => Number.isFinite(x) && x > 0))
+    throw RangeError("Expected positive finite measurements");
+}
+function steps(n) {
+  if (!Number.isInteger(n) || Math.abs(n) > 2)
+    throw RangeError("Invalid voltage step");
+}
+export function voltage(k, n) {
+  positive(k);
+  steps(n);
+  return k * (n < 0 ? 0.85 : 1.15) ** Math.abs(n);
+}
+export function intensity(i, a, b) {
+  positive(i, a, b);
+  return i * (a / b) ** 2;
+}
+export function gridName(g) {
+  if (!Number.isInteger(g) || g < 1 || g > 6)
+    throw RangeError("Invalid grid factor");
+  return g === 1 ? "No grid" : grid[g - 1] + ":1";
+}
+export function gridFactor(label) {
+  const i = grid
+    .map((_, j) => gridName(j + 1))
+    .indexOf(label === "none" ? "No grid" : label);
+  if (i < 0) throw RangeError("Invalid grid label");
+  return i + 1;
+}
+export function adjust(m, a, b, g, h, n) {
+  positive(m, a, b);
+  steps(n);
+  gridName(g);
+  gridName(h);
+  return ((m / 2 ** n) * (b / a) ** 2 * h) / g;
+}
+export function receive(i, m, l, a, b, g, h, n) {
+  positive(i, l);
+  return (i * l) / adjust(m, a, b, g, h, n);
+}
+export function score(ma, t, n, d, g) {
+  positive(ma, t, d);
+  steps(n);
+  gridName(g);
+  return (ma * t * 2 ** n) / (d * d * g);
+}
+export function geometry(sid, oid, size, spot) {
+  positive(sid, size, spot);
+  if (!Number.isFinite(oid) || oid < 0 || oid >= sid)
+    throw RangeError("Invalid object distance");
+  const sod = sid - oid,
+    mf = sid / sod;
+  return { sod, mf, image: size * mf, blur: (spot * oid) / sod };
+}
 export function grade(f, input, strict = false) {
-  const s = String(input).trim();
+  let s = String(input).trim().replaceAll("μ", "µ");
+  if (!f.order && !f.options && f.unit) {
+    const match = s.match(/^(\d*\.?\d+)\s*(.+?)$/);
+    if (match) {
+      const [, v, u] = match;
+      if (
+        u === f.unit ||
+        (f.unit === "mAs" && ["mA·s", "mA s", "mA⋅s"].includes(u)) ||
+        (f.unit === "×" && u === "x")
+      )
+        s = v;
+      else if (f.unit === "s" && u === "ms") s = fmt(+v / 1000);
+      else if (f.unit === "ms" && u === "s") s = fmt(+v * 1000);
+      else if (f.unit === "s" && ["sec", "seconds", "second"].includes(u))
+        s = v;
+      else if (f.unit === "in" && ['"', "inch", "inches"].includes(u)) s = v;
+    }
+  }
   if (f.fraction && /^\d+ *\/ *\d+$/.test(s)) {
     const [a, b] = s.split("/").map(Number);
     return { ok: b > 0 && Math.abs(a / b - f.exact) < 1e-12 };
   }
   if (f.order || f.options) return { ok: s === f.rounded };
-  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s) || !Number.isFinite(+s))
-    return { ok: false, note: "Enter a positive number without units." };
+  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s) || !Number.isFinite(+s) || +s <= 0)
+    return {
+      ok: false,
+      note: "Enter a positive number in the indicated unit.",
+    };
   const extra =
     +s !== +f.rounded && f.p != null && (s.split(".")[1]?.length || 0) > f.p;
   if (+s === +f.rounded || (extra && fmt(+s, f.p) === f.rounded)) {
@@ -52,7 +132,7 @@ export function grade(f, input, strict = false) {
   return {
     ok: false,
     note:
-      f.errors.find(([x]) => Number.isFinite(x) && +fmt(x, f.p) === +s)?.[1] ||
+      f.errors?.find(([x]) => Number.isFinite(x) && +fmt(x, f.p) === +s)?.[1] ||
       "Check the units and substitution below.",
   };
 }
@@ -386,18 +466,24 @@ export function generate(
       const j = form([0, 1], [0, 1, 3, 4], [1, 2, 3, 4]);
       const ladder = Array.from(
         { length: Math.abs(n) + 1 },
-        (_, z) => +fmt(voltage(k, z), 0),
+        (_, z) => +fmt(voltage(k, z * Math.sign(n)), 0),
       );
-      if (n < 0) ladder.reverse();
-      const start = ladder[0],
+      const start = k,
         end = ladder.at(-1);
-      q.scene = { type: "kv", k: start, n, ladder, after: j === 4 };
+      q.scene = {
+        type: "kv",
+        k,
+        n,
+        ladder,
+        m: j === 3 ? null : m,
+        after: j === 4,
+      };
       q.prompt =
         j === 4
           ? `${start} to ${end} kVp. How many 15% steps?`
           : j === 3
             ? `${i} mR at ${start} kVp. Find exposure at ${end} kVp with all else fixed.`
-            : `${start} kVp and ${m} mAs. Move ${Math.abs(n)} step(s) ${n > 0 ? "up" : "down"} the 15% ladder. Find ${["new kVp", "mAs for constant exposure", "both kVp and mAs for constant exposure"][j]}.`;
+            : `${start} kVp and ${m} mAs. Apply ${Math.abs(n)} successive 15% ${n > 0 ? "increase" : "decrease"}${Math.abs(n) > 1 ? "s" : ""}. Find ${["new kVp", "mAs for constant exposure", "both kVp and mAs for constant exposure"][j]}.`;
       if (j === 0 || j === 2) field(end, "kVp");
       if (j === 1 || j === 2) field(m / F, "mAs");
       if (j === 3) field(i * F, "mR");
@@ -406,11 +492,55 @@ export function generate(
         .slice(1)
         .map(
           (v, z) =>
-            `${ladder[z]} → ${v} kVp (${n > 0 ? "×" : "÷"} 1.15, displayed to whole kVp). ${j === 3 ? (n > 0 ? "Double" : "Halve") + " exposure → " + fmt(i * 2 ** ((z + 1) * Math.sign(n))) + " mR." : j === 4 ? "Step " + (z + 1) : (n > 0 ? "Halve" : "Double") + " mAs to maintain exposure → " + fmt(m / 2 ** ((z + 1) * Math.sign(n))) + " mAs."}`,
+            `${ladder[z]} → ${v} kVp (× ${n > 0 ? "1.15" : "0.85"}, displayed to whole kVp). ${j === 3 ? (n > 0 ? "Double" : "Halve") + " exposure → " + fmt(i * 2 ** ((z + 1) * Math.sign(n))) + " mR." : j === 4 ? "Step " + (z + 1) : (n > 0 ? "Halve" : "Double") + " mAs to maintain exposure → " + fmt(m / 2 ** ((z + 1) * Math.sign(n))) + " mAs."}`,
         );
       break;
     }
     case "ratio": {
+      if (variant == null && d >= 1 && num(1, 4) === 1) {
+        const a = num(4, 8),
+          b = num(1, 3),
+          x = pick([2, 3, 4]);
+        q.performance = x;
+        q.title = [
+          "Measured grid factor",
+          "Grid selectivity",
+          "Contrast improvement",
+        ][x - 2];
+        if (x === 2)
+          ask(
+            `A matched exposure takes ${m} mAs without a grid and ${m * g} mAs with it. Find the grid conversion factor.`,
+            `${m * g} ÷ ${m}`,
+            g,
+            "",
+            2,
+          );
+        if (x === 3)
+          ask(
+            `A grid transmits ${a * 10}% of primary radiation and ${b * 10}% of scatter. Find selectivity.`,
+            `${a * 10} ÷ ${b * 10}`,
+            a / b,
+            "",
+            2,
+          );
+        if (x === 4)
+          ask(
+            `Contrast is ${a / 10} with a grid and ${b / 10} without. Find the contrast improvement factor.`,
+            `${a / 10} ÷ ${b / 10}`,
+            a / b,
+            "",
+            2,
+          );
+        q.advice = {
+          hint: "Compare both measurements under matched conditions.",
+          formula: [
+            "mAs with grid divided by mAs without",
+            "Primary transmission divided by scatter transmission",
+            "Contrast with grid divided by contrast without",
+          ][x - 2],
+        };
+        break;
+      }
       if (variant == null && pick([true, false])) {
         const length = d ? num(2, 10) : 1,
           freq = num(3, 8) * 10;
@@ -517,7 +647,7 @@ export function generate(
     case "mixed": {
       const timeOnly = d === 1 && pick([true, false]),
         solveTime = timeOnly || d === 3;
-      const N = d === 0 ? 0 : n,
+      const N = n,
         D = timeOnly ? a : b,
         G = d < 2 ? g : h;
       const ladder = Array.from(
@@ -663,9 +793,26 @@ export function generate(
       break;
     }
     case "photon": {
-      const j = form([0, 1], [1, 2, 3]),
+      const j = form([0, 1, 2, 4], [1, 2, 4, 5]),
         x = num(10, 50),
         p = num(1, 4);
+      if (j === 4 || j === 5) {
+        const scatter = j === 5 ? 5 : 0;
+        ask(
+          `A ${k} keV photon ${scatter ? "scatters with 5 keV remaining" : "is absorbed"}. Binding energy is ${x} keV. Find electron kinetic energy.`,
+          `${k} − ${x} − ${scatter}`,
+          k - x - scatter,
+          "keV",
+          2,
+        );
+        q.advice = {
+          hint: "Account for binding energy once.",
+          formula: scatter
+            ? "Incident energy − scattered energy − binding energy"
+            : "Incident energy − binding energy",
+        };
+        break;
+      }
       if (id === "photon" && [1, 2].includes(q.kind))
         q.scene = {
           type: "bars",
@@ -714,26 +861,55 @@ export function generate(
         );
       break;
     }
+    case "geometry":
+    case "magnify":
+    case "blur":
+    case "resolution": {
+      const sid = pick([90, 100, 120, 150]),
+        oid = pick([10, 15, 20, 25]),
+        size = num(3, 12),
+        spot = pick([0.6, 1, 1.2]),
+        { sod, mf, image, blur } = geometry(sid, oid, size, spot);
+      const start = `SID is ${sid} cm and OID is ${oid} cm. `;
+      if (id === "geometry")
+        ask(start + "Find SOD.", `${sid} − ${oid}`, sod, "cm", 0);
+      if (id === "magnify")
+        ask(
+          start + `Find the image size of a ${size} cm object.`,
+          `SOD = ${sid} − ${oid} = ${sod} cm. Multiply ${size} by (${sid} ÷ ${sod}).`,
+          image,
+          "cm",
+          2,
+        );
+      if (id === "blur")
+        ask(
+          start + `The focal spot is ${spot} mm. Find geometric unsharpness.`,
+          `SOD = ${sid} − ${oid} = ${sod} cm. Multiply ${spot} by (${oid} ÷ ${sod}).`,
+          blur,
+          "mm",
+          2,
+        );
+      if (id === "resolution")
+        ask(
+          `Count ${size * 5} line pairs over 5 mm. Find the spatial frequency.`,
+          `${size * 5} ÷ 5`,
+          size,
+          "lp/mm",
+          2,
+        );
+      break;
+    }
     case "path": {
       const up = pick([true, false]),
-        p = up ? num(5, 10) * 5 : num(1, 3) * 5,
-        x = up ? m : k,
-        f = 1 + ((up ? 1 : -1) * p) / 100;
-      q.scene = {
-        type: "percent",
-        p,
-        label: up ? "Increase" : "Decrease",
-        caption: up
-          ? "Add this fraction of the original mAs."
-          : "Subtract this fraction of the original kVp.",
-      };
+        p = up ? num(1, 3) * 5 : num(5, 10) * 5,
+        x = up ? k : m;
       ask(
         up
-          ? `Destructive pathology exercise. Increase ${m} mAs by ${p}%.`
-          : `Additive pathology exercise. Decrease ${k} kVp by ${p}%.`,
-        `${x} × ${fmt(f)}`,
+          ? `Additive condition exercise. Increase ${k} kVp by ${p}%.`
+          : `Destructive condition exercise. Reduce ${m} mAs by ${p}%.`,
+        `${x} × (1 ${up ? "+" : "−"} ${p / 100})`,
         change(x, up ? p : -p),
-        up ? "mAs" : "kVp",
+        up ? "kVp" : "mAs",
       );
       break;
     }
@@ -822,6 +998,14 @@ export function generate(
     };
 
   if (id === "hvl") q.prompt += " Assume a constant half-value layer.";
+  for (const f of q.fields)
+    if (
+      f.p == null &&
+      ["s", "ms", "mm", "cm", "mm Al equivalent", "keV", "%"].includes(f.unit)
+    ) {
+      f.p = Math.max(2, (fmt(f.exact).split(".")[1] || "").length);
+      f.rounded = fmt(f.exact, f.p);
+    }
   q.template = q.prompt.replace(/[0-9.]+/g, "#");
   return q;
 }

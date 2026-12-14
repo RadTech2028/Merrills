@@ -14,6 +14,14 @@ export function standardize(
   grid = 1,
 ) {
   if (
+    !Number.isFinite(sid) ||
+    !Number.isInteger(grid) ||
+    ladder.some(
+      (v, j) =>
+        !Number.isFinite(v) ||
+        v <= 0 ||
+        (j && v !== Math.round(ladder[0] * 1.15 ** j + 1e-9)),
+    ) ||
     !ladder.includes(ref) ||
     ladder.length > 3 ||
     sid <= 0 ||
@@ -22,7 +30,14 @@ export function standardize(
   )
     throw RangeError("Invalid reference");
   return rows.map(([id, k, ma, t, d, g]) => {
-    if (!ladder.includes(k)) throw RangeError("Missing voltage step");
+    if (
+      ![ma, t, d].every((v) => Number.isFinite(v) && v > 0) ||
+      !Number.isInteger(g) ||
+      g < 1 ||
+      g > 6 ||
+      !ladder.includes(k)
+    )
+      throw RangeError("Missing voltage step");
     const n = ladder.indexOf(ref) - ladder.indexOf(k);
     const initial = ma * t,
       volts = [initial];
@@ -111,7 +126,7 @@ export function comparison(
     min: "Select the lowest receptor exposure.",
     max: "Select the highest receptor exposure.",
     both: "Select the lowest and highest receptor exposures.",
-    factor: `How many times as much receptor exposure does ${hi.id} produce as ${lo.id}? Round to hundredths.`,
+    factor: `Find the exposure ratio of ${hi.id} to ${lo.id}. Divide the exposure for ${hi.id} by the exposure for ${lo.id}.`,
   }[kind];
   q.prompt += ` The voltage sequence is ${ladder.join(" → ")} kVp.`;
   const addChoice = (label, x) =>
@@ -123,6 +138,11 @@ export function comparison(
       exact: x,
     });
   if (kind === "rank") {
+    q.descending = pick([true, false]);
+    if (q.descending) {
+      sorted.reverse();
+      q.prompt = q.prompt.replace("least to greatest", "greatest to least");
+    }
     const order = sorted.map((v) => v.id).join("");
     q.fields.push({ order: true, unit: "", exact: order, rounded: order });
     const start = rows.map((x) => x[0]);
@@ -232,7 +252,7 @@ export function exposureProblem(
   q.prompt = {
     measured: `The original receptor exposure was ${i} mR. What is the new reading?`,
     factor:
-      "How many times as much exposure reaches the receptor now? Round to hundredths.",
+      "By what factor did receptor exposure increase? Enter the new exposure divided by the original exposure.",
     fraction:
       "What fraction of the original exposure remains? Enter a fraction or a decimal to four places.",
     percent:

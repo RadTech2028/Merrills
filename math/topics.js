@@ -26,6 +26,35 @@ export const conversions = [
 ];
 // title, group, relationship, lesson, check
 export const topics = {
+  geometry: [
+    "Radiographic distances",
+    4,
+    "SOD = SID − OID",
+    "Distances share one unit.",
+    "Subtract the object-to-receptor gap.",
+  ],
+  magnify: [
+    "Magnification",
+    4,
+    "Image size = object size × SID ÷ SOD",
+    "SOD = SID − OID",
+    "Find the source-to-object distance first.",
+  ],
+  blur: [
+    "Geometric unsharpness",
+    4,
+    "Blur = focal spot × OID ÷ SOD",
+    "SOD = SID − OID",
+    "Use the focal spot unit for your answer.",
+  ],
+  resolution: [
+    "Spatial resolution",
+    4,
+    "Line pairs ÷ length in mm",
+    "Frequency is measured in lp/mm.",
+    "Count a line and its space together.",
+  ],
+
   basic: [
     "Basic mathematics",
     0,
@@ -78,7 +107,7 @@ export const topics = {
   kv: [
     "15% kVp rule",
     1,
-    "kVp₂ = kVp₁ × 1.15ⁿ ↑ or ÷ 1.15ⁿ ↓ · mAs₂ = mAs₁ ÷ F",
+    "kVp₂ = kVp₁ × 1.15ⁿ ↑ or × 0.85ⁿ ↓ · mAs₂ = mAs₁ ÷ F",
     "Peak kilovoltage controls beam energy. Each 15% increase approximately doubles IR exposure and each decrease halves it. For n steps, the exposure factor F is 2ⁿ up or ½ⁿ down.",
     "Use the unrounded voltage for the second step. Two increases require one quarter of the mAs.",
   ],
@@ -149,7 +178,7 @@ export const topics = {
     "Pathology adjustments",
     3,
     "New value = original × (1 ± p/100)",
-    "RAD 101 exercises specify p, a percentage. For destructive pathology the class increases mAs 25–50%. For additive pathology it decreases kVp 5–15%. These are classroom exercises only.",
+    "RAD 101 exercises specify p, a percentage. For destructive pathology reduce mAs by 25–50%. For additive pathology increase kVp by 5–15%. These are classroom exercises only.",
     "Apply the stated percent directly, separately from the 15% compensation rule.",
   ],
   protect: [

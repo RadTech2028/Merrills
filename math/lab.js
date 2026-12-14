@@ -1,14 +1,19 @@
-import { course, pool } from "./course.js?v=17";
-import { classroom } from "./techniques.js?v=17";
-import { teach, lessons } from "./learn.js?v=17";
-import { diagram, guidance } from "./visual.js?v=17";
-import { topics, levels, groups, conversions, grid } from "./topics.js?v=17";
-import { generate, grade, gridName } from "./engine.js?v=17";
-const ids = Object.keys(course);
+import {
+  categories,
+  core,
+  formula,
+  sheet,
+  arithmetic,
+} from "./modules.js?v=18";
+import { course, pool } from "./course.js?v=18";
+import { classroom } from "./techniques.js?v=18";
+import { teach, lessons } from "./learn.js?v=18";
+import { diagram, guidance } from "./visual.js?v=18";
+import { topics, levels, groups, conversions, grid } from "./topics.js?v=18";
+import { generate, grade, gridName } from "./engine.js?v=18";
+const ids = Object.values(categories).flat();
 const name = (id) =>
-  course[
-    { reciprocity: "mas", direct: "combined", filter: "hvl" }[id] || id
-  ]?.[0] ?? topics[id][0];
+  course[{ reciprocity: "mas", filter: "hvl" }[id] || id]?.[0] ?? topics[id][0];
 const link = (path, label) => `<a href="#math/${path}">${label}</a>`;
 const table = (rows) =>
   rows
@@ -26,14 +31,18 @@ function work(q) {
     .map((f) => f.rounded + (f.unit === ":1" ? "" : " ") + f.unit)
     .join(" · ");
   if (final) lines.push("Result · " + final);
-  return "<ol>" + lines.map((line) => `<li>${line}</li>`).join("") + "</ol>";
+  return (
+    `<div class="notation">${formula(q)}</div><ol>` +
+    lines.map((line) => `<li>${arithmetic(line)}</li>`).join("") +
+    "</ol>"
+  );
 }
 function compare(q, answers, esc) {
   const list = (values) =>
     values
       .map((v, i) => {
         const f = q.fields[i];
-        return `<div>${esc(f.order ? v.split("").join(" → ") : v)}${f.unit === ":1" ? ":1" : " " + f.unit}</div>`;
+        return `<div>${esc(f.order ? v.split("").join(" → ") : v)}${f.unit === ":1" ? ":1" : /[a-zA-Z%µ]/.test(v) ? "" : " " + f.unit}</div>`;
       })
       .join("") || "Skipped";
   return `<div class="comparison"><div><small>Your answer</small>${list(answers)}</div><div><small>Correct answer</small>${list(q.fields.map((f) => f.fraction || f.rounded))}</div></div>`;
@@ -51,20 +60,16 @@ function usesGrid(q) {
 const gridDrawer = () =>
   `<details class="grid-drawer"><summary>Grid conversion factors</summary>${grids()}</details>`;
 const grouped = (render) =>
-  groups
-    .slice(0, 3)
+  Object.entries(categories)
     .map(
-      (title, n) =>
-        `<section class="topic-group"><h2>${title}</h2><div class="topics">${ids
-          .filter((id) => Math.floor(ids.indexOf(id) / 4) === n)
-          .map(render)
-          .join("")}</div></section>`,
+      ([title, list]) =>
+        `<section class="topic-group"><h2>${title}</h2><div class="topics">${list.map(render).join("")}</div></section>`,
     )
     .join("");
 function reference() {
   const tips = Object.fromEntries(ids.map((id) => [id, course[id][2]]));
   return `<details class="quick-guide"><summary>Quick reference</summary><div class="lablinks"><button type="button" id="print-math">Print reference</button></div><div class="sheet">
- ${grouped((id) => `<div class="equation"><b>${name(id)}</b><p>${tips[id]}</p></div>`)}
+ ${grouped((id) => `<div class="equation"><b>${name(id)}</b><p>${tips[id]}</p>${sheet(id)}</div>`)}
  <div class="labgrid"><section><h3>15% changes</h3>${table([["Steps", "Exposure", "Adjust mAs"], ...[-2, -1, 0, 1, 2].map((i) => [i, 2 ** i + "×", 2 ** -i + "×"])])}</section>
  <section><h3>Distance changes</h3>${table([
    ["Distance", "Intensity", "Adjust mAs"],
@@ -75,33 +80,28 @@ function reference() {
  <section><h3>Grid factors</h3>${grids()}</section>
  <section><h3>Unit conversions</h3>${table([["Quantity", "Equivalent"], ...conversions.map(([a, b, f]) => ["1 " + a, f + " " + b])])}</section></div></div></details>`;
 }
-export function lab(main, { code, unit, account, esc }) {
+export function lab(main, { code, unit, esc }) {
   const practicing = ["practice", "mixed", "exam"].includes(code);
   const topic = ids.includes(unit)
     ? unit
-    : { basic: "units", reciprocity: "mas", direct: "combined", filter: "hvl" }[
-        unit
-      ] || null;
-  const key = "rad:math:attempts:" + account;
-  const total = () => Number(localStorage.getItem(key)) || 0;
-  main.innerHTML = `<div class="lab"><div class="lab-top"><h1><span aria-hidden="true">÷</span> Math Lab</h1><div class="lab-tabs"><a href="#math" ${practicing ? "" : 'aria-current="page"'}>Learn</a><a href="#math/practice" ${practicing ? 'aria-current="page"' : ""}>Practice</a></div><small id="local-total"></small></div><div id="workspace"></div></div>`;
+    : { basic: "units", reciprocity: "mas", filter: "hvl" }[unit] || null;
+  main.innerHTML = `<div class="lab"><div class="lab-top"><h1><span aria-hidden="true">÷</span> Math Lab</h1><div class="lab-tabs"><a href="#math" ${practicing ? "" : 'aria-current="page"'}>Learn</a><a href="#math/practice" ${practicing ? 'aria-current="page"' : ""}>Practice</a></div></div><div id="workspace"></div></div>`;
   const host = main.querySelector("#workspace"),
     $ = (s) => host.querySelector(s);
-  const refresh = () =>
-    (main.querySelector("#local-total").textContent = total()
-      ? total() + " practiced on this device"
-      : "RAD 101");
-  refresh();
   if (practicing) setup();
   else if (code === "learn" && topic) {
-    host.innerHTML = `<div class="lesson-nav">${link("", "‹ All lessons")}${link("practice/" + topic, "Practice this topic →")}</div><h2 class="lesson-title">${name(topic)}</h2><section id="teach"></section>${needsGrid(topic) ? gridDrawer() : ""}`;
-
+    const index = ids.indexOf(topic);
+    const neighbor = (i, label) =>
+      ids[i]
+        ? link("learn/" + ids[i], `<small>${label}</small>${name(ids[i])}`)
+        : link("", "All lessons");
+    host.innerHTML = `<div class="topic-nav">${neighbor(index - 1, "Previous")}${neighbor(index + 1, "Next")}</div><small>${Object.keys(categories).find((k) => categories[k].includes(topic))}</small><h2 class="lesson-title">${name(topic)}</h2><section id="teach"></section>${needsGrid(topic) ? gridDrawer() : ""}<div class="topic-nav bottom">${link("", "All lessons")}${link("practice/" + topic, "Practice this topic")}</div>`;
     const [, parts, rule, example, caution] = course[topic];
     const target = $("#teach");
-    target.innerHTML = `<div class="lablinks parts">${parts.length > 1 ? parts.map((id) => `<button data-part="${id}">${lessons[id][0]}</button>`).join("") : ""}</div><p class="rule">${rule}</p>
+    target.innerHTML = `<div class="lablinks parts">${parts.length > 1 ? parts.map((id) => `<button data-part="${id}">${lessons[id][0]}</button>`).join("") : ""}</div><p class="rule">${rule}</p>${sheet(topic)}
  ${topic === "rank" ? table([["ID", "kVp", "mA", "Time (s)", "SID (in)", "Grid"], ...classroom.map((row) => [...row.slice(0, 5), gridName(row[5])])]) : ""}
  <section id="interactive"></section><div id="extra"></div>
- <div class="example"><b>Worked example</b><p>${example}</p><b>Watch for</b><p>${caution}</p></div>`;
+ <div class="example"><b>Worked example</b><p>${arithmetic(example)}</p><b>Watch for</b><p>${caution}</p></div>`;
     function show(id) {
       target
         .querySelectorAll("[data-part]")
@@ -145,11 +145,11 @@ export function lab(main, { code, unit, account, esc }) {
   }
   function setup() {
     host.innerHTML = `<form id="options"><div class="pick-heading"><h2>${topic === "mixed" ? "Comprehensive Mixed Practice" : "Choose one or more topics"}</h2><button type="button" id="toggleTopics"></button></div>
- ${grouped((id) => (id === "mixed" ? "" : `<label class="pick"><input type="checkbox" name="topic" value="${id}" ${(topic && topic !== "mixed" ? topic === id : true) ? "checked" : ""}>${name(id)}</label>`))}
+ ${grouped((id) => (id === "mixed" ? "" : `<label class="pick"><input type="checkbox" name="topic" value="${id}" ${(topic && topic !== "mixed" ? topic === id : core.includes(id)) ? "checked" : ""}>${name(id)}</label>`))}
  <div class="session-settings"><label>Difficulty<select name="difficulty">${levels.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
  <label>Questions<select name="count">${[5, 10, 15, 20, 30, 50, 100].map((x) => `<option ${x === 10 ? "selected" : ""}>${x}</option>`).join("")}<option value="0">Unlimited</option></select></label>
  <label class="pick"><input type="checkbox" name="strict">Strict rounding</label>
- <button class="primary">Start practice</button></div><p class="local-note">Only the number of problems you try is saved on this device.</p></form><div id="study"></div>`;
+ <button class="primary">Start practice</button></div><p class="local-note">Questions and results stay in this session. Classroom calculations are for education only.</p></form><div id="study"></div>`;
     const selections = [...host.querySelectorAll("input[name=topic]")];
     function sync() {
       const any = selections.some((x) => x.checked);
@@ -192,6 +192,7 @@ export function lab(main, { code, unit, account, esc }) {
   }
 
   function run(pool, count, d, strict) {
+    const history = [];
     const study = $("#study"),
       queue = [],
       seen = new Set();
@@ -204,7 +205,21 @@ export function lab(main, { code, unit, account, esc }) {
     $("#stop").onclick = finish;
     function finish() {
       study.classList.remove("visual-session");
-      study.innerHTML = `<section class="panel pad"><h2>Practice complete</h2><p>${answered} attempted · ${right} correct · ${number - answered} skipped</p><div class="lablinks"><button class="primary">Practice again</button>${link("", "Learn")}</div></section>`;
+      study.innerHTML = `<section class="panel pad"><h2>Practice complete · ${number ? Math.round((100 * right) / number) + "%" : "No questions completed"}</h2><p>${answered} attempted · ${right} correct · ${number - answered} skipped</p><div class="lablinks"><button class="primary">Practice again</button>${link("", "Learn")}</div><div id="review"></div></section>`;
+      history.forEach(({ q, answers, status }, i) => {
+        const item = document.createElement("details");
+        item.innerHTML = `<summary>${i + 1} · ${status} · ${name(q.topic)}</summary><p>${arithmetic(q.prompt)}</p>`;
+        item.ontoggle = () => {
+          if (item.open && !item.dataset.loaded) {
+            item.dataset.loaded = "yes";
+            item.insertAdjacentHTML(
+              "beforeend",
+              table(q.table) + compare(q, answers, esc) + work(q),
+            );
+          }
+        };
+        $("#review").append(item);
+      });
       $("button.primary").onclick = () => run(pool, count, d, strict);
       scrollTo(0, 0);
     }
@@ -239,10 +254,10 @@ export function lab(main, { code, unit, account, esc }) {
         `${levels[d]} · Question ${number + 1} / ${count || "∞"}`;
       const advice = guidance(q);
       const precision = q.fields
-        .filter((f) => f.p != null && f.p <= 2 && !f.fraction)
+        .filter((f) => f.p != null && f.p <= 6 && !f.fraction)
         .map(
           (f) =>
-            `${f.unit || "Answer"} to ${["whole numbers", "tenths", "hundredths"][f.p]}`,
+            `${f.unit || "Answer"} to ${["whole numbers", "tenths", "hundredths", "three decimals", "four decimals", "five decimals", "six decimals"][f.p]}`,
         )
         .join(" · ");
       const graphic = diagram(q);
@@ -274,7 +289,7 @@ export function lab(main, { code, unit, account, esc }) {
         "Solve the problem";
       root.innerHTML = `<div class="problem-head"><strong>${name(id)}</strong><button id="visual-toggle" role="switch" aria-controls="scene" hidden>Visual</button></div>
        <div id="scene" hidden></div>
-       <div class="task"><div class="statement"><h2>${heading}</h2><p>${q.prompt.replace(/(\d+(?:\.\d+)? (?:inches|mAs|mA|kVp|mR|µGy|mGy|mm|ms|s)\b)/g, "<b>$1</b>")}</p>${table(q.table)}${precision ? `<small>${precision}</small>` : ""}</div>
+       <div class="task"><div class="statement"><h2>${heading}</h2><p>${arithmetic(q.prompt).replace(/(\d+(?:\.\d+)? (?:inches|mAs|mA|kVp|mR|µGy|mGy|mm|ms|s)\b)/g, "<b>$1</b>")}</p>${table(q.table)}${precision ? `<small>${precision}</small>` : ""}</div>
  <form>${q.fields
    .filter((f) => !f.order)
    .map((f) =>
@@ -313,8 +328,10 @@ export function lab(main, { code, unit, account, esc }) {
         controls.forEach((x) =>
           x.setAttribute("aria-pressed", String(x === btn)),
         );
-        tips.querySelector("p").textContent =
-          btn.textContent === "Hint" ? advice.hint : advice.formula;
+        tips.querySelector("p").innerHTML =
+          btn.textContent === "Hint"
+            ? advice.hint
+            : `<span class="notation">${formula(q)}</span>${advice.formula}`;
       }
       controls.forEach((btn) => (btn.onclick = () => selectHint(btn)));
       trigger.onclick = () => {
@@ -344,7 +361,7 @@ export function lab(main, { code, unit, account, esc }) {
         const box = $("#order");
         box.insertAdjacentHTML(
           "beforebegin",
-          "<small>Least → greatest · Drag rows, tap two to swap or use arrow keys.</small>",
+          `<small>${q.descending ? "Greatest → least" : "Least → greatest"} · Drag rows, tap two to swap or use arrow keys.</small>`,
         );
         let picked = null,
           from = null;
@@ -365,21 +382,34 @@ export function lab(main, { code, unit, account, esc }) {
           draw();
           box.children[j].focus({ preventScroll: true });
         }
-        const pos = (e) => {
-          const el = document
-            .elementFromPoint(e.clientX, e.clientY)
-            ?.closest("[data-pos]");
-          return el ? +el.dataset.pos : null;
-        };
+        let anchor, slot, spacing;
         box.onpointerdown = (e) => {
-          from = pos(e);
-          if (from != null) box.setPointerCapture(e.pointerId);
+          const btn = e.target.closest("[data-pos]");
+          if (!btn || from != null) return;
+          from = slot = +btn.dataset.pos;
+          anchor = e.clientY;
+          spacing = box.children[1].offsetTop - box.children[0].offsetTop;
+          box.setPointerCapture(e.pointerId);
+          btn.classList.add("lifted");
         };
         box.onpointermove = (e) => {
-          if (from != null)
-            Array.from(box.children).forEach((b, j) =>
-              b.classList.toggle("over", j === pos(e)),
-            );
+          if (from == null) return;
+          const delta = Math.max(
+            -from * spacing,
+            Math.min((order.length - 1 - from) * spacing, e.clientY - anchor),
+          );
+          slot = from + Math.round(delta / spacing);
+          Array.from(box.children).forEach((b, i) => {
+            const shift =
+              i === from
+                ? delta
+                : i > from && i <= slot
+                  ? -spacing
+                  : i < from && i >= slot
+                    ? spacing
+                    : 0;
+            b.style.transform = `translateY(${shift}px)`;
+          });
         };
         box.onpointercancel = () => {
           from = null;
@@ -394,7 +424,7 @@ export function lab(main, { code, unit, account, esc }) {
         }
         box.onpointerup = (e) => {
           const i = from,
-            j = pos(e);
+            j = slot;
           from = null;
           if (i != null && i === j) tap(i);
           else if (j != null) move(i, j);
@@ -433,14 +463,12 @@ export function lab(main, { code, unit, account, esc }) {
         if (!skip) {
           answered++;
           if (ok) right++;
-          try {
-            localStorage.setItem(key, String(total() + 1));
-            refresh();
-          } catch {
-            main.querySelector("#local-total").textContent =
-              "Count unavailable";
-          }
         }
+        history.push({
+          q,
+          answers,
+          status: skip ? "Skipped" : ok ? "Correct" : "Incorrect",
+        });
         root.querySelector("form").hidden = true;
         setGraphic(diagram(q, true));
         const last = number === count;

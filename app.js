@@ -858,8 +858,9 @@ for(const [name,rows] of Object.entries(anatomy)){
 for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
 for(const q of deck)indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),q.course+" "+q.unit+" "+q.back);
 for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
+let mathLab;
 function render(){
-  const selectors=["nav a.active",".clinical-tabs [aria-current]",".guide-tabs [aria-current]"];
+  const selectors=["nav a.active",".clinical-tabs [aria-current]",".guide-tabs [aria-current]",".lab-tabs [aria-current]"];
   const before=selectors.map(sel=>$(sel)?.getBoundingClientRect());
   const scroll=$("nav").scrollTop;
   drawPage();
@@ -994,14 +995,18 @@ function drawPage() {
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "math") {
-    const holder=document.createElement("div");
-    holder.textContent="Loading Math Lab…";
-    main.replaceChildren(holder);
-    import("./math/lab.js?v=17").then(({lab})=>{
-      if(holder.isConnected)lab(main,{code,unit,account:user()?.uid || "guest",esc});
-    }).catch(()=>{
-      if(holder.isConnected)holder.textContent="Math Lab could not load. Reload to try again.";
-    });
+    const show = () => mathLab(main, { code, unit, esc });
+    if (mathLab) show();
+    else {
+      const holder = document.createElement("div");
+      main.replaceChildren(holder);
+      import("./math/lab.js?v=18").then(({ lab }) => {
+        mathLab = lab;
+        if (holder.isConnected) show();
+      }).catch(() => {
+        if (holder.isConnected) holder.textContent = "Math Lab could not load. Reload to try again.";
+      });
+    }
   } else if (route === "clinical") {
     tracker(main,code,requirements,entries,value,save,esc,locations,locked,student(),sites);
   } else if (route === "admin") {

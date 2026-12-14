@@ -1,5 +1,56 @@
+import { core } from "./modules.js?v=18";
 // Title, lessons, rule, example and common mistake.
 export const course = {
+  direct: [
+    "Direct mAs & Intensity",
+    ["direct"],
+    "With everything else fixed, multiply starting intensity by new mAs divided by old mAs.",
+    "20 to 30 mAs gives 1.5 times the intensity. 80 × 1.5 = 120.00 mR.",
+    "Keep kVp, grid and SID constant.",
+  ],
+  path: [
+    "Pathology Adjustments",
+    ["path"],
+    "In these textbook examples, additive conditions increase attenuation. Increase kVp by the stated 5–15%. For destructive conditions reduce mAs by the stated 25–50%.",
+    "80 × 1.10 = 88 kVp. Separately, 40 × 0.75 = 30.0 mAs.",
+    "Use only the given percentage. These examples are for education.",
+  ],
+  photon: [
+    "Photon Energy",
+    ["photon"],
+    "Subtract energy retained or spent on binding from the initial energy.",
+    "An 80 keV photon overcomes 20 keV binding. The electron gains 60 keV.",
+    "For a characteristic photon subtract the outer binding energy from the inner binding energy.",
+  ],
+  geometry: [
+    "Radiographic Distances",
+    ["geometry"],
+    "The object divides the source-to-receptor distance into two parts.",
+    "100 cm SID minus 20 cm OID leaves 80 cm SOD.",
+    "Use one length unit throughout.",
+  ],
+  magnify: [
+    "Magnification",
+    ["magnify"],
+    "Divide SID by SOD to find magnification. Multiply object size by this factor.",
+    "100 ÷ 80 = 1.25. An 8 cm object appears 10 cm wide.",
+    "Subtract 1 before converting the factor to percent increase.",
+  ],
+  blur: [
+    "Geometric Unsharpness",
+    ["blur"],
+    "Multiply focal spot size by OID divided by SOD.",
+    "1.2 × (20 ÷ 80) = 0.30 mm.",
+    "Report blur in focal spot units.",
+  ],
+  resolution: [
+    "Spatial Resolution",
+    ["resolution"],
+    "Count each line and adjacent space as one pair.",
+    "20 pairs across 5 mm gives 4 lp/mm.",
+    "Pixel spacing limits sampling. It does not guarantee system resolution.",
+  ],
+
   units: [
     "Scientific Notation & Unit Conversions",
     ["science", "units", "basic"],
@@ -43,15 +94,15 @@ export const course = {
     "Look up the conversion factor. The ratio itself describes strip geometry.",
   ],
   ratio: [
-    "Grid Ratio & Frequency",
-    ["ratio", "frequency"],
+    "Grid Ratio, Frequency & Performance",
+    ["ratio", "frequency", "performance"],
     "Ratio = lead strip height ÷ interspace width. Frequency = strip count ÷ length.",
     "2.4 mm ÷ 0.3 mm gives 8:1. Separately, 120 strips across 3 cm gives 40 strips/cm.",
     "Match length units before calculating a ratio. Frequency has units.",
   ],
   combined: [
     "Receptor Exposure",
-    ["combined", "direct"],
+    ["combined"],
     "Predict a change by multiplying the new-to-old mAs ratio by (old SID ÷ new SID)² and old grid factor ÷ new factor. Double exposure per kVp step up and halve per step down.",
     "Double SID alone. The distance ratio is ½. Square it to get ¼ or 25% remaining. Multiply mAs by four to restore exposure.",
     "Only convert a relative change to mR when you have a measured starting value.",
@@ -71,7 +122,7 @@ export const course = {
     "Keep full precision until the final answer. For time, divide unrounded mAs by the new current.",
   ],
   rank: [
-    "Receptor Exposure Comparison",
+    "Relative Receptor Exposure Ranking",
     ["rank"],
     "Compare techniques at one reference. Calculate mA × seconds, adjust mAs for each voltage step, then multiply by (reference SID ÷ row SID)² and reference grid factor ÷ row factor.",
     "At 69 kVp, 72 inches and no grid, A starts at 200 × 0.10 = 20 mAs. Halve to 10, multiply by 3.24 and divide by 4 → 8.10 equivalent mAs. Repeat for B, C and D below.",
@@ -87,10 +138,10 @@ export const course = {
 };
 export const pools = {
   mas: ["mas", "reciprocity"],
-  combined: ["combined", "direct"],
+
   hvl: ["hvl", "filter"],
 };
 export const pool = (id) =>
   id === "mixed"
-    ? Object.keys(course).slice(0, -1).flatMap(pool)
+    ? core.filter((id) => id !== "mixed").flatMap(pool)
     : pools[id] || [id];

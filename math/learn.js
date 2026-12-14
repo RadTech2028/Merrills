@@ -1,5 +1,6 @@
-import { classroom, standardize } from "./techniques.js?v=17";
-import { diagram } from "./visual.js?v=17";
+import { arithmetic } from "./modules.js?v=18";
+import { classroom, standardize } from "./techniques.js?v=18";
+import { diagram } from "./visual.js?v=18";
 import {
   gridName,
   fmt,
@@ -7,8 +8,8 @@ import {
   adjust,
   receive,
   intensity,
-} from "./engine.js?v=17";
-import { grid, conversions } from "./topics.js?v=17";
+} from "./engine.js?v=18";
+import { grid, conversions } from "./topics.js?v=18";
 
 // Each lesson uses a concrete example. Changing a control updates the
 // diagram, the worked arithmetic and the result together.
@@ -206,13 +207,25 @@ export const lessons = {
       `To keep exposure steady, halve mAs for every step up. Double mAs for every step down. Here you start with ${m} mAs.`,
       `${fmt(voltage(k, n), 0)} kVp and ${fmt(m / 2 ** n, 1)} mAs`,
       n
-        ? { type: "kv", k, n }
+        ? { type: "kv", k, n, m }
         : {
             type: "flow",
             title: "No change",
             parts: [k + " kVp", k + " kVp"],
             caption: "Keep the same mAs.",
           },
+    ],
+  ],
+  performance: [
+    "Grid performance",
+    [
+      range("Primary transmitted (%)", 60, 40, 80, 5),
+      range("Scatter transmitted (%)", 15, 5, 30, 5),
+    ],
+    (x, y) => [
+      "Grid selectivity",
+      "Divide transmitted primary percentage by transmitted scatter percentage.",
+      `${x} ÷ ${y} ≈ ${fmt(x / y, 2)}`,
     ],
   ],
   ratio: [
@@ -278,18 +291,51 @@ export const lessons = {
     ],
   ],
   path: [
-    "Apply the percentage given in a class problem",
-    [range("Increase (%)", 25, 25, 50, 5)],
+    "Destructive condition",
+    [range("Reduction (%)", 25, 25, 50, 5)],
     (p) => [
-      "For this destructive pathology exercise, increase the original 20 mAs.",
-      `Find ${p}% of 20 by multiplying by ${p / 100}. Add that amount to 20.`,
-      `20 + ${p / 5} = ${fmt(20 + p / 5, 1)} mAs`,
-      {
-        type: "percent",
-        p,
-        label: "Increase",
-        caption: "The shaded share is added to the original amount.",
-      },
+      "Start with 40 mAs.",
+      `Subtract ${p}% of 40 from the starting value.`,
+      `40 − ${(40 * p) / 100} = ${fmt(40 * (1 - p / 100), 1)} mAs`,
+    ],
+  ],
+  geometry: [
+    "Locate the object",
+    [range("OID (cm)", 20, 0, 50)],
+    (x) => [
+      "Source → object → receptor",
+      "SID is 100 cm.",
+      `100 − ${x} = ${100 - x} cm SOD`,
+      { type: "axis", x },
+    ],
+  ],
+  magnify: [
+    "Change object distance",
+    [range("OID (cm)", 20, 0, 50)],
+    (x) => [
+      "An 8 cm object at 100 cm SID",
+      `SOD = ${100 - x} cm. Multiply 8 by 100 ÷ ${100 - x}.`,
+      fmt(800 / (100 - x), 2) + " cm",
+      { type: "axis", x },
+    ],
+  ],
+  blur: [
+    "Change object distance",
+    [range("OID (cm)", 20, 0, 50)],
+    (x) => [
+      "1.2 mm focal spot at 100 cm SID",
+      `SOD = ${100 - x} cm.`,
+      fmt((1.2 * x) / (100 - x), 2) + " mm",
+      { type: "axis", x },
+    ],
+  ],
+  resolution: [
+    "Count line pairs",
+    [range("Pairs", 20, 5, 50)],
+    (x) => [
+      "Measure over 5 mm.",
+      "Divide the count by five.",
+      `${x} ÷ 5 = ${x / 5} lp/mm`,
     ],
   ],
   protect: [
@@ -460,8 +506,8 @@ export function teach(host, id) {
     });
     const [title, body, result, scene] = build(...args);
     find("h2").textContent = title;
-    find("p").textContent = body;
-    find("output").textContent = result;
+    find("p").innerHTML = arithmetic(body);
+    find("output").innerHTML = arithmetic(result);
     if (id === "rank") {
       const [j, d, g] = args;
       const rows = standardize(classroom, [60, 69], [60, 69][j], d, g + 1);

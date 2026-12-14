@@ -31,12 +31,12 @@ eq(fmt(adjust(10, 40, 72, 1, 1, 0), 1), "32.4");
 eq(fmt(adjust(4, 72, 36, 1, 1, 0), 1), "1.0");
 for (const [k, n, v] of [
   [80, 1, 92],
-  [80, -1, 70],
+  [80, -1, 68],
   [80, 2, 106],
   [70, 1, 81],
   [70, 2, 93],
   [90, 2, 119],
-  [100, -2, 76],
+  [100, -2, 72],
 ])
   eq(fmt(voltage(k, n), 0), String(v));
 for (const [m, g, h, n, out] of [
@@ -130,8 +130,8 @@ for (const id in topics)
               .forEach((v, j) => assert(v.result > scores[j].result * 1.05));
           }
           if (kind === "rank") {
-            eq(f.rounded, order);
-            assert.notEqual(q.start, order);
+            eq(f.rounded, q.descending ? [...order].reverse().join("") : order);
+            assert.notEqual(q.start, f.rounded);
           } else if (kind === "factor")
             eq(f.rounded, fmt(value(sorted.at(-1)) / value(sorted[0]), 2));
           else

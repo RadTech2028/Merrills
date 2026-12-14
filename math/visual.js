@@ -1,5 +1,5 @@
-import { gridName, fmt, voltage } from "./engine.js?v=17";
-import { grid } from "./topics.js?v=17";
+import { gridName, fmt, voltage } from "./engine.js?v=18";
+import { grid } from "./topics.js?v=18";
 
 const mint = "var(--mint)",
   ink = "var(--text)";
@@ -191,6 +191,17 @@ export function diagram(q, done = false) {
     case "hvl": {
       title = "Half-value layers";
       caption = "Each layer cuts the remaining intensity in half.";
+      if (done) {
+        const pitch = 258 / (s.count + 1);
+        body = repeat(
+          s.count + 1,
+          (j) =>
+            label(56, 32 + j * pitch, j ? "HVL " + j : "Start", ink, 16) +
+            rect(104, 16 + j * pitch, 270 / 2 ** j, 19) +
+            label(433, 32 + j * pitch, 100 / 2 ** j + "%", mint, 16),
+        );
+        break;
+      }
       const space = 376 / (s.count + 1);
       body =
         rect(15, 118, 60, 55, ink) +
@@ -284,33 +295,52 @@ export function diagram(q, done = false) {
         .join("");
       break;
     }
+    case "axis": {
+      title = "100 cm SID";
+      caption = "Source to object plus object to receptor.";
+      const x = 425 - s.x * 3.5;
+      body =
+        rect(75, 145, 350, 4, ink) +
+        rect(75, 130, 5, 34, ink) +
+        rect(x, 103, 6, 88, mint) +
+        rect(425, 124, 6, 44, ink) +
+        label(75, 98, "Source") +
+        label(x, 76, "Object", mint) +
+        label(425, 220, "Receptor") +
+        label(200, 185, 100 - s.x + " cm");
+      break;
+    }
     case "kv": {
-      title = "Voltage changes";
-      caption = "Each step up doubles exposure at fixed mAs.";
+      title = s.m ? "Constant receptor exposure" : "Voltage changes";
+      caption = s.m
+        ? "Each step up halves mAs. Each step down doubles mAs."
+        : "Each step up approximately doubles exposure at fixed mAs.";
       const steps = Math.abs(s.n);
       body = repeat(steps + 1, (j) => {
-        const x = 70 + (j * 360) / steps,
-          y = 150 + (steps / 2 - j) * 70 * Math.sign(s.n);
+        const x = 85 + (330 * j) / steps,
+          known = !j || done;
+        const v = s.ladder?.[j] ?? fmt(voltage(s.k, j * Math.sign(s.n)), 0);
+        const m = s.m / 2 ** (j * Math.sign(s.n));
         return (
-          rect(x - 49, y, 98, 5, j ? mint : ink) +
-          label(
-            x,
-            y - 14,
-            (j
-              ? done
-                ? (s.ladder?.[j] ?? fmt(voltage(s.k, j * Math.sign(s.n)), 0))
-                : "?"
-              : s.k) + " kVp",
-            j ? mint : ink,
-            16,
-          ) +
+          label(x, 55, (known ? v : "?") + " kVp", ink, 21) +
+          rect(x - 60, 78, 120, 10, "var(--line)") +
+          (known ? rect(x - 60, 78, (120 * v) / 150, 10, ink) : "") +
+          (s.m
+            ? label(x, 194, (known ? fmt(m, 1) : "?") + " mAs", mint, 21) +
+              (known
+                ? rect(
+                    x - 60,
+                    215,
+                    (120 * m) / (s.m * 2 ** Math.max(0, -s.n)),
+                    12,
+                  )
+                : "")
+            : "") +
           (j < steps
-            ? label(
-                x + 180 / steps,
-                y - 32 * Math.sign(s.n),
-                s.n > 0 ? "+15%" : "÷ 1.15",
-                mint,
-              )
+            ? label(x + 165 / steps, 133, s.n > 0 ? "+15%" : "−15%", ink) +
+              (s.m
+                ? label(x + 165 / steps, 265, s.n > 0 ? "÷ 2" : "× 2", mint)
+                : "")
             : "")
         );
       });
@@ -400,11 +430,11 @@ export function guidance(q) {
           : "Grid ratio = strip height ÷ gap width",
     grid: "New mAs = old mAs × new grid factor ÷ old grid factor",
     kv: [
-      "For each increase multiply kVp by 1.15. For each decrease divide by 1.15.",
+      "For each increase multiply kVp by 1.15. For each decrease multiply by 0.85.",
       "Halve mAs for each increase. Double it for each decrease.",
-      "Each step up multiplies kVp by 1.15 and halves mAs. Each step down divides kVp by 1.15 and doubles mAs.",
+      "Each step up multiplies kVp by 1.15 and halves mAs. Each step down multiplies kVp by 0.85 and doubles mAs.",
       "Each step up doubles exposure. Each step down halves exposure.",
-      "Multiply kVp by 1.15 going up or divide by 1.15 going down. Count the steps to the target.",
+      "Multiply kVp by 1.15 going up or multiply by 0.85 going down. Count the steps to the target.",
     ][j],
     hvl: [
       "Remaining = original ÷ 2 for each layer",
@@ -429,8 +459,8 @@ export function guidance(q) {
     ][j],
     path:
       f.unit === "mAs"
-        ? "New mAs = starting mAs × (1 + percentage ÷ 100)"
-        : "New kVp = starting kVp × (1 − percentage ÷ 100)",
+        ? "New mAs = starting mAs × (1 − percentage ÷ 100)"
+        : "New kVp = starting kVp × (1 + percentage ÷ 100)",
     protect: [
       "mSv = µSv ÷ 1,000",
       "Total = dose per exposure × count",
@@ -476,8 +506,8 @@ export function guidance(q) {
     grid: "Look up both grid factors in the table below. A higher factor calls for more mAs.",
     path:
       f.unit === "mAs"
-        ? "Find the extra mAs first, then add it to the original."
-        : "Find the reduction first, then subtract it from the original kVp.",
+        ? "Subtract the stated fraction of the original mAs."
+        : "Add the stated fraction of the original kVp.",
     photon: [
       "Use the maximum possible energy for a single photon.",
       "Find how much energy the electron lost.",
