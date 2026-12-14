@@ -1662,3 +1662,45 @@ progress::-moz-progress-bar { background:var(--blue); }
 .light .study .wrong { color:#ad2339; }
 .light .courses > a span { color:var(--text) !important; }
 @media(min-width:1151px) { .banner #sync-warning { grid-column:1; } .banner .stats { grid-row:1/4; } }
+.anatomy-filter {grid-template-columns:1fr 1fr 1.4fr}
+.guide .postures {flex-wrap:wrap}
+.postures b[data-pose="Supine"]{color:#cdb6ff;background:#382955}
+.postures b[data-pose="Prone"]{color:#ffbd81;background:#4e311e}
+.postures b:is([data-pose="Standing"],[data-pose="Upright"]){color:#86edc6;background:#143e35}
+.postures b[data-pose="Kneeling"]{color:#ffbade;background:#4b203c}
+.postures b.breath{color:#86e9ef;background:#153b47}
+.purpose section{padding:0 2px 18px;line-height:1.6}
+.purpose strong{color:var(--blue);margin-right:10px}
+.purpose section div{display:inline}
+.purpose section div+div:before{content:" "}
+#confidence{text-align:center;margin-top:25px;font-weight:600}
+#confidence small{display:block}
+.guide .controls a{min-height:46px;padding:10px 20px;background:var(--base);border:1px solid var(--line);border-radius:9px;justify-content:center;color:var(--blue);font-size:15px}
+.guide .controls a:hover,.guide-tabs button:hover,.guide-tabs .selected {background:var(--hover);color:var(--blue)}
+#report{margin:14px 0 0 auto;color:var(--muted)}
+.segments{display:flex;width:100%;height:10px;border-radius:6px;overflow:hidden;margin:12px 0;background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0;font-size:13px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.tone.again{background:#f26980}.tone.hard{background:#f5d54e}.tone.good{background:#46c99e}.tone.due{background:#f49442}.tone.new{background:#586779}
+a.tone:hover{filter:brightness(1.25)}
+.procedure{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.procedure label{flex:1;min-width:0;overflow-wrap:anywhere}
+#clinical-body .requirements .procedure label{border:none}
+.archived{filter:grayscale(1);opacity:.8;margin-top:24px}
+#study:fullscreen{overflow:auto;max-width:none;margin:0;padding:6vh 10vw;background:var(--panel)}
+.hints .ratings{counter-reset:rating}
+.hints .ratings button::after,.hints .flip[aria-expanded=false] span::after{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;border-radius:5px}
+.hints .ratings button::after{counter-increment:rating;content:counter(rating)}
+.hints .flip[aria-expanded=false] span::after{content:"Space"}
+#tour{position:fixed;margin:0 auto;max-width:min(420px,94vw);padding:24px;inset-inline:0;max-height:55vh}
+#tour::backdrop{background:#05091430}
+.spotlight{outline:3px solid var(--blue);box-shadow:0 0 0 500vmax #050914aa;border-radius:12px}
+#admin .guide-tabs button{padding:10px;border-radius:8px}
+#tools pre,#changes{max-height:350px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--base);border-radius:10px;padding:14px}
+#tools .study-actions{gap:12px}
+#tools .blue{border:1px solid var(--line);padding:10px;border-radius:9px}
+#tools label{min-width:0;text-transform:capitalize}
+#tools label[hidden],.as-student nav a[href="#admin"]{display:none}
+#tools select,#tools input{width:100%;min-width:0}
+#tools output{display:block;margin-top:14px}
+@media(max-width:760px){.anatomy-filter{grid-template-columns:1fr}.guide .controls a{padding:10px 5px}.procedure .blue{font-size:12px}}

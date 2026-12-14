@@ -21,7 +21,7 @@ export function locations(profile, esc) {
   <div class="site-actions"><small>${esc(site.address || site.town)}</small>${site.note ? `<small>${esc(site.note)}</small>` : ""}${directions}<a class="routine" href="#routines/${encodeURIComponent(name)}">Routine projections <svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></a></div></article>`;
   }
   const rows = (profile.rotations || []).filter((r) => r.primary || r.offsite);
-  return rows.length
+  const current=rows.length
     ? rows
         .map(
           (r) =>
@@ -29,6 +29,7 @@ export function locations(profile, esc) {
         )
         .join("")
     : '<a class="item blue" href="#edit">Add clinical assignments</a>';
+  return current+(profile.oldSites?.length?`<details class="archived"><summary>Junior sites · archived</summary>${locations({rotations:profile.oldSites},esc)}</details>`:"");
 }
 async function resize(file, width, height) {
   const image = await createImageBitmap(file);
@@ -69,7 +70,7 @@ export function profileForm(host, profile, esc, commit) {
  <label>Graduation year<input type="number" min="2000" max="2100" placeholder="YYYY" name="year" value="${esc(profile.year)}"></label></div>
  <div class="row"><label>Daily question goal<input name="goal" type="number" min="1" max="500" required value="${profile.goal || 10}"></label>
  <label>Banner color<select name="color">${options(Object.keys(colors), profile.color)}</select></label></div>
- <label>Program year<select name="stage">${options(["Choose year", "Junior", "Senior"], profile.stage)}</select></label>
+ <label>Program year<select name="stage">${options(profile.lockedBefore?["Senior"]:["Choose year", "Junior", "Senior"], profile.stage)}</select></label>
  <div class="uploads"><label>Profile photo · optional<input type="file" accept="image/*" name="photo"><img alt="Profile preview" hidden></label>
  <label>Banner image · optional<input type="file" accept="image/*" name="cover"><img alt="Banner preview" hidden></label></div>
  ${profile.cover ? '<label><input type="checkbox" name="resetCover"> Use default banner</label>' : ""}
@@ -101,7 +102,7 @@ export function profileForm(host, profile, esc, commit) {
   function add(r = {}) {
     const row = document.createElement("div");
     row.className = "rotation";
-    row.innerHTML = `<label>Rotation<select name="term">${options(["Clinical I", "Clinical II", "Clinical III", "Clinical IV", "Clinical V"], r.term)}</select></label><label>Primary site<select name="primary"><option value="">Unassigned</option>${options(primary, r.primary)}</select></label><label>Off-site<select name="offsite"><option value="">Unassigned</option>${options(offsite, r.offsite)}</select></label><button type="button" aria-label="Remove rotation">Remove</button>`;
+    row.innerHTML = `<label>Rotation<select name="term">${options(profile.lockedBefore?["Clinical IV","Clinical V"]:["Clinical I", "Clinical II", "Clinical III", "Clinical IV", "Clinical V"], r.term)}</select></label><label>Primary site<select name="primary"><option value="">Unassigned</option>${options(primary, r.primary)}</select></label><label>Off-site<select name="offsite"><option value="">Unassigned</option>${options(offsite, r.offsite)}</select></label><button type="button" aria-label="Remove rotation">Remove</button>`;
     row.querySelector("button").onclick = () => row.remove();
     form.querySelector("#rotations").append(row);
   }
@@ -155,7 +156,7 @@ export function profileForm(host, profile, esc, commit) {
     }
   };
 }
-export function clinical(host, profile, entries, value, save, esc) {
+export function clinical(host, profile, entries, value, save, esc, locked) {
   function draw() {
     const keys = entries("comp:");
     host.innerHTML = `<div class="panel pad"><div class="row"><h2>My sites</h2><a class="blue" href="#edit">Edit assignments</a></div>${locations(profile, esc)}</div>
@@ -196,6 +197,7 @@ export function clinical(host, profile, entries, value, save, esc) {
             draw();
           }
         };
+        if(locked(id))row.querySelectorAll("input,button").forEach(el=>el.disabled=true);
         section.append(row);
       }
       host.querySelector("#checks").append(section);

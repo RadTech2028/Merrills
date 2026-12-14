@@ -1,10 +1,14 @@
+import {tour,shortcuts,keyboard} from "./onboarding.js";
+import {studyText} from "./study-text.js";
+import {seniorDate,promote} from "./year.js";
+import {states,status as masteryStatus,bar} from "./mastery.js";
 import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js";
-import { tracker, documents } from "./clinical.js?v=10";
+import { tracker, documents } from "./clinical.js?v=11";
 import { recallCard } from "./study-text.js";
-import { session, flashcards, due } from "./review.js?v=10";
+import { rate, session, flashcards, due } from "./review.js?v=11";
 import { drill } from "./drill.js";
-import { locations, profileForm, clinical, colors, sites } from "./student.js?v=10";
+import { locations, profileForm, clinical, colors, sites } from "./student.js?v=11";
 import {
   records,
   save,
@@ -17,8 +21,8 @@ import {
   report,
   announcement,
   importGuest,
-} from "./account.js?v=10";
-import { quiz } from "./quiz.js?v=10";
+} from "./account.js?v=11";
+import { quiz } from "./quiz.js?v=11";
 const $ = (selector) => document.querySelector(selector);
 const main = $("main"),
   dialog = $("dialog"),
@@ -70,12 +74,11 @@ try {
 } catch (error) {
   console.warn("Could not load supplemental flashcards", error);
 }
-const groups = {
-  "Upper extremity": parts.slice(0, 9),
-  "Shoulder girdle": parts.slice(9, 13),
-  "Lower extremity": parts.slice(13, 23),
-  "Hip and pelvis": parts.slice(23),
-};
+const groups={};
+for(const part of parts){
+  const section=part.region==="Pelvis and hip"?"Hip and pelvis":part.region;
+  (groups[section]??=[]).push(part);
+}
 const views = parts.flatMap((part) =>
   part.views.map((view) => ({ ...view, part, id: part.id + "/" + view.id })),
 );
@@ -160,7 +163,12 @@ window.addEventListener("sync-status", (e) => {
 function student() {
   const profile = value("profile") || {};
   const stage = {"First year":"Junior", "Second year":"Senior", Graduate:"Choose year"}[profile.stage] || profile.stage;
-  return { ...profile, stage };
+  const info={...profile,stage};
+  if(stage==="Junior"){
+    const cutoff=seniorDate(profile,records.profile.time);
+    if(Date.now()>=cutoff)return promote(info,cutoff);
+  }
+  return info;
 }
 const displayName = () => student().name || user()?.displayName || "";
 function avatar() {
@@ -179,15 +187,19 @@ function avatar() {
     ? `<b class="initials">${esc(initials.toUpperCase())}</b>`
     : icon("circle-user-round");
 }
+const desktop=keyboard(modal);
 function account() {
   updateMenu();
   modal(`<div class="preferences"><h2>Settings</h2>
   <div class="row"><strong>Appearance</strong><button id="appearance" class="primary"></button></div>
   <div class="row"><strong>Sidebar</strong><button id="sidebar-mode"></button></div>
+  <div class="study-actions"><button id="tour-start">Replay site tour</button>${desktop()?'<button id="key-help">Keyboard shortcuts</button>':""}</div>
   <section><h3>${esc(displayName() || "Guest")}</h3><small>${esc(user()?.email)}</small>
   <p data-status>${esc(status)}</p>
   ${user() ? '<a href="#edit" class="blue">Edit profile, daily goal & clinical sites</a><p>Progress saves on this device and syncs about once a minute during study. Pending changes retry when you reconnect or reopen this browser.</p><div class="row">'+button("sync-now","Retry sync")+button("logout","Sign out")+'</div><details><summary>Guest activity</summary>'+button("import","Import guest study activity")+'</details>' : '<div id="signin"></div>'}</section>
   <a class="blue" href="privacy.html">Privacy & storage</a></div>`);
+  $("#tour-start").onclick=()=>tour();
+  if($("#key-help"))$("#key-help").onclick=()=>shortcuts(modal,true);
   const refresh = () => {
     $("#appearance").textContent = document.body.classList.contains("light") ? "Use dark mode" : "Use light mode";
     $("#sidebar-mode").textContent = localStorage.getItem("compact")==="true" ? "Expand on desktop" : "Collapse on desktop";
@@ -319,14 +331,27 @@ function guideRow(v, caption) {
   const image = xray[0] || patient[0];
   return `<a class="item" href="#guides/${v.id}">${image ? `<img src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
 }
-function mastered() {
-  const recent = new Map();
-  for (const id of entries("answer:")) {
-    const attempt = value(id);
-    if (attempt.mode && !recent.has(attempt.id))
-      recent.set(attempt.id, attempt.correct);
+let latest={};
+function state(item,mode="practice"){
+  const id=item.id;
+  if(mode==="guides") return masteryStatus(records["review:guide:"+id] || (value("read:"+id)?records["read:"+id]:null));
+  const review=records["review:"+id];
+  if(mode==="flashcards"){
+    const legacy=value("card:"+id)?records["card:"+id]:null;
+    return masteryStatus(review?.value.cardRating || (review?.value.cardSeen?review:legacy));
   }
-  return new Set([...recent].filter(([, ok]) => ok).map(([id]) => id));
+  return masteryStatus(latest[id]?(review?.value.practiceRating || (review?.value.cardSeen?null:review)):null,latest[id]);
+}
+function mastered(){
+  return new Set(views.filter(v=>state(v,"guides")==="good").map(v=>v.id));
+}
+function breakdown(pool,mode){
+  const test=item=>state(item,mode);
+  const url=k=>"#"+mode+"///"+k;
+  return bar(pool,test,url)+'<div class="legend">'+Object.entries(states).map(([k,label])=>{
+    const n=pool.filter(x=>test(x)===k).length;
+    return n?`<a href="${url(k)}"><i class="tone ${k}"></i>${label} · ${n}</a>`:"";
+  }).join("")+"</div>";
 }
 function activitySummary() {
   const logs=entries("activity:").map(value);
@@ -394,7 +419,7 @@ function progress(list = parts) {
       const count = p.views.filter((v) =>
         value("read:" + p.id + "/" + v.id),
       ).length;
-      return `<a class="meter" href="#guides/${p.id}/${p.views[0].id}">${esc(p.name)}<small>${count} / ${p.views.length}</small><progress value="${count}" max="${p.views.length}"></progress></a>`;
+      return `<a class="meter" href="#guides/${p.id}/${p.views[0].id}">${esc(p.name)}<small>${count} / ${p.views.length}</small>${bar(views.filter(v=>v.part===p),x=>state(x,"guides"))}</a>`;
     })
     .join("");
 }
@@ -596,22 +621,22 @@ function guide(v, full) {
       <button data-photo="${esc(group[0])}"><img alt="${title(v)} · ${label}" src="${imagePath(group[0])}"><span>${esc(figureNotes[group[0]] || label)}</span>${icon("expand")}</button>
       ${group.length > 1 ? `<button class="cycle prev" aria-label="Previous ${label}">‹</button><small aria-live="polite">1 / ${group.length}</small><button class="cycle next" aria-label="Next ${label}">›</button>` : ""}
     </div>` : "";
-  const technique = field("Purpose", v.purpose) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
+  const technique = field("Precautions",v.precautions) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? guideTabs(region) : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><div class="postures">${positions.length ? "Pt position" : ""}${positions.map(name => `<b>${esc(name)}</b>`).join("")}</div>
+ <div class="panel guide"><div class="row"><div class="postures">${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
- <div class="filters"><label>Region<select id="region">${parts.map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
- <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
- <div class="projection">
+ <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
+ <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, ({good:"🟢",due:"🟠",again:"🔴",hard:"🟡",new:"⚪"})[state({id:v.part.id+"/"+x.id},"guides")]+" "+x.name, x.name === v.name)).join("")}</select></label></div>
+ <div class="purpose">${field("Purpose",v.purpose)}</div><div class="projection">
  <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
  <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
  <section class="evaluation"><strong>Evaluation criteria</strong><ul>${v.evaluation.map(line => `<li>${esc(line)}</li>`).join("")}</ul></section>
  </div>
  ${sharedReference(v)}
- ${v.respiration?.length || v.precautions?.length ? `<div class="notes">${field("Respiration",v.respiration)}${field("Precautions",v.precautions)}</div>` : ""}
- ${technique ? `<details class="technique"><summary>Technique details · IR &amp; collimation</summary><div class="notes">${technique}</div></details>` : ""}
- <small class="quiz-status">Projection quiz · No questions yet</small>
- <div class="row controls"><a href="#guides/${views.at(idx - 1).id}" aria-label="Previous projection">${icon("chevron-left")} Previous</a>${button("read", icon("check") + (read ? "Reviewed" : "Mark reviewed"))}<a href="#guides/${views[(idx + 1) % views.length].id}">Next ${icon("chevron-right")}</a></div>${full && user() ? button("report", "Report a guide issue") : ""}</div>`;
+ <details class="technique"><summary>Other details ${v.precautions?.length?" · ⚠ Precautions":""}</summary><div class="notes">${technique}</div></details>
+ <div id="confidence">How well do you know this? <small>${states[state(v,"guides")]}</small></div>
+ <div class="row controls"><a href="#guides/${views.at(idx-1).id}" aria-label="Previous projection">← Previous</a><a href="#guides/${views[(idx+1)%views.length].id}">Next →</a></div></div>
+ ${full && user()?button("report","Report an issue"):""}`;
 }
 function bind(v, full) {
   const ref = references.shared[v.mediaKey || v.id];
@@ -640,6 +665,7 @@ function bind(v, full) {
       render();
     }
   }
+  $("#section").onchange=e=>choose(views.find(x=>x.part===groups[e.target.value][0]).id);
   $("#region").onchange = (e) =>
     choose(views.find((x) => x.part.id === e.target.value).id);
   $("#projection").onchange = (e) => choose(e.target.value);
@@ -647,11 +673,10 @@ function bind(v, full) {
     save("star:" + v.id, !value("star:" + v.id));
     render();
   };
-  $("#read").onclick = () => {
-    save("visit:" + v.id, true);
-    save("read:" + v.id, !value("read:" + v.id));
+  rate($("#confidence"),{id:"guide:"+v.id},value,save,()=>{
+    save("read:"+v.id,true);
     render();
-  };
+  });
   document.querySelectorAll("[data-photo]").forEach(
     b => {
       const frame = b.parentElement;
@@ -693,6 +718,7 @@ function bind(v, full) {
 const inCourse = (item,code) => [item.course,...(item.relatedCourses || [])].includes("RAD "+code);
 const matchesUnit = (item,code,topic) => (!code || inCourse(item,code)) &&
   (!topic || item.unit.toLowerCase() === topic.toLowerCase());
+const overrides=await json("card-overrides.json");
 const deck = [
   ...views.map(v=>({
     id: v.id, course:"RAD 105",
@@ -702,11 +728,15 @@ const deck = [
   })),
   ...questions.map(recallCard).filter(Boolean),
   ...customCards,
-];
-function completion(pool, attempted) {
+].map(item=>{
+  const override=overrides[item.id];
+  if(override)return {...item,front:override.front||item.front,back:override.back||item.back};
+  return item;
+});
+function completion(pool, attempted,visual=true) {
   if (!pool.length) return "<small>No questions published yet</small>";
   const count = pool.filter(q=>attempted.has(q.id)).length;
-  return `<small>${Math.round(100*count/pool.length)}% complete · ${count} of ${pool.length} questions attempted</small><progress max="${pool.length}" value="${count}"></progress>`;
+  return `<small>${Math.round(100*count/pool.length)}% complete · ${count} of ${pool.length} questions attempted</small>${visual?bar(pool,x=>state(x)):""}`;
 }
 const standardDeck = deck.filter(standard);
 const attemptedIds = () => new Set(entries("answer:").map(id=>value(id).id));
@@ -739,6 +769,16 @@ function course(c) {
 }
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
+  if(code==="item"){
+    const item=(cards?deck:questions).find(i=>i.id===decodeURIComponent(unit));
+    main.innerHTML='<section class="panel pad study" id="study"></section>';
+    if(!item){main.textContent="This item is no longer available.";return;}
+    if(cards){
+      flashcards($("#study"),[item],esc,save,value,1);
+      $("#study [data-all]").click();
+    }else quiz($("#study"),[item],false,esc,save,value,1);
+    return;
+  }
   const topic = decodeURIComponent(unit || "");
   const items = cards ? deck : exam ? questions : [...questions,...customCards];
   const imported = new Set(customCards);
@@ -766,6 +806,7 @@ function studyPage(mode,code,unit) {
     <div class="filters study-filters">
     ${code && chapters.size ? `<label>Chapter<select id="chapter-filter">${option("","All chapters",true)}${[...chapters].map(([n,title])=>option(n,n+" · "+title,false)).join("")}</select></label>` : ""}
     ${priorities.length ? `<label>Focus<select id="scope-filter">${option("",code==="105"?"Classroom":"All",true)}${priorities.map(([id,name])=>option(id,name,false)).join("")}</select></label>` : ""}
+    ${exam?"":`<label>Review status<select id="status-filter"><option value="">All statuses</option>${Object.entries(states).map(([k,n])=>option(k,n,location.hash.split("/")[3]===k)).join("")}</select></label>`}
     <label>Session size<select id="size-filter"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="0">Entire set</option></select></label>
     </div>
     ${sets.length ? `<label>Deck<select id="deck-filter">${option("","All decks",true)}${sets.map(name=>option(name,name,false)).join("")}</select></label>` : ""}
@@ -789,7 +830,12 @@ function studyPage(mode,code,unit) {
       if (scope==="bushong" || scope==="carlton") return item.sourceBook?.toLowerCase().includes(scope);
       return scope ? item.studyScope===scope || item.studyPriority===scope : standard(item);
     };
-    const filtered=pool.filter(item=>focus(item)&&(!part || item.region===part) && (!selected || item.deck===selected));
+    const selectedState=$("#status-filter")?.value;
+    if(selectedState){
+      latest={};
+      for(const key of entries("answer:"))latest[value(key).id]??=records[key];
+    }
+    const filtered=pool.filter(item=>(!selectedState||state(item,mode)===selectedState)&&focus(item)&&(!part || item.region===part) && (!selected || item.deck===selected));
     const notes=filtered.filter(item=>imported.has(item));
     const list=cards ? filtered : filtered.filter(item=>!imported.has(item));
     if (!cards && notes.length && (selected || !list.length)) {
@@ -825,7 +871,38 @@ function studyPage(mode,code,unit) {
   }
   start();
 }
+function locked(id){
+  return !!student().lockedBefore && records[id]?.time<student().lockedBefore;
+}
+function rollover(){
+  const p=student();
+  if(!p.lockedBefore || $("#tour"))return;
+  if(!value("profile").lockedBefore)save("profile",p);
+  if(!p.rotations?.length && !dialog.open && location.hash!=="#edit" && !sessionStorage.getItem("senior:"+user()?.uid)){
+    sessionStorage.setItem("senior:"+user()?.uid,"1");
+    modal('<h2>Welcome to senior year</h2><p>Your junior clinical records are read-only. Add your new assignments for Clinical IV and V.</p><a href="#edit" class="primary">Add senior sites</a>');
+  }
+}
+const normalizeSearch=text=>String(text).toLowerCase().replace(/central ray/g,"cr").replace(/image receptor/g,"ir").replace(/posteroanterior/g,"pa").replace(/anteroposterior/g,"ap").replace(/kneecap/g,"patella").replace(/cervical spine/g,"c spine").replace(/[^a-z0-9]+/g," ").trim();
+const projectionIndex=views.map(v=>({
+  v,title:normalizeSearch(v.part.name+" "+v.name),
+  text:normalizeSearch([v.part.name,v.name,v.part.region,v.cr.target,...v.purpose,...v.evaluation].join(" "))
+}));
+const searchRows=[];
+function indexResult(kind,label,path,extra=""){
+  searchRows.push({kind,label,path,text:normalizeSearch(label+" "+extra),title:normalizeSearch(label)});
+}
+for(const [name,rows] of Object.entries(anatomy)){
+  indexResult("Anatomy & osteology",name,anatomyRoute(name));
+  rows.forEach((r,i)=>indexResult("Anatomy & osteology",r.caption||r.figure,anatomyRoute(name)+"/"+i,name+" "+r.figure));
+}
+for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
+for(const q of deck)indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),q.course+" "+q.unit+" "+q.back);
+for(const q of questions)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
 function render() {
+  rollover();
+  latest={};
+  for(const id of entries("answer:"))latest[value(id).id]??=records[id];
   const [page = "home", code, unit] = location.hash.slice(1).split("/");
   const route =
     ["profile", "edit", "routines"].includes(page) ||
@@ -837,7 +914,10 @@ function render() {
           ? page
           : "home";
   const q = search.value.trim().toLowerCase();
-  const matches = (text) => text.toLowerCase().includes(q);
+  const term=normalizeSearch(q);
+  const terms=term.split(" ");
+  const match=text=>term&&terms.every(t=>["pa","ap","ir","cr"].includes(t)?text.split(" ").includes(t):text.includes(t));
+  const matches=text=>match(normalizeSearch(text));
   $("nav").innerHTML =
     Object.entries(
       owner() ? { ...routes, admin: ["shield-plus", "Admin"] } : routes,
@@ -858,6 +938,12 @@ function render() {
     esc(user() ? displayName() || "Account" : "Sign in") +
     "</span>";
   main.className = "";
+  if(document.body.classList.contains("as-student") && owner()){
+    const button=document.createElement("button");
+    button.textContent="Exit student preview";
+    button.onclick=()=>{document.body.classList.remove("as-student");location.hash="admin";render();};
+    $("nav").append(button);
+  }
   if (q) {
     const found = classes.filter((c) =>
       matches(
@@ -868,18 +954,20 @@ function render() {
             .join(" "),
       ),
     );
-    const results = views.filter((v) =>
-      matches(v.part.name + " " + v.name + " " + v.part.region),
-    );
-    main.innerHTML =
-      "<h1>Search results</h1>" +
-      (found.length ? "<h2>Classes</h2>" : "") +
-      cards(found) +
-      (results.length ? "<h2>Projections</h2>" : "") +
-      results.map((v) => guideRow(v)).join("") +
-      (!found.length && !results.length
-        ? "<p>No matches. Try a region or course code.</p>"
-        : "");
+    const results=projectionIndex.filter(r=>match(r.text))
+      .sort((a,b)=>Number(!!match(b.title))-Number(!!match(a.title))).map(r=>r.v);
+    if(results.length && !found.includes(classes[0]))found.push(classes[0]);
+    const score=r=>r.title===term?0:r.title.startsWith(term)?1:r.title.includes(term)?2:match(r.title)?3:4;
+    const grouped=new Map();
+    for(const r of searchRows.filter(r=>match(r.text)).sort((a,b)=>score(a)-score(b))){
+      if(!grouped.has(r.kind))grouped.set(r.kind,[]);
+      if(grouped.get(r.kind).length<4)grouped.get(r.kind).push(r);
+    }
+    main.innerHTML="<h1>Search results</h1>"+
+      (results.length?"<h2>Projections</h2>"+results.slice(0,6).map(v=>guideRow(v)).join(""):"")+
+      (found.length?"<h2>Classes</h2>"+cards(found.slice(0,4)):"")+
+      [...grouped].map(([kind,list])=>`<h2>${kind}</h2><div class="panel">${list.map(r=>`<a class="item" href="#${esc(r.path)}">${esc(r.label.slice(0,155))}</a>`).join("")}</div>`).join("")+
+      (!found.length&&!results.length&&!grouped.size?"<p>No matches. Try a region or course code.</p>":"");
     return;
   }
   if (route === "home") {
@@ -909,6 +997,16 @@ function render() {
       { ...student(), setup: !value("profile"), name: displayName() },
       esc,
       (profile) => {
+        const previous=student();
+        if(previous.lockedBefore)Object.assign(profile,{stage:"Senior",lockedBefore:previous.lockedBefore,oldSites:previous.oldSites});
+        else if(previous.stage==="Junior" && profile.stage==="Senior"){
+          const archive=promote(previous,Date.now());
+          profile.oldSites=archive.oldSites;
+          profile.lockedBefore=archive.lockedBefore;
+          profile.rotations=profile.rotations.filter(r=>["Clinical IV","Clinical V"].includes(r.term));
+        } else if(profile.stage==="Junior"){
+          profile.promoteAt=seniorDate(profile,records.profile?.time||Date.now());
+        }
         save("profile", profile);
         location.hash = "profile";
       },
@@ -917,10 +1015,11 @@ function render() {
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "clinical") {
     tracker(main,code,requirements,entries,value,save,esc,body =>
-      clinical(body, student(), entries, value, save, esc));
+      clinical(body, student(), entries, value, save, esc,locked),locked,student(),sites);
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
-    admin($("#admin"), esc);
+    const host=$("#admin");
+    import("./manager.js?v=11").then(({manager})=>manager(host,{owner,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:11,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
@@ -949,16 +1048,21 @@ function render() {
       return;
     }
     main.innerHTML = c ? course(c) : "<h1>Classes</h1>" + classOverview();
+  } else if(route==="guides" && !code && Object.hasOwn(states,location.hash.split("/")[3])){
+    const k=location.hash.split("/")[3];
+    main.innerHTML=back("progress","Progress")+"<h1>"+states[k]+"</h1>"+views.filter(x=>state(x,"guides")===k).map(v=>guideRow(v)).join("");
   } else if (route === "guides" && code === "anatomy") {
     showAnatomy(unit);
+    const index=location.hash.split("/")[3];
+    if(/^\d+$/.test(index))document.querySelectorAll(".reference")[Number(index)]?.click();
   } else if (route === "guides") {
     const v = find(code + "/" + unit) || last();
-    if (
+    if (!$("#tour") && (
       !value("visit:" + v.id) ||
       last() !== v ||
       new Date(records["visit:" + v.id].time).toDateString() !==
         new Date().toDateString()
-    )
+    ))
       save("visit:" + v.id, true);
     main.innerHTML = guide(v, true);
     bind(v, true);
@@ -967,11 +1071,11 @@ function render() {
       "<h1>Progress</h1>" +
       stats() +
       `<div class="overview study-summary"><section class="panel pad"><h3>Practice questions</h3>
-        ${completion(classroom,attemptedIds())}${link("practice","Open practice")}</section>
+        ${completion(classroom,attemptedIds(),false)}${breakdown(classroom,"practice")}${link("practice","Open practice")}</section>
         <section class="panel pad"><h3>Flashcards</h3>
-        <p>${standardDeck.filter(item=>(value("card:"+item.id)||value("review:"+item.id)?.cardSeen)).length} of ${standardDeck.length} reviewed · ${standardDeck.filter(item=>due(item,value)).length} due or new</p>
-        ${link("flashcards","Study cards")}</section></div>
-        <h2>Reviewed projections · ${views.filter(v=>value("read:"+v.id)).length} / ${views.length}</h2>
+        <p>${standardDeck.filter(item=>(value("card:"+item.id)||value("review:"+item.id)?.cardSeen)).length} of ${standardDeck.length} reviewed · ${standardDeck.filter(item=>due(item,value,true)).length} due or new</p>
+        ${breakdown(standardDeck,"flashcards")}${link("flashcards","Study cards")}</section></div>
+        <h2>Reviewed projections · ${views.filter(v=>value("read:"+v.id)).length} / ${views.length}</h2>${breakdown(views,"guides")}
         <div class="overview regions">${Object.entries(groups).map(([name,list])=>`<section class="panel pad"><h3>${name}</h3>${progress(list)}</section>`).join("")}</div>`;
   } else if (route === "bookmarks") {
     const saved = views.filter((v) => value("star:" + v.id));
@@ -1021,6 +1125,9 @@ document.addEventListener("click", (e) => {
   }
 });
 const flushActivity=trackActivity(value,save);
+window.addEventListener("focus",()=>{
+  if(!$("dialog[open]") && ["#progress","#classes"].includes(location.hash))render();
+});
 window.onhashchange = () => {
   flushActivity();
   updateMenu();
@@ -1033,7 +1140,8 @@ let firstAuth = true;
 watchAccounts(() => {
   if (dialog.open) dialog.close();
   if (!firstAuth && user() && !value("profile")) location.hash = "edit";
-  if (!firstAuth && !user()) location.hash = "home";
+  if (!firstAuth && !user()) {document.body.classList.remove("as-student"); location.hash = "home";}
+  if(firstAuth && !localStorage.getItem("tour11") && ["","#home"].includes(location.hash) && !dialog.open)setTimeout(()=>{if(!dialog.open && ["","#home"].includes(location.hash))tour();},350);
   firstAuth = false;
   render();
 },flushActivity);
@@ -1041,7 +1149,8 @@ main.addEventListener("input", e => {
   if (location.hash.startsWith("#clinical") && e.target.form) e.target.form.dataset.changed = "true";
 });
 window.addEventListener("study-update", (e) => {
-  if (dialog.open) return;
+  if ($("dialog[open]")) return;
+  if(e.detail)rollover();
   if (location.hash.startsWith("#clinical") && !main.querySelector("form[data-changed]")) {
     const opened=new Set([...main.querySelectorAll("details[open]")].map(el=>el.dataset.group));
     render();

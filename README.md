@@ -43,3 +43,11 @@ The browser merges the existing localStorage history with account-specific Index
 The listener watches only the new pages. A new connection reads the marker and the matching pages, plus the home announcement if opened. Transaction reads, retries, and listener updates also count. Active sessions batch changes for up to a minute. Route changes, hiding the page and session completion request earlier saves. Offline changes retry from the same browser. Independent records merge, and the latest device timestamp wins on the same record, including edits to the profile. Keep device clocks synchronized.
 
 Run `node tests/sync.mjs` and `node tests/activity.mjs` for simulated migration and timer checks. The bundled SDK also exports query, where, documentId and runTransaction. The existing owner-only Firestore rules apply.
+
+### Study tools
+
+The verified owner can use Administration to export course data, copy a review prompt and compare a revised JSON array against the same selection locally. The comparison never publishes edits. Approved flashcard-only wording belongs in `data/card-overrides.json`, keyed by the active ID (including the revision suffix for later revisions), with `front` and/or `back`. No AI credentials are needed. Assets include fflate 0.8.2 for local ZIP generation.
+
+Junior profiles transition on September 1 of the year before graduation. Without a graduation year the fallback is the September after the saved junior profile date. The transition archives junior rotations and makes earlier clinical entries read-only in the interface. It does not change database permissions. Clinical IV and V are senior rotations. Grade summaries average entered overall grades only, without weighting.
+
+Gray indicates unseen material, red indicates an incorrect response or Again, yellow means Hard, orange marks due items, and green means Good or Easy. Run `node tests/study.mjs` for status, rollover and comparison checks.

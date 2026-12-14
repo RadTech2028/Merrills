@@ -64,6 +64,7 @@
           "key": [
             "Digits 2–3: radial side down. Digits 4–5: ulnar side down."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Extend affected digit; flex others away.",
             "Support digits 3–4 ∥ IR; adjust to true lateral."
@@ -104,6 +105,7 @@
           "key": [
             "45° lateral rotation; digit ∥ IR opens joints."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Palm down; rotate laterally 45° onto support.",
             "Extend and separate digits."
@@ -193,6 +195,7 @@
           "key": [
             "Elevated thumb produces more magnification than AP."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Hand on ulnar side; abduct thumb.",
             "Support thumb with dorsal surface ∥ IR."
@@ -234,6 +237,7 @@
           "key": [
             "Natural hand arch positions thumb laterally."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Palm down; fingers flexed or supported.",
             "Adjust hand arch until thumb is truly lateral."
@@ -275,6 +279,7 @@
           "key": [
             "Palm flat naturally obliques the abducted thumb."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Palm against IR; thumb abducted.",
             "Slight ulnar deviation; thumb aligned with IR."
@@ -322,6 +327,7 @@
           "key": [
             "⟂ CR enters CMC. See modifications for an obscured joint."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Shoulder, elbow and wrist in one plane.",
             "Internally rotate arm; thumbnail down.",
@@ -364,6 +370,7 @@
           "key": [
             "15° proximal; enters CMC, not MCP."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Shoulder, elbow and wrist in one plane.",
             "Internally rotate arm; thumbnail down.",
@@ -406,6 +413,7 @@
           "key": [
             "10–15° proximal; enters MCP, not CMC."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Shoulder, elbow and wrist in one plane.",
             "Internally rotate arm; thumbnail down.",
@@ -498,6 +506,7 @@
           "key": [
             "Patient-controlled bilateral thumb stress for UCL injury."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Hands on ulnar borders; thumbnails ∥ IR.",
             "Tape roll between first metacarpals; band around distal thumbs.",
@@ -588,6 +597,7 @@
           "key": [
             "45° lateral rotation; support digits ∥ IR for open IP joints."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Palm down; rotate laterally 45°.",
             "Extend digits on wedge; thumb separated."
@@ -630,6 +640,7 @@
           "key": [
             "Radial side against IR."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Radial side down; palm ⟂ IR.",
             "Extend digits; thumb at right angle to palm."
@@ -671,6 +682,7 @@
           "key": [
             "Ulnar side against IR."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Ulnar side down; palm ⟂ IR.",
             "Extend digits; thumb at right angle to palm."
@@ -712,6 +724,7 @@
           "key": [
             "Phalanges separated; metacarpals stay superimposed."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Ulnar side down; palm ⟂ IR.",
             "Fan fingers on wedge; thumb abducted and supported."
@@ -755,6 +768,7 @@
           "key": [
             "Natural finger flexion when extension is limited."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Ulnar side down; relax fingers into natural arch.",
             "Superimpose digits; thumb ∥ IR."
@@ -795,6 +809,7 @@
           "key": [
             "Bilateral 45° half-supination; ball-catcher variant."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Both hands half-supinated on 45° supports.",
             "Fingers extended or cupped; thumbs abducted."
@@ -842,6 +857,7 @@
           "key": [
             "Flex digits slightly to bring carpals against IR."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Shoulder, elbow and wrist level.",
             "Palm down; forearm aligned; slightly arch MCPs."
@@ -882,6 +898,7 @@
           "key": [
             "Carpal interspaces better demonstrated than PA."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Supinate hand/forearm.",
             "Support digits to bring wrist against IR."
@@ -921,6 +938,7 @@
           "key": [
             "Superimpose distal radius and ulna."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Elbow 90°; shoulder/elbow/wrist level.",
             "Ulnar side down; epicondyles and styloids ⟂ IR."
@@ -961,6 +979,7 @@
           "key": [
             "Radial carpals: trapezium and distal scaphoid."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "From palm down, rotate laterally 45°.",
             "Support wrist; slightly extend; ulnar-deviate for scaphoid."
@@ -1002,6 +1021,7 @@
           "key": [
             "Merrill’s labels this AP, not PA. Pisiform in profile."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Supinated forearm; rotate wrist medially 45°."
           ],
@@ -1043,6 +1063,7 @@
           "key": [
             "Reduces scaphoid foreshortening."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "PA wrist; elbow 90°.",
             "Keep forearm still; deviate hand toward ulna."
@@ -1085,6 +1106,7 @@
           "key": [
             "Opens medial-side carpal interspaces."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "PA wrist; keep forearm still.",
             "Deviate hand toward radius."
@@ -1125,6 +1147,7 @@
           "key": [
             "20° elevated IR OR 20° CR toward elbow."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "PA wrist; finger end of IR elevated 20°."
           ],
@@ -1168,6 +1191,7 @@
           "key": [
             "25–30° to hand axis; carpal canal tangential."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Hyperextend wrist; hand as vertical as possible.",
             "Slight radial rotation separates pisiform/hamate."
@@ -1210,6 +1234,7 @@
           "key": [
             "Lean forward to make carpal canal tangent to beam."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Dorsiflex wrist as tolerated; lean forward.",
             "45° palmar wedge may assist limited dorsiflexion."
@@ -1346,6 +1371,7 @@
           "key": [
             "Open humeroradial joint."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Shoulder/elbow/wrist level; extend elbow.",
             "Supinate; epicondyles ∥ IR."
@@ -1385,6 +1411,7 @@
           "key": [
             "90° flexion; olecranon in profile."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Elbow 90°; upper arm/forearm level.",
             "Thumb up; epicondyles ⟂ IR."
@@ -1426,6 +1453,7 @@
           "key": [
             "Coronoid process in profile."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Extend arm; rotate entire extremity medially 45°."
           ],
@@ -1465,6 +1493,7 @@
           "key": [
             "Radial head/neck free of ulna."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Extend arm; rotate laterally 45°."
           ],
@@ -1504,6 +1533,7 @@
           "key": [
             "Humerus ∥ IR; proximal forearm is foreshortened."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Keep humerus flat; support raised forearm.",
             "Supinate if possible."
@@ -1546,6 +1576,7 @@
           "key": [
             "Forearm ∥ IR; distal humerus is foreshortened."
           ],
+          "patientPositions": ["Seated"],
           "position": [
             "Raise seated patient until dorsal forearm rests flat.",
             "Supinate hand."
@@ -2037,6 +2068,7 @@
           "key": [
             "Open glenohumeral joint; scapula ∥ IR."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Posterior oblique toward affected side, usually 35–45°.",
             "Slight arm abduction; palm on abdomen."
@@ -2079,6 +2111,7 @@
           "key": [
             "Trauma option: do not move injured arm."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Affected side against IR.",
             "Raise unaffected arm/shoulder; injured arm stays still."
@@ -2168,6 +2201,7 @@
           "key": [
             "Head normally centered over Y; dislocation assessment."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Anterior oblique 45–60°; scapula ⟂ IR.",
             "Arm position does not change head–glenoid relationship."
@@ -2216,6 +2250,7 @@
           "key": [
             "Upright; weights attached to wrists, not held."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Arms unsupported; shoulders level; no rotation.",
             "Bilateral images without, then with equal 5–10 lb wrist weights."
@@ -2474,6 +2509,7 @@
           "key": [
             "Arm placement clears the specific area of interest."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Anterior oblique 45–60°; scapula ⟂ IR.",
             "Body: arm up/on head or across chest.",
@@ -2515,6 +2551,7 @@
           "key": [
             "Rotate away from affected side to clear rib cage."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Posterior oblique 15–25°; arm up or across chest.",
             "Steeper alternative: 25–35°, elbow on forehead."
@@ -2725,6 +2762,7 @@
           "key": [
             "Great toe: IP centering. Lesser toes: PIP."
           ],
+          "patientPositions": ["Recumbent"],
           "position": [
             "Toes 1–2: medial foot against IR.",
             "Toes 3–5: lateral foot against IR.",
@@ -3035,6 +3073,7 @@
           "key": [
             "Mediolateral: lateral foot against IR."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; support knee.",
             "Foot 90° to leg; plantar forefoot ⟂ IR."
@@ -3246,6 +3285,7 @@
           "key": [
             "1 in distal to medial malleolus."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; true lateral foot.",
             "IR aligned with plantar heel."
@@ -3333,6 +3373,7 @@
           "key": [
             "Mediolateral; fibula over posterior half of tibia."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; lateral foot against IR.",
             "Dorsiflex; avoid ankle rotation."
@@ -3373,6 +3414,7 @@
           "key": [
             "45° medial opens distal tibiofibular articulation."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Leg extended; foot dorsiflexed.",
             "Rotate entire leg/foot medially 45°."
@@ -3413,6 +3455,7 @@
           "key": [
             "15–20° medial opens all three mortise sides."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Rotate entire leg/foot medially 15–20°.",
             "Intermalleolar plane ∥ IR; foot 90° to leg."
@@ -3456,6 +3499,7 @@
           "key": [
             "Stress reveals ligament-related joint widening."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Maintain AP lower leg; apply prescribed inversion/eversion stress.",
             "Extreme stress positioned/held by physician."
@@ -3634,6 +3678,7 @@
           "key": [
             "True lateral leg; joints may need separate images."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; patella/condylar plane ⟂ IR.",
             "Flex knee/support leg as needed."
@@ -3766,6 +3811,7 @@
           "key": [
             "20–30° knee flexion; 5–7° cephalad CR."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; support ankle.",
             "Epicondyles ⟂ IR; knee flexed 20–30°."
@@ -3850,6 +3896,7 @@
           "key": [
             "Standing PA flexion; posterior femoral cartilage assessment."
           ],
+          "patientPositions": ["Upright"],
           "position": [
             "Face IR; knees against it.",
             "Hold support; flex until femora at 45°."
@@ -4152,6 +4199,7 @@
           "key": [
             "Only 5–10° flexion; CR ⟂, unlike lateral knee."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down; knee flexed 5–10°.",
             "Epicondyles superimposed; patella ⟂ IR."
@@ -4373,6 +4421,7 @@
           "key": [
             "Distal and proximal setups differ."
           ],
+          "patientPositions": ["Lateral recumbent"],
           "position": [
             "Affected side down.",
             "Distal: knee about 45°, epicondyles ⟂ IR.",
@@ -4710,6 +4759,7 @@
           "key": [
             "Two 45° obliques: affected hip up AND down."
           ],
+          "patientPositions": ["Supine"],
           "position": [
             "Internal oblique: affected hip raised 45°.",
             "External oblique: affected hip down; opposite side raised 45°."

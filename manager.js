@@ -1,0 +1,463 @@
+import { zipSync, strToU8 } from "./assets/zip.js";
+const repo = "https://github.com/RadTech2028/Merrills";
+const source = repo + "/blob/main/";
+const firebase = "https://console.firebase.google.com/project/radtech-3ec05/";
+const links = {
+  Repository: repo,
+  Website: "https://radtech2028.github.io/Merrills/",
+  Deployments: repo + "/actions",
+  History: repo + "/commits/main",
+  Issues: repo + "/issues",
+  Banks: repo + "/tree/main/data/courses",
+  Questions: source + "QUESTION-FORMAT.md",
+  Flashcards: source + "data/flashcards.json",
+  Overrides: source + "data/card-overrides.json",
+  Projections: source + "data/guides/projections.json",
+  Anatomy: source + "data/anatomy.json",
+  Images: repo + "/tree/main/images",
+  Forms: repo + "/tree/main/forms",
+  Rules: source + "firestore.rules",
+  Firebase: firebase + "overview",
+  Usage: firebase + "firestore/usage",
+  Authentication: firebase + "authentication/users",
+};
+const json = (x) => JSON.stringify(x, null, 2);
+function download(name, content) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([content], {
+      type: name.endsWith("zip") ? "application/zip" : "application/json",
+    }),
+  );
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+export function validate(list, original, kind) {
+  if (!Array.isArray(list)) throw Error("Expected a JSON array");
+  const old = new Map(original.map((r) => [r.id, r])),
+    seen = new Set(),
+    issues = [],
+    changes = [];
+  for (const [i, row] of list.entries()) {
+    const id = row?.id;
+    if (typeof id !== "string" || !id.trim()) {
+      issues.push("Missing ID at row " + (i + 1));
+      continue;
+    }
+    if (seen.has(id)) issues.push("Duplicate ID · " + id);
+    seen.add(id);
+    const before = old.get(id);
+    const fields =
+      kind === "Flashcards"
+        ? ["front", "back"]
+        : kind === "Questions"
+          ? ["question", "answer"]
+          : [];
+    for (const field of fields)
+      if (!String(row[field] ?? "").trim())
+        issues.push("Missing " + field + " · " + id);
+    if (before && row.revision !== before.revision)
+      issues.push("Check revision · " + id);
+    if (before && row.unit !== before.unit) issues.push("Check unit · " + id);
+    if (!before || json(row) !== json(before))
+      changes.push({ id, before: before || null, after: row });
+  }
+  return {
+    issues,
+    missing: [...old.keys()].filter((id) => !seen.has(id)),
+    added: changes.filter((x) => !x.before).length,
+    changes,
+  };
+}
+export function manager(
+  host,
+  {
+    owner,
+    esc,
+    deck,
+    questions,
+    views,
+    classes,
+    anatomy,
+    sites,
+    requirements,
+    photosFor,
+    banks,
+    loadedBanks,
+    tour,
+    keys,
+    desktop,
+    diagnostics,
+    admin,
+  },
+) {
+  if (!owner() || !host?.isConnected) return;
+  const files = new Map();
+  loadedBanks.forEach((rows, i) =>
+    rows.forEach((q) => files.set(q.id, "data/" + banks[i])),
+  );
+  const guides = views.map(({ part, ...v }) => ({
+    ...v,
+    region: part.name,
+    unit: part.region,
+    media: photosFor({ ...v, part }),
+  }));
+  const library = {
+    Flashcards: deck.map(
+      ({
+        id,
+        course,
+        chapter,
+        unit,
+        region,
+        topic,
+        deck,
+        front,
+        back,
+        image,
+        revision = 1,
+      }) => ({
+        id: id.split("~rev:")[0],
+        revision,
+        course,
+        chapter,
+        unit,
+        region,
+        topic,
+        deck,
+        front,
+        back,
+        image,
+      }),
+    ),
+    Questions: loadedBanks.flat(),
+    Projections: guides,
+    Anatomy: Object.entries(anatomy).flatMap(([unit, list]) =>
+      list.map((r) => ({ ...r, id: r.file, unit })),
+    ),
+    Classes: classes.map(([name, icon, color, units]) => ({
+      id: name,
+      name,
+      units,
+    })),
+    Sites: Object.entries(sites).map(([id, s]) => ({ id, ...s })),
+    Competencies: requirements,
+  };
+  const paths = {
+    Classes: "data/classes.json",
+    Projections: "data/guides/projections.json",
+    Anatomy: "data/anatomy.json",
+    Sites: "sites.js",
+    Competencies: "data/competencies.json",
+  };
+  const tabs = [
+    "Content & exports",
+    "Health",
+    "GitHub & Firebase",
+    "Testing",
+    "Announcements & reports",
+  ];
+  host.innerHTML = `<h1>Administration</h1><div class="guide-tabs">${tabs.map((t) => `<button>${t}</button>`).join("")}</div><section class="panel pad" id="tools"></section>`;
+  const panel = host.querySelector("#tools");
+  const $ = (s) => panel.querySelector(s);
+  function action(label, fn, parent = $(".study-actions")) {
+    const b = document.createElement("button");
+    b.className = "blue";
+    b.textContent = label;
+    b.onclick = async () => {
+      if (!owner()) return;
+      try {
+        await fn();
+      } catch (e) {
+        if ($("output")) $("output").textContent = e.message;
+      }
+    };
+    parent.append(b);
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      $("output").textContent = "Copied";
+    } catch {
+      show(text);
+      $("output").textContent = "Select and copy the preview below.";
+    }
+  }
+  function show(text) {
+    $("pre").textContent = text;
+  }
+  function page(i) {
+    if (!owner()) return;
+    host
+      .querySelectorAll(".guide-tabs button")
+      .forEach((b, k) => b.classList.toggle("selected", i === k));
+    panel.innerHTML =
+      '<div class="study-actions"></div><output></output><pre></pre>';
+    if (i === 4) {
+      admin(panel, esc);
+      return;
+    }
+    if (i === 3) {
+      action("Replay site tour", () => tour());
+      if (desktop()) action("Replay keyboard tutorial", keys);
+      action("Student view", () => {
+        document.body.classList.add("as-student");
+        location.hash = "home";
+      });
+      action("Copy diagnostics", () => copy(json(diagnostics())));
+      navigator.storage?.estimate().then((s) => {
+        if ($("pre"))
+          show(
+            json({
+              ...diagnostics(),
+              originStorageMB: (s.usage / 1048576).toFixed(2),
+            }),
+          );
+      });
+      return;
+    }
+    if (i === 2) {
+      panel.innerHTML =
+        '<div class="overview">' +
+        Object.entries(links)
+          .map(
+            ([name, url]) =>
+              `<a class="blue" href="${url}" target="_blank" rel="noopener">${name} ↗</a>`,
+          )
+          .join("") +
+        "</div>";
+      return;
+    }
+    if (i === 1) {
+      const audit = {};
+      const flag = (label, id) => (audit[label] ??= []).push(id);
+      for (const v of guides) {
+        for (const field of ["purpose", "patientPositions", "evaluation"])
+          if (!v[field]?.length) flag("Missing " + field, v.id);
+        if (!v.media[0].length) flag("Missing positioning photo", v.id);
+        if (!v.media[1].length) flag("Missing radiograph", v.id);
+      }
+      const ids = new Set(library.Flashcards.map((q) => q.id));
+      for (const kind of ["Questions", "Flashcards"]) {
+        const seen = new Map();
+        for (const row of library[kind]) {
+          const text = (row.front || row.question || "").trim().toLowerCase();
+          if (seen.has(text))
+            flag("Repeated " + kind, [seen.get(text), row.id]);
+          seen.set(text, row.id);
+          if (!row.unit) flag("Missing unit", row.id);
+          if (!row.course) flag("Missing course", row.id);
+          if (!(row.back || row.answer)) flag("Empty answer", row.id);
+          if (kind === "Questions" && !ids.has(row.id))
+            flag("Quiz only", row.id);
+          if (kind === "Flashcards" && row.back?.length < 12)
+            flag("Short answers to check", row.id);
+          if (/\ba[.)] .+?b[.)] /s.test(text))
+            flag("Possible choice list", row.id);
+        }
+      }
+      for (const c of classes)
+        for (const [code, units] of Object.entries(c[3]))
+          for (const unit of units.split(",")) {
+            if (
+              ![...questions, ...deck].some(
+                (r) => r.course === "RAD " + code && r.unit === unit,
+              )
+            )
+              flag(
+                "Units without questions or cards",
+                "RAD " + code + " · " + unit,
+              );
+          }
+      for (const [key, rows] of Object.entries(audit))
+        action(key + " · " + rows.length, () => show(json(rows)));
+      action("Download audit", () => download("audit.json", json(audit)));
+      action("Check image paths", async () => {
+        const paths = [
+          ...new Set([
+            ...guides.flatMap((v) => v.media.flat()),
+            ...library.Anatomy.map((a) => a.file),
+          ]),
+        ];
+        audit.broken = [];
+        for (const path of paths) {
+          if (!panel.isConnected || !owner() || !$("output")) return;
+          $("output").textContent = "Checking " + path;
+          if (
+            !(
+              await fetch(
+                "images/" + path.split("/").map(encodeURIComponent).join("/"),
+                { method: "HEAD" },
+              )
+            ).ok
+          )
+            audit.broken.push(path);
+        }
+        $("output").textContent = audit.broken.length + " broken paths";
+        show(json(audit.broken));
+      });
+      return;
+    }
+    panel.insertAdjacentHTML(
+      "afterbegin",
+      `<h2>Content manager</h2><div class="filters study-filters"><label>Library<select id="kind">${Object.keys(
+        library,
+      )
+        .map((x) => `<option>${x}</option>`)
+        .join("")}</select></label>
+      ${["course", "chapter", "unit", "region", "topic", "deck"].map((k) => `<label>${k}<select data-filter="${k}"></select></label>`).join("")}
+      <label>Find item<input id="find"></label></div><label>Preview or select one<select id="one"></select></label><p id="total"></p>`,
+    );
+    panel.insertAdjacentHTML(
+      "beforeend",
+      '<h3>Compare revised JSON</h3><p>Keep the same selection. The comparison runs locally and does not publish changes.</p><input type="file" accept=".json"><p id="diff"></p><div id="changes"></div>',
+    );
+    let selection = [],
+      kind,
+      report;
+    const fields = [...panel.querySelectorAll("[data-filter]")];
+    function draw(reset = -1) {
+      kind = $("#kind").value;
+      let pool = library[kind];
+      fields.forEach((el, j) => {
+        const k = el.dataset.filter,
+          prev = j > reset ? "" : el.value;
+        const values = [
+          ...new Set(pool.map((x) => String(x[k] ?? "")).filter(Boolean)),
+        ].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        el.parentElement.hidden = !values.length;
+        el.replaceChildren(
+          new Option("All", ""),
+          ...values.map((v) => new Option(v, v, false, v === prev)),
+        );
+        if (el.value) pool = pool.filter((r) => String(r[k]) === el.value);
+      });
+      const term = $("#find").value.toLowerCase();
+      if (term) pool = pool.filter((r) => json(r).toLowerCase().includes(term));
+      const one = $("#one");
+      if (reset <= fields.length)
+        one.replaceChildren(
+          new Option("All matching items", ""),
+          ...pool.map(
+            (r, n) =>
+              new Option(
+                (r.front || r.question || r.name || r.caption || r.id).slice(
+                  0,
+                  100,
+                ),
+                String(n),
+              ),
+          ),
+        );
+      selection = one.value ? [pool[+one.value]] : pool;
+      const first = selection[0];
+      const path =
+        paths[kind] ||
+        files.get(first?.id) ||
+        (first?.region ? paths.Projections : "data/flashcards.json");
+      $("#total").innerHTML =
+        selection.length +
+        ` selected · <a target="_blank" rel="noopener" class="blue" href="${source + path}">Open first source ↗</a>`;
+      show(json(selection.slice(0, 1)));
+      report = null;
+      $("#changes").replaceChildren();
+      $("#diff").textContent = "";
+      $("output").textContent = "";
+    }
+    fields.forEach((el, i) => (el.onchange = () => draw(i)));
+    $("#kind").onchange = () => {
+      $("#find").value = "";
+      draw();
+    };
+    $("#find").oninput = () => draw(fields.length);
+    $("#one").onchange = () => draw(fields.length + 1);
+    draw();
+    action("Preview", () => show(json(selection)));
+    action("Copy JSON", () => copy(json(selection)));
+    action("Download JSON", () => download(kind + ".json", json(selection)));
+    action("Copy AI instructions", () =>
+      copy(
+        `Review these ${selection.length} ${kind} for ${
+          fields
+            .map((f) => f.value)
+            .filter(Boolean)
+            .join(" / ") || "all sections"
+        }. Improve accuracy and clarity. Preserve each ID, revision, organization and JSON structure. Return only the complete JSON array. Keep flashcards concise with one answer, no choices, citations or separate explanation. Flag uncertainties separately instead of guessing.`,
+      ),
+    );
+    action("Copy schema example", () => copy(json(selection.slice(0, 1))));
+    action("Blank template", () =>
+      download(
+        kind + "-template.json",
+        json([
+          Object.fromEntries(
+            Object.entries(selection[0] || library[kind][0]).map(([k, v]) => [
+              k,
+              k === "revision"
+                ? 1
+                : Array.isArray(v)
+                  ? []
+                  : typeof v === "object"
+                    ? {}
+                    : "",
+            ]),
+          ),
+        ]),
+      ),
+    );
+    for (const group of [
+      "Flashcards",
+      "Questions",
+      "Projections",
+      "Everything",
+    ])
+      action(group + " ZIP", () => {
+        const entries = {};
+        for (const [key, list] of Object.entries(library)) {
+          if (group !== "Everything" && group !== key) continue;
+          const by = new Map();
+          for (const r of list) {
+            const part = r.course || r.unit || "all";
+            if (!by.has(part)) by.set(part, []);
+            by.get(part).push(r);
+          }
+          let n = 0;
+          for (const [part, rows] of by)
+            entries[
+              key +
+                "/" +
+                ++n +
+                "-" +
+                part.replace(/[^a-z0-9-]/gi, "_") +
+                ".json"
+            ] = strToU8(json(rows));
+        }
+        download(group + ".zip", zipSync(entries));
+      });
+    action("Download comparison", () => {
+      if (!report) throw Error("Compare a file first");
+      download("changes.json", json(report));
+    });
+    $("input[type=file]").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      report = null;
+      try {
+        const list = JSON.parse(await file.text());
+        report = validate(list, selection, kind);
+        $("#diff").textContent =
+          `${report.changes.length - report.added} edited · ${report.added} new · ${report.missing.length} missing · ${report.issues.length} issues`;
+        $("#changes").textContent = json(report);
+      } catch (error) {
+        $("#diff").textContent = error.message;
+        $("#changes").textContent = "";
+      }
+      e.target.value = "";
+    };
+  }
+  host
+    .querySelectorAll(".guide-tabs button")
+    .forEach((b, i) => (b.onclick = () => page(i)));
+  page(0);
+}

@@ -1,5 +1,5 @@
 import { studyText } from "./study-text.js";
-import { rate } from "./review.js?v=10";
+import { rate } from "./review.js?v=11";
 export function quiz(host, pool, exam, esc, save, value, limit) {
   const items = [...pool];
   for (let i = items.length - 1; i > 0; i--) {
