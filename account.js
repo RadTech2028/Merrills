@@ -1,6 +1,6 @@
-import {connect,merge,newer} from "./sync.js";
+import {connect,merge,newer} from "./sync.js?v=19";
 import {load,persist} from "./cache.js";
-import * as sdk from "./assets/firebase.js?v=10";
+import * as sdk from "./assets/firebase.js?v=19";
 const app = sdk.initializeApp({
   apiKey: "AIzaSyBpLHAFC2MZ_dj_sJVrSPLdsy3hIXwisfw",
   authDomain: "radtech-3ec05.firebaseapp.com",
@@ -10,7 +10,11 @@ const app = sdk.initializeApp({
   appId: "1:379667286351:web:a1b01fdfa7d68acfcfdd3a",
 });
 const auth = sdk.getAuth(app);
-const db = sdk.getFirestore(app);
+// Share the Firestore listener across tabs and retain its resume token on reload.
+// The SDK falls back to memory if persistent storage cannot be opened.
+const db = sdk.initializeFirestore(app, typeof indexedDB === "undefined" ? {} : {
+  localCache: sdk.persistentLocalCache({tabManager:sdk.persistentMultipleTabManager()}),
+});
 const prefix = "rad-review:2:" + location.pathname.replace(/index\.html$/, "");
 let identity = null, cloud, session=0;
 export const user = () => identity;
@@ -55,7 +59,7 @@ export function save(id, value) {
     if (!records[day]) changes[day]=records[day]={time,value:true};
   }
   store(changes);
-  cloud?.changed(id==="profile" || /^(evaluation|repeat|requirement|activity):/.test(id));
+  cloud?.changed(id==="profile" || /^(evaluation|repeat|requirement):/.test(id));
 }
 export async function importGuest() {
   if(!identity) return;
@@ -93,11 +97,11 @@ export function watchAccounts(change,flushActivity) {
   });
   const flush=()=>{flushActivity();cloud?.flush();};
   window.addEventListener("pagehide",flush);
-  window.addEventListener("hashchange",flush);
+  window.addEventListener("hashchange",()=>flushActivity());
   window.addEventListener("study-complete",flush);
   document.addEventListener("visibilitychange",()=>{if(document.hidden) flush();});
 }
-window.addEventListener("online",sync);
+window.addEventListener("online",()=>cloud?.flush());
 export const logout = () => sdk.signOut(auth);
 export function login(host) {
   host.innerHTML = `<button id="google">Continue with Google</button>
@@ -189,7 +193,7 @@ export async function admin(host, esc) {
     return "Firestore error (" + code + "). Check your connection and retry.";
   };
   const [boardResult, reportResult] = await Promise.allSettled([
-    announcement(), sdk.getDocs(sdk.collection(db, "reports")),
+    announcement(), sdk.getDocsFromServer(sdk.collection(db, "reports")),
   ]);
   if (!owner() || !host.isConnected) return;
   host.innerHTML = `<h1>Administration</h1><p>Verified owner · ${esc(identity.email)}</p>

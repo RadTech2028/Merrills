@@ -24,7 +24,7 @@ import {
   report,
   announcement,
   importGuest,
-} from "./account.js?v=12";
+} from "./account.js?v=19";
 import { quiz,selectable } from "./quiz.js?v=14";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}

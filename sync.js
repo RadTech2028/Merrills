@@ -52,15 +52,25 @@ export function connect(sdk,db,uid,local,receive,status) {
     if(closed || !ready || timer) return;
     timer=setTimeout(flush,delay);
   }
-  function disconnected() {
-    if(closed) return;
+  function denied(error) {
+    if(!["permission-denied","unauthenticated"].includes(error?.code)) return false;
+    ready=false;
+    clearTimeout(timer);
+    timer=null;
+    stop?.();
+    report("Saved locally · cloud access denied. Check sign-in and retry sync.");
+    return true;
+  }
+  function disconnected(error) {
+    if(closed || denied(error)) return;
     ready=false;
     stop?.();
     clearTimeout(timer);
     report("Saved locally · retrying cloud connection");
     timer=setTimeout(()=>{timer=null;start().catch(disconnected);},60000);
   }
-  function failed() {
+  function failed(error) {
+    if(closed || denied(error)) return;
     report("Saved locally · cloud sync unavailable");
     schedule(30000);
   }
@@ -107,13 +117,17 @@ export function connect(sdk,db,uid,local,receive,status) {
         batches.get(name)[id]=row;
       }
       if(batches.size) report("Saving…");
-      for(const [name,rows] of batches) await write(name,rows);
+      for(const [name,rows] of batches) {
+        // Another tab may have synced this page while an earlier batch ran.
+        const pending=Object.fromEntries(Object.entries(rows).filter(([id,row])=>newer(row,remote[id])));
+        if(Object.keys(pending).length) await write(name,pending);
+      }
       if(migrating && !closed) {
         await sdk.setDoc(ref(marker),{time:Date.now(),value:true});
         migrating=false;
       }
       if(!timer) report("Saved to your account");
-    } catch { failed(); }
+    } catch(error) { failed(error); }
     finally {
       busy=false;
       if(again) {again=false; flush();}
@@ -121,16 +135,21 @@ export function connect(sdk,db,uid,local,receive,status) {
   }
   async function start() {
     const path=sdk.documentId();
-    const migrated=await sdk.getDoc(ref(marker));
-    if(closed) return;
-    if(!migrated.exists()) {
-      const legacy=await sdk.getDocs(sdk.query(collection,sdk.where(path,"<","~")));
-      if(closed) return;
-      if(legacy.metadata.fromCache) throw Error("Incomplete import");
-      const rows={};
-      for(const doc of legacy.docs) rows[decodeURIComponent(doc.id)]=doc.data();
-      receive(rows);
-      migrating=true;
+    // The migration marker is already part of the packed query. Only trust
+    // its absence after the first complete server-confirmed snapshot.
+    let initializing=false;
+    async function initialize(hasMarker) {
+      if(!hasMarker) {
+        const legacy=await sdk.getDocs(sdk.query(collection,sdk.where(path,"<","~")));
+        if(closed) return;
+        if(legacy.metadata.fromCache) throw Error("Incomplete import");
+        const rows={};
+        for(const doc of legacy.docs) rows[decodeURIComponent(doc.id)]=doc.data();
+        receive(rows);
+        migrating=true;
+      }
+      ready=true;
+      flush();
     }
     const query=sdk.query(collection,sdk.where(path,">=",prefix),sdk.where(path,"<",prefix+"~"));
     stop=sdk.onSnapshot(query,{includeMetadataChanges:true},snapshot=>{
@@ -144,8 +163,11 @@ export function connect(sdk,db,uid,local,receive,status) {
           merge(rows,page);
         }
         receive(rows);
-        if(!ready) {ready=true; flush();}
-      } catch { failed(); }
+        if(!ready && !initializing) {
+          initializing=true;
+          initialize(snapshot.docs.some(doc=>doc.id===marker)).catch(disconnected);
+        }
+      } catch(error) { failed(error); }
     },disconnected);
   }
   report("Connecting to Firestore…");

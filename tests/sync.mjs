@@ -60,3 +60,37 @@ assert.equal(Object.keys(overflow).length,1);
 assert.deepEqual({...result,...overflow},rows);
 first.close();second.close();stale.close();
 console.log("Migration retry, packed reads, device merge and spill checks passed");
+
+// A cache-only snapshot must never start a legacy import or upload.
+let send,transactions=0,stopped=false,reason="";
+const mock={...sdk,
+  getDoc:()=>assert.fail("Marker is already in the query"),
+  onSnapshot:(_,options,cb)=>{
+    send=cb;
+    cb({metadata:{fromCache:true},docs:[]});
+    return ()=>{stopped=true};
+  },
+  runTransaction:async(d,fn)=>{transactions++;return sdk.runTransaction(d,fn)}
+};
+const local={"card:offline":{time:200,value:1}};
+const client=connect(mock,{},'one',local,rows=>merge(local,rows),s=>reason=s);
+await pause();
+assert.equal(transactions,0);
+assert.equal(scans,2);
+send(snapshot(true));
+await pause();
+assert.equal(scans,2);
+assert.equal(transactions,1);
+for(let i=0;i<100;i++)local["card:"+i]={time:201,value:i};
+await client.flush();
+assert.equal(transactions,2);
+await client.flush();
+assert.equal(transactions,2);
+mock.runTransaction=async()=>{throw Object.assign(Error(),{code:"permission-denied"})};
+local["card:pending"]={time:202,value:true};
+await client.flush();
+assert(stopped);
+assert.match(reason,/denied/);
+assert(local["card:pending"].value);
+client.close();
+console.log("Cache startup, offline replay, batching and denial handling passed");
