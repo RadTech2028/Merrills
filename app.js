@@ -1,4 +1,4 @@
-import {lab} from "./math/lab.js";
+import {lab} from "./math/lab.js?v=15";
 import {selectStudy} from "./selector.js?v=14";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";

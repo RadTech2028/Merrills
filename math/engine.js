@@ -50,7 +50,13 @@ export function grade(f, input, strict = false) {
       "Check the units and substitution below.",
   };
 }
-export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
+export function generate(
+  id,
+  d = 0,
+  seed = Date.now() >>> 0,
+  variant,
+  version = 2,
+) {
   const [title, group, formula, lesson, hint] = topics[id];
   let state = seed;
   const variables = [];
@@ -63,9 +69,11 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
   const num = (a, b) =>
     pick(Array.from({ length: b - a + 1 }, (_, i) => i + a));
   const other = (a, v) => pick(a.filter((x) => x !== v));
-  const form = (...options) => variant ?? pick(options[d] || options.at(-1));
+  const form = (...options) =>
+    (q.kind = variant ?? pick(options[d] || options.at(-1)));
   const q = {
     topic: id,
+    version,
     course: "RAD 101",
     difficulty: d,
     seed,
@@ -143,6 +151,13 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
           : []),
       ]);
       ask(s, c, z);
+      if (s.includes("%"))
+        q.scene = {
+          type: "percent",
+          p,
+          label: "Given percentage",
+          caption: "The entire bar represents the starting amount.",
+        };
       break;
     }
     case "units": {
@@ -232,30 +247,80 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
         j = form([0], [0, 1], [0, 1, 2, 3]),
         goal = inv ? "Fixed technique in free space." : "Maintain IR exposure.";
       if (j % 2) {
-        const z = pick([0.25, 4]),
-          y = x * z;
-        ask(
-          `${goal} ${x} ${U} at ${a} in corresponds to ${y} ${U} at what distance${j === 3 ? " in the original setup" : ""}?`,
-          `${a} × √(${inv ? x : y}/${inv ? y : x})`,
-          distance(a, inv ? x : y, inv ? y : x),
-          "in",
-        );
+        // Keep existing saved attempts reproducible. New problems use pairs
+        // with a common scale so both given readings are exact decimals.
+        let start = x,
+          end,
+          unknown;
+        if (version === 1) {
+          const z = pick([0.25, 4]);
+          end = x * z;
+          unknown = distance(a, inv ? start : end, inv ? end : start);
+        } else {
+          const gcd = (x, y) => (y ? gcd(y, x % y) : x);
+          const divisor = gcd(a, b);
+          const left = ((inv ? b : a) / divisor) ** 2,
+            right = ((inv ? a : b) / divisor) ** 2;
+          const factor =
+            (inv ? 1 : 0.1) *
+            Math.max(1, Math.floor(100 / Math.max(left, right))) *
+            pick([1, 2, 3]);
+          start = +fmt(left * factor);
+          end = +fmt(right * factor);
+          unknown = b;
+        }
+        const top = inv ? start : end,
+          bottom = inv ? end : start;
+        q.prompt = `At ${a} inches, you measure ${start} ${U}. Find the distance for ${end} ${U}. ${goal}`;
+        if (!inv)
+          q.prompt = `You use ${start} mAs at a ${a}-inch SID. What SID needs ${end} mAs for the same receptor exposure?`;
+        q.steps = [
+          `Divide ${top} by ${bottom}.`,
+          `Take the square root of that ratio (about ${+Math.sqrt(top / bottom).toPrecision(6)}).`,
+          `Multiply by ${a} inches using the unrounded value.`,
+        ];
+        field(unknown, "in");
+        q.scene = {
+          type: "beam",
+          a,
+          b: unknown,
+          x: start,
+          y: end,
+          unit: U,
+          after: true,
+        };
+        q.hint = inv
+          ? "A lower intensity means a greater distance. Take a square root to undo the square."
+          : "A larger mAs is needed at a greater SID. Use the square root of the mAs ratio.";
+        q.formula = inv
+          ? "New distance = old distance × √(old intensity ÷ new intensity)"
+          : "New SID = old SID × √(new mAs ÷ old mAs)";
+        q.title = inv ? "What’s the new distance?" : "What’s the new SID?";
       } else {
         const [A, B] = inv ? [a, b] : [b, a];
-        ask(
-          `${goal} ${x} ${U} at ${a} in. Find ${inv ? "intensity" : "mAs"} at ${b} in${j === 2 ? " (the original setup)" : ""}.`,
-          `${x} × (${A}/${B})²`,
-          intensity(x, A, B),
-          U,
-          undefined,
-          [[intensity(x, B, A), rev]],
-        );
+        q.title = inv
+          ? "What’s the new intensity?"
+          : "What mAs keeps exposure constant?";
+        q.prompt = inv
+          ? `At ${a} inches, the reading is ${x} ${U}. Move to ${b} inches and keep the technique unchanged in free space.`
+          : `You use ${x} mAs at a ${a}-inch SID. Change the SID to ${b} inches without changing the grid or kVp.`;
+        q.formula = inv
+          ? "New intensity = old intensity × (old distance ÷ new distance)²"
+          : "New mAs = old mAs × (new SID ÷ old SID)²";
+        q.steps = [
+          `${A} ÷ ${B} ≈ ${+(A / B).toPrecision(6)}`,
+          `Square the ratio. (${A} ÷ ${B})² ≈ ${+((A / B) ** 2).toPrecision(6)}`,
+          `Multiply ${x} by the squared ratio. Use the unrounded value.`,
+        ];
+        field(intensity(x, A, B), U, undefined, [[intensity(x, B, A), rev]]);
+        q.scene = { type: "beam", a, b, x, unit: U };
       }
       break;
     }
     case "kv": {
       const j = form([0], [0, 1, 3, 4], [1, 2, 3, 4]),
         change = `${Math.abs(n)} successive 15% ${n > 0 ? "increase" : "decrease"}(s)`;
+      q.scene = { type: "kv", k, n, after: j === 4 };
       if (j === 4)
         ask(
           `${k} to ${v} kVp. How many 15% steps, ignoring direction?`,
@@ -289,6 +354,7 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
     }
     case "ratio": {
       const j = form([0], [1, 2, 3], [1, 2, 3, 4]);
+      q.scene = { type: "ratio", r, w, H, after: j === 1 || j === 2 };
       if (j === 1)
         ask(
           `${r}:1 grid, gap ${w} mm. Find strip height.`,
@@ -312,6 +378,7 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
       break;
     }
     case "grid":
+      q.scene = { type: "grids", g, h };
       ask(
         `${m} mAs with ${gridName(g)}. Switch to ${gridName(h)}. Maintain receptor exposure.`,
         `GCF ${g} → ${h}. ${m} × ${h} ÷ ${g}`,
@@ -439,6 +506,7 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
     case "hvl": {
       const j = form([0, 3], [0, 1, 2, 3, 4, 6], [1, 2, 4, 5, 6]),
         y = i * 2 ** count;
+      q.scene = { type: "hvl", count, after: [2, 5].includes(j) };
       if (j === 0)
         ask(
           `${y} mR passes through ${count} HVLs. Find remaining intensity.`,
@@ -482,6 +550,13 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
         x = num(6, 15) / 10,
         y = num(10, 25) / 10,
         z = +fmt(filtration(x, y));
+      q.scene = {
+        type: "layers",
+        x: j === 3 ? y : x,
+        y: j === 3 ? x : y,
+        j,
+        after: j !== 0,
+      };
       ask(
         [
           `Inherent ${x}, added ${y}. Find total.`,
@@ -502,6 +577,17 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
       const j = form([0, 1], [1, 2, 3]),
         x = num(10, 50),
         p = num(1, 4);
+      if (id === "photon" && [1, 2].includes(q.kind))
+        q.scene = {
+          type: "bars",
+          x: k + (q.kind === 2 ? 0.5 : 0),
+          y: x + (q.kind === 2 ? 0.5 : 0),
+          unit: "keV",
+          labels:
+            q.kind === 2
+              ? ["Inner shell", "Outer shell"]
+              : ["Initial", "Remaining"],
+        };
       if (!j)
         ask(
           `Find maximum photon energy at ${k} kVp.`,
@@ -524,6 +610,13 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
           "keV",
         );
       if (j === 3)
+        q.scene = {
+          type: "percent",
+          p,
+          label: "X-ray energy",
+          caption: "The colored fraction becomes X-rays.",
+        };
+      if (j === 3)
         ask(
           `${p}% of ${i} J produces X-rays. Find X-ray energy.`,
           `${i} × ${p / 100}`,
@@ -537,6 +630,14 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
         p = up ? num(5, 10) * 5 : num(1, 3) * 5,
         x = up ? m : k,
         f = 1 + ((up ? 1 : -1) * p) / 100;
+      q.scene = {
+        type: "percent",
+        p,
+        label: up ? "Increase" : "Decrease",
+        caption: up
+          ? "Add this fraction of the original mAs."
+          : "Subtract this fraction of the original kVp.",
+      };
       ask(
         up
           ? `Destructive pathology exercise. Increase ${m} mAs by ${p}%.`
@@ -552,6 +653,7 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
         p = num(1, 9) * 10;
       if (j === 0)
         ask(`Convert ${i} µSv to mSv.`, `${i} ÷ 1000`, i / 1000, "mSv", null);
+      if (j === 1) q.scene = { type: "repeat", count, w };
       if (j === 1)
         ask(
           `${count} exposures of ${w} mSv each. Find total dose.`,
@@ -573,6 +675,14 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
           m - count * w,
           "mSv",
         );
+      if (j === 4) q.scene = { type: "beam", a, b, x: i, unit: "mR" };
+      if (j === 2)
+        q.scene = {
+          type: "percent",
+          p,
+          label: "Blocked",
+          caption: "The rest of the beam passes through the shield.",
+        };
       if (j === 4)
         ask(
           `Fixed free-space source, ${i} mR at ${a} inches. Exposure at ${b} inches?`,
@@ -618,6 +728,21 @@ export function generate(id, d = 0, seed = Date.now() >>> 0, variant) {
     const first = q.table[1],
       last = q.table[2];
     q.why = `The SID ${first[3] === last[3] ? "stays constant" : parseInt(first[3]) < parseInt(last[3]) ? "increases, spreading the beam" : "decreases, concentrating the beam"}. ${id === "combined" ? "Apply the changes directly to IR exposure." : "Compensate for each change to reach the requested IR exposure."}`;
+  }
+  if (id === "direct")
+    q.scene = {
+      type: "bars",
+      x: q.kind ? i : m,
+      y: q.kind ? i * 1.5 : l,
+      unit: q.kind ? "mR" : "mAs",
+    };
+
+  if (["big", "mixed", "combined"].includes(id)) {
+    const end = parseInt(q.table[2][3]);
+    q.scene =
+      end === a
+        ? { type: "grids", g, h }
+        : { type: "beam", a, b: end, unit: "" };
   }
   q.template = q.prompt.replace(/[0-9.]+/g, "#");
   return q;

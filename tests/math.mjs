@@ -1,3 +1,4 @@
+import { diagram, guidance } from "../math/visual.js";
 import assert from "node:assert/strict";
 import { topics, grid } from "../math/topics.js";
 import {
@@ -78,6 +79,21 @@ for (const id in topics)
     for (let i = 0; i < 300; i++) {
       const q = generate(id, d, (i * 2654435761) >>> 0);
       count++;
+      const advice = guidance(q);
+      assert(advice.hint && advice.formula);
+      const art = diagram(q, true);
+      assert(
+        !/undefined|NaN|Infinity/.test(art + advice.formula + advice.hint),
+      );
+      if (q.scene) assert(art.includes("<svg"));
+      if (q.scene?.after) eq(diagram(q), "");
+      if (q.scene?.type === "beam" && q.scene.after) {
+        const { a, b, x, y } = q.scene;
+        assert(
+          Math.abs(y - x * (id === "maintain" ? b / a : a / b) ** 2) < 1e-8,
+        );
+        eq(q.fields[0].exact, b);
+      }
       assert.deepEqual(generate(id, d, q.seed), q);
       assert(
         q.prompt && q.steps.length && q.fields.length && q.formula && q.hint,
@@ -154,3 +170,14 @@ for (const id in topics)
       }
     }
 console.log(count, "seeded math problems and reference cases passed");
+for (const id of ["maintain", "inverse"]) {
+  const ratios = new Set();
+  for (let seed = 0; seed < 120; seed++) {
+    const q = generate(id, 2, seed, 1);
+    ratios.add(q.scene.a / q.scene.b);
+    assert([36, 40, 48, 50, 60, 72, 80, 100].includes(q.scene.b));
+    const old = generate(id, 2, seed, 1, 1);
+    assert([0.5, 2].includes(old.scene.b / old.scene.a));
+  }
+  assert(ratios.size > 8);
+}

@@ -1885,3 +1885,73 @@ body:has(.sheet) main{margin:0;padding:0;width:100%}
 .sheet .equation div{font-size:10pt}
 }
 .lab #study{scroll-margin-top:124px}
+/* Math Lab practice. The toolbar always spans the same track. */
+.lab #study.visual-session{
+ --mint:#59e3d1;--water:#102633;--deep:#0a1923;--border:#274655;
+ max-width:1100px;min-height:calc(100svh - 105px);overflow-anchor:none;
+}
+.light .lab #study.visual-session{--mint:#007566;--water:#eaf7f6;--deep:#fff;--border:#bfdedc}
+.lab #problem{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "task";align-items:start;
+ background:var(--deep);border:1px solid var(--border);padding:clamp(16px,2vw,32px);border-radius:22px;
+ container:problem/inline-size
+}
+.lab #problem.illustrated{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4%;
+ grid-template-areas:"scene head" "scene task";grid-template-rows:44px auto;
+}
+.problem-head{grid-area:head;display:flex;align-items:center;justify-content:space-between;height:44px;color:var(--mint);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.lab #visual-toggle{display:flex;align-items:center;gap:9px;flex:none;min-height:44px;font-size:14px;font-weight:500;background:none;border:none;color:var(--text);padding:0 0 0 8px}
+.lab #visual-toggle[hidden]{display:none}
+#visual-toggle:before{content:"";width:38px;height:22px;border-radius:20px;background:radial-gradient(circle at 11px,var(--deep) 7px,transparent 8px),#627b88}
+#visual-toggle[aria-checked=true]:before{background:radial-gradient(circle at 27px,var(--deep) 7px,transparent 8px),var(--mint)}
+#scene{grid-area:scene;align-self:start;display:grid;grid-template-rows:32px minmax(0,1fr) 58px;min-width:0;height:clamp(335px,40cqw,438px);padding:14px 5% 0;border-radius:20px;border:1px solid var(--border);background:radial-gradient(var(--border) .85px,transparent 1px) 0 0/19px 19px,var(--water)}
+#scene[hidden]{display:none}
+#scene svg{display:block;width:100%;height:100%;min-width:0;min-height:0}
+.scene-heading{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.scene-heading strong,.scene-heading b{color:var(--mint)}
+.scene-heading strong{letter-spacing:1px;text-transform:uppercase}
+.scene-note{display:flex;align-items:center;border-top:1px solid var(--border);font-size:14px}
+#problem .task{grid-area:task;min-width:0}
+#problem:not(.illustrated) :is(.task,.problem-head){width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+#problem:not(.illustrated):has(#visual-toggle:not([hidden])) .problem-head{max-width:none}
+#problem:not(.illustrated):has(#visual-toggle:not([hidden])) .task{max-width:none}
+#problem .statement{min-height:205px;display:flow-root}
+#problem .statement h2{font-size:clamp(23px,3cqw,32px);letter-spacing:-.8px;line-height:1.2;margin:12px 0}
+#problem .statement p{font-size:17px;line-height:1.6;color:color-mix(in srgb,var(--text) 75%,var(--muted))}
+#problem .answer{display:flex;background:var(--water);border:1px solid var(--border);border-radius:13px;padding:0 16px;font-weight:550}
+#problem .answer:focus-within{border-color:var(--mint)}
+#problem .answer input{flex:1;width:0;outline:none;font-size:20px;background:none;border:none;padding:15px 0}
+#problem .lablinks{gap:9px;align-items:center}
+#problem button{margin:0;min-height:44px;color:var(--mint);background:none;border-color:var(--border)}
+#problem button.primary{background:var(--mint);color:var(--deep);border-color:transparent;font-weight:680;padding:12px 18px}
+#problem button:is(#need-help,#skip){color:var(--muted);padding:8px 0;border:0}
+#problem #skip{margin-left:auto;padding:8px}
+#problem .response{padding:16px;background:var(--water);border:1px solid var(--border);border-radius:16px}
+#problem .response h3,#problem summary{color:var(--mint)}
+#problem .correction h3{color:#ffac95}.light #problem .correction h3{color:#a13c15}
+#problem .response details{border:0;padding:8px 0 0}
+.lab .comparison{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(17px,2.3cqw,24px);font-weight:600;line-height:1.45;margin:12px 0;gap:12px}
+.comparison>div+div{border-left:1px solid var(--border,var(--line));padding-left:12px}
+.lab .comparison small{display:block;font-size:13px;font-weight:500}
+.lab dialog.math-help{width:min(440px,92vw);height:min(300px,80dvh);background:var(--water);border:1px solid var(--border);padding:20px;border-radius:20px;color:var(--text)}
+.lab .math-help .lablinks{margin:0 0 24px}
+.lab .math-help button:not(#close){margin:0;color:var(--text);border:0;background:var(--deep)}
+.lab .math-help button[aria-pressed=true]:not(#close){color:var(--deep);background:var(--mint)}
+.lab .math-help button:last-child:not(#close){margin-left:auto}
+.lab .math-help p{font-size:17px;color:var(--text);line-height:1.6}
+@media(max-width:1000px){
+ .lab #problem.illustrated{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"head" "scene" "task"}
+ #scene{height:282px;grid-template-rows:24px minmax(0,1fr) 45px;padding:8px 12px 0}
+ .scene-note{font-size:13px}
+ #problem .statement{min-height:0}
+ #problem .statement p{font-size:16px}
+ #problem button.primary{padding:10px 12px}
+ #problem .lablinks{gap:5px}
+ #problem button:is(#need-help,#skip){font-size:13px}
+ #problem #skip{padding-inline:3px}
+}
+.lab #study.visual-session{scroll-margin-top:86px;min-height:calc(100svh - 48px)}
+#problem .statement{min-height:clamp(165px,18cqw,196px)}
+@media(max-width:1000px){#problem .statement{min-height:0}}
+@media(max-width:720px){.lab #study.visual-session{scroll-margin-top:122px}}

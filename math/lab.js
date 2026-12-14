@@ -1,3 +1,4 @@
+import { diagram, guidance } from "./visual.js";
 import { topics, levels, groups, conversions, grid } from "./topics.js";
 import {
   generate,
@@ -6,7 +7,7 @@ import {
   gridName,
   intensity,
   voltage,
-} from "./engine.js";
+} from "./engine.js?v=15";
 const ids = Object.keys(topics);
 const name = (id) => topics[id][0];
 const link = (path, label) => `<a href="#math/${path}">${label}</a>`;
@@ -30,7 +31,7 @@ function reference(showGrid = true, core = false) {
             .filter((id) => topics[id][1] === i)
             .map(
               (id) =>
-                `<div class="equation"><b>${name(id)}</b><div>${topics[id][2]}</div></div>`,
+                `<div class="equation"><b>${name(id)}</b><div>${topics[id][2].split(" · ").join("<br>")}</div></div>`,
             )
             .join("")}</section>`,
     )
@@ -47,9 +48,28 @@ function reference(showGrid = true, core = false) {
 <section><h3>Conversions</h3>${table([["Quantity", "Equivalent"], ...conversions.map(([a, b, f]) => ["1 " + a, f + " " + b])])}</section>
 ${showGrid ? "<section><h3>Grid conversion factors</h3>" + grids() + "</section>" : ""}`;
 }
+function work(q) {
+  const lines = [guidance(q).formula, ...q.steps];
+  const final = q.fields
+    .filter((f) => !f.order)
+    .map((f) => f.rounded + (f.unit === ":1" ? "" : " ") + f.unit)
+    .join(" · ");
+  if (final) lines.push("Result · " + final);
+  return "<ol>" + lines.map((line) => `<li>${line}</li>`).join("") + "</ol>";
+}
+function compare(q, answers, esc) {
+  const list = (values) =>
+    values
+      .map((v, i) => {
+        const f = q.fields[i];
+        return `<div>${esc(v)}${f.unit === ":1" ? ":1" : " " + f.unit}</div>`;
+      })
+      .join("") || "Skipped";
+  return `<div class="comparison"><div><small>Your answer</small>${list(answers)}</div><div><small>Correct answer</small>${list(q.fields.map((f) => f.rounded))}</div></div>`;
+}
 function solution(q) {
-  return `<ol><li>Known values · ${q.prompt}${table(q.table)}</li><li>Equation · ${q.formula}</li><li>Substitute · ${q.steps.join("<br>")}</li><li>Calculate · ${q.fields.map((f) => (f.order ? f.exact : fmt(f.exact) + " " + f.unit)).join(" / ")}</li><li>${q.fields.map((f) => (f.order ? "Sort the scores" : f.p == null ? "Keep the exact result" : f.unit + " to " + f.p + " decimal places")).join(" · ")}</li></ol>
-<strong>Final answer · ${q.fields.map((f) => f.rounded + " " + f.unit).join(" · ")}</strong><p>${q.why}</p>`;
+  return `<p>${q.prompt}</p>${table(q.table)}${work(q)}
+${q.start ? "Order · " + q.fields.at(-1).rounded : ""}<p>${q.why}</p>`;
 }
 function demo(host, id) {
   const inputs = {
@@ -104,7 +124,8 @@ function demo(host, id) {
   host.oninput();
 }
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
-const restore = (r) => generate(r.topic, r.d, r.seed);
+const restore = (r) =>
+  generate(r.topic, r.d, r.seed, undefined, r.version ?? 1);
 const percent = (n, total) =>
   total ? Math.round((n * 100) / total) + "%" : "—";
 export function lab(main, { code, unit, entries, value, save, esc }) {
@@ -162,7 +183,7 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
       link("learn/grid", "Learn grid conversion");
   else if (code === "learn") {
     const [title, , formula, intro, hint] = topics[topic];
-    host.innerHTML = `<section class="panel pad math-study"><h2>${title}</h2><p>${intro}</p><div class="formula">${formula}</div><p><b>Watch for</b> · ${hint}</p>${["inverse", "maintain"].includes(topic) ? '<details><summary>Which equation should I use?</summary><p>What happens to intensity at fixed technique? Use the inverse-square law, original distance over new distance.</p><p>What mAs keeps exposure constant? Use exposure maintenance, new distance over original distance.</p><div class="lablinks">' + link("learn/inverse", "Intensity") + link("learn/maintain", "Maintenance") + "</div></details>" : ""}<div id="demo"></div>
+    host.innerHTML = `<section class="panel pad math-study"><h2>${title}</h2><p>${intro}</p><div class="formula">${formula.split(" · ").join("<br>")}</div><p><b>Watch for</b> · ${hint}</p>${["inverse", "maintain"].includes(topic) ? '<details><summary>Which equation should I use?</summary><p>What happens to intensity at fixed technique? Use the inverse-square law, original distance over new distance.</p><p>What mAs keeps exposure constant? Use exposure maintenance, new distance over original distance.</p><div class="lablinks">' + link("learn/inverse", "Intensity") + link("learn/maintain", "Maintenance") + "</div></details>" : ""}<div id="demo"></div>
  ${topic === "units" ? table([["Unit", "Equivalent"], ...conversions.map(([a, b, f]) => ["1 " + a, f + " " + b])]) : ["grid", "big", "combined", "mixed", "rank"].includes(topic) ? grids() : ""}
  ${[0, 3].map((d) => `<details><summary>${d ? "Challenge" : "Basic"} worked example</summary>${solution(generate(topic, d, d ? 98032 : 172))}</details>`).join("")}
  <div class="lablinks">${link("practice/" + topic, "Practice this topic")}<button id="try" class="primary">Try a problem</button></div><div id="study"></div></section>`;
@@ -200,7 +221,7 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
         const q = restore(r);
         $("#misses").insertAdjacentHTML(
           "beforeend",
-          `<article class="panel pad"><small>${name(r.topic)} · ${new Date(r.time).toLocaleDateString()}</small><h3>${q.prompt}</h3>${table(q.table)}<p>Your answer · ${esc(r.answers.join(" / "))}</p><details><summary>Full solution</summary>${solution(q)}</details><div class="lablinks">${link("retry/" + encodeURIComponent(r.key), "Retry original")}${link("similar/" + encodeURIComponent(r.key), "Similar problem")}${link("learn/" + r.topic, "Lesson")}</div></article>`,
+          `<article class="panel pad"><small>${name(r.topic)} · ${new Date(r.time).toLocaleDateString()}</small><h3>${q.prompt}</h3>${table(q.table)}${compare(q, r.answers, esc)}<details><summary>Full solution</summary>${solution(q)}</details><div class="lablinks">${link("retry/" + encodeURIComponent(r.key), "Retry original")}${link("similar/" + encodeURIComponent(r.key), "Similar problem")}${link("learn/" + r.topic, "Lesson")}</div></article>`,
         );
       }
       index += 15;
@@ -326,7 +347,7 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
       seen = new Set();
     const deadline = Date.now() + Number(opts.minutes) * 60000;
     if (exam) window.dispatchEvent(new Event("exam-start"));
-    study.classList.add("math-study");
+    study.classList.add("math-study", "visual-session");
     study.innerHTML = `<div class="lablinks"><b id="clock"></b><small id="position"></small></div><section class="panel pad" id="problem"></section>
  ${!exam || opts.sheet ? `<details><summary>Formula sheet</summary>${reference(false, exam)}</details>` : ""}
  ${!exam || opts.grid ? `<details><summary>Grid conversion table</summary>${grids()}</details>` : ""}`;
@@ -351,12 +372,13 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
         );
       }
       snapshot();
+      study.classList.remove("visual-session");
       study.innerHTML =
         `<section class="panel pad"><small>${mode}</small><h2>${percent(right, total())} · ${right} / ${total()} independent</h2><p>${results.filter((r) => r.help).length} assisted · ${total() - results.filter((r) => r.answers.length).length} unanswered</p><div class="lablinks">${link("missed", "Review incorrect answers")}${link("progress", "My progress")}${link(code === "learn" ? "practice/" + topic : code === "practice" ? "practice/" + pool[0] : exam ? "exam" : "mixed", "New session")}</div></section>` +
         results
           .map(
             (r, j) =>
-              `<details><summary>${j + 1}. ${name(r.q.topic)} · ${r.help ? "Assisted" : r.ok ? "Correct" : r.answers.length ? "Incorrect" : "Skipped"}</summary><p>Your answer · ${esc(r.answers.join(" / ") || "Skipped")}</p><p>${r.notes}</p>${solution(r.q)}</details>`,
+              `<details><summary>${j + 1}. ${name(r.q.topic)} · ${r.help ? "Assisted" : r.ok ? "Correct" : r.answers.length ? "Incorrect" : "Skipped"}</summary>${compare(r.q, r.answers, esc)}<p>${r.notes}</p>${solution(r.q)}</details>`,
           )
           .join("");
       study.scrollIntoView({ block: "start" });
@@ -399,13 +421,33 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
       }
       seen.add(key);
       const root = $("#problem");
+
       let locked = false,
-        help = false,
         order = q.start?.split("");
       $("#position").textContent =
-        `${exam ? "PRE I exam" : pool.length > 1 ? "Mixed practice" : name(id)} · ${levels[d]} · ${results.length + 1} / ${count || "∞"}`;
-      root.innerHTML = `<h2>${q.prompt}</h2>${table(q.table)}
- ${!exam ? `<details><summary>Show hint</summary>${q.hint}</details><details ${d === 0 && pool.length === 1 ? "open" : ""}><summary>Show formula</summary>${q.formula}</details><details id="reveal"><summary>Show solution</summary>${solution(q)}</details>` : ""}
+        `${levels[d]} · Question ${results.length + 1} / ${count || "∞"}`;
+      const advice = guidance(q);
+      const graphic = diagram(q);
+      const heading =
+        q.title ||
+        {
+          ratio: "Find the grid measurement",
+          grid: "What mAs do you need?",
+          kv: "Adjust the technique",
+          mas: {
+            mAs: "What’s the tube loading?",
+            s: "How long is the exposure?",
+            mA: "What current is needed?",
+          }[q.fields[0].unit],
+          rank: "Rank the techniques",
+          combined: "Find the receptor exposure",
+          heat: "Calculate the energy",
+          units: "Convert the measurement",
+        }[id] ||
+        "Solve the problem";
+      root.innerHTML = `<div class="problem-head"><strong>${exam ? "PRE I exam" : pool.length > 1 ? "Mixed practice" : name(id)}</strong><button id="visual-toggle" role="switch" aria-controls="scene" hidden>Visual</button></div>
+       <div id="scene" hidden></div>
+       <div class="task"><div class="statement"><h2>${heading}</h2><p>${q.prompt.replace(/(\d+(?:\.\d+)? (?:inches|mAs|mA|kVp|mR|µGy|mGy|mm|ms|s)\b)/g, "<b>$1</b>")}</p>${table(q.table)}</div>
  <form>${q.fields
    .filter((f) => !f.order)
    .map(
@@ -413,13 +455,55 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
        `<label class="answer"><input inputmode="decimal" required maxlength="20" pattern="[0-9]*[.]?[0-9]+" autocomplete="off" placeholder="Enter answer"> ${f.unit || "Answer"}</label>`,
    )
    .join("")}${order ? '<div id="order"></div>' : ""}
- <div class="lablinks"><button class="primary">${instant ? "Check answer" : "Submit answer"}</button><button type="button" id="skip">Skip</button></div></form><div id="feedback" aria-live="polite"></div>`;
+ <div class="lablinks task-actions">${exam ? "" : '<button type="button" id="need-help">Need help? ＋</button>'}<button type="button" id="skip">Skip</button><button class="primary">${instant ? "Check answer" : "Submit answer"}</button></div></form>
+ <div id="feedback" aria-live="polite"></div></div>`;
+      const toggle = $("#visual-toggle"),
+        scene = $("#scene");
+      function setGraphic(content) {
+        scene.innerHTML = content;
+        const visible =
+          !!content && localStorage.getItem("math-visual") !== "off";
+        root.classList.toggle("illustrated", visible);
+        toggle.hidden = !content;
+        toggle.setAttribute("aria-checked", String(visible));
+        scene.hidden = !visible;
+      }
+      setGraphic(graphic);
+      toggle.onclick = () => {
+        localStorage.setItem("math-visual", scene.hidden ? "on" : "off");
+        setGraphic(diagram(q, locked));
+      };
       if (!exam) {
-        $("#reveal").ontoggle = (e) => {
-          if (e.target.open && !locked) help = true;
-        };
-        $("#reveal").querySelector("summary").onclick = () => {
-          if (!locked) help = true;
+        $("#need-help").onclick = () => {
+          const panel = document.createElement("dialog");
+          panel.className = "math-help";
+          panel.setAttribute("aria-label", "Problem help");
+          panel.innerHTML = `<div class="lablinks"><button aria-pressed="true">Hint</button><button aria-pressed="false">Formula</button><button aria-label="Close help">✕</button></div><p>${advice.hint}</p>`;
+          study.append(panel);
+          const [hint, formula, close] = panel.querySelectorAll("button");
+          function select(showFormula) {
+            panel.querySelector("p").textContent = showFormula
+              ? advice.formula
+              : advice.hint;
+            formula.setAttribute("aria-pressed", String(showFormula));
+            hint.setAttribute("aria-pressed", String(!showFormula));
+          }
+          formula.onclick = () => select(true);
+          hint.onclick = () => select(false);
+          close.onclick = () => panel.close();
+          panel.onclick = (e) => {
+            if (e.target !== panel) return;
+            const box = panel.getBoundingClientRect();
+            if (
+              e.clientX < box.left ||
+              e.clientX > box.right ||
+              e.clientY < box.top ||
+              e.clientY > box.bottom
+            )
+              panel.close();
+          };
+          panel.onclose = () => panel.remove();
+          panel.showModal();
         };
       }
       function reorder() {
@@ -466,7 +550,7 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
           grade(q.fields[i], x, opts.strict),
         );
         const ok = !skip && checks.every((c) => c.ok);
-        help = help || !!$("#reveal")?.open;
+
         locked = true;
         const notes = checks
           .map((c) => c.note)
@@ -476,14 +560,15 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
           topic: id,
           d,
           seed: q.seed,
+          version: q.version,
           answers,
-          help,
+          help: false,
           ok,
           time: Date.now(),
         };
         results.push({ ...row, q, notes });
-        if (ok && !help) right++;
-        if (!skip || help) {
+        if (ok) right++;
+        if (!skip) {
           save("math:" + crypto.randomUUID(), row);
           const day = "day:" + new Date().toDateString();
           if (!value(day)) save(day, true);
@@ -494,10 +579,11 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
           return;
         }
         root.querySelector("form").hidden = true;
-        if ($("#reveal")) $("#reveal").remove();
+        setGraphic(diagram(q, true));
         const last = results.length === count;
         $("#feedback").innerHTML =
-          `<h3>${skip ? "Skipped" : ok ? "Correct" : "Incorrect"}${help ? " · Assisted" : ""}</h3><p>${notes}</p><details ${ok ? "" : "open"}><summary>Worked solution</summary>${solution(q)}</details>
+          `<section class="response ${ok ? "success" : "correction"}"><h3>${skip ? "Skipped" : ok ? "✓ Correct" : "Incorrect"}</h3>${compare(q, answers, esc)}${notes ? "<p>" + notes + "</p>" : ""}
+ <details ${ok ? "" : "open"}><summary>Steps</summary>${work(q)}</details></section>
  <div class="lablinks"><button class="primary" id="next">${last ? "See results" : "Next question"}</button>${exam ? "" : '<button id="similar">Generate similar</button><button id="finish">Finish</button>'}</div>`;
         $("#next").onclick = () => next();
         if (!exam) {
@@ -515,7 +601,7 @@ export function lab(main, { code, unit, entries, value, save, esc }) {
         e.preventDefault();
         submit(false);
       };
-      if (root.getBoundingClientRect().top < 40) study.scrollIntoView();
+      study.scrollIntoView({ block: "start" });
     }
     next(first);
   }
