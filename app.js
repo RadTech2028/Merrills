@@ -251,9 +251,19 @@ function banner() {
  <h1>Ready to study${name ? ", " + esc(name.split(" ")[0]) : ""}?</h1>${stats()}
  <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
 }
+// The catalog survives edits to guide text. New views can also supply their own files.
+function photosFor(v) {
+  const pair = media[v.mediaKey || v.id] || [];
+  return ["patient", "xray"].map((kind, index) =>
+    [...new Set([pair[index], v.images?.[kind]].flat().filter(Boolean))],
+  );
+}
+const imagePath = file => "images/" + file.split("/").map(encodeURIComponent).join("/");
+
 function guideRow(v, caption) {
-  const image = media[v.id]?.findLast(Boolean);
-  return `<a class="item" href="#guides/${v.id}">${image ? `<img src="images/${esc(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
+  const [patient, xray] = photosFor(v);
+  const image = xray[0] || patient[0];
+  return `<a class="item" href="#guides/${v.id}">${image ? `<img src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
 }
 function mastered() {
   const recent = new Map();
@@ -356,7 +366,7 @@ const field = (name, lines) =>
         .join("")}</section>`
     : "";
 function guide(v, full) {
-  const files = media[v.id] || [];
+  const files = photosFor(v);
   const idx = views.indexOf(v);
   const saved = value("star:" + v.id),
     read = value("read:" + v.id);
@@ -368,8 +378,8 @@ function guide(v, full) {
     const rest = position[0].slice(prefix.length + 2);
     position[0] = rest.charAt(0).toUpperCase() + rest.slice(1);
   }
-  const photo = (file, label) => file ?
-    `<button class="${file === files[0] ? "patient" : "radiograph"}" data-photo="${esc(file)}"><img alt="${title(v)} · ${label}" src="images/${esc(file)}"><span>${label}</span>${icon("expand")}</button>` : "";
+  const photo = (group, label) => group.length ?
+    `<button class="${group === files[0] ? "patient" : "radiograph"}" data-photo="${esc(group[0])}"><img alt="${title(v)} · ${label}" src="${imagePath(group[0])}"><span>${label}${group.length > 1 ? " · 1 of " + group.length : ""}</span>${icon("expand")}</button>` : "";
   const technique = field("Purpose", v.purpose) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? back("home", "Home") : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
  <div class="panel guide"><div class="row"><div class="postures">${positions.length ? "Pt position" : ""}${positions.map(name => `<b>${esc(name)}</b>`).join("")}</div>
@@ -425,8 +435,11 @@ function bind(v, full) {
   document.querySelectorAll("[data-photo]").forEach(
     (b) =>
       (b.onclick = () => {
+        const group = photosFor(v)[b.classList.contains("patient") ? 0 : 1];
+        let index = 0;
         modal(`<h3>${title(v)}</h3>
-    <div id="viewer"><img src="images/${esc(b.dataset.photo)}" alt="${title(v)}"></div>
+    ${group.length > 1 ? '<div class="row"><button id="prev-image">Previous image</button><small aria-live="polite" id="counter">1 of ' + group.length + '</small><button id="next-image">Next image</button></div>' : ""}
+    <div id="viewer"><img src="${imagePath(group[0])}" alt="${title(v)}"></div>
     <div class="adjust"><label>Zoom<input type="range" min="100" max="400" value="100"></label>
     <label>Brightness<input type="range" min="30" max="220" value="100"></label>
     <label>Contrast<input type="range" min="30" max="220" value="100"></label>
@@ -450,6 +463,16 @@ function bind(v, full) {
           for (const field of [zoom, brightness, contrast]) field.value = 100;
           adjust();
         };
+        if (group.length > 1) {
+          const move = step => {
+            index = (index + step + group.length) % group.length;
+            photo.src = imagePath(group[index]);
+            $("#counter").textContent = (index + 1) + " of " + group.length;
+            $(".adjust button").click();
+          };
+          $("#prev-image").onclick = () => move(-1);
+          $("#next-image").onclick = () => move(1);
+        }
         viewer.onwheel = (e) => {
           if (e.ctrlKey || e.shiftKey) return;
           e.preventDefault();

@@ -6,7 +6,7 @@ A static radiography study dashboard for SUNY Orange students. Serve the reposit
 
 Use [the question prompt](QUESTION-FORMAT.md) with your course materials. Store each JSON array under data, then add its path relative to data to [banks.json](data/banks.json), e.g. `["pre/rad-101/the-grid/grid-cutoff.json"]`. Use unique stable IDs, exact course codes like RAD 101 and unit names matching [classes.json](data/classes.json). Add units to the comma-separated list for the course. Only listed files are loaded. Keep the bank empty until reviewed questions are available.
 
-Projection summaries live in data/guides/projections.json. In data/media.json each part/view key maps to a positioning image and a radiograph from images, in that order. An empty first filename allows a radiograph alone.
+Projection summaries live in data/guides/projections.json. In data/media.json each part/view key maps to a positioning image and a radiograph from images, in that order. An empty first filename allows a radiograph alone. Each slot accepts a filename or an array for a gallery. Preserve stable part/view IDs and retain unmatched catalog keys for future views. If a view must change IDs, set its mediaKey to the original part/view key. New projections automatically load matching catalog entries. Files listed under images.patient and images.xray on a view are also included, without duplicates. Use exact filenames relative to images/. Verify the projection and rotation before linking.
 
 ## Accounts
 

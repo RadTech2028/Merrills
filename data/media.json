@@ -1,6 +1,11 @@
 {
-  "elbow/lateral": ["Lateral elbow..png", "Lateral elbow.xray.png"],
-  "elbow/ap": ["AP elbow..png"],
+  "elbow/lateral": [
+    "Lateral elbow..png",
+    "Lateral elbow.xray.png"
+  ],
+  "elbow/ap": [
+    "AP elbow..png"
+  ],
   "elbow/ap-oblique-medial-rotation": [
     "AP oblique elbow medial rotation..png",
     "AP oblique elbow medial.xray.png"
@@ -8,21 +13,35 @@
   "elbow/ap-oblique-lateral-rotation": [
     "AP oblique elbow lateral rotation..png"
   ],
-  "hand/fan-lateral": ["Fan lateral hand..png", "Fan lateral hand.xray.png"],
+  "hand/fan-lateral": [
+    "Fan lateral hand..png",
+    "Fan lateral hand.xray.png"
+  ],
   "hand/lateral-in-flexion": [
     "Lateral hand in flexion..png",
     "Lateral hand in flexion.xray.png"
   ],
-  "wrist/pa": ["PA wrist..png"],
-  "wrist/ap": ["AP wrist..png"],
+  "wrist/pa": [
+    "PA wrist..png"
+  ],
+  "wrist/ap": [
+    "AP wrist..png"
+  ],
   "wrist/lateral": [
     "Lateral wrist with ulnar surface to IR..png",
     "Lateral wrist with radial surface to IR.xray.png"
   ],
-  "wrist/ulnar-deviation": ["PA wrist in ulnar deviation..png"],
-  "wrist/radial-deviation": ["PA wrist in radial deviation..png"],
+  "wrist/ulnar-deviation": [
+    "PA wrist in ulnar deviation..png"
+  ],
+  "wrist/radial-deviation": [
+    "PA wrist in radial deviation..png"
+  ],
   "shoulder/ap-external-rotation": [
-    "(A) AP shoulder, external rotation humerus, standing position. (B) AP shoulder, internal.png",
+    [
+      "APshuolderExternal.png",
+      "(A) AP shoulder, external rotation humerus, standing position. (B) AP shoulder, internal.png"
+    ],
     "AP shoulder. External rotation xray.png"
   ],
   "shoulder/ap-neutral-rotation": [
@@ -30,31 +49,350 @@
     "AP shoulder. Neutral rotation humerus. xray.png"
   ],
   "shoulder/ap-internal-rotation": [
-    "",
+    "APshoulderInternal.png",
     "AP shoulder. Internal rotationxray.png"
   ],
-  "clavicle/ap": ["AP clavicle..png", "AP clavicle.xray.png"],
-  "clavicle/ap-axial": ["", "AP axial clavicle.xray.png"],
-  "clavicle/pa": ["PA clavicle..png", "PA clavicle.xray.png"],
-  "clavicle/pa-axial": ["PA axial clavicle..png"],
-  "hip/ap": ["AP hip..png", "AP hip.xray.png"],
-  "hip/lauenstein": ["Mediolateral hip Lauenstein method..png"],
-  "knee/ap": ["AP knee..png"],
-  "knee/pa": ["PA knee..png", "PA knee.xray.png"],
+  "clavicle/ap": [
+    "AP clavicle..png",
+    "AP clavicle.xray.png"
+  ],
+  "clavicle/ap-axial": [
+    "(A) AP axial clavicle, upright position. (B) AP axial clavicle, upright lordotic position..png",
+    "AP axial clavicle.xray.png"
+  ],
+  "clavicle/pa": [
+    "PA clavicle..png",
+    "PA clavicle.xray.png"
+  ],
+  "clavicle/pa-axial": [
+    "PA axial clavicle..png"
+  ],
+  "hip/ap": [
+    "AP hip..png",
+    "AP hip.xray.png"
+  ],
+  "hip/lauenstein": [
+    "Mediolateral hip Lauenstein method..png"
+  ],
+  "knee/ap": [
+    "AP knee..png"
+  ],
+  "knee/pa": [
+    "PA knee..png",
+    "PA knee.xray.png"
+  ],
   "knee/lateral-oblique": [
     "AP oblique knee, lateral rotation..png",
     "AP oblique knee lateral.xray.png"
   ],
-  "knee/medial-oblique": ["", "AP oblique knee medial.xray.png"],
-  "patella/pa": ["PA patella..png"],
+  "knee/medial-oblique": [
+    "AP oblique knee, medial rotation..png",
+    "AP oblique knee medial.xray.png"
+  ],
+  "patella/pa": [
+    "PA patella..png"
+  ],
   "patella/lateral": [
     "Lateral patella, mediolateral..png",
     "Lateral patella, mediolateral.xray.png"
   ],
-  "ankle/ap": ["AP ankle..png"],
-  "ankle/lateral": ["Lateral ankle, mediolateral..png"],
-  "foot/ap": ["AP foot with perpendicular CR..png"],
-  "foot/lateral": ["Lateral foot..png"],
-  "forearm/lateral": ["", "Lateral forearm.xray.png"],
-  "pelvis-proximal-femora/ap": ["AP pelvis..png"]
+  "ankle/ap": [
+    "AP ankle..png"
+  ],
+  "ankle/lateral": [
+    "Lateral ankle, mediolateral..png"
+  ],
+  "foot/ap": [
+    "AP foot with perpendicular CR..png"
+  ],
+  "foot/lateral": [
+    "Lateral foot..png"
+  ],
+  "forearm/lateral": [
+    "Lateral forearm..png",
+    "Lateral forearm.xray.png"
+  ],
+  "pelvis-proximal-femora/ap": [
+    "AP pelvis..png",
+    "(A) Male AP pelvis. (B) Female AP pelvis..png"
+  ],
+  "hip/danelius-miller": [
+    "(A) Axiolateral hip Danelius-Miller method, IR supported with sandbags. (B) Same projection,.png"
+  ],
+  "knee/lateral": [
+    "Lateral knee showing a 5-degree cephalad angulation of CR..png",
+    "(A) Lateral knee. (B) Lateral knee showing severe arthritis.xray.png"
+  ],
+  "humerus/trauma-lateral": [
+    "(A) Lateral recumbent body position to show distal lateral humerus. (B) Patient and IR.png"
+  ],
+  "shoulder/scapular-y": [
+    "(A) PA oblique shoulder joint. (B) Perspective from x-ray tube showing scapula centered in.png",
+    "PA oblique shoulder joint. Note scapular Y components—body, acromion, and coracoidxray.png"
+  ],
+  "digits-25/pa": [
+    [
+      "(A) PA second digit. (B) PA third digit..png",
+      "PA fourth digit..png",
+      "PA fifth digit..png"
+    ],
+    "PA third digitxray.png"
+  ],
+  "hand/pa": [
+    "(A) Patient seated at the end of the table for PA hand. (B) PA hand..png"
+  ],
+  "humerus/ap-recumbent": [
+    "(A) Recumbent position for AP humerus. Note that hand is supinated. (B) AP humerus in.png"
+  ],
+  "shoulder/grashey": [
+    [
+      "(A) Upright AP oblique glenoid cavity Grashey method. (B) Note position of shoulder and.png",
+      "Recumbent AP oblique glenoid cavity Grashey method..png"
+    ],
+    "AP oblique glenoid cavity Grashey method.xray.png"
+  ],
+  "acetabulum/judet": [
+    "2 AP oblique projection, Judet method for right hip. (A) LPO places right hip in internal oblique diagram.png",
+    "AP oblique projection, Judet method, right hip. (A) LPO. (B) RPO. (From Long BW, Rafert JA..png"
+  ],
+  "toes/ap-axial": [
+    "AP Axial Toes.png"
+  ],
+  "foot/ap-axial": [
+    "AP axial foot with posterior angulation of 10 degrees..png"
+  ],
+  "anterior-pelvic-bones/bridgman-inlet": [
+    "AP axial pelvic bones Bridgman method..png",
+    "AP axial inlet projection. (bridgman).png"
+  ],
+  "intercondylar-fossa/beclere": [
+    "AP axial intercondylar fossa with transverse IR Beclere method..png"
+  ],
+  "anterior-pelvic-bones/taylor-outlet": [
+    "AP axial pelvic bones Taylor method..png",
+    "Female AP axial pelvic bones Taylor method.xray.png"
+  ],
+  "knee/weight-bearing-ap": [
+    "AP bilateral weight-bearing knees..png"
+  ],
+  "femur/ap": [
+    [
+      "AP distal femur..png",
+      "AP right proximal femur..png"
+    ],
+    "AP right distal femur.xray.png"
+  ],
+  "elbow/ap-partial-flexion-distal-humerus": [
+    "AP elbow, partially flexed.distalhumerus.png"
+  ],
+  "elbow/ap-partial-flexion-proximal-forearm": [
+    "AP elbow, partially flexed.proximal forearm.png"
+  ],
+  "thumb/ap": [
+    "AP first digit..png"
+  ],
+  "forearm/ap": [
+    "AP forearm..png"
+  ],
+  "ankle/ap-oblique-medial-rotation": [
+    "AP oblique ankle, 45-degree medial rotation..png"
+  ],
+  "pelvis-proximal-femora/modified-cleaves": [
+    [
+      "AP oblique femoral necks with perpendicular central ray modified Cleaves method..png"
+    ]
+  ],
+  "foot/ap-oblique-lateral-rotation": [
+    "AP oblique foot, lateral rotation.png"
+  ],
+  "foot/ap-oblique-medial-rotation": [
+    "AP oblique foot, medial rotation..png"
+  ],
+  "hand/norgaard": [
+    "AP oblique hands, semisupinated position..png"
+  ],
+  "toes/ap-oblique": [
+    "AP oblique toes, medial rotation..png",
+    "AP oblique toes xray.png"
+  ],
+  "wrist/ap-oblique-medial-rotation": [
+    "AP oblique wrist medial rotation..png"
+  ],
+  "scapula/ap": [
+    "AP scapula.supine.png"
+  ],
+  "leg/ap": [
+    "AP tibia and fibula..png"
+  ],
+  "toes/ap": [
+    "AP toes.png"
+  ],
+  "calcaneus/axial-plantodorsal": [
+    "Axial (plantodorsal) calcaneus..png"
+  ],
+  "elbow/coyle-80": [
+    "",
+    "Axiolateral elbow (Coyle method) with coronoid process and trochlea shown..png"
+  ],
+  "elbow/coyle-90": [
+    "",
+    "Axiolateral elbow (Coyle method) with radial head and capitulum shown..png"
+  ],
+  "acromioclavicular-joints/pearson": [
+    "Bilateral AP AC articulations..png"
+  ],
+  "first-cmc-joint/burman": [
+    "Burman method..png"
+  ],
+  "shoulder/lawrence-transthoracic-lateral": [
+    [
+      "Upright transthoracic lateral shoulder Lawrence method..png"
+    ],
+    "Transthoracic lateral shoulder Lawrence method.xray.png"
+  ],
+  "intercondylar-fossa/camp-coventry": [
+    "PA axial (tunnel) intercondylar fossa Camp-Coventry method..png",
+    "Flexion of the knee at 50 degrees Camp-Coventry method..png"
+  ],
+  "wrist/gaynor-hart-inferosuperior": [
+    "Gaynor-Hart method.png",
+    "Tangential (inferosuperior) carpal canal Gaynor-Hart method..png"
+  ],
+  "leg/lateral": [
+    "Lateral tibia and fibula.png",
+    "Lateral TibFib xray.png"
+  ],
+  "calcaneus/lateral-mediolateral": [
+    "Lateral calcaneus..png"
+  ],
+  "femur/lateral": [
+    [
+      "Lateral distal femur, unaffected extremity positioned anterior..png",
+      "Lateral distal femur, unaffected extremity positioned posterior..png",
+      "Lateral proximal femur..png"
+    ],
+    "Lateral distal femur.xray.png"
+  ],
+  "digits-25/lateral": [
+    [
+      "Lateral third digit (adhesive tape)..png",
+      "Lateral second digit..png",
+      "Lateral fourth digit (tongue blade)..png",
+      "Lateral fifth digit..png"
+    ],
+    "Lateral third digit.xray.png"
+  ],
+  "toes/lateral": [
+    [
+      "Lateral great toe..png",
+      "Lateral second toe..png",
+      "Lateral third toe..png",
+      "Lateral fourth toe..png",
+      "Lateral fifth toe..png"
+    ],
+    "Lateral great toe xray.png"
+  ],
+  "thumb/lateral": [
+    "Lateral first digit..png"
+  ],
+  "hand/lateral-mediolateral": [
+    "Lateral hand with radial surface to IR mediolateral..png"
+  ],
+  "hand/lateral-lateromedial": [
+    "Lateral hand with ulnar surface to IR lateromedial..png"
+  ],
+  "hip/hickey": [
+    "",
+    "Mediolateral hip with 20-degree cephalad angulation Hickey method.xray.png"
+  ],
+  "ankle/mortise": [
+    "Mortise AP oblique ankle, 15- to 20-degree medial rotation to show ankle mortise joint..png"
+  ],
+  "toes/pa": [
+    "PA Toes.png"
+  ],
+  "intercondylar-fossa/holmblad": [
+    [
+      "PA axial intercondylar fossa, kneeling on a radiographic table original Holmblad method..png",
+      "PA axial intercondylar fossa, standing using the horizontal CR..png",
+      "PA axial intercondylar fossa, upright with the knee on a stool..png"
+    ],
+    "PA axial (tunnel) intercondylar fossa Holmblad method.xray.png"
+  ],
+  "wrist/stecher": [
+    "PA axial wrist for scaphoid Stecher method with IR angled 20 degrees..png"
+  ],
+  "thumb/pa": [
+    "PA first digit (tongue blade)..png"
+  ],
+  "digits-25/pa-oblique": [
+    [
+      "PA oblique second digit..png",
+      "PA oblique third digit..png",
+      "PA oblique fourth digit..png",
+      "PA oblique fifth digit..png"
+    ],
+    "PA oblique second digit.xray.png"
+  ],
+  "thumb/pa-oblique": [
+    "PA oblique first digit..png"
+  ],
+  "hand/pa-oblique": [
+    "PA oblique hand to show joint spaces..png"
+  ],
+  "wrist/pa-oblique-lateral-rotation": [
+    "PA oblique wrist lateral rotation..png"
+  ],
+  "knee/weight-bearing-pa-rosenberg": [
+    "PA projection with patient’s knees flexed 45 degrees and using perpendicular CR..png"
+  ],
+  "first-cmc-joint/robert": [
+    "Robert CMC method.png"
+  ],
+  "patella/settegast": [
+    [
+      "Tangential patella and patellofemoral joint Settegast method..png",
+      "seated Tangential patella and patellofemoral joint Settegast method..png"
+    ]
+  ],
+  "sesamoids/tangential-holly": [
+    "Tangential sesamoids; Holly method..png"
+  ],
+  "sesamoids/tangential-lewis": [
+    "",
+    "Tangential sesamoids; Lewis method with toes against the IR xray.png"
+  ],
+  "humerus/ap-upright": [
+    "Upright position for AP humerus..png",
+    "Upright AP humerus.XRAY.png"
+  ],
+  "humerus/lateral-upright": [
+    "Upright position for lateral (lateromedial) humerus. Note hand placement on hip..png",
+    "Upright lateral humerus..png"
+  ],
+  "patella/hughston": [
+    "prone Tangential patella and patellofemoral joint Hughston method..png"
+  ],
+  "pelvis-proximal-femora/modified-cleaves-unilateral": [
+    "Unilateral AP oblique femoral neck modified Cleaves method..png"
+  ],
+  "shoulder/lawrence-transthoracic-lateral-dorsal-decubitus": [
+    "Dorsal decubitus transthoracic lateral shoulder Lawrence method..png"
+  ],
+  "elbow/lateral-dislocation": [
+    "",
+    "Lateral elbow showing dislocation on same patient as shown in Figs. 5.122 and 5.124..png"
+  ],
+  "shoulder/scapular-y-anterior-dislocation": [
+    "",
+    "PA oblique shoulder joint showing anterior dislocation (humeral head projected beneath.png"
+  ],
+  "foot/lateral-incomplete-dorsiflexion": [
+    "",
+    "Lateral (mediolateral foot) with foot not dorsiflexed completely. xray.png"
+  ],
+  "wrist/pa-oblique-ulnar-deviation": [
+    "",
+    "PA oblique wrist with ulnar deviation.xray.png"
+  ]
 }
