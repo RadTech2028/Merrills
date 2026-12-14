@@ -159,15 +159,15 @@
   ],
   "digits-25/pa": [
     [
-      "(A) PA second digit. (B) PA third digit..png",
       "PA fourth digit..png",
+      "(A) PA second digit. (B) PA third digit..png",
       "PA fifth digit..png",
       "figures/5.12.jpg"
     ],
     [
+      "figures/5.18.jpg",
       "PA third digitxray.png",
-      "figures/5.16.jpg",
-      "figures/5.18.jpg"
+      "figures/5.16.jpg"
     ]
   ],
   "hand/pa": [

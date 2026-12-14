@@ -1,4 +1,5 @@
-export function quiz(host, pool, exam, esc, save) {
+import { rate } from "./review.js";
+export function quiz(host, pool, exam, esc, save, value) {
   const items = [...pool];
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -33,8 +34,8 @@ export function quiz(host, pool, exam, esc, save) {
       const feedback = `<section><strong>${correct ? "Correct" : "Incorrect"} · ${esc(q.question)}</strong><p>Your answer — ${esc(response.join(", "))}<br>Answer — ${esc(answers.join(", "))}</p>${esc(q.explanation)}<small>${esc(q.source)}</small></section>`;
       results.push({ correct, feedback });
       if (exam) return step();
-      host.innerHTML = feedback + '<button class="primary">Continue</button>';
-      host.querySelector("button").onclick = step;
+      host.innerHTML = feedback + "<p>How did that feel?</p>";
+      rate(host, q, value, save, step);
     };
   }
   step();

@@ -69,7 +69,7 @@ export function profileForm(host, profile, esc, commit) {
  <label>Graduation year<input type="number" min="2000" max="2100" placeholder="YYYY" name="year" value="${esc(profile.year)}"></label></div>
  <div class="row"><label>Daily question goal<input name="goal" type="number" min="1" max="500" required value="${profile.goal || 10}"></label>
  <label>Banner color<select name="color">${options(Object.keys(colors), profile.color)}</select></label></div>
- <label>Program year<select name="stage">${options(["Choose year", "First year", "Second year", "Graduate"], profile.stage)}</select></label>
+ <label>Program year<select name="stage">${options(["Choose year", "Junior", "Senior"], profile.stage)}</select></label>
  <div class="uploads"><label>Profile photo · optional<input type="file" accept="image/*" name="photo"><img alt="Profile preview" hidden></label>
  <label>Banner image · optional<input type="file" accept="image/*" name="cover"><img alt="Banner preview" hidden></label></div>
  ${profile.cover ? '<label><input type="checkbox" name="resetCover"> Use default banner</label>' : ""}

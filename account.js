@@ -216,13 +216,24 @@ export async function admin(host, esc) {
   if (!owner()) return;
   host.innerHTML =
     "<h1>Administration</h1><p>Loading announcements and reports…</p>";
-  try {
-    const [text, reports] = await Promise.all([
-      announcement(),
-      sdk.getDocs(sdk.collection(db, "reports")),
-    ]);
-    if (!owner() || !host.isConnected) return;
-    host.innerHTML = `<h1>Administration</h1><form class="panel pad"><h2>Dashboard announcement</h2><textarea aria-label="Announcement" maxlength="800">${esc(text)}</textarea><button class="primary">Publish</button><p role="status"></p></form><h2>Content reports · ${reports.size}</h2>`;
+  const diagnostic = error => {
+    const code = error?.code || "unknown";
+    if (code === "permission-denied")
+      return "Firestore denied access (permission-denied). Check the published board and reports rules for radtech-3ec05.";
+    if (code === "unauthenticated") return "Sign out and sign back in to refresh your Firebase session.";
+    return "Firestore error (" + code + "). Check your connection and retry.";
+  };
+  const [boardResult, reportResult] = await Promise.allSettled([
+    announcement(), sdk.getDocs(sdk.collection(db, "reports")),
+  ]);
+  if (!owner() || !host.isConnected) return;
+  host.innerHTML = `<h1>Administration</h1><p>Verified owner · ${esc(identity.email)}</p>
+    <section class="panel pad"><h2>Dashboard announcement</h2></section>`;
+  const section = host.querySelector("section");
+  if (boardResult.status === "rejected") {
+    section.append(diagnostic(boardResult.reason));
+  } else {
+    section.insertAdjacentHTML("beforeend", `<form><textarea aria-label="Announcement" maxlength="800">${esc(boardResult.value)}</textarea><button class="primary">Publish</button><p role="status"></p></form>`);
     const form = host.querySelector("form");
     form.onsubmit = async (e) => {
       e.preventDefault();
@@ -232,11 +243,16 @@ export async function admin(host, esc) {
         });
         cachedNotice = null;
         form.querySelector("p").textContent = "Published";
-      } catch {
-        form.querySelector("p").textContent =
-          "Publication failed. Check permissions.";
+      } catch (error) {
+        form.querySelector("p").textContent = diagnostic(error);
       }
     };
+  }
+  if (reportResult.status === "rejected") {
+    host.insertAdjacentHTML("beforeend", `<h2>Content reports</h2><p>${esc(diagnostic(reportResult.reason))}</p>`);
+  } else {
+    const reports = reportResult.value;
+    host.insertAdjacentHTML("beforeend", `<h2>Content reports · ${reports.size}</h2>`);
     for (const d of reports.docs) {
       const row = document.createElement("div");
       row.className = "panel pad";
@@ -251,7 +267,20 @@ export async function admin(host, esc) {
       };
       host.append(row);
     }
-  } catch {
-    host.textContent = "Check your Firestore permissions and connection.";
+  }
+  if ([boardResult, reportResult].some(r => r.status === "rejected")) {
+    const retry = document.createElement("button");
+    retry.textContent = "Refresh session & retry";
+    retry.className = "primary";
+    retry.onclick = async () => {
+      try {
+        await identity.getIdToken(true);
+        cachedNotice = null;
+        admin(host, esc);
+      } catch (error) {
+        retry.textContent = diagnostic(error);
+      }
+    };
+    host.append(retry);
   }
 }
