@@ -3979,7 +3979,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What are the two types of target interactions?",
+    "question": "What are the two types of electron interactions with the X-ray tube target that produce X-ray photons?",
     "choices": [],
     "answer": [
       "Bremsstrahlung and Characteristic."
@@ -5849,7 +5849,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the difference between a cone and cylinder?",
+    "question": "What is the difference between a cone and a cylinder as X-ray beam restriction devices?",
     "choices": [],
     "answer": [
       "A cylinder does not flare."
@@ -5879,7 +5879,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What are cones and cylinders used for?",
+    "question": "What are cones and cylinders used for in radiography?",
     "choices": [],
     "answer": [
       "Detail visibility in a small area and reduction in scatter."
@@ -6300,7 +6300,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What testing should be part of QC program?",
+    "question": "Which light-field collimator alignment test should be included in a radiographic quality control program?",
     "choices": [],
     "answer": [
       "Light field/X-ray beam coincidence."
@@ -6452,7 +6452,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "A ____ has an extension that flares or diverges.",
+    "question": "Which X-ray beam restriction device has a flared or diverging extension?",
     "choices": [],
     "answer": [
       "Cone."
@@ -7734,7 +7734,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Increased density = increased ____.",
+    "question": "For tissues of comparable thickness and composition, increasing physical density increases X-ray photon ____.",
     "choices": [],
     "answer": [
       "Absorption."
@@ -7764,7 +7764,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Increased density/absorption = ____ IR exposure.",
+    "question": "At unchanged technique, increased tissue density and X-ray absorption produce ____ IR exposure.",
     "choices": [],
     "answer": [
       "Decreased."
@@ -7854,7 +7854,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Additive conditions makes it ____ to penetrate.",
+    "question": "Do additive pathological conditions make the affected anatomy easier or harder for the X-ray beam to penetrate?",
     "choices": [],
     "answer": [
       "Harder."
@@ -7946,7 +7946,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Destructive conditions are ____ to penetrate.",
+    "question": "Do destructive pathological conditions make the affected anatomy easier or harder for the X-ray beam to penetrate?",
     "choices": [],
     "answer": [
       "Easier."
@@ -9180,7 +9180,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the actual focal spot?",
+    "question": "What is the actual focal spot of an X-ray tube?",
     "choices": [],
     "answer": [
       "The area of the anode target struck by the electron beam."
@@ -9210,7 +9210,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the focal TRACK?",
+    "question": "What is the focal track on a rotating X-ray tube anode?",
     "choices": [],
     "answer": [
       "The circular path that will be impacted by the electron beam on the anode."
@@ -9240,7 +9240,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the effective focal spot?",
+    "question": "What is the effective focal spot of an X-ray tube?",
     "choices": [],
     "answer": [
       "The apparent projected size of the actual focal spot as viewed from the image receptor."
@@ -11208,7 +11208,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the stator comprised of?",
+    "question": "What is the stator of a rotating-anode X-ray tube comprised of?",
     "choices": [],
     "answer": [
       "Induction-motor electromagnets."
@@ -11238,7 +11238,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "Where is the stator located?",
+    "question": "Where is the stator of a rotating-anode X-ray tube located?",
     "choices": [],
     "answer": [
       "On the anode side of the tube, outside of the envelope."
@@ -11268,7 +11268,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What does the stator do?",
+    "question": "What does the stator do in a rotating-anode X-ray tube?",
     "choices": [],
     "answer": [
       "Turn the rotor."
@@ -11450,7 +11450,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the rotor made out of?",
+    "question": "What is the rotor in a rotating-anode X-ray tube made of?",
     "choices": [],
     "answer": [
       "A hollow copper cylinder."
@@ -11690,7 +11690,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the envelope made out of?",
+    "question": "What is the X-ray tube envelope made of?",
     "choices": [],
     "answer": [
       "Glass or metal."
@@ -12052,7 +12052,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What does the expandable gasket allow?",
+    "question": "What does the expandable gasket in the X-ray tube housing allow?",
     "choices": [],
     "answer": [
       "The expansion of the oil."
