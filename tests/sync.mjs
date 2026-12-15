@@ -44,6 +44,12 @@ await pause();
 assert.equal(scans,2);
 assert.equal(reads,3);
 assert.deepEqual(b,a);
+assert.equal(listeners.size,2);
+const bookmark="star:question:rad-101-pre1-anki-0038";
+a[bookmark]={time:1001,value:true};
+await first.flush();
+assert.deepEqual(a[bookmark],b[bookmark]);
+assert.equal(scans,2);
 a["review:one"]={time:20,value:{due:20}};
 b["review:two"]={time:21,value:{due:21}};
 await first.flush();
@@ -59,6 +65,7 @@ const {result,overflow}=pack({},rows,40);
 assert.equal(Object.keys(overflow).length,1);
 assert.deepEqual({...result,...overflow},rows);
 first.close();second.close();stale.close();
+assert.equal(listeners.size,0);
 console.log("Migration retry, packed reads, device merge and spill checks passed");
 
 // A cache-only snapshot must never start a legacy import or upload.

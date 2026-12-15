@@ -55,3 +55,15 @@ Gray indicates unseen material, red indicates an incorrect response or Again, ye
 ### Review and practice
 
 Guide, card and practice rating intervals are fixed at 10 minutes, 1 day, 3 days and 7 days. Legacy review dates are normalized at read time from the original timestamp. Guide ratings stay hidden until due. Written items stay in the source banks and eligible flashcards, while practice and exams use only items with selectable answers. Positioning III includes all positioning levels. Flags use the verified owner's private progress records. Run `node tests/reviews.mjs` to check the interval limits and choice filter.
+
+### Dashboard and practice checks
+
+Run all tests with Node 24 from the repository root.
+
+```sh
+for suite in tests/*.mjs; do node "$suite" || exit 1; done
+```
+
+The semester map lives in learning.js. Graduation year is preferred over program stage, with fall starting in September, spring in January and summer in June. Semester overrides, grades and Daily Quiz selections use account-specific local browser keys. Only ordinary answers, ratings and bookmarks enter the existing sync path. Do not copy the grade calculator or quiz state into account records.
+
+See [PRE I practice coverage](docs/pre-i-flashcards.md) before editing RAD 101 and [guide sources](docs/guide-sources.md) for the chapter 3 and 4 image mappings. Global search, card generation and progress summaries use all banks. Recheck all three before deferring a bank download.

@@ -4887,6 +4887,954 @@
           }
         }
       ]
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "region": "Chest and soft-tissue neck",
+      "views": [
+        {
+          "id": "pa",
+          "name": "PA",
+          "studyScope": "class",
+          "key": [
+            "T7 at midline, level of inferior scapular angles"
+          ],
+          "patientPositions": [
+            "Standing",
+            "Seated"
+          ],
+          "position": [
+            "Chest against IR, chin raised. Center MSP and place IR 1½–2 in above shoulders.",
+            "Backs of hands low on hips. Roll shoulders forward and down."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "T7 at midline, level of inferior scapular angles",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Survey lungs and heart with minimal cardiac magnification."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "Medial clavicles equidistant from spine. Scapulae outside lungs.",
+            "About 10 posterior ribs above diaphragm on full inspiration."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            168,
+            171
+          ],
+          "images": {
+            "patient": [
+              "figures/3.34.jpg"
+            ],
+            "xray": [
+              "figures/3.37.jpg"
+            ]
+          },
+          "competency": "chest-thorax-chest-pa-lateral"
+        },
+        {
+          "id": "lateral",
+          "name": "Lateral",
+          "studyScope": "class",
+          "key": [
+            "Midcoronal plane at T7"
+          ],
+          "patientPositions": [
+            "Standing",
+            "Seated"
+          ],
+          "position": [
+            "Left side against IR for routine heart views. Use right side for right lung lesions.",
+            "Raise arms clear of chest. Center midcoronal plane, shoulders over hips. IR 1½–2 in above shoulders."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "Midcoronal plane at T7",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Localize findings behind the heart and along the diaphragm."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "Posterior ribs nearly superimposed. Sternum in profile anteriorly.",
+            "Arms clear of upper lungs. Open thoracic disc spaces."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            175,
+            178
+          ],
+          "images": {
+            "patient": [
+              "figures/3.41.jpg"
+            ],
+            "xray": [
+              "figures/3.45.jpg"
+            ]
+          },
+          "competency": "chest-thorax-chest-pa-lateral"
+        },
+        {
+          "id": "ap",
+          "name": "AP",
+          "studyScope": "class",
+          "key": [
+            "Midline about 3 in below jugular notch"
+          ],
+          "patientPositions": [
+            "Supine",
+            "Upright"
+          ],
+          "position": [
+            "Back to IR, MSP centered. Level shoulders and place hands on hips if tolerated.",
+            "IR 1½–2 in above relaxed shoulders."
+          ],
+          "cr": {
+            "angle": "⟂ to sternum",
+            "target": "Midline about 3 in below jugular notch",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise, crosswise for a broad chest."
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in preferred, shorter if space or equipment requires.",
+          "purpose": [
+            "Frontal chest when the patient cannot assume PA."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "Medial clavicles symmetric, about 1 in of apices above clavicles. Allow for cardiac magnification."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            189,
+            190
+          ],
+          "images": {
+            "patient": [
+              "figures/3.56.jpg"
+            ],
+            "xray": [
+              "figures/3.57.jpg"
+            ]
+          }
+        },
+        {
+          "id": "pa-oblique",
+          "name": "PA oblique · LAO / RAO",
+          "studyScope": "supplemental",
+          "key": [
+            "T7, center of IR"
+          ],
+          "patientPositions": [
+            "Upright"
+          ],
+          "position": [
+            "Rotate 45° with anterior shoulder against IR. Near hand on hip, opposite arm raised.",
+            "Center thorax with shoulders level. IR 1½–2 in above C7."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "T7, center of IR",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Separate superimposed thoracic structures."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "LAO opens right lung, RAO opens left lung."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            180,
+            181,
+            182,
+            184
+          ],
+          "images": {
+            "patient": [
+              "figures/3.47.jpg",
+              "figures/3.48.jpg"
+            ],
+            "xray": [
+              "figures/3.49.jpg",
+              "figures/3.51.jpg"
+            ]
+          }
+        },
+        {
+          "id": "ap-oblique",
+          "name": "AP oblique · LPO / RPO",
+          "studyScope": "supplemental",
+          "key": [
+            "3 in below jugular notch, exiting T7"
+          ],
+          "patientPositions": [
+            "Upright",
+            "Recumbent"
+          ],
+          "position": [
+            "Rotate 45° with posterior shoulder against IR. Support elevated hip and arm if recumbent. Roll shoulders forward.",
+            "Center thorax with shoulders level. IR 1½–2 in above C7."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "3 in below jugular notch, exiting T7",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Separate superimposed thoracic structures."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "LPO demonstrates left lung, RPO demonstrates right lung."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            186,
+            188
+          ],
+          "images": {
+            "patient": [
+              "figures/3.53.jpg"
+            ],
+            "xray": [
+              "figures/3.55.jpg"
+            ]
+          }
+        },
+        {
+          "id": "lordotic",
+          "name": "AP axial · Lindblom",
+          "studyScope": "class",
+          "key": [
+            "Midsternum, 3–4 in below jugular notch"
+          ],
+          "patientPositions": [
+            "Standing"
+          ],
+          "position": [
+            "Lean back until shoulders touch IR, thorax 15–20° from vertical.",
+            "Hands on hips, palms out. Roll shoulders forward. IR top 3 in above shoulders."
+          ],
+          "cr": {
+            "angle": "⟂ to IR",
+            "target": "Midsternum, 3–4 in below jugular notch",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Project clavicles above the lung apices."
+          ],
+          "evaluation": [
+            "Apices clear of clavicles. Clavicles horizontal above apices with symmetric medial ends."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            192,
+            194
+          ],
+          "images": {
+            "patient": [
+              "figures/3.59.jpg"
+            ],
+            "xray": [
+              "figures/3.61.jpg"
+            ]
+          }
+        },
+        {
+          "id": "lordotic-oblique",
+          "name": "AP axial oblique · Lindblom",
+          "studyScope": "supplemental",
+          "key": [
+            "Midsternum level, 3–4 in below jugular notch"
+          ],
+          "patientPositions": [
+            "Standing"
+          ],
+          "position": [
+            "Lean back 15–20° from vertical. Rotate about 30° toward affected side.",
+            "Center thorax, hands on hips and shoulders forward."
+          ],
+          "cr": {
+            "angle": "⟂ to IR",
+            "target": "Midsternum level, 3–4 in below jugular notch",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "17 in long. Allow 1 in beyond chest margins, up to 14 in wide."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Isolate the affected apex."
+          ],
+          "evaluation": [
+            "Dependent apex and entire affected lung included."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            193,
+            194
+          ],
+          "images": {
+            "patient": [
+              "figures/3.60.jpg"
+            ],
+            "xray": [
+              "figures/3.62.jpg"
+            ]
+          }
+        },
+        {
+          "id": "ap-axial",
+          "name": "AP axial · angled beam",
+          "studyScope": "supplemental",
+          "key": [
+            "Manubrium"
+          ],
+          "patientPositions": [
+            "Upright",
+            "Supine"
+          ],
+          "position": [
+            "Center MSP to IR at T2. Keep shoulders level without rotation."
+          ],
+          "cr": {
+            "angle": "15–20° cephalad",
+            "target": "Manubrium",
+            "notes": []
+          },
+          "ir": [
+            "10 × 12 in crosswise or 14 × 17 in"
+          ],
+          "collimation": [
+            "10 × 12 in, extend about 1 in above shoulders."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Show apices when lordotic positioning is impractical."
+          ],
+          "evaluation": [
+            "Apices clear of clavicles. Clavicles horizontal above apices with symmetric medial ends."
+          ],
+          "respiration": "End full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            196
+          ],
+          "images": {
+            "patient": [
+              "figures/3.63.jpg"
+            ],
+            "xray": [
+              "figures/3.64.jpg"
+            ]
+          }
+        },
+        {
+          "id": "pa-axial",
+          "name": "PA axial",
+          "studyScope": "supplemental",
+          "key": [
+            "T3 on inspiration"
+          ],
+          "patientPositions": [
+            "Standing",
+            "Seated"
+          ],
+          "position": [
+            "Center IR at jugular notch. Chin against support, MSP vertical.",
+            "Palms out on hips, shoulders depressed and rolled forward."
+          ],
+          "cr": {
+            "angle": "10–15° cephalad",
+            "target": "T3 on inspiration",
+            "notes": []
+          },
+          "ir": [
+            "10 × 12 in crosswise"
+          ],
+          "collimation": [
+            "10 × 12 in"
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Show apices above clavicles."
+          ],
+          "evaluation": [
+            "Entire apices included with clavicles below them."
+          ],
+          "respiration": "End full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            198
+          ],
+          "images": {
+            "patient": [
+              "figures/3.65.jpg"
+            ],
+            "xray": [
+              "figures/3.66.jpg"
+            ]
+          }
+        },
+        {
+          "id": "decubitus",
+          "name": "AP or PA · lateral decubitus",
+          "studyScope": "class",
+          "key": [
+            "AP 3 in below jugular notch or PA at T7"
+          ],
+          "patientPositions": [
+            "Side-lying"
+          ],
+          "position": [
+            "Fluid side down or suspected air side up. Allow 5 min to settle.",
+            "Raise arms overhead. For effusion elevate torso 2–3 in on pad. IR 1½–2 in above shoulders."
+          ],
+          "cr": {
+            "angle": "Horizontal, ⟂",
+            "target": "AP 3 in below jugular notch or PA at T7",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. Include decubitus marker."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Check for mobile pleural fluid or free pleural air."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "Include dependent chest for fluid or elevated side for air. Identify side up."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            199,
+            200
+          ],
+          "images": {
+            "patient": [
+              "figures/3.67.jpg"
+            ],
+            "xray": [
+              "figures/3.68.jpg"
+            ]
+          },
+          "competency": "chest-thorax-chest-lateral-decubitus"
+        },
+        {
+          "id": "lateral-decubitus",
+          "name": "Lateral · dorsal or ventral decubitus",
+          "studyScope": "supplemental",
+          "key": [
+            "Midcoronal plane 3–4 in below jugular notch"
+          ],
+          "patientPositions": [
+            "Supine",
+            "Prone"
+          ],
+          "position": [
+            "Elevate thorax 2–3 in on a firm pad. Arms overhead, affected side against vertical IR.",
+            "Align upper IR edge with thyroid cartilage.",
+            "Allow 5 min for fluid to settle and air to rise."
+          ],
+          "cr": {
+            "angle": "Horizontal",
+            "target": "Midcoronal plane 3–4 in below jugular notch",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in."
+          ],
+          "sid": "72 in minimum when feasible.",
+          "purpose": [
+            "Demonstrate air–fluid levels in a recumbent patient."
+          ],
+          "evaluation": [
+            "Both lungs from apices through costophrenic angles.",
+            "Posterior ribs superimposed with arms clear of lungs."
+          ],
+          "respiration": "Hold after second full inspiration",
+          "precautions": [],
+          "sourcePages": [
+            202
+          ],
+          "images": {
+            "patient": [
+              "figures/3.71.jpg"
+            ],
+            "xray": [
+              "figures/3.72.jpg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft-tissue-neck",
+      "name": "Soft-tissue neck",
+      "region": "Chest and soft-tissue neck",
+      "views": [
+        {
+          "id": "ap",
+          "name": "AP",
+          "studyScope": "class",
+          "key": [
+            "MSP at laryngeal prominence for upper airway or manubrium for lower airway"
+          ],
+          "patientPositions": [
+            "Supine",
+            "Upright"
+          ],
+          "position": [
+            "Center MSP, shoulders level. Extend neck slightly."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "MSP at laryngeal prominence for upper airway or manubrium for lower airway",
+            "notes": []
+          },
+          "ir": [
+            "10 × 12 in lengthwise"
+          ],
+          "collimation": [
+            "12 in long. Allow 1 in beyond the skin edges, up to 10 in wide."
+          ],
+          "sid": "",
+          "purpose": [
+            "Outline pharynx, larynx and trachea."
+          ],
+          "evaluation": [
+            "Air column over cervical spine.",
+            "Include the airway segment of interest through the upper mediastinum for the lower study."
+          ],
+          "respiration": "Slow inspiration",
+          "precautions": [],
+          "sourcePages": [
+            151,
+            152,
+            153
+          ],
+          "images": {
+            "patient": [
+              "figures/3.15.jpg",
+              "figures/3.16.jpg"
+            ],
+            "xray": [
+              "figures/3.17.jpg",
+              "figures/3.18.jpg"
+            ]
+          },
+          "competency": "chest-thorax-upper-airway-soft-tissue-neck"
+        },
+        {
+          "id": "lateral",
+          "name": "Lateral",
+          "studyScope": "class",
+          "key": [
+            "Upper airway at laryngeal prominence through midcoronal plane. Lower at jugular notch level, midway from notch to midcoronal plane"
+          ],
+          "patientPositions": [
+            "Seated",
+            "Standing"
+          ],
+          "position": [
+            "True lateral against vertical IR. Clasp hands behind back and pull shoulders back.",
+            "Center airway at laryngeal prominence or manubrium."
+          ],
+          "cr": {
+            "angle": "Horizontal",
+            "target": "Upper airway at laryngeal prominence through midcoronal plane. Lower at jugular notch level, midway from notch to midcoronal plane",
+            "notes": []
+          },
+          "ir": [
+            "10 × 12 in lengthwise"
+          ],
+          "collimation": [
+            "12 in long. Allow 1 in beyond the skin edges, up to 10 in wide."
+          ],
+          "sid": "",
+          "purpose": [
+            "Profile the airway and surrounding soft tissues."
+          ],
+          "evaluation": [
+            "Air column visible without shoulder overlap of the area of interest.",
+            "Facet joints superimposed and disc spaces open."
+          ],
+          "respiration": "Slow inspiration",
+          "precautions": [],
+          "sourcePages": [
+            154,
+            155,
+            156,
+            157
+          ],
+          "images": {
+            "patient": [
+              "figures/3.19.jpg",
+              "figures/3.20.jpg"
+            ],
+            "xray": [
+              "figures/3.21.jpg",
+              "figures/3.22.jpg"
+            ]
+          },
+          "competency": "chest-thorax-upper-airway-soft-tissue-neck"
+        }
+      ]
+    },
+    {
+      "id": "abdomen",
+      "name": "Abdomen",
+      "region": "Abdomen",
+      "views": [
+        {
+          "id": "ap-supine",
+          "name": "AP supine · KUB",
+          "studyScope": "class",
+          "key": [
+            "MSP at iliac crests"
+          ],
+          "patientPositions": [
+            "Supine"
+          ],
+          "position": [
+            "Center MSP, pelvis level. Arms away from flanks. Include symphysis."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "MSP at iliac crests",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the flanks."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Survey kidneys, ureters and bladder region."
+          ],
+          "evaluation": [
+            "Spine centered with symmetric pelvis and ribs.",
+            "Include pubic symphysis and flanks. Look for psoas outlines and renal shadows."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            215,
+            216
+          ],
+          "images": {
+            "patient": [
+              "figures/4.11.jpg"
+            ],
+            "xray": [
+              "figures/4.10.jpg"
+            ]
+          },
+          "competency": "abdomen-abdomen-supine-kub"
+        },
+        {
+          "id": "ap-upright",
+          "name": "AP upright",
+          "studyScope": "class",
+          "key": [
+            "MSP 2 in above iliac crests"
+          ],
+          "patientPositions": [
+            "Upright"
+          ],
+          "position": [
+            "Back to IR, MSP centered. Keep arms clear and raise field to include diaphragm."
+          ],
+          "cr": {
+            "angle": "Horizontal",
+            "target": "MSP 2 in above iliac crests",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the flanks."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Evaluate free air and bowel air–fluid levels."
+          ],
+          "evaluation": [
+            "Spine centered with symmetric pelvis and ribs.",
+            "Include diaphragm and lateral abdominal walls."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            214,
+            216
+          ],
+          "images": {
+            "patient": [
+              "figures/4.12.jpg"
+            ],
+            "xray": [
+              "figures/4.9.jpg"
+            ]
+          },
+          "competency": "abdomen-abdomen-flat-upright"
+        },
+        {
+          "id": "pa-upright",
+          "name": "PA upright",
+          "studyScope": "class",
+          "key": [
+            "MSP 2 in above iliac crests"
+          ],
+          "patientPositions": [
+            "Upright"
+          ],
+          "position": [
+            "Face IR with MSP centered. Keep arms clear and include diaphragm."
+          ],
+          "cr": {
+            "angle": "Horizontal",
+            "target": "MSP 2 in above iliac crests",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the flanks."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Survey when kidneys are not the primary concern."
+          ],
+          "evaluation": [
+            "Spine centered with symmetric pelvis and ribs.",
+            "Include diaphragm and lateral abdominal walls."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            219
+          ],
+          "images": {
+            "patient": [
+              "figures/4.14.jpg"
+            ],
+            "xray": []
+          }
+        },
+        {
+          "id": "ap-decubitus",
+          "name": "AP · lateral decubitus",
+          "studyScope": "class",
+          "key": [
+            "Center IR at iliac crests or 2 in higher for diaphragm"
+          ],
+          "patientPositions": [
+            "Side-lying"
+          ],
+          "position": [
+            "Left side down preferred for free air. Support on a radiolucent pad. Allow 5 min for air to rise.",
+            "Arms above diaphragm, knees flexed, back against vertical IR."
+          ],
+          "cr": {
+            "angle": "Horizontal, ⟂",
+            "target": "Center IR at iliac crests or 2 in higher for diaphragm",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the flanks."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Show free air or fluid if standing is impractical."
+          ],
+          "evaluation": [
+            "Spine centered with symmetric pelvis and ribs.",
+            "Include dependent flank for fluid or upper flank for free air. Show decubitus marker."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            219,
+            220
+          ],
+          "images": {
+            "patient": [
+              "figures/4.15.jpg"
+            ],
+            "xray": [
+              "figures/4.16.jpg"
+            ]
+          },
+          "competency": "abdomen-abdomen-decubitus"
+        },
+        {
+          "id": "lateral",
+          "name": "Lateral",
+          "studyScope": "class",
+          "key": [
+            "Midcoronal plane at iliac crests or 2 in higher for diaphragm"
+          ],
+          "patientPositions": [
+            "Side-lying"
+          ],
+          "position": [
+            "Lie on either side, knees flexed. Center midcoronal plane, arms clear."
+          ],
+          "cr": {
+            "angle": "⟂",
+            "target": "Midcoronal plane at iliac crests or 2 in higher for diaphragm",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the anterior and posterior margins."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Assess abdominal aorta and localize calcifications."
+          ],
+          "evaluation": [
+            "Lumbar pedicles superimposed and foramina open.",
+            "Prevertebral region and abdominal soft tissues visible."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            222,
+            223
+          ],
+          "images": {
+            "patient": [
+              "figures/4.17.jpg"
+            ],
+            "xray": [
+              "figures/4.18.jpg"
+            ]
+          }
+        },
+        {
+          "id": "lateral-dorsal",
+          "name": "Lateral · dorsal decubitus",
+          "studyScope": "class",
+          "key": [
+            "Midcoronal plane 2 in above iliac crests"
+          ],
+          "patientPositions": [
+            "Supine"
+          ],
+          "position": [
+            "Support on radiolucent pad with side against vertical IR. Raise arms.",
+            "Align IR length with midcoronal plane."
+          ],
+          "cr": {
+            "angle": "Horizontal, ⟂",
+            "target": "Midcoronal plane 2 in above iliac crests",
+            "notes": []
+          },
+          "ir": [
+            "14 × 17 in lengthwise"
+          ],
+          "collimation": [
+            "14 × 17 in. For smaller patients, trim to within 1 in of the anterior and posterior margins."
+          ],
+          "sid": "40 in minimum. The technique chart recommends 44–48 in for spatial resolution.",
+          "purpose": [
+            "Show air–fluid levels when standing or side-lying is impractical."
+          ],
+          "evaluation": [
+            "Lumbar pedicles superimposed and foramina open.",
+            "Prevertebral region and abdominal soft tissues visible."
+          ],
+          "respiration": "Suspend at end expiration",
+          "precautions": [],
+          "sourcePages": [
+            224,
+            225
+          ],
+          "images": {
+            "patient": [
+              "figures/4.19.jpg"
+            ],
+            "xray": [
+              "figures/4.20.jpg"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

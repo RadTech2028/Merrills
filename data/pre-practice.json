@@ -1,0 +1,5055 @@
+{
+  "rad-101-pre1-anki-0038": {
+    "type": "multiple-choice",
+    "choices": [
+      "Regions of equal tissue thickness",
+      "Locations of equal exposure or exposure rate",
+      "Points of equal distance from the source"
+    ],
+    "answer": "Locations of equal exposure or exposure rate"
+  },
+  "rad-101-pre1-anki-0067": {
+    "type": "multiple-choice",
+    "choices": [
+      "Try suitable positioning aids",
+      "Ask a staff member to hold the patient immediately",
+      "Start with manual restraint by a relative"
+    ],
+    "answer": "Try suitable positioning aids"
+  },
+  "rad-101-pre1-anki-0023": {
+    "question": "A lead-equivalent apron is an example of protective apparel.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0024": {
+    "question": "A shielded wall can serve as a protective barrier.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0025": {
+    "question": "A secondary protective barrier is designed to stop the useful beam directed at it.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0035": {
+    "question": "At a fixed exposure rate, reducing time in the field reduces exposure.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0036": {
+    "question": "Moving farther from a point source increases exposure when technique is unchanged.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0039": {
+    "type": "multiple-choice",
+    "choices": [
+      "Scatter from the control barrier",
+      "Scatter from the patient",
+      "Tube housing leakage"
+    ],
+    "answer": "Scatter from the patient"
+  },
+  "rad-101-pre1-anki-0045": {
+    "type": "multiple-choice",
+    "choices": [
+      "At the waist under the apron",
+      "At the collar outside the apron",
+      "At the chest under the apron"
+    ],
+    "answer": "At the collar outside the apron"
+  },
+  "rad-101-pre1-anki-0068": {
+    "question": "A protective apron permits a helper to place a hand in the primary beam during an exposure.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0069": {
+    "question": "Increasing distance from the patient helps reduce staff exposure during fluoroscopy.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0070": {
+    "question": "Access to a controlled radiation area is managed for radiation protection.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0071": {
+    "question": "An area routinely accessible to the general public is classified as a controlled radiation area.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0073": {
+    "type": "multiple-choice",
+    "choices": [
+      "Primary radiation only",
+      "Scatter and leakage",
+      "Primary radiation and leakage only"
+    ],
+    "answer": "Scatter and leakage"
+  },
+  "rad-101-pre1-add-0048": {
+    "type": "multiple-choice",
+    "choices": [
+      "1 mSv",
+      "150 mSv",
+      "500 mSv",
+      "50 mSv",
+      "5 mSv"
+    ],
+    "answer": "150 mSv"
+  },
+  "rad-101-pre1-add-0049": {
+    "question": "In the historical NCRP table, how is the cumulative occupational effective dose recommendation calculated?",
+    "type": "multiple-choice",
+    "choices": [
+      "10 mSv × age in years",
+      "1 mSv × age in years",
+      "50 mSv × age in years"
+    ],
+    "answer": "10 mSv × age in years"
+  },
+  "rad-101-pre1-add-0050": {
+    "type": "multiple-choice",
+    "choices": [
+      "5 mSv",
+      "150 mSv",
+      "500 mSv",
+      "50 mSv",
+      "1 mSv"
+    ],
+    "answer": "1 mSv"
+  },
+  "rad-101-pre1-add-0051": {
+    "type": "multiple-choice",
+    "choices": [
+      "500 mSv",
+      "1 mSv",
+      "50 mSv",
+      "150 mSv",
+      "5 mSv"
+    ],
+    "answer": "5 mSv"
+  },
+  "rad-101-pre1-anki-0043": {
+    "question": "What is the NRC monitoring threshold for likely adult occupational dose?",
+    "type": "multiple-choice",
+    "choices": [
+      "More than 50% of an applicable occupational dose limit",
+      "More than 25% of an applicable occupational dose limit",
+      "More than 10% of an applicable occupational dose limit"
+    ],
+    "answer": "More than 10% of an applicable occupational dose limit"
+  },
+  "rad-101-pre1-anki-0056": {
+    "question": "Pregnancy automatically rules out a medically necessary radiograph.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0057": {
+    "question": "A medically necessary examination during pregnancy requires justification and adherence to pregnancy-specific procedures.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0058": {
+    "type": "multiple-choice",
+    "choices": [
+      "Enforces federal nuclear regulations",
+      "Issues radiation protection recommendations",
+      "Licenses radiologic technologists"
+    ],
+    "answer": "Issues radiation protection recommendations"
+  },
+  "rad-101-pre1-anki-0059": {
+    "type": "multiple-choice",
+    "choices": [
+      "National Council on Radiation Protection and Measurements",
+      "National Commission on Radiological Protection and Monitoring",
+      "National Council on Radiologic Practices and Medicine"
+    ],
+    "answer": "National Council on Radiation Protection and Measurements"
+  },
+  "rad-101-pre1-anki-0060": {
+    "question": "NCRP recommendations automatically become enforceable laws when published.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0061": {
+    "type": "multiple-choice",
+    "choices": [
+      "5 mSv",
+      "500 mSv",
+      "50 mSv",
+      "1 mSv",
+      "150 mSv"
+    ],
+    "answer": "50 mSv"
+  },
+  "rad-101-pre1-anki-0062": {
+    "type": "multiple-choice",
+    "choices": [
+      "5 mSv",
+      "500 mSv",
+      "1 mSv",
+      "50 mSv",
+      "150 mSv"
+    ],
+    "answer": "1 mSv"
+  },
+  "rad-101-pre1-anki-0063": {
+    "type": "multiple-choice",
+    "choices": [
+      "500 mSv",
+      "1 mSv",
+      "50 mSv",
+      "5 mSv",
+      "150 mSv"
+    ],
+    "answer": "500 mSv"
+  },
+  "rad-101-pre1-anki-0064": {
+    "type": "multiple-choice",
+    "choices": [
+      "5 mSv and 0.5 mSv",
+      "50 mSv and 5 mSv",
+      "0.5 mSv and 5 mSv"
+    ],
+    "answer": "5 mSv and 0.5 mSv"
+  },
+  "rad-101-pre1-anki-0065": {
+    "type": "multiple-choice",
+    "choices": [
+      "An informal notification by a coworker",
+      "An automatic designation after a pregnancy test",
+      "A voluntary written declaration"
+    ],
+    "answer": "A voluntary written declaration"
+  },
+  "rad-101-pre1-anki-0066": {
+    "question": "A declared pregnant worker may continue radiographic work with appropriate monitoring and protection.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0027": {
+    "question": "Air kerma measures kinetic energy transferred to charged particles per unit mass of air and is expressed in gray.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0028": {
+    "question": "Absorbed dose is the number of nuclear transformations per second in irradiated tissue.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0029": {
+    "question": "Effective dose accounts for tissue sensitivity in addition to radiation weighting.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0030": {
+    "question": "Radioactivity is the rate of nuclear transformations.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0031": {
+    "type": "multiple-choice",
+    "choices": [
+      "Coulomb per kilogram (C/kg)",
+      "Becquerel (Bq)",
+      "Sievert (Sv)",
+      "Gray (Gy)"
+    ],
+    "answer": "Gray (Gy)"
+  },
+  "rad-101-pre1-anki-0032": {
+    "type": "multiple-choice",
+    "choices": [
+      "Becquerel (Bq)",
+      "Coulomb per kilogram (C/kg)",
+      "Gray (Gy)",
+      "Sievert (Sv)"
+    ],
+    "answer": "Sievert (Sv)"
+  },
+  "rad-101-pre1-anki-0033": {
+    "type": "multiple-choice",
+    "choices": [
+      "Gray (Gy)",
+      "Coulomb per kilogram (C/kg)",
+      "Sievert (Sv)",
+      "Becquerel (Bq)"
+    ],
+    "answer": "Becquerel (Bq)"
+  },
+  "rad-101-pre1-anki-0349": {
+    "type": "multiple-choice",
+    "choices": [
+      "Roentgen and milliroentgen",
+      "Rem and millirem",
+      "Rad and millirad"
+    ],
+    "answer": "Roentgen and milliroentgen"
+  },
+  "rad-101-pre1-anki-0355": {
+    "type": "multiple-choice",
+    "choices": [
+      "Gray and rem",
+      "Sievert and rad",
+      "Sievert and roentgen",
+      "Gray and roentgen"
+    ],
+    "answer": "Gray and roentgen"
+  },
+  "rad-101-pre1-anki-0003": {
+    "type": "multiple-choice",
+    "choices": [
+      "A change in neutron number alone",
+      "An electron moving to a higher bound shell",
+      "A change in electron count that leaves a net charge"
+    ],
+    "answer": "A change in electron count that leaves a net charge"
+  },
+  "rad-101-pre1-anki-0015": {
+    "question": "Long exposures and poorly penetrating beams contributed to early radiation injuries.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0046": {
+    "type": "multiple-choice",
+    "choices": [
+      "The patient dose is below a worker dose limit",
+      "Exposure time is minimized regardless of diagnostic quality",
+      "Expected benefit outweighs radiation risk"
+    ],
+    "answer": "Expected benefit outweighs radiation risk"
+  },
+  "rad-101-pre1-anki-0047": {
+    "question": "Collimating to the area of clinical interest is an example of patient dose optimization.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0048": {
+    "type": "multiple-choice",
+    "choices": [
+      "Highest contrast regardless of exposure",
+      "Lowest possible exposure regardless of image usability",
+      "Adequate diagnostic quality at a reasonably low dose"
+    ],
+    "answer": "Adequate diagnostic quality at a reasonably low dose"
+  },
+  "rad-101-pre1-anki-0049": {
+    "question": "Which practices help limit unnecessary patient dose? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Collimate to the area of interest",
+      "Position accurately",
+      "Increase mAs for every examination",
+      "Avoid preventable repeats",
+      "Open the field to the entire receptor for every view"
+    ],
+    "answer": [
+      "Collimate to the area of interest",
+      "Position accurately",
+      "Avoid preventable repeats"
+    ]
+  },
+  "rad-101-pre1-anki-0050": {
+    "question": "Repeating a radiographic exposure adds to the patient’s radiation dose.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0052": {
+    "question": "An appropriate higher-kVp and lower-mAs combination may reduce patient dose while maintaining receptor exposure.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0053": {
+    "type": "multiple-choice",
+    "choices": [
+      "PA positioning eliminates scatter",
+      "The breasts are closer to the source",
+      "The breasts are on the exit side of the beam"
+    ],
+    "answer": "The breasts are on the exit side of the beam"
+  },
+  "rad-101-pre1-anki-0114": {
+    "question": "A higher-kVp, lower-mAs technique always increases patient dose at comparable receptor exposure.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0001": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy transmitted through space or matter",
+      "The energy absorbed per unit mass",
+      "The rate of nuclear disintegration"
+    ],
+    "answer": "Energy transmitted through space or matter"
+  },
+  "rad-101-pre1-anki-0002": {
+    "type": "multiple-choice",
+    "choices": [
+      "Removal of a bound electron",
+      "Conversion of a nucleus into another nuclide",
+      "Exposure of matter to radiation"
+    ],
+    "answer": "Exposure of matter to radiation"
+  },
+  "rad-101-pre1-anki-0004": {
+    "question": "Which electromagnetic radiation can ionize matter? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Sufficiently high-energy ultraviolet",
+      "Gamma rays",
+      "Infrared",
+      "Radio waves",
+      "X-rays"
+    ],
+    "answer": [
+      "X-rays",
+      "Gamma rays",
+      "Sufficiently high-energy ultraviolet"
+    ]
+  },
+  "rad-101-pre1-anki-0005": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electromagnetic and particulate",
+      "Primary and remnant",
+      "Direct and scattered photons"
+    ],
+    "answer": "Electromagnetic and particulate"
+  },
+  "rad-101-pre1-anki-0006": {
+    "question": "Which are forms of particulate radiation? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Beta particles",
+      "X-rays",
+      "Neutrons",
+      "Gamma rays",
+      "Alpha particles"
+    ],
+    "answer": [
+      "Alpha particles",
+      "Beta particles",
+      "Neutrons"
+    ]
+  },
+  "rad-101-pre1-anki-0007": {
+    "question": "Which are examples of electromagnetic radiation? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Radio waves",
+      "UV light",
+      "Gamma rays",
+      "Visible light",
+      "Beta particles",
+      "X-rays",
+      "Alpha particles"
+    ],
+    "answer": [
+      "Gamma rays",
+      "X-rays",
+      "UV light",
+      "Visible light",
+      "Radio waves"
+    ]
+  },
+  "rad-101-pre1-anki-0008": {
+    "type": "multiple-choice",
+    "choices": [
+      "Charged particulate radiation",
+      "Nonionizing electromagnetic radiation",
+      "Ionizing electromagnetic radiation"
+    ],
+    "answer": "Ionizing electromagnetic radiation"
+  },
+  "rad-101-pre1-anki-0010": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy of motion",
+      "Energy needed to remove a bound electron",
+      "Energy stored by position"
+    ],
+    "answer": "Energy of motion"
+  },
+  "rad-101-pre1-anki-0014": {
+    "type": "multiple-choice",
+    "choices": [
+      "Henri Becquerel in 1896",
+      "Marie Curie in 1898",
+      "Wilhelm Röntgen in 1895"
+    ],
+    "answer": "Wilhelm Röntgen in 1895"
+  },
+  "rad-101-pre1-anki-0111": {
+    "type": "multiple-choice",
+    "choices": [
+      "Approximately 3 × 10⁸ m/s",
+      "Approximately 3 × 10⁶ m/s",
+      "Approximately 3 × 10⁵ m/s"
+    ],
+    "answer": "Approximately 3 × 10⁸ m/s"
+  },
+  "rad-101-pre1-anki-0226": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy or momentum",
+      "Rest mass or electric charge",
+      "Wavelength or frequency"
+    ],
+    "answer": "Rest mass or electric charge"
+  },
+  "rad-101-pre1-anki-0228": {
+    "type": "multiple-choice",
+    "choices": [
+      "Presence of an electrical charge",
+      "Whether it travels at light speed in a vacuum",
+      "Origin of the photon"
+    ],
+    "answer": "Origin of the photon"
+  },
+  "rad-101-pre1-anki-0026": {
+    "question": "Routine patient contact shielding is universally recommended for every diagnostic radiograph.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0040": {
+    "type": "multiple-choice",
+    "choices": [
+      "A device worn to monitor occupational exposure",
+      "A chamber used to terminate an AEC exposure",
+      "An instrument used to measure focal spot size"
+    ],
+    "answer": "A device worn to monitor occupational exposure"
+  },
+  "rad-101-pre1-anki-0041": {
+    "question": "A thermoluminescent dosimeter releases stored energy as light when stimulated by what?",
+    "type": "multiple-choice",
+    "choices": [
+      "A magnetic field",
+      "Laser light",
+      "Heat"
+    ],
+    "answer": "Heat"
+  },
+  "rad-101-pre1-anki-0042": {
+    "question": "What stimulus is used to read an OSL dosimeter?",
+    "type": "multiple-choice",
+    "choices": [
+      "Ultrasound",
+      "Heat",
+      "Light"
+    ],
+    "answer": "Light"
+  },
+  "rad-101-pre1-anki-0016": {
+    "type": "multiple-choice",
+    "choices": [
+      "As Limited As Reasonably Advisable",
+      "As Low As Reasonably Achievable",
+      "As Low As Radiographically Acceptable"
+    ],
+    "answer": "As Low As Reasonably Achievable"
+  },
+  "rad-101-pre1-anki-0017": {
+    "question": "ALARA calls for reducing exposure as far as reasonably achievable.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0034": {
+    "type": "multiple-choice",
+    "choices": [
+      "Distance, activity and dose rate",
+      "Time, distance and shielding",
+      "Filtration, attenuation and absorption"
+    ],
+    "answer": "Time, distance and shielding"
+  },
+  "rad-101-pre1-anki-0054": {
+    "question": "Image Gently and Image Wisely promote appropriate imaging and radiation protection.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0055": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater radiosensitivity",
+      "Lower tissue radiosensitivity",
+      "A shorter remaining lifetime"
+    ],
+    "answer": "Greater radiosensitivity"
+  },
+  "rad-101-pre1-anki-0011": {
+    "question": "Which are natural background sources? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Nuclear medicine procedures",
+      "Diagnostic CT",
+      "Internal natural radionuclides",
+      "Terrestrial radiation",
+      "Radon",
+      "Cosmic rays"
+    ],
+    "answer": [
+      "Radon",
+      "Cosmic rays",
+      "Terrestrial radiation",
+      "Internal natural radionuclides"
+    ]
+  },
+  "rad-101-pre1-anki-0013": {
+    "question": "In the historical 2008 U.S. dose chart, which human-made source contributed most, and which modality led that group?",
+    "type": "multiple-choice",
+    "choices": [
+      "Medical imaging, nuclear medicine",
+      "Medical imaging, conventional radiography",
+      "Medical imaging, CT"
+    ],
+    "answer": "Medical imaging, CT"
+  },
+  "rad-101-pre1-anki-0592": {
+    "type": "multiple-choice",
+    "choices": [
+      "6.3 mSv/year",
+      "3.0 mSv/year",
+      "3.2 mSv/year",
+      "0.1 mSv/year"
+    ],
+    "answer": "6.3 mSv/year"
+  },
+  "rad-101-pre1-anki-0593": {
+    "type": "multiple-choice",
+    "choices": [
+      "3.2 mSv/year",
+      "0.1 mSv/year",
+      "3.0 mSv/year",
+      "6.3 mSv/year"
+    ],
+    "answer": "3.0 mSv/year"
+  },
+  "rad-101-pre1-anki-0594": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.1 mSv/year",
+      "6.3 mSv/year",
+      "3.0 mSv/year",
+      "3.2 mSv/year"
+    ],
+    "answer": "3.2 mSv/year"
+  },
+  "rad-101-pre1-anki-0595": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.1 mSv/year",
+      "6.3 mSv/year",
+      "3.0 mSv/year",
+      "3.2 mSv/year"
+    ],
+    "answer": "0.1 mSv/year"
+  },
+  "rad-101-pre1-anki-0596": {
+    "type": "multiple-choice",
+    "choices": [
+      "2.0 mSv/year",
+      "0.6 mSv/year",
+      "1.5 mSv/year",
+      "0.7 mSv/year",
+      "0.4 mSv/year",
+      "0.3 mSv/year"
+    ],
+    "answer": "2.0 mSv/year"
+  },
+  "rad-101-pre1-anki-0597": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.3 mSv/year",
+      "0.7 mSv/year",
+      "0.4 mSv/year",
+      "2.0 mSv/year",
+      "0.6 mSv/year",
+      "1.5 mSv/year"
+    ],
+    "answer": "0.3 mSv/year"
+  },
+  "rad-101-pre1-anki-0598": {
+    "type": "multiple-choice",
+    "choices": [
+      "1.5 mSv/year",
+      "0.4 mSv/year",
+      "0.6 mSv/year",
+      "0.3 mSv/year",
+      "2.0 mSv/year",
+      "0.7 mSv/year"
+    ],
+    "answer": "0.3 mSv/year"
+  },
+  "rad-101-pre1-anki-0599": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.7 mSv/year",
+      "1.5 mSv/year",
+      "0.6 mSv/year",
+      "2.0 mSv/year",
+      "0.4 mSv/year",
+      "0.3 mSv/year"
+    ],
+    "answer": "0.4 mSv/year"
+  },
+  "rad-101-pre1-anki-0600": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.7 mSv/year",
+      "2.0 mSv/year",
+      "0.6 mSv/year",
+      "0.4 mSv/year",
+      "0.3 mSv/year",
+      "1.5 mSv/year"
+    ],
+    "answer": "1.5 mSv/year"
+  },
+  "rad-101-pre1-anki-0601": {
+    "type": "multiple-choice",
+    "choices": [
+      "2.0 mSv/year",
+      "0.7 mSv/year",
+      "0.6 mSv/year",
+      "0.4 mSv/year",
+      "1.5 mSv/year",
+      "0.3 mSv/year"
+    ],
+    "answer": "0.7 mSv/year"
+  },
+  "rad-101-pre1-anki-0602": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.7 mSv/year",
+      "2.0 mSv/year",
+      "1.5 mSv/year",
+      "0.3 mSv/year",
+      "0.4 mSv/year",
+      "0.6 mSv/year"
+    ],
+    "answer": "0.6 mSv/year"
+  },
+  "rad-101-pre1-anki-0603": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.3 mSv/year",
+      "0.7 mSv/year",
+      "0.6 mSv/year",
+      "2.0 mSv/year",
+      "0.4 mSv/year",
+      "1.5 mSv/year"
+    ],
+    "answer": "0.4 mSv/year"
+  },
+  "rad-101-pre1-anki-0604": {
+    "type": "multiple-choice",
+    "choices": [
+      "Radon",
+      "Cosmic radiation",
+      "Internal radionuclides",
+      "Terrestrial radiation"
+    ],
+    "answer": "Radon"
+  },
+  "rad-101-pre1-anki-0605": {
+    "type": "multiple-choice",
+    "choices": [
+      "Nuclear medicine",
+      "CT scanning",
+      "Conventional radiography and fluoroscopy",
+      "Interventional fluoroscopy"
+    ],
+    "answer": "CT scanning"
+  },
+  "rad-101-pre1-anki-0606": {
+    "type": "multiple-choice",
+    "choices": [
+      "Radon > cosmic = terrestrial > internal",
+      "Radon > internal > cosmic = terrestrial",
+      "Internal > radon > cosmic = terrestrial"
+    ],
+    "answer": "Radon > internal > cosmic = terrestrial"
+  },
+  "rad-101-pre1-anki-0608": {
+    "type": "multiple-choice",
+    "choices": [
+      "Natural background, by about double",
+      "Natural background, slightly",
+      "Medical imaging, slightly"
+    ],
+    "answer": "Medical imaging, slightly"
+  },
+  "rad-101-pre1-anki-0609": {
+    "question": "The 2008 U.S. population chart reports the typical dose from one radiographic examination.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0009": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electromagnetic waves",
+      "Matter",
+      "Photons"
+    ],
+    "answer": "Matter"
+  },
+  "rad-101-pre1-anki-0278": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy carried by a scattered photon",
+      "Kinetic energy of a free electron",
+      "Energy required to remove a bound electron"
+    ],
+    "answer": "Energy required to remove a bound electron"
+  },
+  "rad-101-pre1-anki-0279": {
+    "type": "multiple-choice",
+    "choices": [
+      "It increases",
+      "It stays constant",
+      "It decreases"
+    ],
+    "answer": "It increases"
+  },
+  "rad-101-pre1-anki-0280": {
+    "type": "multiple-choice",
+    "choices": [
+      "42",
+      "74",
+      "82",
+      "75"
+    ],
+    "answer": "74"
+  },
+  "rad-101-pre1-anki-0281": {
+    "type": "multiple-choice",
+    "choices": [
+      "82",
+      "74",
+      "42",
+      "75"
+    ],
+    "answer": "75"
+  },
+  "rad-101-pre1-anki-0282": {
+    "type": "multiple-choice",
+    "choices": [
+      "It increases",
+      "It decreases",
+      "It stays constant"
+    ],
+    "answer": "It decreases"
+  },
+  "rad-101-pre1-anki-0283": {
+    "type": "multiple-choice",
+    "choices": [
+      "N-shell",
+      "L-shell",
+      "M-shell",
+      "K-shell"
+    ],
+    "answer": "K-shell"
+  },
+  "rad-101-pre1-anki-0286": {
+    "question": "An electron’s binding energy is the energy needed to remove it from its shell.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0400": {
+    "type": "multiple-choice",
+    "choices": [
+      "Neutrally",
+      "Positively",
+      "Negatively"
+    ],
+    "answer": "Positively"
+  },
+  "rad-101-pre1-anki-0401": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electrons and neutrons",
+      "Protons and electrons",
+      "Protons and neutrons"
+    ],
+    "answer": "Protons and neutrons"
+  },
+  "rad-101-pre1-anki-0402": {
+    "type": "multiple-choice",
+    "choices": [
+      "Negatively",
+      "Positively",
+      "Neutrally"
+    ],
+    "answer": "Negatively"
+  },
+  "rad-101-pre1-anki-0404": {
+    "type": "multiple-choice",
+    "choices": [
+      "M-shell",
+      "N-shell",
+      "L-shell",
+      "K-shell"
+    ],
+    "answer": "K-shell"
+  },
+  "rad-101-pre1-anki-0405": {
+    "type": "multiple-choice",
+    "choices": [
+      "Atom and tube current",
+      "Shell and exposure time",
+      "Shell and atom"
+    ],
+    "answer": "Shell and atom"
+  },
+  "rad-101-pre1-anki-0406": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower",
+      "Higher"
+    ],
+    "answer": "Higher"
+  },
+  "rad-101-pre1-anki-0408": {
+    "type": "multiple-choice",
+    "choices": [
+      "More",
+      "Less",
+      "The same"
+    ],
+    "answer": "Less"
+  },
+  "rad-101-pre1-anki-0409": {
+    "type": "multiple-choice",
+    "choices": [
+      "Potential",
+      "Binding",
+      "Kinetic"
+    ],
+    "answer": "Kinetic"
+  },
+  "rad-101-pre1-anki-0410": {
+    "question": "Total bound-electron energy increases toward the free-electron level as shell distance increases.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0411": {
+    "type": "multiple-choice",
+    "choices": [
+      "More",
+      "Less",
+      "The same"
+    ],
+    "answer": "Less"
+  },
+  "rad-101-pre1-anki-0412": {
+    "question": "K-shell electrons occupy a higher total energy state than less tightly bound outer electrons.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0413": {
+    "question": "The stronger binding of a K-shell electron requires more energy for removal.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0414": {
+    "type": "multiple-choice",
+    "choices": [
+      "Become excited",
+      "Relax"
+    ],
+    "answer": "Relax"
+  },
+  "rad-101-pre1-anki-0415": {
+    "question": "The energy released in an electron transition equals the difference in shell binding energies.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0387": {
+    "type": "multiple-choice",
+    "choices": [
+      "0.1",
+      "1",
+      "1,000"
+    ],
+    "answer": "1"
+  },
+  "rad-101-pre1-anki-0388": {
+    "type": "multiple-choice",
+    "choices": [
+      "6.24 × 10¹²",
+      "6.24 × 10¹⁸",
+      "6.24 × 10¹⁵"
+    ],
+    "answer": "6.24 × 10¹⁸"
+  },
+  "rad-101-pre1-anki-0389": {
+    "type": "multiple-choice",
+    "choices": [
+      "6.24 × 10¹⁸",
+      "6.24 × 10¹²",
+      "6.24 × 10¹⁵"
+    ],
+    "answer": "6.24 × 10¹⁵"
+  },
+  "rad-101-pre1-anki-0379": {
+    "type": "multiple-choice",
+    "choices": [
+      "Whole kVp, hundredths of mAs, tenths of intensity",
+      "Whole kVp, tenths of mAs, hundredths of intensity",
+      "Tenths of kVp, whole mAs, hundredths of intensity"
+    ],
+    "answer": "Whole kVp, tenths of mAs, hundredths of intensity"
+  },
+  "rad-101-pre1-anki-0244": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filament current alone",
+      "Anode rotation speed",
+      "Accelerating potential"
+    ],
+    "answer": "Accelerating potential"
+  },
+  "rad-101-pre1-anki-0254": {
+    "type": "multiple-choice",
+    "choices": [
+      "Mean energy and photon count",
+      "Mean and maximum energy",
+      "Maximum energy and photon count"
+    ],
+    "answer": "Mean and maximum energy"
+  },
+  "rad-101-pre1-anki-0272": {
+    "type": "multiple-choice",
+    "choices": [
+      "About 1,000 or more",
+      "About 10",
+      "About 100"
+    ],
+    "answer": "About 1,000 or more"
+  },
+  "rad-101-pre1-anki-0273": {
+    "question": "Most of the incident electron energy at a diagnostic X-ray target becomes heat.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0274": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower",
+      "Higher"
+    ],
+    "answer": "Higher"
+  },
+  "rad-101-pre1-anki-0275": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower",
+      "Higher"
+    ],
+    "answer": "Higher"
+  },
+  "rad-101-pre1-anki-0277": {
+    "type": "multiple-choice",
+    "choices": [
+      "Source-to-image distance and receptor size",
+      "Grid ratio and field size",
+      "Electron kinetic energy and target composition"
+    ],
+    "answer": "Electron kinetic energy and target composition"
+  },
+  "rad-101-pre1-anki-0287": {
+    "type": "multiple-choice",
+    "choices": [
+      "Coherent scatter and pair production",
+      "Bremsstrahlung and characteristic production",
+      "Photoelectric absorption and Compton scatter"
+    ],
+    "answer": "Bremsstrahlung and characteristic production"
+  },
+  "rad-101-pre1-anki-0289": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bremsstrahlung",
+      "Characteristic emission"
+    ],
+    "answer": "Bremsstrahlung"
+  },
+  "rad-101-pre1-anki-0290": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bremsstrahlung",
+      "Characteristic emission"
+    ],
+    "answer": "Bremsstrahlung"
+  },
+  "rad-101-pre1-anki-0292": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bremsstrahlung",
+      "Characteristic emission"
+    ],
+    "answer": "Characteristic emission"
+  },
+  "rad-101-pre1-anki-0296": {
+    "type": "multiple-choice",
+    "choices": [
+      "Characteristic emission",
+      "Bremsstrahlung"
+    ],
+    "answer": "Bremsstrahlung"
+  },
+  "rad-101-pre1-anki-0310": {
+    "type": "multiple-choice",
+    "choices": [
+      "The difference between two outer shell binding energies only",
+      "Half the electron’s binding energy",
+      "At least the electron’s binding energy"
+    ],
+    "answer": "At least the electron’s binding energy"
+  },
+  "rad-101-pre1-anki-0324": {
+    "question": "An incident electron can undergo further target interactions if it retains kinetic energy.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0325": {
+    "type": "multiple-choice",
+    "choices": [
+      "A high atomic number reduces nuclear attraction",
+      "A high atomic number favors efficient bremsstrahlung production",
+      "A high atomic number removes the K-shell ionization threshold"
+    ],
+    "answer": "A high atomic number favors efficient bremsstrahlung production"
+  },
+  "rad-101-pre1-anki-0072": {
+    "type": "multiple-choice",
+    "choices": [
+      "Radiation redirected by the patient",
+      "Radiation exiting the patient only",
+      "Radiation from the source before interaction with the patient"
+    ],
+    "answer": "Radiation from the source before interaction with the patient"
+  },
+  "rad-101-pre1-anki-0074": {
+    "question": "Which are required for a conventional diagnostic X-ray tube to produce radiation? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Electron source",
+      "Vacuum",
+      "Automatic exposure control",
+      "Moving grid",
+      "Target",
+      "High voltage"
+    ],
+    "answer": [
+      "Electron source",
+      "Target",
+      "High voltage",
+      "Vacuum"
+    ]
+  },
+  "rad-101-pre1-anki-0080": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bremsstrahlung and characteristic production",
+      "Photoelectric absorption and Compton scatter",
+      "Coherent scatter and pair production"
+    ],
+    "answer": "Bremsstrahlung and characteristic production"
+  },
+  "rad-101-pre1-anki-0225": {
+    "type": "multiple-choice",
+    "choices": [
+      "Acceleration toward filament, interaction, energy conversion",
+      "Interaction at target, acceleration, energy conversion",
+      "Acceleration toward target, interaction, energy conversion"
+    ],
+    "answer": "Acceleration toward target, interaction, energy conversion"
+  },
+  "rad-101-pre1-anki-0166": {
+    "type": "multiple-choice",
+    "choices": [
+      "An electron fills an inner-shell vacancy",
+      "An electron is deflected and decelerated by the nuclear electric field",
+      "An incident photon ejects a loosely bound electron"
+    ],
+    "answer": "An electron is deflected and decelerated by the nuclear electric field"
+  },
+  "rad-101-pre1-anki-0288": {
+    "type": "multiple-choice",
+    "choices": [
+      "Characteristic emission",
+      "Bremsstrahlung"
+    ],
+    "answer": "Bremsstrahlung"
+  },
+  "rad-101-pre1-anki-0295": {
+    "type": "multiple-choice",
+    "choices": [
+      "Braking radiation",
+      "Characteristic radiation",
+      "Secondary radiation"
+    ],
+    "answer": "Braking radiation"
+  },
+  "rad-101-pre1-anki-0297": {
+    "type": "multiple-choice",
+    "choices": [
+      "An incident photon ejects a loosely bound electron",
+      "An electron fills an inner-shell vacancy",
+      "An electron is deflected and decelerated by the nuclear electric field"
+    ],
+    "answer": "An electron is deflected and decelerated by the nuclear electric field"
+  },
+  "rad-101-pre1-anki-0298": {
+    "type": "multiple-choice",
+    "choices": [
+      "Like electrical charges",
+      "Equal particle masses",
+      "Opposite electrical charges"
+    ],
+    "answer": "Opposite electrical charges"
+  },
+  "rad-101-pre1-anki-0299": {
+    "question": "A close nuclear encounter can convert nearly all an incident electron’s kinetic energy to one bremsstrahlung photon.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0300": {
+    "type": "multiple-choice",
+    "choices": [
+      "Move into a vacant inner shell",
+      "Slow down and change direction",
+      "Accelerate without changing direction"
+    ],
+    "answer": "Slow down and change direction"
+  },
+  "rad-101-pre1-anki-0301": {
+    "type": "multiple-choice",
+    "choices": [
+      "Stored as additional electron rest mass",
+      "Emitted as a photon",
+      "Transferred entirely to the filament"
+    ],
+    "answer": "Emitted as a photon"
+  },
+  "rad-101-pre1-anki-0302": {
+    "type": "multiple-choice",
+    "choices": [
+      "Conservation of energy",
+      "Law of radioactive decay",
+      "Inverse square law"
+    ],
+    "answer": "Conservation of energy"
+  },
+  "rad-101-pre1-anki-0303": {
+    "type": "multiple-choice",
+    "choices": [
+      "Scattered photons",
+      "Bremsstrahlung photons",
+      "Characteristic photons"
+    ],
+    "answer": "Bremsstrahlung photons"
+  },
+  "rad-101-pre1-anki-0304": {
+    "type": "multiple-choice",
+    "choices": [
+      "Entering and average",
+      "Entering and exiting",
+      "Average and exiting"
+    ],
+    "answer": "Entering and exiting"
+  },
+  "rad-101-pre1-anki-0305": {
+    "type": "multiple-choice",
+    "choices": [
+      "No change in photon energy",
+      "Less deceleration and a lower-energy photon",
+      "Greater deceleration and a higher-energy photon"
+    ],
+    "answer": "Greater deceleration and a higher-energy photon"
+  },
+  "rad-101-pre1-anki-0306": {
+    "type": "multiple-choice",
+    "choices": [
+      "Only the shell binding energy is released",
+      "The electron retains most of its kinetic energy",
+      "All available kinetic energy transfers to one photon"
+    ],
+    "answer": "All available kinetic energy transfers to one photon"
+  },
+  "rad-101-pre1-anki-0307": {
+    "question": "The maximum possible photon energy in keV equals the numerical peak tube potential in kVp.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0245": {
+    "type": "multiple-choice",
+    "choices": [
+      "Photon energy in keV",
+      "Electron current in mA",
+      "Relative photon number"
+    ],
+    "answer": "Photon energy in keV"
+  },
+  "rad-101-pre1-anki-0246": {
+    "type": "multiple-choice",
+    "choices": [
+      "Anode angle",
+      "Photon energy in keV",
+      "Relative photon number"
+    ],
+    "answer": "Relative photon number"
+  },
+  "rad-101-pre1-anki-0247": {
+    "type": "multiple-choice",
+    "choices": [
+      "Scattered radiation",
+      "Characteristic radiation",
+      "Bremsstrahlung radiation"
+    ],
+    "answer": "Bremsstrahlung radiation"
+  },
+  "rad-101-pre1-anki-0248": {
+    "type": "multiple-choice",
+    "choices": [
+      "Characteristic radiation",
+      "Bremsstrahlung radiation",
+      "Leakage radiation"
+    ],
+    "answer": "Characteristic radiation"
+  },
+  "rad-101-pre1-anki-0249": {
+    "type": "multiple-choice",
+    "choices": [
+      "Photon quantity",
+      "Mean photon energy",
+      "Maximum photon energy"
+    ],
+    "answer": "Photon quantity"
+  },
+  "rad-101-pre1-anki-0250": {
+    "type": "multiple-choice",
+    "choices": [
+      "Most frequent photon energy",
+      "Mean photon energy",
+      "Maximum photon energy"
+    ],
+    "answer": "Maximum photon energy"
+  },
+  "rad-101-pre1-anki-0251": {
+    "type": "multiple-choice",
+    "choices": [
+      "Left and higher",
+      "Left and lower",
+      "Right and higher",
+      "Right and lower"
+    ],
+    "answer": "Right and higher"
+  },
+  "rad-101-pre1-anki-0252": {
+    "type": "multiple-choice",
+    "choices": [
+      "Mean, the arithmetic average energy",
+      "Mode, the most frequent photon energy",
+      "Maximum, the endpoint energy"
+    ],
+    "answer": "Mode, the most frequent photon energy"
+  },
+  "rad-101-pre1-anki-0253": {
+    "question": "Increasing only mAs raises the spectrum without moving its maximum-energy endpoint.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0256": {
+    "type": "multiple-choice",
+    "choices": [
+      "Mean photon energy",
+      "Maximum photon energy",
+      "Most frequent photon energy"
+    ],
+    "answer": "Mean photon energy"
+  },
+  "rad-101-pre1-anki-0257": {
+    "type": "multiple-choice",
+    "choices": [
+      "About 70–80%",
+      "About 10–15%",
+      "About 30–40%"
+    ],
+    "answer": "About 30–40%"
+  },
+  "rad-101-pre1-anki-0258": {
+    "type": "multiple-choice",
+    "choices": [
+      "Most frequent photon energy",
+      "Mean photon energy",
+      "Maximum photon energy"
+    ],
+    "answer": "Maximum photon energy"
+  },
+  "rad-101-pre1-anki-0259": {
+    "question": "The maximum possible photon energy in keV equals the numerical peak tube potential in kVp.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0266": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focal spot size and SID",
+      "Grid ratio and field size",
+      "Generator and filtration"
+    ],
+    "answer": "Generator and filtration"
+  },
+  "rad-101-pre1-anki-0267": {
+    "type": "multiple-choice",
+    "choices": [
+      "Most frequent photon energy",
+      "Mean photon energy",
+      "Maximum photon energy"
+    ],
+    "answer": "Maximum photon energy"
+  },
+  "rad-101-pre1-anki-0270": {
+    "type": "multiple-choice",
+    "choices": [
+      "70 keV",
+      "40 keV",
+      "100 keV"
+    ],
+    "answer": "100 keV"
+  },
+  "rad-101-pre1-anki-0291": {
+    "type": "multiple-choice",
+    "choices": [
+      "Characteristic emission",
+      "Bremsstrahlung"
+    ],
+    "answer": "Characteristic emission"
+  },
+  "rad-101-pre1-anki-0308": {
+    "type": "multiple-choice",
+    "choices": [
+      "A nuclear deflection without ionization",
+      "An increase in anode rotation speed",
+      "Creation of a shell vacancy by electron ejection"
+    ],
+    "answer": "Creation of a shell vacancy by electron ejection"
+  },
+  "rad-101-pre1-anki-0309": {
+    "type": "multiple-choice",
+    "choices": [
+      "Ionization",
+      "Relaxation",
+      "Excitation"
+    ],
+    "answer": "Ionization"
+  },
+  "rad-101-pre1-anki-0311": {
+    "type": "multiple-choice",
+    "choices": [
+      "Usually continues with reduced energy and altered direction",
+      "Continues with unchanged energy",
+      "Always stops at the vacancy"
+    ],
+    "answer": "Usually continues with reduced energy and altered direction"
+  },
+  "rad-101-pre1-anki-0312": {
+    "type": "multiple-choice",
+    "choices": [
+      "Stable",
+      "Unstable",
+      "Electrically neutral"
+    ],
+    "answer": "Unstable"
+  },
+  "rad-101-pre1-anki-0313": {
+    "type": "multiple-choice",
+    "choices": [
+      "An outer electron fills the vacancy",
+      "The nucleus loses a neutron",
+      "An inner electron moves outward without replacement"
+    ],
+    "answer": "An outer electron fills the vacancy"
+  },
+  "rad-101-pre1-anki-0314": {
+    "type": "multiple-choice",
+    "choices": [
+      "Initial electron energy regardless of target",
+      "Difference in binding energies",
+      "Sum of binding energies"
+    ],
+    "answer": "Difference in binding energies"
+  },
+  "rad-101-pre1-anki-0315": {
+    "type": "multiple-choice",
+    "choices": [
+      "An additional proton in the nucleus",
+      "A permanently empty K shell",
+      "An outer vacancy until an electron is replaced"
+    ],
+    "answer": "An outer vacancy until an electron is replaced"
+  },
+  "rad-101-pre1-anki-0316": {
+    "type": "multiple-choice",
+    "choices": [
+      "Characteristic emission",
+      "Bremsstrahlung"
+    ],
+    "answer": "Characteristic emission"
+  },
+  "rad-101-pre1-anki-0318": {
+    "question": "A permitted N-to-K transition releases the difference between the two shell binding energies.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0319": {
+    "type": "multiple-choice",
+    "choices": [
+      "A series of photon collisions with free electrons",
+      "Repeated electron deflections by one nucleus",
+      "Successive filling of shell vacancies"
+    ],
+    "answer": "Successive filling of shell vacancies"
+  },
+  "rad-101-pre1-anki-0320": {
+    "type": "multiple-choice",
+    "choices": [
+      "About 12.1 keV",
+      "About 69.5 keV",
+      "About 33.2 keV"
+    ],
+    "answer": "About 69.5 keV"
+  },
+  "rad-101-pre1-anki-0321": {
+    "type": "multiple-choice",
+    "choices": [
+      "About 35 kVp",
+      "About 12 kVp",
+      "About 70 kVp"
+    ],
+    "answer": "About 70 kVp"
+  },
+  "rad-101-pre1-anki-0580": {
+    "type": "multiple-choice",
+    "choices": [
+      "Pair of adjustable lead shutters",
+      "Metal plate with a fixed opening",
+      "Series of parallel lead strips"
+    ],
+    "answer": "Metal plate with a fixed opening"
+  },
+  "rad-101-pre1-anki-0582": {
+    "type": "multiple-choice",
+    "choices": [
+      "Trauma and dental units",
+      "Automatic field sizing for varying receptors",
+      "Variable fields at any SID"
+    ],
+    "answer": "Trauma and dental units"
+  },
+  "rad-101-pre1-anki-0583": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increased penumbra and off-focus radiation",
+      "Increased focal spot blooming and tube wear",
+      "Increased grid cutoff and moiré"
+    ],
+    "answer": "Increased penumbra and off-focus radiation"
+  },
+  "rad-101-pre1-anki-0584": {
+    "type": "multiple-choice",
+    "choices": [
+      "Cones and cylinders",
+      "Grids and air gaps",
+      "Filters and compensators"
+    ],
+    "answer": "Cones and cylinders"
+  },
+  "rad-101-pre1-anki-0585": {
+    "question": "Cones and cylinders extend a circular aperture diaphragm.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0587": {
+    "question": "A cylinder flares outward toward the patient.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0588": {
+    "type": "multiple-choice",
+    "choices": [
+      "Restricting a small field and improving detail visibility",
+      "Increasing beam penetration throughout the field",
+      "Compensating for uneven tissue thickness"
+    ],
+    "answer": "Restricting a small field and improving detail visibility"
+  },
+  "rad-101-pre1-anki-0590": {
+    "question": "A narrower cylinder increases the volume irradiated and scatter produced.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0591": {
+    "type": "multiple-choice",
+    "choices": [
+      "Stationary and moving grids",
+      "Wedges and trough filters",
+      "Lead blockers and masks"
+    ],
+    "answer": "Lead blockers and masks"
+  },
+  "rad-101-pre1-add-0047": {
+    "type": "multiple-choice",
+    "choices": [
+      "The tube produces fewer photons per mAs",
+      "Less scatter reaches the receptor",
+      "The primary beam loses energy at its center"
+    ],
+    "answer": "Less scatter reaches the receptor"
+  },
+  "rad-101-pre1-anki-0021": {
+    "type": "multiple-choice",
+    "choices": [
+      "Absorbing scatter after it exits the patient",
+      "Removing low-energy photons from the beam",
+      "Restricting the area of the useful beam"
+    ],
+    "answer": "Restricting the area of the useful beam"
+  },
+  "rad-101-pre1-anki-0022": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower dose and more scatter",
+      "Lower dose and less scatter",
+      "Higher dose and less scatter"
+    ],
+    "answer": "Lower dose and less scatter"
+  },
+  "rad-101-pre1-anki-0116": {
+    "type": "multiple-choice",
+    "choices": [
+      "Using a grid",
+      "Collimation",
+      "Increasing OID"
+    ],
+    "answer": "Collimation"
+  },
+  "rad-101-pre1-anki-0552": {
+    "type": "multiple-choice",
+    "choices": [
+      "Collimation",
+      "Increasing OID",
+      "Using a grid"
+    ],
+    "answer": "Collimation"
+  },
+  "rad-101-pre1-anki-0553": {
+    "type": "multiple-choice",
+    "choices": [
+      "Matter, scatter",
+      "Scatter, photon energy",
+      "Scatter, matter"
+    ],
+    "answer": "Scatter, matter"
+  },
+  "rad-101-pre1-anki-0554": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases",
+      "Decreases",
+      "Does not affect"
+    ],
+    "answer": "Increases"
+  },
+  "rad-101-pre1-anki-0557": {
+    "type": "multiple-choice",
+    "choices": [
+      "Adjustable collimator",
+      "Cylinder",
+      "Fixed aperture diaphragm"
+    ],
+    "answer": "Adjustable collimator"
+  },
+  "rad-101-pre1-anki-0567": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filter",
+      "Mirror",
+      "Exit shutters"
+    ],
+    "answer": "Mirror"
+  },
+  "rad-101-pre1-anki-0568": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focal spot size",
+      "Beam filtration",
+      "Light and radiation field coincidence"
+    ],
+    "answer": "Light and radiation field coincidence"
+  },
+  "rad-101-pre1-anki-0576": {
+    "type": "multiple-choice",
+    "choices": [
+      "Slightly different",
+      "Identical",
+      "Opposite"
+    ],
+    "answer": "Slightly different"
+  },
+  "rad-101-pre1-anki-0577": {
+    "type": "multiple-choice",
+    "choices": [
+      "Angles",
+      "Speeds",
+      "Polarities"
+    ],
+    "answer": "Angles"
+  },
+  "rad-101-pre1-anki-0579": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filters and grids",
+      "Grids and cylinders",
+      "Aperture diaphragms and cones or cylinders"
+    ],
+    "answer": "Aperture diaphragms and cones or cylinders"
+  },
+  "rad-101-pre1-anki-0586": {
+    "type": "multiple-choice",
+    "choices": [
+      "Flat aperture diaphragm",
+      "Cone",
+      "Cylinder"
+    ],
+    "answer": "Cone"
+  },
+  "rad-101-pre1-anki-0558": {
+    "type": "multiple-choice",
+    "choices": [
+      "Automatic termination at the required exposure",
+      "Automatic focal spot selection",
+      "Automatic restriction to the receptor size"
+    ],
+    "answer": "Automatic restriction to the receptor size"
+  },
+  "rad-101-pre1-anki-0559": {
+    "type": "multiple-choice",
+    "choices": [
+      "Only preset receptor sizes",
+      "Continuously variable rectangular fields",
+      "Fixed circular fields"
+    ],
+    "answer": "Continuously variable rectangular fields"
+  },
+  "rad-101-pre1-anki-0560": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases",
+      "Reduces",
+      "Does not affect"
+    ],
+    "answer": "Reduces"
+  },
+  "rad-101-pre1-anki-0561": {
+    "type": "multiple-choice",
+    "choices": [
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": "Two"
+  },
+  "rad-101-pre1-anki-0562": {
+    "type": "multiple-choice",
+    "choices": [
+      "Exit shutters",
+      "Entrance shutters",
+      "Both sets equally"
+    ],
+    "answer": "Entrance shutters"
+  },
+  "rad-101-pre1-anki-0564": {
+    "type": "multiple-choice",
+    "choices": [
+      "Entrance shutters",
+      "Exit shutters",
+      "Fixed aperture at the tube window"
+    ],
+    "answer": "Exit shutters"
+  },
+  "rad-101-pre1-anki-0565": {
+    "type": "multiple-choice",
+    "choices": [
+      "Length and depth",
+      "Width and depth",
+      "Length and width"
+    ],
+    "answer": "Length and width"
+  },
+  "rad-101-pre1-anki-0566": {
+    "type": "multiple-choice",
+    "choices": [
+      "Fluorescence in the exit shutters",
+      "Reflection from the added filter",
+      "Lamp and angled mirror"
+    ],
+    "answer": "Lamp and angled mirror"
+  },
+  "rad-101-pre1-anki-0569": {
+    "type": "multiple-choice",
+    "choices": [
+      "5% of SID along either dimension",
+      "2% of SID summed across opposite edges along either dimension",
+      "2% of SID at each edge independently"
+    ],
+    "answer": "2% of SID summed across opposite edges along either dimension"
+  },
+  "rad-101-pre1-anki-0570": {
+    "type": "multiple-choice",
+    "choices": [
+      "Uniformity of receptor exposure",
+      "Correspondence of light and radiation fields",
+      "Reproducibility of timer settings"
+    ],
+    "answer": "Correspondence of light and radiation fields"
+  },
+  "rad-101-pre1-anki-0572": {
+    "type": "multiple-choice",
+    "choices": [
+      "Light and radiation field edges",
+      "Input and output screen brightness",
+      "Anode and cathode intensities"
+    ],
+    "answer": "Light and radiation field edges"
+  },
+  "rad-101-pre1-anki-0573": {
+    "type": "multiple-choice",
+    "choices": [
+      "2.5 mm Al",
+      "1 mm Al",
+      "0.1 mm Al"
+    ],
+    "answer": "1 mm Al"
+  },
+  "rad-101-pre1-anki-0574": {
+    "type": "multiple-choice",
+    "choices": [
+      "Uneven intensity along the tube axis",
+      "Random variation in photon counts",
+      "Geometric blur at an edge"
+    ],
+    "answer": "Geometric blur at an edge"
+  },
+  "rad-101-pre1-anki-0578": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater distance from the patient",
+      "Greater lead thickness alone",
+      "Greater distance from the focal spot"
+    ],
+    "answer": "Greater distance from the focal spot"
+  },
+  "rad-101-pre1-add-0044": {
+    "type": "multiple-choice",
+    "choices": [
+      "Surrounding fat outlines the kidneys",
+      "The renal cortex is heavily mineralized",
+      "Normal renal tissue contains gas"
+    ],
+    "answer": "Surrounding fat outlines the kidneys"
+  },
+  "rad-101-pre1-add-0045": {
+    "type": "multiple-choice",
+    "choices": [
+      "Gas attenuates more than soft tissue",
+      "The bowel wall contains dense calcium",
+      "Gas attenuates less than soft tissue"
+    ],
+    "answer": "Gas attenuates less than soft tissue"
+  },
+  "rad-101-pre1-anki-0482": {
+    "type": "multiple-choice",
+    "choices": [
+      "Leakage radiation",
+      "Remnant beam",
+      "Incident beam"
+    ],
+    "answer": "Remnant beam"
+  },
+  "rad-101-pre1-anki-0484": {
+    "type": "multiple-choice",
+    "choices": [
+      "Thickness, density and effective atomic number",
+      "Thickness, tube filtration and SID",
+      "Density, focal spot size and OID"
+    ],
+    "answer": "Thickness, density and effective atomic number"
+  },
+  "rad-101-pre1-anki-0493": {
+    "type": "multiple-choice",
+    "choices": [
+      "Hydrogen, calcium, nitrogen and oxygen",
+      "Carbon, sodium, oxygen and calcium",
+      "Hydrogen, carbon, nitrogen and oxygen"
+    ],
+    "answer": "Hydrogen, carbon, nitrogen and oxygen"
+  },
+  "rad-101-pre1-anki-0530": {
+    "type": "multiple-choice",
+    "choices": [
+      "Dilation of the aorta",
+      "Fluid in the pleural cavity",
+      "Enlargement of the heart"
+    ],
+    "answer": "Enlargement of the heart"
+  },
+  "rad-101-pre1-add-0043": {
+    "type": "multiple-choice",
+    "choices": [
+      "Water, fat, muscle, bone",
+      "Fat, muscle, water, bone",
+      "Fat, water, muscle, bone"
+    ],
+    "answer": "Fat, water, muscle, bone"
+  },
+  "rad-101-pre1-add-0046": {
+    "type": "multiple-choice",
+    "choices": [
+      "Mineral deposits along muscle borders",
+      "Attenuation differences between muscle and adjacent fat",
+      "Air normally present inside muscle"
+    ],
+    "answer": "Attenuation differences between muscle and adjacent fat"
+  },
+  "rad-101-pre1-anki-0485": {
+    "type": "multiple-choice",
+    "choices": [
+      "Smaller",
+      "Greater",
+      "Similar"
+    ],
+    "answer": "Greater"
+  },
+  "rad-101-pre1-anki-0486": {
+    "type": "multiple-choice",
+    "choices": [
+      "Absorbs, effective atomic number",
+      "Transmits, density",
+      "Transmits, effective atomic number"
+    ],
+    "answer": "Absorbs, effective atomic number"
+  },
+  "rad-101-pre1-anki-0487": {
+    "type": "multiple-choice",
+    "choices": [
+      "Higher density and lower effective atomic number",
+      "Lower density and higher effective atomic number",
+      "Higher density and effective atomic number"
+    ],
+    "answer": "Higher density and effective atomic number"
+  },
+  "rad-101-pre1-anki-0488": {
+    "type": "multiple-choice",
+    "choices": [
+      "7.78",
+      "7.64",
+      "12.31",
+      "6.46",
+      "7.51"
+    ],
+    "answer": "7.78"
+  },
+  "rad-101-pre1-anki-0489": {
+    "type": "multiple-choice",
+    "choices": [
+      "12.31",
+      "7.78",
+      "6.46",
+      "7.64",
+      "7.51"
+    ],
+    "answer": "6.46"
+  },
+  "rad-101-pre1-anki-0490": {
+    "type": "multiple-choice",
+    "choices": [
+      "7.78",
+      "7.64",
+      "6.46",
+      "7.51",
+      "12.31"
+    ],
+    "answer": "7.51"
+  },
+  "rad-101-pre1-anki-0491": {
+    "type": "multiple-choice",
+    "choices": [
+      "6.46",
+      "7.51",
+      "7.78",
+      "7.64",
+      "12.31"
+    ],
+    "answer": "7.64"
+  },
+  "rad-101-pre1-anki-0492": {
+    "type": "multiple-choice",
+    "choices": [
+      "7.51",
+      "6.46",
+      "12.31",
+      "7.64",
+      "7.78"
+    ],
+    "answer": "12.31"
+  },
+  "rad-101-pre1-anki-0494": {
+    "question": "Which four substances account for most variation in attenuation in the body? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Air",
+      "Iodinated contrast",
+      "Bone",
+      "Barium sulfate",
+      "Muscle",
+      "Fat"
+    ],
+    "answer": [
+      "Air",
+      "Fat",
+      "Muscle",
+      "Bone"
+    ]
+  },
+  "rad-101-pre1-anki-0495": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower photon energy in air",
+      "Lower physical density",
+      "Higher electron density per volume"
+    ],
+    "answer": "Lower physical density"
+  },
+  "rad-101-pre1-anki-0496": {
+    "question": "Where can air occur normally? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Gastrointestinal tract",
+      "Paranasal sinuses",
+      "Peritoneal cavity",
+      "Pleural space",
+      "Lungs",
+      "Airways"
+    ],
+    "answer": [
+      "Lungs",
+      "Airways",
+      "Paranasal sinuses",
+      "Gastrointestinal tract"
+    ]
+  },
+  "rad-101-pre1-anki-0497": {
+    "question": "Which substance is commonly used to simulate the attenuation of soft tissue?",
+    "type": "multiple-choice",
+    "choices": [
+      "Aluminum",
+      "Air",
+      "Water"
+    ],
+    "answer": "Water"
+  },
+  "rad-101-pre1-anki-0498": {
+    "type": "multiple-choice",
+    "choices": [
+      "Slightly greater",
+      "The same",
+      "Slightly less"
+    ],
+    "answer": "Slightly less"
+  },
+  "rad-101-pre1-anki-0499": {
+    "type": "multiple-choice",
+    "choices": [
+      "Effective atomic number and density",
+      "Density and air content",
+      "Air content and effective atomic number"
+    ],
+    "answer": "Effective atomic number and density"
+  },
+  "rad-101-pre1-anki-0500": {
+    "type": "multiple-choice",
+    "choices": [
+      "Equivalent",
+      "Lesser",
+      "Greater"
+    ],
+    "answer": "Greater"
+  },
+  "rad-101-pre1-anki-0501": {
+    "type": "multiple-choice",
+    "choices": [
+      "Nitrogen",
+      "Calcium",
+      "Hydrogen"
+    ],
+    "answer": "Calcium"
+  },
+  "rad-101-pre1-anki-0502": {
+    "type": "multiple-choice",
+    "choices": [
+      "Fat",
+      "Air",
+      "Bone",
+      "Muscle"
+    ],
+    "answer": "Bone"
+  },
+  "rad-101-pre1-anki-0503": {
+    "type": "multiple-choice",
+    "choices": [
+      "Compact bone",
+      "Articular cartilage",
+      "Bone marrow"
+    ],
+    "answer": "Bone marrow"
+  },
+  "rad-101-pre1-anki-0506": {
+    "type": "multiple-choice",
+    "choices": [
+      "Production",
+      "Transmission",
+      "Absorption"
+    ],
+    "answer": "Absorption"
+  },
+  "rad-101-pre1-anki-0507": {
+    "type": "multiple-choice",
+    "choices": [
+      "Unchanged",
+      "Decreased",
+      "Increased"
+    ],
+    "answer": "Decreased"
+  },
+  "rad-101-pre1-anki-0517": {
+    "type": "multiple-choice",
+    "choices": [
+      "Study of disease",
+      "Study of normal body function",
+      "Study of anatomical relationships"
+    ],
+    "answer": "Study of disease"
+  },
+  "rad-101-pre1-anki-0518": {
+    "type": "multiple-choice",
+    "choices": [
+      "A disorder that decreases attenuation",
+      "A disorder that increases attenuation",
+      "An anatomical variant with unchanged attenuation"
+    ],
+    "answer": "A disorder that increases attenuation"
+  },
+  "rad-101-pre1-anki-0519": {
+    "type": "multiple-choice",
+    "choices": [
+      "Equally difficult",
+      "Easier",
+      "Harder"
+    ],
+    "answer": "Harder"
+  },
+  "rad-101-pre1-anki-0520": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decrease about 5–15%",
+      "Increase about 25–50%",
+      "Increase about 5–15%"
+    ],
+    "answer": "Increase about 5–15%"
+  },
+  "rad-101-pre1-anki-0521": {
+    "type": "multiple-choice",
+    "choices": [
+      "Destructive condition",
+      "Normal variation",
+      "Additive condition"
+    ],
+    "answer": "Destructive condition"
+  },
+  "rad-101-pre1-anki-0522": {
+    "type": "multiple-choice",
+    "choices": [
+      "Harder",
+      "Easier",
+      "Equally difficult"
+    ],
+    "answer": "Easier"
+  },
+  "rad-101-pre1-anki-0523": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decrease about 25–50%",
+      "Decrease about 5–10%",
+      "Increase about 25–50%"
+    ],
+    "answer": "Decrease about 25–50%"
+  },
+  "rad-101-pre1-anki-0524": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduced lung density decreases transmission",
+      "Reduced lung density increases transmission",
+      "Increased lung density increases transmission"
+    ],
+    "answer": "Reduced lung density increases transmission"
+  },
+  "rad-101-pre1-anki-0525": {
+    "type": "multiple-choice",
+    "choices": [
+      "A localized collection of pus, often surrounded by inflamed tissue.",
+      "Excess fluid accumulation in tissues, which can increase attenuation.",
+      "Abnormal new growth in tissue.",
+      "Large dilation of the aorta."
+    ],
+    "answer": "A localized collection of pus, often surrounded by inflamed tissue."
+  },
+  "rad-101-pre1-anki-0526": {
+    "type": "multiple-choice",
+    "choices": [
+      "Excess fluid accumulation in tissues, which can increase attenuation.",
+      "A localized collection of pus, often surrounded by inflamed tissue.",
+      "Large dilation of the aorta.",
+      "Abnormal new growth in tissue."
+    ],
+    "answer": "Excess fluid accumulation in tissues, which can increase attenuation."
+  },
+  "rad-101-pre1-anki-0527": {
+    "type": "multiple-choice",
+    "choices": [
+      "Large dilation of the aorta.",
+      "A localized collection of pus, often surrounded by inflamed tissue.",
+      "Excess fluid accumulation in tissues, which can increase attenuation.",
+      "Abnormal new growth in tissue."
+    ],
+    "answer": "Abnormal new growth in tissue."
+  },
+  "rad-101-pre1-anki-0528": {
+    "type": "multiple-choice",
+    "choices": [
+      "Free air in pleural cavity that can lead to collapsed lung.",
+      "Abnormal enlargement of airspaces with destruction of alveolar walls, often reducing lung attenuation.",
+      "Abnormal accumulation of fluid in the pleural space, generally increasing attenuation.",
+      "Partial or complete collapse of lung tissue."
+    ],
+    "answer": "Partial or complete collapse of lung tissue."
+  },
+  "rad-101-pre1-anki-0529": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increase",
+      "Decrease",
+      "Remain unchanged"
+    ],
+    "answer": "Increase"
+  },
+  "rad-101-pre1-anki-0531": {
+    "type": "multiple-choice",
+    "choices": [
+      "Loss of lung tissue",
+      "Air in the pleural space",
+      "Increased venous congestion"
+    ],
+    "answer": "Increased venous congestion"
+  },
+  "rad-101-pre1-anki-0532": {
+    "type": "multiple-choice",
+    "choices": [
+      "Free air in pleural cavity that can lead to collapsed lung.",
+      "Abnormal enlargement of airspaces with destruction of alveolar walls, often reducing lung attenuation.",
+      "Abnormal accumulation of fluid in the pleural space, generally increasing attenuation.",
+      "Partial or complete collapse of lung tissue."
+    ],
+    "answer": "Abnormal accumulation of fluid in the pleural space, generally increasing attenuation."
+  },
+  "rad-101-pre1-anki-0533": {
+    "type": "multiple-choice",
+    "choices": [
+      "Large dilation of the aorta.",
+      "Excess fluid accumulation in tissues, which can increase attenuation.",
+      "A localized collection of pus, often surrounded by inflamed tissue.",
+      "Abnormal new growth in tissue."
+    ],
+    "answer": "Large dilation of the aorta."
+  },
+  "rad-101-pre1-anki-0534": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decrease",
+      "Remain unchanged",
+      "Increase"
+    ],
+    "answer": "Increase"
+  },
+  "rad-101-pre1-anki-0535": {
+    "type": "multiple-choice",
+    "choices": [
+      "Loss of mineral alone",
+      "Reactive bone formation",
+      "Air replacing the cortex"
+    ],
+    "answer": "Reactive bone formation"
+  },
+  "rad-101-pre1-anki-0536": {
+    "type": "multiple-choice",
+    "choices": [
+      "Progressive density gain without bone loss",
+      "Progressive loss of density in every phase",
+      "Reduced density early and sclerosis later"
+    ],
+    "answer": "Reduced density early and sclerosis later"
+  },
+  "rad-101-pre1-anki-0537": {
+    "type": "multiple-choice",
+    "choices": [
+      "A decrease in the size or mass of tissue or an organ.",
+      "Abnormal hardening or increased density of bone.",
+      "Decreased bone density.",
+      "A wasting away of body tissue."
+    ],
+    "answer": "Abnormal hardening or increased density of bone."
+  },
+  "rad-101-pre1-anki-0538": {
+    "type": "multiple-choice",
+    "choices": [
+      "A wasting away of body tissue.",
+      "Abnormal hardening or increased density of bone.",
+      "Decreased bone density.",
+      "A decrease in the size or mass of tissue or an organ."
+    ],
+    "answer": "A decrease in the size or mass of tissue or an organ."
+  },
+  "rad-101-pre1-anki-0539": {
+    "type": "multiple-choice",
+    "choices": [
+      "Abnormal hardening or increased density of bone.",
+      "Decreased bone density.",
+      "A wasting away of body tissue.",
+      "A decrease in the size or mass of tissue or an organ."
+    ],
+    "answer": "A wasting away of body tissue."
+  },
+  "rad-101-pre1-anki-0540": {
+    "type": "multiple-choice",
+    "choices": [
+      "Partial or complete collapse of lung tissue.",
+      "Abnormal accumulation of fluid in the pleural space, generally increasing attenuation.",
+      "Free air in pleural cavity that can lead to collapsed lung.",
+      "Abnormal enlargement of airspaces with destruction of alveolar walls, often reducing lung attenuation."
+    ],
+    "answer": "Abnormal enlargement of airspaces with destruction of alveolar walls, often reducing lung attenuation."
+  },
+  "rad-101-pre1-anki-0541": {
+    "type": "multiple-choice",
+    "choices": [
+      "Partial or complete collapse of lung tissue.",
+      "Abnormal accumulation of fluid in the pleural space, generally increasing attenuation.",
+      "Free air in pleural cavity that can lead to collapsed lung.",
+      "Abnormal enlargement of airspaces with destruction of alveolar walls, often reducing lung attenuation."
+    ],
+    "answer": "Free air in pleural cavity that can lead to collapsed lung."
+  },
+  "rad-101-pre1-anki-0543": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bone destruction increases attenuation",
+      "Bone destruction reduces attenuation",
+      "Mineral deposition reduces attenuation"
+    ],
+    "answer": "Bone destruction reduces attenuation"
+  },
+  "rad-101-pre1-anki-0544": {
+    "type": "multiple-choice",
+    "choices": [
+      "Malignant tumor that arises from plasma cells that can cause punched out areas leading to decreased bone composition.",
+      "A degenerative joint disorder involving cartilage loss and bone changes; attenuation effects vary with the findings.",
+      "A disorder involving monosodium urate crystal deposition, which may cause erosive bone changes."
+    ],
+    "answer": "A degenerative joint disorder involving cartilage loss and bone changes; attenuation effects vary with the findings."
+  },
+  "rad-101-pre1-anki-0545": {
+    "type": "multiple-choice",
+    "choices": [
+      "Malignant tumor that arises from plasma cells that can cause punched out areas leading to decreased bone composition.",
+      "A degenerative joint disorder involving cartilage loss and bone changes; attenuation effects vary with the findings.",
+      "A disorder involving monosodium urate crystal deposition, which may cause erosive bone changes."
+    ],
+    "answer": "A disorder involving monosodium urate crystal deposition, which may cause erosive bone changes."
+  },
+  "rad-101-pre1-anki-0546": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increased calcification reduces attenuation",
+      "Increased bone resorption raises attenuation",
+      "Increased bone resorption reduces attenuation"
+    ],
+    "answer": "Increased bone resorption reduces attenuation"
+  },
+  "rad-101-pre1-anki-0547": {
+    "type": "multiple-choice",
+    "choices": [
+      "Malignant tumor that arises from plasma cells that can cause punched out areas leading to decreased bone composition.",
+      "A degenerative joint disorder involving cartilage loss and bone changes; attenuation effects vary with the findings.",
+      "A disorder involving monosodium urate crystal deposition, which may cause erosive bone changes."
+    ],
+    "answer": "Malignant tumor that arises from plasma cells that can cause punched out areas leading to decreased bone composition."
+  },
+  "rad-101-pre1-anki-0548": {
+    "type": "multiple-choice",
+    "choices": [
+      "A wasting away of body tissue.",
+      "Abnormal hardening or increased density of bone.",
+      "Decreased bone density.",
+      "A decrease in the size or mass of tissue or an organ."
+    ],
+    "answer": "Decreased bone density."
+  },
+  "rad-101-pre1-anki-0504": {
+    "type": "multiple-choice",
+    "choices": [
+      "Ability to distinguish fine lines",
+      "Apparent enlargement of the subject",
+      "Effect of the subject on receptor exposure"
+    ],
+    "answer": "Effect of the subject on receptor exposure"
+  },
+  "rad-101-pre1-anki-0508": {
+    "type": "multiple-choice",
+    "choices": [
+      "Differences in pixel size between detectors",
+      "Differences in magnification across the field",
+      "Differences in attenuation between structures"
+    ],
+    "answer": "Differences in attenuation between structures"
+  },
+  "rad-101-pre1-anki-0509": {
+    "type": "multiple-choice",
+    "choices": [
+      "Higher",
+      "Lower",
+      "Unchanged"
+    ],
+    "answer": "Higher"
+  },
+  "rad-101-pre1-anki-0510": {
+    "type": "multiple-choice",
+    "choices": [
+      "Range of exposures recorded",
+      "Ability to display small attenuation differences",
+      "Ability to distinguish closely spaced objects"
+    ],
+    "answer": "Ability to distinguish closely spaced objects"
+  },
+  "rad-101-pre1-anki-0511": {
+    "type": "multiple-choice",
+    "choices": [
+      "OID, SID and tube current",
+      "SID, filtration and field size",
+      "OID, SID and focal spot size"
+    ],
+    "answer": "OID, SID and focal spot size"
+  },
+  "rad-101-pre1-anki-0512": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater",
+      "Unchanged",
+      "Less"
+    ],
+    "answer": "Less"
+  },
+  "rad-101-pre1-anki-0513": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduces sharpness",
+      "Improves sharpness",
+      "Leaves sharpness unchanged"
+    ],
+    "answer": "Improves sharpness"
+  },
+  "rad-101-pre1-anki-0515": {
+    "type": "multiple-choice",
+    "choices": [
+      "OID",
+      "Target angle",
+      "Focal spot size"
+    ],
+    "answer": "OID"
+  },
+  "rad-101-pre1-anki-0516": {
+    "type": "multiple-choice",
+    "choices": [
+      "Random fluctuation in receptor exposure",
+      "Loss of image contrast",
+      "Misrepresentation of size or shape"
+    ],
+    "answer": "Misrepresentation of size or shape"
+  },
+  "rad-101-pre1-anki-0087": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filtration reduces actual focal spot size",
+      "Target angulation reduces projected focal spot size",
+      "Anode rotation reduces projected focal spot size"
+    ],
+    "answer": "Target angulation reduces projected focal spot size"
+  },
+  "rad-101-pre1-anki-0089": {
+    "type": "multiple-choice",
+    "choices": [
+      "12°",
+      "24°",
+      "6°"
+    ],
+    "answer": "12°"
+  },
+  "rad-101-pre1-anki-0090": {
+    "type": "multiple-choice",
+    "choices": [
+      "Enlargement of the effective focal spot",
+      "Uneven intensity across the field",
+      "Localized cracking of the focal track"
+    ],
+    "answer": "Enlargement of the effective focal spot"
+  },
+  "rad-101-pre1-anki-0108": {
+    "type": "multiple-choice",
+    "choices": [
+      "Actual, effective",
+      "Effective, actual"
+    ],
+    "answer": "Actual, effective"
+  },
+  "rad-101-pre1-anki-0124": {
+    "type": "multiple-choice",
+    "choices": [
+      "Smaller filament produces a larger spot",
+      "Filament size affects current alone",
+      "Smaller filament produces a smaller spot"
+    ],
+    "answer": "Smaller filament produces a smaller spot"
+  },
+  "rad-101-pre1-anki-0125": {
+    "type": "multiple-choice",
+    "choices": [
+      "Fine detail at an acceptable tube load",
+      "When maximum heat distribution is needed",
+      "Maximum tube loading for a large patient"
+    ],
+    "answer": "Fine detail at an acceptable tube load"
+  },
+  "rad-101-pre1-anki-0170": {
+    "type": "multiple-choice",
+    "choices": [
+      "Target area struck by electrons",
+      "Apparent source seen from the receptor",
+      "Entire circular path on the anode"
+    ],
+    "answer": "Target area struck by electrons"
+  },
+  "rad-101-pre1-anki-0173": {
+    "type": "multiple-choice",
+    "choices": [
+      "Projected area seen from the receptor",
+      "Circular path on the rotating target",
+      "Electron cloud around the filament"
+    ],
+    "answer": "Circular path on the rotating target"
+  },
+  "rad-101-pre1-anki-0174": {
+    "type": "multiple-choice",
+    "choices": [
+      "Physical area bombarded by electrons",
+      "Projected focal spot seen from the receptor",
+      "Entire circular track on the anode"
+    ],
+    "answer": "Projected focal spot seen from the receptor"
+  },
+  "rad-101-pre1-anki-0175": {
+    "type": "multiple-choice",
+    "choices": [
+      "Anode heel effect",
+      "Space-charge effect",
+      "Line-focus principle"
+    ],
+    "answer": "Line-focus principle"
+  },
+  "rad-101-pre1-anki-0176": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increase filament emission",
+      "Reduce scatter reaching the receptor",
+      "Improve detail while retaining heat capacity"
+    ],
+    "answer": "Improve detail while retaining heat capacity"
+  },
+  "rad-101-pre1-anki-0178": {
+    "type": "multiple-choice",
+    "choices": [
+      "Target angle and rotor speed",
+      "Filament current and SID",
+      "Actual focal spot size and target angle"
+    ],
+    "answer": "Actual focal spot size and target angle"
+  },
+  "rad-101-pre1-anki-0179": {
+    "type": "multiple-choice",
+    "choices": [
+      "Target angle alone",
+      "Rotor diameter",
+      "Filament length"
+    ],
+    "answer": "Filament length"
+  },
+  "rad-101-pre1-anki-0180": {
+    "type": "multiple-choice",
+    "choices": [
+      "Smaller",
+      "Larger",
+      "Equal"
+    ],
+    "answer": "Smaller"
+  },
+  "rad-101-pre1-anki-0210": {
+    "type": "multiple-choice",
+    "choices": [
+      "It requires increased filtration",
+      "The rotor turns more slowly",
+      "Heat is concentrated in a smaller area"
+    ],
+    "answer": "Heat is concentrated in a smaller area"
+  },
+  "rad-101-pre1-anki-0211": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower heat capacity of the housing",
+      "Reduced field coverage",
+      "Larger effective spot at fixed actual size"
+    ],
+    "answer": "Reduced field coverage"
+  },
+  "rad-101-pre1-anki-0212": {
+    "type": "multiple-choice",
+    "choices": [
+      "24°",
+      "6°",
+      "12°"
+    ],
+    "answer": "12°"
+  },
+  "rad-101-pre1-anki-0575": {
+    "type": "multiple-choice",
+    "choices": [
+      "The anode edge only",
+      "All areas",
+      "The center only"
+    ],
+    "answer": "All areas"
+  },
+  "rad-101-pre1-anki-0083": {
+    "type": "multiple-choice",
+    "choices": [
+      "Expansion of the focal spot with current",
+      "Metal deposits on the envelope",
+      "Damage forming small pits on the target"
+    ],
+    "answer": "Damage forming small pits on the target"
+  },
+  "rad-101-pre1-anki-0084": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduces efficiency",
+      "Increases efficiency",
+      "Only changes rotation speed"
+    ],
+    "answer": "Reduces efficiency"
+  },
+  "rad-101-pre1-anki-0086": {
+    "type": "multiple-choice",
+    "choices": [
+      "Remove tungsten deposits",
+      "Reduce inherent filtration",
+      "Prevent thermal cracking"
+    ],
+    "answer": "Prevent thermal cracking"
+  },
+  "rad-101-pre1-anki-0153": {
+    "type": "multiple-choice",
+    "choices": [
+      "Widens the target angle",
+      "Thins the filament and coats the envelope",
+      "Thickens the filament and reduces filtration"
+    ],
+    "answer": "Thins the filament and coats the envelope"
+  },
+  "rad-101-pre1-anki-0159": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater anode rotation speed",
+      "Increased electron emission",
+      "Higher target melting point"
+    ],
+    "answer": "Increased electron emission"
+  },
+  "rad-101-pre1-anki-0161": {
+    "type": "multiple-choice",
+    "choices": [
+      "5–10%",
+      "50–60%",
+      "20–30%"
+    ],
+    "answer": "50–60%"
+  },
+  "rad-101-pre1-anki-0162": {
+    "type": "multiple-choice",
+    "choices": [
+      "600–900 hours",
+      "6–9 hours",
+      "60–90 hours"
+    ],
+    "answer": "6–9 hours"
+  },
+  "rad-101-pre1-anki-0169": {
+    "type": "multiple-choice",
+    "choices": [
+      "Immediate heating at maximum load",
+      "Gradual heating before heavy loading",
+      "Running the rotor without exposures"
+    ],
+    "answer": "Gradual heating before heavy loading"
+  },
+  "rad-101-pre1-anki-0200": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduced filtration and increased output",
+      "Increased filtration and increased output",
+      "Increased filtration and reduced output"
+    ],
+    "answer": "Increased filtration and reduced output"
+  },
+  "rad-101-pre1-anki-0201": {
+    "type": "multiple-choice",
+    "choices": [
+      "Loss of rotor speed",
+      "Electrical discharge inside the tube",
+      "Thermal damage to the focal track"
+    ],
+    "answer": "Electrical discharge inside the tube"
+  },
+  "rad-101-pre1-anki-0075": {
+    "type": "multiple-choice",
+    "choices": [
+      "Cathode",
+      "Anode"
+    ],
+    "answer": "Cathode"
+  },
+  "rad-101-pre1-anki-0076": {
+    "type": "multiple-choice",
+    "choices": [
+      "Cathode",
+      "Anode"
+    ],
+    "answer": "Anode"
+  },
+  "rad-101-pre1-anki-0079": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electron emission, focusing and electrical conduction",
+      "Target, electrical conduction and heat transfer",
+      "Target, beam restriction and heat transfer"
+    ],
+    "answer": "Target, electrical conduction and heat transfer"
+  },
+  "rad-101-pre1-anki-0101": {
+    "type": "multiple-choice",
+    "choices": [
+      "Spreads heat over the focal track",
+      "Increases electron emission",
+      "Concentrates heat at one point"
+    ],
+    "answer": "Spreads heat over the focal track"
+  },
+  "rad-101-pre1-anki-0123": {
+    "type": "multiple-choice",
+    "choices": [
+      "Two targets with identical filaments",
+      "Two filaments of different sizes",
+      "Two separate rotors"
+    ],
+    "answer": "Two filaments of different sizes"
+  },
+  "rad-101-pre1-anki-0158": {
+    "type": "multiple-choice",
+    "choices": [
+      "Cathode filament",
+      "Focusing cup",
+      "Anode target"
+    ],
+    "answer": "Anode target"
+  },
+  "rad-101-pre1-anki-0167": {
+    "type": "multiple-choice",
+    "choices": [
+      "High atomic number, low melting point and poor heat conduction",
+      "High atomic number, high melting point and good heat conduction",
+      "Low atomic number, high melting point and good heat conduction"
+    ],
+    "answer": "High atomic number, high melting point and good heat conduction"
+  },
+  "rad-101-pre1-anki-0172": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focal spot to receptor",
+      "Exit shutter to receptor",
+      "Tube housing to receptor"
+    ],
+    "answer": "Focal spot to receptor"
+  },
+  "rad-101-pre1-anki-0192": {
+    "type": "multiple-choice",
+    "choices": [
+      "Raises receptor exposure and contrast",
+      "Raises receptor exposure and lowers contrast",
+      "Lowers receptor exposure and raises contrast"
+    ],
+    "answer": "Raises receptor exposure and lowers contrast"
+  },
+  "rad-101-pre1-anki-0199": {
+    "type": "multiple-choice",
+    "choices": [
+      "Grid-controlled tubes",
+      "Dual-focus tubes",
+      "Stationary-anode tubes"
+    ],
+    "answer": "Grid-controlled tubes"
+  },
+  "rad-101-pre1-anki-0203": {
+    "question": "Which can shorten tube life or cause failure? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Prolonged unnecessary rotor preparation",
+      "Rough handling",
+      "Filament breakage",
+      "Appropriate anode warm-up",
+      "Following cooling charts"
+    ],
+    "answer": [
+      "Rough handling",
+      "Prolonged unnecessary rotor preparation",
+      "Filament breakage"
+    ]
+  },
+  "rad-101-pre1-anki-0204": {
+    "type": "multiple-choice",
+    "choices": [
+      "Cathode filament",
+      "Focusing cup",
+      "Anode assembly"
+    ],
+    "answer": "Anode assembly"
+  },
+  "rad-101-pre1-anki-0205": {
+    "type": "multiple-choice",
+    "choices": [
+      "10,000–12,000 rpm",
+      "3,200–3,600 rpm",
+      "900–1,200 rpm"
+    ],
+    "answer": "10,000–12,000 rpm"
+  },
+  "rad-101-pre1-anki-0207": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases anode rotation speed",
+      "Reduces electron emission at the filament",
+      "Increases efficiency of X-ray production"
+    ],
+    "answer": "Increases efficiency of X-ray production"
+  },
+  "rad-101-pre1-anki-0077": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electron emission, beam restriction and heat distribution",
+      "Electron emission, electrical conduction and electron focusing",
+      "Electron focusing, X-ray production and heat transfer"
+    ],
+    "answer": "Electron emission, electrical conduction and electron focusing"
+  },
+  "rad-101-pre1-anki-0078": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filament and focal track",
+      "Rotor and stator",
+      "Filament and focusing cup"
+    ],
+    "answer": "Filament and focusing cup"
+  },
+  "rad-101-pre1-anki-0121": {
+    "type": "multiple-choice",
+    "choices": [
+      "Aluminum for its low density",
+      "Copper for its heat conductivity",
+      "Tungsten for its high melting point"
+    ],
+    "answer": "Tungsten for its high melting point"
+  },
+  "rad-101-pre1-anki-0122": {
+    "type": "multiple-choice",
+    "choices": [
+      "Photon emission during electron deceleration",
+      "Electron removal by an incident photon",
+      "Electron release from a heated surface"
+    ],
+    "answer": "Electron release from a heated surface"
+  },
+  "rad-101-pre1-anki-0126": {
+    "type": "multiple-choice",
+    "choices": [
+      "Expansion of heated oil",
+      "Photon absorption in the target",
+      "Electron repulsion near the filament"
+    ],
+    "answer": "Electron repulsion near the filament"
+  },
+  "rad-101-pre1-anki-0127": {
+    "type": "multiple-choice",
+    "choices": [
+      "Adjusting grid ratio during exposure",
+      "Changing filtration between pulses",
+      "Rapid switching in fluoroscopy and angiography"
+    ],
+    "answer": "Rapid switching in fluoroscopy and angiography"
+  },
+  "rad-101-pre1-anki-0155": {
+    "type": "multiple-choice",
+    "choices": [
+      "Stop electrons",
+      "Focus photons",
+      "Supply electrons"
+    ],
+    "answer": "Supply electrons"
+  },
+  "rad-101-pre1-anki-0156": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focal track",
+      "Thermionic cloud",
+      "Photon beam"
+    ],
+    "answer": "Thermionic cloud"
+  },
+  "rad-101-pre1-anki-0157": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filament heating, tube potential and space charge",
+      "Tube potential, grid ratio and added filtration",
+      "Filament heating, SID and target angle"
+    ],
+    "answer": "Filament heating, tube potential and space charge"
+  },
+  "rad-101-pre1-anki-0163": {
+    "type": "multiple-choice",
+    "choices": [
+      "Behind the target",
+      "In the rotor",
+      "In the focusing cup"
+    ],
+    "answer": "In the focusing cup"
+  },
+  "rad-101-pre1-anki-0164": {
+    "type": "multiple-choice",
+    "choices": [
+      "Holds the target and directs photons",
+      "Supports the rotor and dissipates heat",
+      "Holds the filament and directs electrons"
+    ],
+    "answer": "Holds the filament and directs electrons"
+  },
+  "rad-101-pre1-anki-0165": {
+    "type": "multiple-choice",
+    "choices": [
+      "Negative bias and cup geometry",
+      "Target angle and filtration",
+      "Positive bias and rotor speed"
+    ],
+    "answer": "Negative bias and cup geometry"
+  },
+  "rad-101-pre1-anki-0194": {
+    "type": "multiple-choice",
+    "choices": [
+      "1–2 mm thoriated tungsten",
+      "0.1–0.2 mm molybdenum",
+      "0.1–0.2 mm thoriated tungsten"
+    ],
+    "answer": "0.1–0.2 mm thoriated tungsten"
+  },
+  "rad-101-pre1-anki-0195": {
+    "type": "multiple-choice",
+    "choices": [
+      "Space-charge effect",
+      "Heel effect",
+      "Off-focus radiation"
+    ],
+    "answer": "Space-charge effect"
+  },
+  "rad-101-pre1-anki-0197": {
+    "type": "multiple-choice",
+    "choices": [
+      "Copper",
+      "Rhenium",
+      "Nickel"
+    ],
+    "answer": "Nickel"
+  },
+  "rad-101-pre1-anki-0198": {
+    "type": "multiple-choice",
+    "choices": [
+      "Positive cup bias stops anode rotation",
+      "Negative cup bias interrupts electron flow",
+      "Negative cup bias changes field size"
+    ],
+    "answer": "Negative cup bias interrupts electron flow"
+  },
+  "rad-101-pre1-anki-0362": {
+    "type": "multiple-choice",
+    "choices": [
+      "Maximum electron energy",
+      "Direction of beam divergence",
+      "Number of projectile electrons"
+    ],
+    "answer": "Number of projectile electrons"
+  },
+  "rad-101-pre1-anki-0091": {
+    "type": "multiple-choice",
+    "choices": [
+      "Scatter beyond the collimated field",
+      "Focal spot enlargement with current",
+      "Intensity variation along the anode–cathode axis"
+    ],
+    "answer": "Intensity variation along the anode–cathode axis"
+  },
+  "rad-101-pre1-anki-0092": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater absorption within the target on the cathode side",
+      "Asymmetric filament heating",
+      "Greater absorption within the target on the anode side"
+    ],
+    "answer": "Greater absorption within the target on the anode side"
+  },
+  "rad-101-pre1-anki-0093": {
+    "type": "multiple-choice",
+    "choices": [
+      "Short SID, large field, small angle",
+      "Long SID, large field, small angle",
+      "Short SID, small field, large angle"
+    ],
+    "answer": "Short SID, large field, small angle"
+  },
+  "rad-101-pre1-anki-0103": {
+    "question": "Reducing SID from 72 to 40 inches makes the heel effect more noticeable at the same receptor field size.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True"
+  },
+  "rad-101-pre1-anki-0104": {
+    "type": "multiple-choice",
+    "choices": [
+      "Unchanged",
+      "More noticeable",
+      "Less noticeable"
+    ],
+    "answer": "More noticeable"
+  },
+  "rad-101-pre1-anki-0105": {
+    "type": "multiple-choice",
+    "choices": [
+      "More noticeable",
+      "Less noticeable",
+      "Unchanged"
+    ],
+    "answer": "Less noticeable"
+  },
+  "rad-101-pre1-anki-0106": {
+    "type": "multiple-choice",
+    "choices": [
+      "More noticeable",
+      "Less noticeable",
+      "Unchanged"
+    ],
+    "answer": "Less noticeable"
+  },
+  "rad-101-pre1-anki-0107": {
+    "type": "multiple-choice",
+    "choices": [
+      "Anode end",
+      "Cathode end",
+      "Either end equally"
+    ],
+    "answer": "Cathode end"
+  },
+  "rad-101-pre1-anki-0109": {
+    "question": "Detector size alone determines the degree of heel effect.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0081": {
+    "type": "multiple-choice",
+    "choices": [
+      "Anode, rotor and stator",
+      "Rotor, stator and filament",
+      "Anode, stator and focusing cup"
+    ],
+    "answer": "Anode, rotor and stator"
+  },
+  "rad-101-pre1-anki-0082": {
+    "type": "multiple-choice",
+    "choices": [
+      "Heat spreads across a larger target area",
+      "It eliminates heat production",
+      "It reduces tube potential"
+    ],
+    "answer": "Heat spreads across a larger target area"
+  },
+  "rad-101-pre1-anki-0096": {
+    "type": "multiple-choice",
+    "choices": [
+      "Tungsten windings on the target",
+      "Copper bearings",
+      "Electromagnets"
+    ],
+    "answer": "Electromagnets"
+  },
+  "rad-101-pre1-anki-0097": {
+    "type": "multiple-choice",
+    "choices": [
+      "Inside the envelope around the rotor",
+      "Outside the evacuated envelope on the anode side",
+      "Inside the envelope near the cathode"
+    ],
+    "answer": "Outside the evacuated envelope on the anode side"
+  },
+  "rad-101-pre1-anki-0098": {
+    "type": "multiple-choice",
+    "choices": [
+      "Drive the rotor",
+      "Support the filament",
+      "Focus the electron stream"
+    ],
+    "answer": "Drive the rotor"
+  },
+  "rad-101-pre1-anki-0099": {
+    "type": "multiple-choice",
+    "choices": [
+      "Only during anode cooling",
+      "During preparation before exposure",
+      "At exposure termination"
+    ],
+    "answer": "During preparation before exposure"
+  },
+  "rad-101-pre1-anki-0100": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduce inherent filtration",
+      "Spread heat over the focal track",
+      "Raise the tube voltage"
+    ],
+    "answer": "Spread heat over the focal track"
+  },
+  "rad-101-pre1-anki-0102": {
+    "type": "multiple-choice",
+    "choices": [
+      "900–1,200 rpm",
+      "10,000–12,000 rpm",
+      "3,200–3,600 rpm"
+    ],
+    "answer": "3,200–3,600 rpm"
+  },
+  "rad-101-pre1-anki-0160": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filament heats and anode rotates",
+      "Filament heats while anode remains still",
+      "Anode rotates without filament heating"
+    ],
+    "answer": "Filament heats and anode rotates"
+  },
+  "rad-101-pre1-anki-0181": {
+    "type": "multiple-choice",
+    "choices": [
+      "Inside the envelope near the cathode",
+      "Outside the evacuated envelope on the anode side",
+      "Inside the envelope around the rotor"
+    ],
+    "answer": "Outside the evacuated envelope on the anode side"
+  },
+  "rad-101-pre1-anki-0182": {
+    "type": "multiple-choice",
+    "choices": [
+      "Solid tungsten disk",
+      "Hollow copper cylinder",
+      "Nickel cup"
+    ],
+    "answer": "Hollow copper cylinder"
+  },
+  "rad-101-pre1-anki-0183": {
+    "type": "multiple-choice",
+    "choices": [
+      "Tungsten filament",
+      "Copper winding",
+      "Molybdenum shaft"
+    ],
+    "answer": "Molybdenum shaft"
+  },
+  "rad-101-pre1-anki-0206": {
+    "question": "Increasing anode speed alone increases X-ray output at a fixed technique.",
+    "type": "true-false",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False"
+  },
+  "rad-101-pre1-anki-0209": {
+    "type": "multiple-choice",
+    "choices": [
+      "Both mainly increase filament emission",
+      "Molybdenum resists track cracking and rhenium provides support",
+      "Rhenium resists track cracking and molybdenum provides support"
+    ],
+    "answer": "Rhenium resists track cracking and molybdenum provides support"
+  },
+  "rad-101-pre1-anki-0217": {
+    "type": "multiple-choice",
+    "choices": [
+      "Gyroscopic stress on moving components",
+      "Increased beam filtration",
+      "Increased electron emission"
+    ],
+    "answer": "Gyroscopic stress on moving components"
+  },
+  "rad-101-pre1-anki-0094": {
+    "type": "multiple-choice",
+    "choices": [
+      "Ghost images of adjacent structures",
+      "Grid cutoff",
+      "Focal spot blooming"
+    ],
+    "answer": "Ghost images of adjacent structures"
+  },
+  "rad-101-pre1-anki-0095": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electrons remain near the filament",
+      "Photons scatter in the patient",
+      "Scattered electrons strike outside the focal spot"
+    ],
+    "answer": "Scattered electrons strike outside the focal spot"
+  },
+  "rad-101-pre1-anki-0154": {
+    "type": "multiple-choice",
+    "choices": [
+      "Allow electrons to travel freely",
+      "Remove low-energy photons",
+      "Increase gas ionization"
+    ],
+    "answer": "Allow electrons to travel freely"
+  },
+  "rad-101-pre1-anki-0184": {
+    "type": "multiple-choice",
+    "choices": [
+      "Glass or metal",
+      "Copper mesh or graphite",
+      "Lead or rubber"
+    ],
+    "answer": "Glass or metal"
+  },
+  "rad-101-pre1-anki-0185": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focusing cup",
+      "Window",
+      "Focal track"
+    ],
+    "answer": "Window"
+  },
+  "rad-101-pre1-anki-0186": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduce attenuation of exiting photons",
+      "Focus the electron stream",
+      "Increase beam filtration"
+    ],
+    "answer": "Reduce attenuation of exiting photons"
+  },
+  "rad-101-pre1-anki-0187": {
+    "type": "multiple-choice",
+    "choices": [
+      "All photons leaving the window",
+      "Scatter generated in the patient",
+      "Leakage outside the useful beam"
+    ],
+    "answer": "Leakage outside the useful beam"
+  },
+  "rad-101-pre1-anki-0188": {
+    "type": "multiple-choice",
+    "choices": [
+      "Beam divergence",
+      "Focal spot size",
+      "High voltage"
+    ],
+    "answer": "High voltage"
+  },
+  "rad-101-pre1-anki-0189": {
+    "type": "multiple-choice",
+    "choices": [
+      "Nickel",
+      "Lead",
+      "Aluminum"
+    ],
+    "answer": "Lead"
+  },
+  "rad-101-pre1-anki-0190": {
+    "type": "multiple-choice",
+    "choices": [
+      "Useful radiation through the window",
+      "Scatter from the patient",
+      "Radiation escaping the housing outside the useful beam"
+    ],
+    "answer": "Radiation escaping the housing outside the useful beam"
+  },
+  "rad-101-pre1-anki-0191": {
+    "type": "multiple-choice",
+    "choices": [
+      "Tube housing",
+      "Patient",
+      "Grid"
+    ],
+    "answer": "Tube housing"
+  },
+  "rad-101-pre1-anki-0193": {
+    "type": "multiple-choice",
+    "choices": [
+      "The same",
+      "Higher",
+      "Lower"
+    ],
+    "answer": "Lower"
+  },
+  "rad-101-pre1-anki-0219": {
+    "type": "multiple-choice",
+    "choices": [
+      "Prevent anode rotation",
+      "Reduce problems from tungsten deposits",
+      "Increase the target melting point"
+    ],
+    "answer": "Reduce problems from tungsten deposits"
+  },
+  "rad-101-pre1-anki-0220": {
+    "type": "multiple-choice",
+    "choices": [
+      "10 mR/h at 1 m",
+      "100 mR/h at 1 m",
+      "100 mR/h at 2 m"
+    ],
+    "answer": "100 mR/h at 1 m"
+  },
+  "rad-101-pre1-anki-0222": {
+    "type": "multiple-choice",
+    "choices": [
+      "Focal spot cooling by direct contact",
+      "Beam restriction and filtration",
+      "Electrical insulation and heat transfer"
+    ],
+    "answer": "Electrical insulation and heat transfer"
+  },
+  "rad-101-pre1-anki-0223": {
+    "type": "multiple-choice",
+    "choices": [
+      "Rotor vibration",
+      "Filament expansion",
+      "Oil expansion"
+    ],
+    "answer": "Oil expansion"
+  },
+  "rad-101-pre1-anki-0563": {
+    "type": "multiple-choice",
+    "choices": [
+      "Patient scatter",
+      "Radiation produced outside the focal spot by scattered electrons",
+      "Radiation transmitted through the patient"
+    ],
+    "answer": "Radiation produced outside the focal spot by scattered electrons"
+  },
+  "rad-101-pre1-anki-0115": {
+    "question": "Which diagnostic interaction absorbs the entire incoming photon and contributes to patient dose?",
+    "type": "multiple-choice",
+    "choices": [
+      "Coherent scatter",
+      "Photoelectric absorption",
+      "Compton scatter"
+    ],
+    "answer": "Photoelectric absorption"
+  },
+  "rad-101-pre1-anki-0396": {
+    "type": "multiple-choice",
+    "choices": [
+      "Change in image size with distance",
+      "Loss of primary beam intensity through absorption and scattering",
+      "Production of photons at the target"
+    ],
+    "answer": "Loss of primary beam intensity through absorption and scattering"
+  },
+  "rad-101-pre1-anki-0398": {
+    "type": "multiple-choice",
+    "choices": [
+      "Orbital electrons",
+      "Nuclear protons",
+      "Nuclear neutrons"
+    ],
+    "answer": "Orbital electrons"
+  },
+  "rad-101-pre1-anki-0399": {
+    "question": "Which process does an unaltered photon avoid as it passes through matter?",
+    "type": "multiple-choice",
+    "choices": [
+      "Transmission",
+      "Attenuation"
+    ],
+    "answer": "Attenuation"
+  },
+  "rad-101-pre1-anki-0416": {
+    "question": "Which are photon interactions with matter? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Coherent scattering",
+      "Photoelectric absorption",
+      "Focal spot blooming",
+      "Compton scattering",
+      "Pair production",
+      "Photodisintegration",
+      "Thermionic emission"
+    ],
+    "answer": [
+      "Photoelectric absorption",
+      "Coherent scattering",
+      "Compton scattering",
+      "Pair production",
+      "Photodisintegration"
+    ]
+  },
+  "rad-101-pre1-anki-0423": {
+    "type": "multiple-choice",
+    "choices": [
+      "Coherent scattering",
+      "Photoelectric absorption",
+      "Pair production"
+    ],
+    "answer": "Photoelectric absorption"
+  },
+  "rad-101-pre1-anki-0473": {
+    "type": "multiple-choice",
+    "choices": [
+      "Compton scattering and photodisintegration",
+      "Compton scattering and photoelectric absorption",
+      "Coherent scattering and pair production"
+    ],
+    "answer": "Compton scattering and photoelectric absorption"
+  },
+  "rad-101-pre1-anki-0474": {
+    "type": "multiple-choice",
+    "choices": [
+      "All photons that avoid absorption",
+      "Photons neither absorbed nor scattered",
+      "All photons that avoid scattering"
+    ],
+    "answer": "Photons neither absorbed nor scattered"
+  },
+  "rad-101-pre1-add-0042": {
+    "type": "multiple-choice",
+    "choices": [
+      "One 0.511 MeV photon",
+      "Two 1.022 MeV photons",
+      "Two 0.511 MeV photons"
+    ],
+    "answer": "Two 0.511 MeV photons"
+  },
+  "rad-101-pre1-anki-0417": {
+    "type": "multiple-choice",
+    "choices": [
+      "Absorption or scatter only",
+      "Transmission or absorption only",
+      "Transmission, absorption or scatter"
+    ],
+    "answer": "Transmission, absorption or scatter"
+  },
+  "rad-101-pre1-anki-0431": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bone produces more primary photons",
+      "Bone transmits more photons",
+      "Bone attenuates more photons"
+    ],
+    "answer": "Bone attenuates more photons"
+  },
+  "rad-101-pre1-anki-0446": {
+    "type": "multiple-choice",
+    "choices": [
+      "Compton scatter",
+      "Pair production",
+      "Coherent scatter"
+    ],
+    "answer": "Compton scatter"
+  },
+  "rad-101-pre1-anki-0459": {
+    "question": "Compared with an inner-shell electron in the same atom, an outer-shell electron needs ____ energy for removal.",
+    "type": "multiple-choice",
+    "choices": [
+      "Less",
+      "More",
+      "The same"
+    ],
+    "answer": "Less"
+  },
+  "rad-101-pre1-anki-0481": {
+    "type": "multiple-choice",
+    "choices": [
+      "It necessarily doubles patient dose",
+      "Dose must remain unchanged",
+      "It may lower patient dose"
+    ],
+    "answer": "It may lower patient dose"
+  },
+  "rad-101-pre1-anki-0470": {
+    "type": "multiple-choice",
+    "choices": [
+      "Scatter",
+      "Complete absorption",
+      "Ionization"
+    ],
+    "answer": "Scatter"
+  },
+  "rad-101-pre1-anki-0471": {
+    "type": "multiple-choice",
+    "choices": [
+      "Ionization",
+      "Change in direction",
+      "Scattered photon"
+    ],
+    "answer": "Ionization"
+  },
+  "rad-101-pre1-anki-0447": {
+    "type": "multiple-choice",
+    "choices": [
+      "Tightly bound K electron only",
+      "Free proton",
+      "Loosely bound outer electron"
+    ],
+    "answer": "Loosely bound outer electron"
+  },
+  "rad-101-pre1-anki-0448": {
+    "type": "multiple-choice",
+    "choices": [
+      "Recoil electron, ion and scattered photon",
+      "Electron and positron",
+      "Ion and photoelectron without a scattered photon"
+    ],
+    "answer": "Recoil electron, ion and scattered photon"
+  },
+  "rad-101-pre1-anki-0449": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy is shared between recoil electron and scattered photon",
+      "The photon retains all its energy",
+      "The electron takes all photon energy"
+    ],
+    "answer": "Energy is shared between recoil electron and scattered photon"
+  },
+  "rad-101-pre1-anki-0450": {
+    "type": "multiple-choice",
+    "choices": [
+      "Higher energy favors backward scatter",
+      "Higher energy favors forward scatter",
+      "The distribution is independent of energy"
+    ],
+    "answer": "Higher energy favors forward scatter"
+  },
+  "rad-101-pre1-anki-0451": {
+    "type": "multiple-choice",
+    "choices": [
+      "Backscatter",
+      "Leakage radiation",
+      "Forward scatter"
+    ],
+    "answer": "Backscatter"
+  },
+  "rad-101-pre1-anki-0452": {
+    "type": "multiple-choice",
+    "choices": [
+      "Recoil electrons cross the room",
+      "Scattered photons can retain substantial energy",
+      "The patient emits primary photons"
+    ],
+    "answer": "Scattered photons can retain substantial energy"
+  },
+  "rad-101-pre1-anki-0453": {
+    "type": "multiple-choice",
+    "choices": [
+      "Identical mass densities",
+      "Identical binding energies",
+      "Similar numbers of electrons per unit mass"
+    ],
+    "answer": "Similar numbers of electrons per unit mass"
+  },
+  "rad-101-pre1-anki-0454": {
+    "question": "At a given photon energy, what absorber property governs the chance of Compton interaction along the beam path?",
+    "type": "multiple-choice",
+    "choices": [
+      "Number of available electrons",
+      "K-shell binding energy alone",
+      "Number of neutrons alone"
+    ],
+    "answer": "Number of available electrons"
+  },
+  "rad-101-pre1-anki-0455": {
+    "type": "multiple-choice",
+    "choices": [
+      "Strong cubic dependence",
+      "Strong inverse dependence",
+      "Little direct dependence"
+    ],
+    "answer": "Little direct dependence"
+  },
+  "rad-101-pre1-anki-0456": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy, density",
+      "Energy, temperature",
+      "Speed, density"
+    ],
+    "answer": "Energy, density"
+  },
+  "rad-101-pre1-anki-0457": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decreases",
+      "Remains constant",
+      "Increases"
+    ],
+    "answer": "Decreases"
+  },
+  "rad-101-pre1-anki-0458": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower, longer",
+      "Higher, shorter",
+      "Higher, longer",
+      "Lower, shorter"
+    ],
+    "answer": "Lower, longer"
+  },
+  "rad-101-pre1-anki-0460": {
+    "type": "multiple-choice",
+    "choices": [
+      "Escape only",
+      "Scatter again, be absorbed or escape",
+      "Be absorbed immediately"
+    ],
+    "answer": "Scatter again, be absorbed or escape"
+  },
+  "rad-101-pre1-anki-0462": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy is always divided equally",
+      "Most energy remains with the photon",
+      "Most energy transfers to the electron"
+    ],
+    "answer": "Most energy remains with the photon"
+  },
+  "rad-101-pre1-anki-0463": {
+    "type": "multiple-choice",
+    "choices": [
+      "More retained photon energy",
+      "Less retained photon energy",
+      "No change in retained photon energy"
+    ],
+    "answer": "Less retained photon energy"
+  },
+  "rad-101-pre1-anki-0464": {
+    "type": "multiple-choice",
+    "choices": [
+      "Quantum mottle",
+      "Radiation fog",
+      "Grid cutoff"
+    ],
+    "answer": "Radiation fog"
+  },
+  "rad-101-pre1-anki-0466": {
+    "type": "multiple-choice",
+    "choices": [
+      "More",
+      "Less",
+      "Unchanged"
+    ],
+    "answer": "More"
+  },
+  "rad-101-pre1-anki-0467": {
+    "type": "multiple-choice",
+    "choices": [
+      "Low photon energies",
+      "Just above the pair production threshold",
+      "Above the photodisintegration threshold"
+    ],
+    "answer": "Low photon energies"
+  },
+  "rad-101-pre1-anki-0468": {
+    "type": "multiple-choice",
+    "choices": [
+      "Same",
+      "Lower",
+      "Higher"
+    ],
+    "answer": "Same"
+  },
+  "rad-101-pre1-anki-0469": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy changes while direction stays constant",
+      "Direction changes while energy stays constant",
+      "Both direction and energy change"
+    ],
+    "answer": "Direction changes while energy stays constant"
+  },
+  "rad-101-pre1-anki-0479": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases contrast",
+      "Decreases contrast",
+      "Leaves contrast unchanged"
+    ],
+    "answer": "Decreases contrast"
+  },
+  "rad-101-pre1-anki-0556": {
+    "type": "multiple-choice",
+    "choices": [
+      "Strong inverse dependence",
+      "Little direct dependence",
+      "Strong cubic dependence"
+    ],
+    "answer": "Little direct dependence"
+  },
+  "rad-101-pre1-anki-0395": {
+    "type": "multiple-choice",
+    "choices": [
+      "The relative contributions stay constant",
+      "Photoelectric absorption becomes relatively more important",
+      "Compton becomes relatively more important"
+    ],
+    "answer": "Compton becomes relatively more important"
+  },
+  "rad-101-pre1-anki-0418": {
+    "question": "What is the minimum photon energy needed for photoelectric absorption by a particular electron?",
+    "type": "multiple-choice",
+    "choices": [
+      "Less than the binding energy",
+      "At least the binding energy",
+      "Exactly half the binding energy"
+    ],
+    "answer": "At least the binding energy"
+  },
+  "rad-101-pre1-anki-0419": {
+    "type": "multiple-choice",
+    "choices": [
+      "Totally absorbed",
+      "Scattered without energy loss",
+      "Scattered with reduced energy"
+    ],
+    "answer": "Totally absorbed"
+  },
+  "rad-101-pre1-anki-0420": {
+    "type": "multiple-choice",
+    "choices": [
+      "Photon energy just exceeds binding energy",
+      "Photon energy is below binding energy",
+      "Photon energy greatly exceeds binding energy"
+    ],
+    "answer": "Photon energy just exceeds binding energy"
+  },
+  "rad-101-pre1-anki-0421": {
+    "type": "multiple-choice",
+    "choices": [
+      "Positive ion, photoelectron and characteristic radiation or Auger electrons",
+      "Electron and positron followed by annihilation",
+      "Recoil electron and scattered incident photon"
+    ],
+    "answer": "Positive ion, photoelectron and characteristic radiation or Auger electrons"
+  },
+  "rad-101-pre1-anki-0422": {
+    "type": "multiple-choice",
+    "choices": [
+      "Incident energy minus binding energy",
+      "Binding energy minus incident energy",
+      "Incident energy plus binding energy"
+    ],
+    "answer": "Incident energy minus binding energy"
+  },
+  "rad-101-pre1-anki-0426": {
+    "type": "multiple-choice",
+    "choices": [
+      "The incident photon reappears unchanged",
+      "A positron fills the vacancy",
+      "An outer electron may fill the vacancy"
+    ],
+    "answer": "An outer electron may fill the vacancy"
+  },
+  "rad-101-pre1-anki-0427": {
+    "type": "multiple-choice",
+    "choices": [
+      "Secondary radiation",
+      "Leakage radiation",
+      "Primary radiation"
+    ],
+    "answer": "Secondary radiation"
+  },
+  "rad-101-pre1-anki-0428": {
+    "type": "multiple-choice",
+    "choices": [
+      "Bremsstrahlung photon",
+      "Characteristic photon",
+      "Annihilation photon"
+    ],
+    "answer": "Characteristic photon"
+  },
+  "rad-101-pre1-anki-0429": {
+    "question": "Which incident particles initiate characteristic production at the target and photoelectric absorption in tissue, respectively?",
+    "type": "multiple-choice",
+    "choices": [
+      "Electron impact at the target and photon absorption in the patient",
+      "Nuclear interaction in both cases",
+      "Photon absorption at the target and electron impact in the patient"
+    ],
+    "answer": "Electron impact at the target and photon absorption in the patient"
+  },
+  "rad-101-pre1-anki-0430": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy below the electron binding energy",
+      "Enough energy to remove a bound electron",
+      "Enough energy to split the nucleus"
+    ],
+    "answer": "Enough energy to remove a bound electron"
+  },
+  "rad-101-pre1-anki-0432": {
+    "type": "multiple-choice",
+    "choices": [
+      "At least the binding energy",
+      "Exactly half the binding energy",
+      "Less than the binding energy"
+    ],
+    "answer": "At least the binding energy"
+  },
+  "rad-101-pre1-anki-0433": {
+    "type": "multiple-choice",
+    "choices": [
+      "33.2 keV",
+      "69.5 keV",
+      "37.4 keV"
+    ],
+    "answer": "33.2 keV"
+  },
+  "rad-101-pre1-anki-0434": {
+    "type": "multiple-choice",
+    "choices": [
+      "37.4 keV",
+      "69.5 keV",
+      "33.2 keV"
+    ],
+    "answer": "37.4 keV"
+  },
+  "rad-101-pre1-anki-0435": {
+    "type": "multiple-choice",
+    "choices": [
+      "Low atomic numbers and low density",
+      "Strong coherent scatter alone",
+      "High atomic numbers and useful K absorption edges"
+    ],
+    "answer": "High atomic numbers and useful K absorption edges"
+  },
+  "rad-101-pre1-anki-0436": {
+    "question": "For a particular shell, when is photoelectric absorption most likely?",
+    "type": "multiple-choice",
+    "choices": [
+      "Just below that shell’s binding energy",
+      "Far above that shell binding energy",
+      "Just above a shell binding energy"
+    ],
+    "answer": "Just above a shell binding energy"
+  },
+  "rad-101-pre1-anki-0438": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower atomic number and energy far above a shell edge",
+      "Higher atomic number and energy just below the binding threshold for that shell",
+      "Higher atomic number and energy just above a shell edge"
+    ],
+    "answer": "Higher atomic number and energy just above a shell edge"
+  },
+  "rad-101-pre1-anki-0440": {
+    "type": "multiple-choice",
+    "choices": [
+      "Remains nearly constant",
+      "Decreases approximately with inverse energy cubed",
+      "Increases with energy cubed"
+    ],
+    "answer": "Decreases approximately with inverse energy cubed"
+  },
+  "rad-101-pre1-anki-0441": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increase",
+      "Decrease"
+    ],
+    "answer": "Increase"
+  },
+  "rad-101-pre1-anki-0442": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decreases strongly with atomic number",
+      "Remains independent of atomic number",
+      "Increases strongly with atomic number"
+    ],
+    "answer": "Increases strongly with atomic number"
+  },
+  "rad-101-pre1-anki-0475": {
+    "type": "multiple-choice",
+    "choices": [
+      "Becomes less prevalent relative to photoelectric absorption",
+      "Maintains a fixed proportion",
+      "Becomes more prevalent relative to photoelectric absorption"
+    ],
+    "answer": "Becomes more prevalent relative to photoelectric absorption"
+  },
+  "rad-101-pre1-anki-0476": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases",
+      "Remains constant",
+      "Decreases"
+    ],
+    "answer": "Decreases"
+  },
+  "rad-101-pre1-anki-0477": {
+    "type": "multiple-choice",
+    "choices": [
+      "Photon energy and absorber composition",
+      "Photon quantity alone",
+      "Source distance alone"
+    ],
+    "answer": "Photon energy and absorber composition"
+  },
+  "rad-101-pre1-anki-0478": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increases contrast",
+      "Does not change contrast",
+      "Decreases contrast"
+    ],
+    "answer": "Increases contrast"
+  },
+  "rad-101-pre1-anki-0480": {
+    "type": "multiple-choice",
+    "choices": [
+      "Incident photon is absorbed and energy is deposited locally",
+      "Photon exits with unchanged energy",
+      "Energy goes entirely to an escaping photon"
+    ],
+    "answer": "Incident photon is absorbed and energy is deposited locally"
+  },
+  "rad-101-pre1-anki-0549": {
+    "type": "multiple-choice",
+    "choices": [
+      "Does not change",
+      "Increases",
+      "Decreases"
+    ],
+    "answer": "Increases"
+  },
+  "rad-101-pre1-add-0039": {
+    "type": "multiple-choice",
+    "choices": [
+      "10 MeV",
+      "1.022 MeV",
+      "0.511 MeV"
+    ],
+    "answer": "1.022 MeV"
+  },
+  "rad-101-pre1-add-0040": {
+    "type": "multiple-choice",
+    "choices": [
+      "Two electrons",
+      "Proton and neutron",
+      "Electron and positron"
+    ],
+    "answer": "Electron and positron"
+  },
+  "rad-101-pre1-add-0041": {
+    "type": "multiple-choice",
+    "choices": [
+      "About 0.5 MeV",
+      "About 10 MeV",
+      "About 1 MeV"
+    ],
+    "answer": "About 10 MeV"
+  },
+  "rad-101-pre1-anki-0472": {
+    "type": "multiple-choice",
+    "choices": [
+      "Diagnostic range",
+      "Very high",
+      "Very low"
+    ],
+    "answer": "Very high"
+  },
+  "rad-101-pre1-anki-0381": {
+    "type": "multiple-choice",
+    "choices": [
+      "Thickness reducing beam intensity by half",
+      "Thickness removing half the scatter alone",
+      "Thickness reducing mean energy by half"
+    ],
+    "answer": "Thickness reducing beam intensity by half"
+  },
+  "rad-101-pre1-anki-0382": {
+    "type": "multiple-choice",
+    "choices": [
+      "Divergent",
+      "Penetrating",
+      "Intense at any distance"
+    ],
+    "answer": "Penetrating"
+  },
+  "rad-101-pre1-anki-0383": {
+    "type": "multiple-choice",
+    "choices": [
+      "Soft X-rays",
+      "Hard X-rays",
+      "Both equally"
+    ],
+    "answer": "Hard X-rays"
+  },
+  "rad-101-pre1-add-0009": {
+    "type": "multiple-choice",
+    "choices": [
+      "Quantity and mean energy fall",
+      "Quantity falls and mean energy rises",
+      "Quantity rises and mean energy falls"
+    ],
+    "answer": "Quantity falls and mean energy rises"
+  },
+  "rad-101-pre1-anki-0018": {
+    "type": "multiple-choice",
+    "choices": [
+      "Limiting field size with shutters",
+      "Preferential removal of low-energy photons",
+      "Removal of scatter after the patient"
+    ],
+    "answer": "Preferential removal of low-energy photons"
+  },
+  "rad-101-pre1-anki-0019": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduces the maximum photon energy",
+      "Reduces field size",
+      "Removes low-energy photons before the patient"
+    ],
+    "answer": "Removes low-energy photons before the patient"
+  },
+  "rad-101-pre1-anki-0384": {
+    "type": "multiple-choice",
+    "choices": [
+      "Removes low-energy photons and hardens the beam",
+      "Removes high-energy photons and softens the beam",
+      "Increases quantity and lowers mean energy"
+    ],
+    "answer": "Removes low-energy photons and hardens the beam"
+  },
+  "rad-101-pre1-add-0001": {
+    "type": "multiple-choice",
+    "choices": [
+      "Removable material placed in the beam",
+      "Attenuation by permanent tube assembly components",
+      "Attenuation by the patient"
+    ],
+    "answer": "Attenuation by permanent tube assembly components"
+  },
+  "rad-101-pre1-add-0002": {
+    "type": "multiple-choice",
+    "choices": [
+      "Material intentionally inserted into the beam",
+      "Grid strips after the patient",
+      "Permanent tube envelope only"
+    ],
+    "answer": "Material intentionally inserted into the beam"
+  },
+  "rad-101-pre1-add-0003": {
+    "type": "multiple-choice",
+    "choices": [
+      "Inherent minus added filtration",
+      "Inherent plus added filtration",
+      "Mean of inherent and added filtration"
+    ],
+    "answer": "Inherent plus added filtration"
+  },
+  "rad-101-pre1-add-0004": {
+    "type": "multiple-choice",
+    "choices": [
+      "Physical thickness of every filter",
+      "Aluminum mass in the housing",
+      "Aluminum thickness giving equivalent attenuation"
+    ],
+    "answer": "Aluminum thickness giving equivalent attenuation"
+  },
+  "rad-101-pre1-add-0005": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduce scatter after the patient",
+      "Vary intensity to compensate for unequal anatomy",
+      "Equalize focal spot size"
+    ],
+    "answer": "Vary intensity to compensate for unequal anatomy"
+  },
+  "rad-101-pre1-add-0006": {
+    "type": "multiple-choice",
+    "choices": [
+      "Over thinner anatomy",
+      "Over thicker anatomy",
+      "Always over the central ray"
+    ],
+    "answer": "Over thinner anatomy"
+  },
+  "rad-101-pre1-add-0007": {
+    "type": "multiple-choice",
+    "choices": [
+      "Correcting grid cutoff",
+      "Compensating for lung and mediastinal attenuation differences",
+      "Reducing motion"
+    ],
+    "answer": "Compensating for lung and mediastinal attenuation differences"
+  },
+  "rad-101-pre1-add-0008": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filter combining several materials",
+      "Two crossed grids",
+      "Single sheet of uniform aluminum"
+    ],
+    "answer": "Filter combining several materials"
+  },
+  "rad-101-pre1-anki-0020": {
+    "type": "multiple-choice",
+    "choices": [
+      "2.5 mm Al equivalent",
+      "0.5 mm Al equivalent",
+      "1.5 mm Al equivalent"
+    ],
+    "answer": "2.5 mm Al equivalent"
+  },
+  "rad-101-pre1-add-0010": {
+    "type": "multiple-choice",
+    "choices": [
+      "Remove low-energy photons before the patient",
+      "Absorb scatter before it reaches the receptor",
+      "Prevent scatter production in tissue"
+    ],
+    "answer": "Absorb scatter before it reaches the receptor"
+  },
+  "rad-101-pre1-add-0011": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lead strips and radiolucent interspaces",
+      "Aluminum strips and lead interspaces",
+      "Continuous lead with no interspaces"
+    ],
+    "answer": "Lead strips and radiolucent interspaces"
+  },
+  "rad-101-pre1-anki-0465": {
+    "type": "multiple-choice",
+    "choices": [
+      "Grid",
+      "Aperture diaphragm",
+      "Added filter"
+    ],
+    "answer": "Grid"
+  },
+  "rad-101-pre1-anki-0550": {
+    "type": "multiple-choice",
+    "choices": [
+      "Better contrast with increased dose for equivalent receptor exposure",
+      "Better contrast with lower required dose",
+      "Reduced contrast with unchanged dose"
+    ],
+    "answer": "Better contrast with increased dose for equivalent receptor exposure"
+  },
+  "rad-101-pre1-add-0031": {
+    "type": "multiple-choice",
+    "choices": [
+      "Increase OID so scatter misses the receptor",
+      "Reduce OID to exclude scatter",
+      "Increase field size while maintaining OID"
+    ],
+    "answer": "Increase OID so scatter misses the receptor"
+  },
+  "rad-101-pre1-add-0032": {
+    "type": "multiple-choice",
+    "choices": [
+      "Prevent scatter production",
+      "Estimate and reduce scatter effects digitally",
+      "Absorb scatter before detection"
+    ],
+    "answer": "Estimate and reduce scatter effects digitally"
+  },
+  "rad-101-pre1-add-0012": {
+    "type": "multiple-choice",
+    "choices": [
+      "Strip height divided by interspace width",
+      "Interspace width divided by strip height",
+      "Strip count divided by length"
+    ],
+    "answer": "Strip height divided by interspace width"
+  },
+  "rad-101-pre1-add-0029": {
+    "type": "multiple-choice",
+    "choices": [
+      "Total transmission divided by primary transmission",
+      "Scatter transmission divided by primary transmission",
+      "Primary transmission divided by scatter transmission"
+    ],
+    "answer": "Primary transmission divided by scatter transmission"
+  },
+  "rad-101-pre1-add-0030": {
+    "type": "multiple-choice",
+    "choices": [
+      "Primary transmission divided by total transmission",
+      "Contrast without grid divided by contrast with grid",
+      "Contrast with grid divided by contrast without grid"
+    ],
+    "answer": "Contrast with grid divided by contrast without grid"
+  },
+  "rad-101-pre1-add-0023": {
+    "type": "multiple-choice",
+    "choices": [
+      "Absorption of scatter alone",
+      "Unwanted absorption of primary photons",
+      "Visible grid lines from inadequate motion"
+    ],
+    "answer": "Unwanted absorption of primary photons"
+  },
+  "rad-101-pre1-add-0024": {
+    "type": "multiple-choice",
+    "choices": [
+      "Distance outside the focal range",
+      "Grid tilt across strips",
+      "Lateral displacement from center"
+    ],
+    "answer": "Grid tilt across strips"
+  },
+  "rad-101-pre1-add-0025": {
+    "type": "multiple-choice",
+    "choices": [
+      "Distance outside the focal range",
+      "Lateral displacement from center",
+      "Grid tilt across strips"
+    ],
+    "answer": "Lateral displacement from center"
+  },
+  "rad-101-pre1-add-0026": {
+    "type": "multiple-choice",
+    "choices": [
+      "Grid tilt across strips",
+      "Lateral displacement from center",
+      "Distance outside the focal range"
+    ],
+    "answer": "Distance outside the focal range"
+  },
+  "rad-101-pre1-add-0027": {
+    "type": "multiple-choice",
+    "choices": [
+      "Peripheral exposure loss",
+      "Uniform loss at all edges and center",
+      "Central exposure loss only"
+    ],
+    "answer": "Peripheral exposure loss"
+  },
+  "rad-101-pre1-add-0028": {
+    "type": "multiple-choice",
+    "choices": [
+      "Uniform primary transmission",
+      "Central cutoff with peripheral sparing",
+      "Severe peripheral cutoff with relative central sparing"
+    ],
+    "answer": "Severe peripheral cutoff with relative central sparing"
+  },
+  "rad-101-pre1-add-0013": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lead thickness per strip",
+      "Strip height divided by interspace width",
+      "Lead strips per unit length"
+    ],
+    "answer": "Lead strips per unit length"
+  },
+  "rad-101-pre1-add-0015": {
+    "type": "multiple-choice",
+    "choices": [
+      "Less scatter rejection with stricter alignment",
+      "Better scatter rejection with more alignment tolerance",
+      "Better scatter rejection with stricter alignment"
+    ],
+    "answer": "Better scatter rejection with stricter alignment"
+  },
+  "rad-101-pre1-add-0016": {
+    "type": "multiple-choice",
+    "choices": [
+      "One set of strips in one direction",
+      "Two perpendicular sets",
+      "A continuous lead plate"
+    ],
+    "answer": "One set of strips in one direction"
+  },
+  "rad-101-pre1-add-0017": {
+    "type": "multiple-choice",
+    "choices": [
+      "One set of converging strips",
+      "One set of parallel strips",
+      "Two intersecting sets of strips"
+    ],
+    "answer": "Two intersecting sets of strips"
+  },
+  "rad-101-pre1-add-0018": {
+    "type": "multiple-choice",
+    "choices": [
+      "Equally in either direction",
+      "Along the strips",
+      "Across the strips"
+    ],
+    "answer": "Along the strips"
+  },
+  "rad-101-pre1-add-0019": {
+    "type": "multiple-choice",
+    "choices": [
+      "Either direction increases grid frequency",
+      "Either direction can cause cutoff",
+      "Angulation prevents grid motion"
+    ],
+    "answer": "Either direction can cause cutoff"
+  },
+  "rad-101-pre1-add-0020": {
+    "type": "multiple-choice",
+    "choices": [
+      "Parallel strips remain parallel while focused strips converge",
+      "Only the interspace material differs",
+      "Parallel strips converge while focused strips remain parallel"
+    ],
+    "answer": "Parallel strips remain parallel while focused strips converge"
+  },
+  "rad-101-pre1-add-0021": {
+    "type": "multiple-choice",
+    "choices": [
+      "Range of acceptable field sizes",
+      "Usable range of source-to-grid distances",
+      "Available range of tube potentials"
+    ],
+    "answer": "Usable range of source-to-grid distances"
+  },
+  "rad-101-pre1-add-0022": {
+    "type": "multiple-choice",
+    "choices": [
+      "Motion increases grid ratio",
+      "Motion blurs grid lines",
+      "Motion decreases focal spot blur"
+    ],
+    "answer": "Motion blurs grid lines"
+  },
+  "rad-101-pre1-anki-0051": {
+    "type": "multiple-choice",
+    "choices": [
+      "Overexposure always darkens the display",
+      "Narrow latitude conceals underexposure",
+      "Wide latitude can conceal overexposure"
+    ],
+    "answer": "Wide latitude can conceal overexposure"
+  },
+  "rad-101-pre1-anki-0363": {
+    "type": "multiple-choice",
+    "choices": [
+      "Measurement of beam quality",
+      "Measurement of entrance skin dose",
+      "Indicator of detector exposure"
+    ],
+    "answer": "Indicator of detector exposure"
+  },
+  "rad-101-pre1-anki-0364": {
+    "type": "multiple-choice",
+    "choices": [
+      "Detector exposure",
+      "Patient dose"
+    ],
+    "answer": "Patient dose"
+  },
+  "rad-101-pre1-anki-0365": {
+    "type": "multiple-choice",
+    "choices": [
+      "About twice target exposure",
+      "About half target exposure",
+      "About three times target exposure"
+    ],
+    "answer": "About twice target exposure"
+  },
+  "rad-101-pre1-anki-0393": {
+    "type": "multiple-choice",
+    "choices": [
+      "Graininess from insufficient detected photons",
+      "Loss of peripheral exposure",
+      "Blur from motion"
+    ],
+    "answer": "Graininess from insufficient detected photons"
+  },
+  "rad-101-pre1-anki-0394": {
+    "type": "multiple-choice",
+    "choices": [
+      "Reduce mAs",
+      "Increase SID without compensation",
+      "Increase mAs"
+    ],
+    "answer": "Increase mAs"
+  },
+  "rad-101-pre1-anki-0112": {
+    "type": "multiple-choice",
+    "choices": [
+      "Changes only their number",
+      "Reduces kinetic energy and speed",
+      "Increases kinetic energy and speed"
+    ],
+    "answer": "Increases kinetic energy and speed"
+  },
+  "rad-101-pre1-anki-0118": {
+    "type": "multiple-choice",
+    "choices": [
+      "X-ray photons",
+      "Electrons",
+      "Both"
+    ],
+    "answer": "Electrons"
+  },
+  "rad-101-pre1-anki-0231": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower",
+      "Higher"
+    ],
+    "answer": "Higher"
+  },
+  "rad-101-pre1-anki-0239": {
+    "type": "multiple-choice",
+    "choices": [
+      "mAs",
+      "kVp",
+      "SID"
+    ],
+    "answer": "kVp"
+  },
+  "rad-101-pre1-anki-0263": {
+    "type": "multiple-choice",
+    "choices": [
+      "Quality and penetrating",
+      "Speed and penetrating",
+      "Quantity and focusing"
+    ],
+    "answer": "Quality and penetrating"
+  },
+  "rad-101-pre1-anki-0352": {
+    "type": "multiple-choice",
+    "choices": [
+      "Low energy",
+      "Both equally",
+      "High energy"
+    ],
+    "answer": "High energy"
+  },
+  "rad-101-pre1-anki-0356": {
+    "type": "multiple-choice",
+    "choices": [
+      "SID and OID",
+      "kVp and filtration",
+      "mA and time"
+    ],
+    "answer": "kVp and filtration"
+  },
+  "rad-101-pre1-anki-0380": {
+    "type": "multiple-choice",
+    "choices": [
+      "Energy and penetration",
+      "Field dimensions",
+      "Total photon count"
+    ],
+    "answer": "Energy and penetration"
+  },
+  "rad-101-pre1-anki-0241": {
+    "type": "multiple-choice",
+    "choices": [
+      "A 15% kVp increase approximately doubles exposure",
+      "A 15% kVp increase approximately halves exposure",
+      "A 15% kVp increase raises exposure by 15%"
+    ],
+    "answer": "A 15% kVp increase approximately doubles exposure"
+  },
+  "rad-101-pre1-anki-0242": {
+    "type": "multiple-choice",
+    "choices": [
+      "15%",
+      "30%",
+      "50%"
+    ],
+    "answer": "15%"
+  },
+  "rad-101-pre1-anki-0243": {
+    "type": "multiple-choice",
+    "choices": [
+      "50%",
+      "15%",
+      "30%"
+    ],
+    "answer": "15%"
+  },
+  "rad-101-pre1-anki-0366": {
+    "type": "multiple-choice",
+    "choices": [
+      "Approximately doubles receptor exposure",
+      "Increases receptor exposure by 15%",
+      "Approximately halves receptor exposure"
+    ],
+    "answer": "Approximately doubles receptor exposure"
+  },
+  "rad-101-pre1-anki-0373": {
+    "question": "With fixed beam divergence, what happens to beam area when distance is halved?",
+    "type": "multiple-choice",
+    "choices": [
+      "One-half",
+      "One-quarter",
+      "Four times"
+    ],
+    "answer": "One-quarter"
+  },
+  "rad-101-pre1-anki-0376": {
+    "type": "multiple-choice",
+    "choices": [
+      "Halve mAs",
+      "Increase mAs by 15%",
+      "Double mAs"
+    ],
+    "answer": "Double mAs"
+  },
+  "rad-101-pre1-anki-0113": {
+    "type": "multiple-choice",
+    "choices": [
+      "Total number of electrons crossing the tube",
+      "Electron speed",
+      "Maximum energy of each electron"
+    ],
+    "answer": "Total number of electrons crossing the tube"
+  },
+  "rad-101-pre1-anki-0117": {
+    "type": "multiple-choice",
+    "choices": [
+      "mAs",
+      "SID",
+      "kVp"
+    ],
+    "answer": "kVp"
+  },
+  "rad-101-pre1-anki-0119": {
+    "type": "multiple-choice",
+    "choices": [
+      "Higher-energy electrons produce X-rays more efficiently",
+      "More electrons cross at fixed mAs",
+      "X-rays travel faster"
+    ],
+    "answer": "Higher-energy electrons produce X-rays more efficiently"
+  },
+  "rad-101-pre1-anki-0120": {
+    "type": "multiple-choice",
+    "choices": [
+      "It increases filtration automatically",
+      "It reduces electron speed to compensate",
+      "It changes photon number rather than propagation speed"
+    ],
+    "answer": "It changes photon number rather than propagation speed"
+  },
+  "rad-101-pre1-anki-0233": {
+    "type": "multiple-choice",
+    "choices": [
+      "kVp",
+      "SID",
+      "mAs"
+    ],
+    "answer": "kVp"
+  },
+  "rad-101-pre1-anki-0234": {
+    "type": "multiple-choice",
+    "choices": [
+      "Greater beam divergence",
+      "Greater penetration",
+      "Smaller focal spot"
+    ],
+    "answer": "Greater penetration"
+  },
+  "rad-101-pre1-anki-0238": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electron count doubles with each 15% step",
+      "Electron count stays approximately constant while energy changes",
+      "Only electron count changes"
+    ],
+    "answer": "Electron count stays approximately constant while energy changes"
+  },
+  "rad-101-pre1-anki-0240": {
+    "type": "multiple-choice",
+    "choices": [
+      "Electron energy rises and output falls",
+      "Electron energy falls and output rises",
+      "Electron energy and output rise"
+    ],
+    "answer": "Electron energy and output rise"
+  },
+  "rad-101-pre1-anki-0262": {
+    "type": "multiple-choice",
+    "choices": [
+      "Speed and exposure",
+      "Quantity and exposure",
+      "Energy and sharpness"
+    ],
+    "answer": "Quantity and exposure"
+  },
+  "rad-101-pre1-anki-0264": {
+    "type": "multiple-choice",
+    "choices": [
+      "Inadequate",
+      "Unchanged",
+      "Excessive"
+    ],
+    "answer": "Inadequate"
+  },
+  "rad-101-pre1-anki-0265": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decreases, penetration",
+      "Increases, penetration",
+      "Increases, quantity"
+    ],
+    "answer": "Increases, penetration"
+  },
+  "rad-101-pre1-anki-0353": {
+    "type": "multiple-choice",
+    "choices": [
+      "Inversely",
+      "Inversely squared",
+      "Directly"
+    ],
+    "answer": "Directly"
+  },
+  "rad-101-pre1-anki-0358": {
+    "type": "multiple-choice",
+    "choices": [
+      "Tube potential",
+      "Tube current",
+      "Total tube loading"
+    ],
+    "answer": "Tube current"
+  },
+  "rad-101-pre1-anki-0359": {
+    "type": "multiple-choice",
+    "choices": [
+      "Total charge over the exposure",
+      "Rate of charge flow between electrodes",
+      "Energy per photon"
+    ],
+    "answer": "Rate of charge flow between electrodes"
+  },
+  "rad-101-pre1-anki-0360": {
+    "type": "multiple-choice",
+    "choices": [
+      "Both measure tube voltage",
+      "mA measures current and mAs measures current multiplied by time",
+      "mAs measures current and mA measures total charge"
+    ],
+    "answer": "mA measures current and mAs measures current multiplied by time"
+  },
+  "rad-101-pre1-anki-0361": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filtration",
+      "SID",
+      "mAs"
+    ],
+    "answer": "mAs"
+  },
+  "rad-101-pre1-anki-0369": {
+    "type": "multiple-choice",
+    "choices": [
+      "mAs",
+      "SID",
+      "Filtration"
+    ],
+    "answer": "mAs"
+  },
+  "rad-101-pre1-anki-0391": {
+    "type": "multiple-choice",
+    "choices": [
+      "Duration of tube current",
+      "Peak tube voltage",
+      "Target angle"
+    ],
+    "answer": "Duration of tube current"
+  },
+  "rad-101-pre1-anki-0392": {
+    "type": "multiple-choice",
+    "choices": [
+      "Equal times yield equal exposures regardless of current",
+      "Doubling current requires doubling time",
+      "Equal mAs combinations yield similar exposures with other factors fixed"
+    ],
+    "answer": "Equal mAs combinations yield similar exposures with other factors fixed"
+  },
+  "rad-101-pre1-anki-0344": {
+    "type": "multiple-choice",
+    "choices": [
+      "Direct square",
+      "Simple inverse",
+      "Inverse square"
+    ],
+    "answer": "Inverse square"
+  },
+  "rad-101-pre1-anki-0345": {
+    "type": "multiple-choice",
+    "choices": [
+      "Direct square",
+      "Inverse square",
+      "Simple inverse"
+    ],
+    "answer": "Inverse square"
+  },
+  "rad-101-pre1-anki-0347": {
+    "type": "multiple-choice",
+    "choices": [
+      "Calculate the effective focal spot",
+      "Maintain receptor exposure after a distance change",
+      "Determine filtration thickness"
+    ],
+    "answer": "Maintain receptor exposure after a distance change"
+  },
+  "rad-101-pre1-anki-0370": {
+    "type": "multiple-choice",
+    "choices": [
+      "Smaller area with fewer photons per unit area",
+      "Larger area with fewer photons per unit area",
+      "Larger area with more photons per unit area"
+    ],
+    "answer": "Larger area with fewer photons per unit area"
+  },
+  "rad-101-pre1-anki-0372": {
+    "question": "With fixed beam divergence, what happens to beam area when distance doubles?",
+    "type": "multiple-choice",
+    "choices": [
+      "Twice",
+      "Four times",
+      "One-quarter"
+    ],
+    "answer": "Four times"
+  },
+  "rad-101-pre1-anki-0374": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decreases",
+      "Remains unchanged",
+      "Increases"
+    ],
+    "answer": "Decreases"
+  },
+  "rad-101-pre1-anki-0375": {
+    "type": "multiple-choice",
+    "choices": [
+      "Filtration",
+      "mAs",
+      "SID"
+    ],
+    "answer": "mAs"
+  },
+  "rad-101-pre1-anki-0377": {
+    "type": "multiple-choice",
+    "choices": [
+      "One-half, twice",
+      "One-quarter, four times",
+      "Four times, one-quarter"
+    ],
+    "answer": "One-quarter, four times"
+  },
+  "rad-101-pre1-anki-0378": {
+    "type": "multiple-choice",
+    "choices": [
+      "Decrease",
+      "Increase",
+      "Remain unchanged"
+    ],
+    "answer": "Increase"
+  },
+  "rad-101-pre1-anki-0367": {
+    "type": "multiple-choice",
+    "choices": [
+      "Lower subject contrast",
+      "Higher subject contrast",
+      "Unchanged subject contrast"
+    ],
+    "answer": "Lower subject contrast"
+  },
+  "rad-101-pre1-anki-0368": {
+    "type": "multiple-choice",
+    "choices": [
+      "Unchanged subject contrast",
+      "Lower subject contrast",
+      "Higher subject contrast"
+    ],
+    "answer": "Lower subject contrast"
+  },
+  "rad-101-pre1-anki-0232": {
+    "type": "multiple-choice",
+    "choices": [
+      "mAs then kVp",
+      "SID then filtration",
+      "kVp then mAs"
+    ],
+    "answer": "mAs then kVp"
+  },
+  "rad-101-pre1-anki-0350": {
+    "type": "multiple-choice",
+    "choices": [
+      "mAs, OID and filtration",
+      "Time, focal spot size and SID",
+      "mAs, distance and kVp"
+    ],
+    "answer": "mAs, distance and kVp"
+  },
+  "rad-101-pre1-anki-0354": {
+    "question": "Which factors affect photon output or measured intensity in the free beam? Select all that apply.",
+    "type": "multiple-select",
+    "choices": [
+      "Filtration",
+      "Display brightness",
+      "Display window width",
+      "Distance from source",
+      "mAs",
+      "kVp"
+    ],
+    "answer": [
+      "mAs",
+      "kVp",
+      "Filtration",
+      "Distance from source"
+    ]
+  },
+  "rad-101-pre1-anki-0357": {
+    "type": "multiple-choice",
+    "choices": [
+      "Soft and hard",
+      "Hard and soft"
+    ],
+    "answer": "Hard and soft"
+  }
+}

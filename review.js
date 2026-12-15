@@ -1,3 +1,4 @@
+import {bookmark} from "./personal.js";
 import { flag } from "./flags.js";
 import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
@@ -90,6 +91,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span>Show answer</span></button>`;
+        bookmark(host.querySelector(".row"),item,"card",value,save);
         flag(host.querySelector(".row"), item, "card");
         window.dispatchEvent(new Event("card-view"));
         const flip = host.querySelector(".flip");

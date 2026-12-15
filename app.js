@@ -1,4 +1,5 @@
-import {selectStudy} from "./selector.js?v=14";
+import {dashboard,bookmarks,currentCodes,dailySession} from "./personal.js";
+import {selectStudy} from "./selector.js?v=21";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -9,7 +10,7 @@ import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
-import { rate, flashcards, due } from "./review.js?v=13";
+import { rate, flashcards, due } from "./review.js?v=21";
 import { drill } from "./drill.js";
 import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
@@ -25,7 +26,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=19";
-import { quiz,selectable } from "./quiz.js?v=14";
+import { quiz,selectable } from "./quiz.js?v=21";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -64,26 +65,26 @@ const json = async (path) => {
   if (!res.ok) throw Error(path);
   return res.json();
 };
-const [classes, { parts }, media, banks] = await Promise.all(
-  ["classes.json", "guides/projections.json", "media.json", "banks.json"].map(
-    json,
-  ),
-).catch((error) => {
+const bankList=json("banks.json");
+const [banks, loadedBanks, classes, { parts }, media, prePractice,
+  requirements, references, anatomy, overrides, extraCards] = await Promise.all([
+  bankList,
+  bankList.then(paths=>Promise.all(paths.map(json))),
+  ...["classes.json", "guides/projections.json", "media.json", "pre-practice.json",
+    "competencies.json", "references.json", "anatomy.json", "card-overrides.json"].map(json),
+  json("flashcards.json").catch(error=>{console.warn(error);return []}),
+]).catch((error) => {
   main.textContent = "Library unavailable. Reload to retry.";
   throw error;
 });
-const [requirements, ...loadedBanks] = await Promise.all([json("competencies.json"), ...banks.map(json)]);
-const questions = catalog(loadedBanks.flat());
+
+const originals = catalog(loadedBanks.flat());
+const questions = originals.map(q=>prePractice[q.id] ? {...q,...prePractice[q.id]} : q);
 const standard = item => !item.studyScope || item.studyScope === "class";
 const publishedQuestions=questions.filter(q=>q.reviewStatus!=="pending-source-verification");
 const choices=publishedQuestions.filter(selectable);
 const classroom = choices.filter(standard);
-let customCards = [];
-try {
-  customCards = await json("flashcards.json");
-} catch (error) {
-  console.warn("Could not load supplemental flashcards", error);
-}
+let customCards = extraCards;
 const groups={};
 for(const part of parts){
   const section=part.region==="Pelvis and hip"?"Hip and pelvis":part.region;
@@ -319,8 +320,12 @@ function banner() {
  <small id="sync-warning" hidden></small><div id="notice" hidden></div></section>`;
 }
 // The catalog survives edits to guide text. New views can also supply their own files.
-const [references, anatomy] = await Promise.all([json("references.json"), json("anatomy.json")]);
+
 const figureNotes = {
+  "figures/3.45.jpg": "A · Left lateral  /  B · Right lateral",
+  "figures/3.47.jpg": "LAO", "figures/3.49.jpg": "LAO",
+  "figures/3.48.jpg": "RAO", "figures/3.51.jpg": "RAO",
+  "figures/3.53.jpg": "LPO", "figures/3.55.jpg": "LPO",
   ...references.notes,
   "figures/5.47.jpg": "Shared · A Robert / B Long–Rafert / C Lewis",
   "figures/5.48.jpg": "A · Optimal view  /  B · Repeat example",
@@ -344,7 +349,7 @@ const imagePath = file => "images/" + file.split("/").map(encodeURIComponent).jo
 function guideRow(v, caption) {
   const [patient, xray] = photosFor(v);
   const image = xray[0] || patient[0];
-  return `<a class="item" href="#guides/${v.id}">${image ? `<img src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
+  return `<a class="item" href="#guides/${v.id}">${image ? `<img loading="lazy" decoding="async" src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
 }
 let latest={};
 function state(item,mode="practice"){
@@ -651,9 +656,10 @@ function guide(v, full) {
       <button data-photo="${esc(group[0])}"><img alt="${title(v)} · ${label}" src="${imagePath(group[0])}"><span>${esc(figureNotes[group[0]] || label)}</span>${icon("expand")}</button>
       ${group.length > 1 ? `<button class="cycle prev" aria-label="Previous ${label}">‹</button><small aria-live="polite">1 / ${group.length}</small><button class="cycle next" aria-label="Next ${label}">›</button>` : ""}
     </div>` : "";
-  const technique = field("Precautions",v.precautions) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
+  const related = requirements.find(r=>r.id===v.competency);
+  const technique = (related?field("Related program competency", [related.name+" · "+related.kind]):"") + field("Precautions",v.precautions) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? guideTabs(region) : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><div class="postures">${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
+ <div class="panel guide"><div class="row"><div class="postures">${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
  <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
@@ -687,19 +693,21 @@ function bind(v, full) {
         const form=e.target,submit=form.querySelector("button"),message=form.querySelector("p[role]");
         const text=form.querySelector("textarea").value.trim();
         if(submit.disabled || !text)return;
-        const key="reported:"+user().uid+":"+v.id;
-        if(pendingReports.has(key)){message.textContent="This report is already sending.";return;}
+        if(!user()){message.textContent="Sign in again to send this report.";return;}
+        const recent="reported:"+user().uid, key=recent+":"+v.id;
+        if(pendingReports.has(recent)||Date.now()-Number(localStorage.getItem(recent))<15000){message.textContent="Please wait 15 seconds between reports.";return;}
         if(Date.now()-Number(localStorage.getItem(key))<60000){message.textContent="Please wait a minute before reporting this guide again.";return;}
         submit.disabled=true;
         try{
-          pendingReports.add(key);
+          pendingReports.add(recent);
           await report(item,text);
+          localStorage.setItem(recent,Date.now());
           localStorage.setItem(key,Date.now());
           if(form.isConnected)form.innerHTML="<h2>Report sent</h2><p>Thank you for helping improve this guide.</p>";
         }catch{
           submit.disabled=false;
           message.textContent="Check your connection and retry.";
-        }finally{pendingReports.delete(key);}
+        }finally{pendingReports.delete(recent);}
       };
     };
   function choose(id) {
@@ -768,15 +776,15 @@ function bind(v, full) {
 const inCourse = (item,code) => [item.course,...(item.relatedCourses || [])].includes("RAD "+code);
 const matchesUnit = (item,code,topic) => (!code || inCourse(item,code)) &&
   (!topic || item.unit.toLowerCase() === topic.toLowerCase());
-const overrides=await json("card-overrides.json");
+
 const deck = [
   ...views.map(v=>({
     id: v.id, course:"RAD 105",
     unit:Object.keys(groups).find(name=>groups[name].includes(v.part)),
     front:v.part.name+" · "+v.name+"\nWhat are the evaluation criteria?",
-    back:v.evaluation.join("\n\n"), region:v.part.id
+    back:v.evaluation.join("\n\n"), region:v.part.id, studyScope:v.studyScope
   })),
-  ...publishedQuestions.map(recallCard).filter(Boolean),
+  ...originals.filter(q=>q.reviewStatus!=="pending-source-verification").map(recallCard).filter(Boolean),
   ...customCards,
 ].map(item=>{
   const override=overrides[item.id];
@@ -804,8 +812,9 @@ function course(c) {
   const attempted = attemptedIds();
   return back("classes","All classes")+`<h1>${esc(alias(c))}</h1>`+codes(c).map((code,i)=>{
     const pool=classroom.filter(q=>inCourse(q,code));
-    return `<section class="panel pad block course-level"><details><summary><h2>${esc(level(c,i))} · RAD ${code}</h2>
+    return `<section class="panel pad block course-level" data-code="${code}"><details><summary><h2>${esc(level(c,i))} · RAD ${code}</h2>
       ${completion(pool,attempted)}</summary>
+      <details class="grades"><summary>Grade calculator</summary><div></div></details>
       ${code==="111" ? link("clinical/semester","RAD 111 semester tracker") : ""}
       <div class="study-actions">${link("practice/"+code,"Practice")}${link("flashcards/"+code,"Flashcards")}${link("exams/"+code,"Exam")}</div>
       ${c[3][code].split(",").map(unit=>{
@@ -819,6 +828,15 @@ function course(c) {
 }
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
+  if(code==="daily"&&mode==="practice"){
+    const account=user()?.uid||"guest"
+    const pool=unit?.endsWith("-extra")?choices.filter(q=>q.studyScope!=="arrt-only"):classroom
+    const daily=dailySession(account,unit||"mixed",pool,currentCodes(student(),account),state)
+    main.innerHTML=back("home","Dashboard")+'<h1>Daily Quiz</h1><section class="panel pad study" id="study"></section>'
+    daily.store()
+    quiz($("#study"),daily.items,false,esc,save,value,10,daily)
+    return
+  }
   if(code==="item"){
     const item=(cards?deck:choices).find(i=>i.id===routeText(unit));
     main.innerHTML='<section class="panel pad study" id="study"></section>';
@@ -956,8 +974,9 @@ function drawPage() {
     main.className = "dashboard";
     main.innerHTML =
       banner() +
-      `<div class="center"><h2>Classes</h2>${cards(classes)}${guide(last(), false)}</div>` +
+      `<div class="center"><div id="term"></div>${guide(last(), false)}</div>` +
       side();
+    dashboard({host:$("#term"),classes,profile:student(),account:user()?.uid||"guest",choices,state,standard,icon,render})
     bind(last(), false);
     showSyncError();
     const notice = $("#notice");
@@ -1042,6 +1061,14 @@ function drawPage() {
       return;
     }
     main.innerHTML = c ? course(c) : "<h1>Classes</h1>" + classOverview();
+    for(const el of main.querySelectorAll(".grades"))el.ontoggle=async()=>{
+      if(!el.open||el.dataset.ready)return
+      const {calculator}=await import("./grades.js")
+      if(!el.isConnected)return
+      calculator(el.querySelector("div"),user()?.uid||"guest",el.closest("[data-code]").dataset.code,esc)
+      el.dataset.ready="true"
+    }
+    if(c&&unit==="level"){const node=main.querySelector(`[data-code="${code}"]`);node.querySelector("details").open=true;requestAnimationFrame(()=>node.scrollIntoView({block:"nearest"}))}
   } else if(route==="guides" && !code && Object.hasOwn(states,location.hash.split("/")[3])){
     const k=location.hash.split("/")[3];
     main.innerHTML=back("progress","Progress")+"<h1>"+states[k]+"</h1>"+views.filter(x=>state(x,"guides")===k).map(v=>guideRow(v)).join("");
@@ -1072,13 +1099,7 @@ function drawPage() {
         <h2>Reviewed projections · ${views.filter(v=>value("read:"+v.id)).length} / ${views.length}</h2>${breakdown(views,"guides")}
         <div class="overview regions">${Object.entries(groups).map(([name,list])=>`<section class="panel pad"><h3>${name}</h3>${progress(list)}</section>`).join("")}</div>`;
   } else if (route === "bookmarks") {
-    const saved = views.filter((v) => value("star:" + v.id));
-    main.innerHTML =
-      "<h1>Bookmarks</h1>" +
-      (saved.length
-        ? saved.map((v) => guideRow(v)).join("")
-        : "<p>Use the bookmark icon on a projection to save it here.</p>" +
-          link("guides", "Browse guides"));
+    bookmarks(main,{views,choices,deck,entries,esc,guideRow})
   } else {
     studyPage(route,code,unit);
   }
