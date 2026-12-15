@@ -1,3 +1,4 @@
+import { guideView } from "../criteria.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { catalog } from "../catalog.js";
@@ -53,9 +54,10 @@ for (const original of originals) {
   for (const x of options)
     if (!keys.includes(x)) assert(!matchesAnswers(q, [x]), id);
 }
-const media = data("media.json"),
+const criteria = data("guides/evaluation-criteria.json"),
+  media = data("media.json"),
   guides = data("guides/projections.json").parts.flatMap((p) =>
-    p.views.map((v) => ({ ...v, id: p.id + "/" + v.id })),
+    p.views.map((v) => guideView(p, v, criteria)),
   );
 for (const v of catalog(guides)) {
   if (v.competency)

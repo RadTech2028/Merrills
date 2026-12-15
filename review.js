@@ -90,7 +90,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
         host.innerHTML = `<div class="row"><small>${esc(item.unit)}</small><small>${index + 1} / ${deck.length}</small></div>
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
-        <span>Show answer</span></button>`;
+        <span class="${item.region ? "criteria-answer" : ""}">Show answer</span></button>`;
         bookmark(host.querySelector(".row"),item,"card",value,save);
         flag(host.querySelector(".row"), item, "card");
         window.dispatchEvent(new Event("card-view"));

@@ -6,6 +6,7 @@ import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
 import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
+import { guideView, bindCriteria, criteriaAnswer, criteriaSearch } from "./criteria.js";
 import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
@@ -67,12 +68,13 @@ const json = async (path) => {
 };
 const bankList=json("banks.json");
 const [banks, loadedBanks, classes, { parts }, media, prePractice,
-  requirements, references, anatomy, overrides, extraCards] = await Promise.all([
+  requirements, references, anatomy, overrides, extraCards, criteriaData] = await Promise.all([
   bankList,
   bankList.then(paths=>Promise.all(paths.map(json))),
   ...["classes.json", "guides/projections.json", "media.json", "pre-practice.json",
     "competencies.json", "references.json", "anatomy.json", "card-overrides.json"].map(json),
   json("flashcards.json").catch(error=>{console.warn(error);return []}),
+  json("guides/evaluation-criteria.json").catch(error=>{console.warn(error);return null}),
 ]).catch((error) => {
   main.textContent = "Library unavailable. Reload to retry.";
   throw error;
@@ -91,7 +93,7 @@ for(const part of parts){
   (groups[section]??=[]).push(part);
 }
 const views = parts.flatMap((part) =>
-  part.views.map((view) => ({ ...view, part, id: part.id + "/" + view.id })),
+  part.views.map(view => guideView(part,view,criteriaData)),
 );
 customCards=catalog(customCards,questions.map(q=>q.id.split("~rev:")[0]));
 catalog(views,[...questions,...customCards].map(q=>q.id.split("~rev:")[0]));
@@ -666,7 +668,7 @@ function guide(v, full) {
  <div class="purpose">${field("Purpose",v.purpose)}</div><div class="projection">
  <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
  <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
- <section class="evaluation"><strong>Evaluation criteria</strong><ul>${v.evaluation.map(line => `<li>${esc(line)}</li>`).join("")}</ul></section>
+ <section class="evaluation"></section>
  </div>
  ${sharedReference(v)}
  <details class="technique"><summary>Other details ${v.precautions?.length?" · ⚠ Precautions":""}</summary><div class="notes">${technique}</div></details>
@@ -676,6 +678,7 @@ function guide(v, full) {
 }
 const pendingReports=new Set();
 function bind(v, full) {
+  bindCriteria($(".guide .evaluation"),v,esc);
   const ref = references.shared[v.mediaKey || v.id];
   if (ref) $("#shared-ref").onclick = () =>
     openViewer("Shared reference · "+title(v), [ref.file], 0, () => ref.caption);
@@ -778,16 +781,17 @@ const matchesUnit = (item,code,topic) => (!code || inCourse(item,code)) &&
   (!topic || item.unit.toLowerCase() === topic.toLowerCase());
 
 const deck = [
-  ...views.map(v=>({
+  ...views.filter(v=>v.criteria).map(v=>({
     id: v.id, course:"RAD 105",
     unit:Object.keys(groups).find(name=>groups[name].includes(v.part)),
     front:v.part.name+" · "+v.name+"\nWhat are the evaluation criteria?",
-    back:v.evaluation.join("\n\n"), region:v.part.id, studyScope:v.studyScope
+    back:criteriaAnswer(v), region:v.part.id, studyScope:v.studyScope
   })),
   ...originals.filter(q=>q.reviewStatus!=="pending-source-verification").map(recallCard).filter(Boolean),
   ...customCards,
 ].map(item=>{
   const override=overrides[item.id];
+  if(override && find(item.id))return item;
   if(override)return {...item,front:override.front||item.front,back:override.back||item.back};
   return item;
 });
@@ -864,7 +868,7 @@ function rollover(){
 const normalizeSearch=text=>String(text).toLowerCase().replace(/central ray/g,"cr").replace(/image receptor/g,"ir").replace(/posteroanterior/g,"pa").replace(/anteroposterior/g,"ap").replace(/kneecap/g,"patella").replace(/cervical spine/g,"c spine").replace(/[^a-z0-9]+/g," ").trim();
 const projectionIndex=views.map(v=>({
   v,title:normalizeSearch(v.part.name+" "+v.name),
-  text:normalizeSearch([v.part.name,v.name,v.part.region,v.cr.target,...v.purpose,...v.evaluation].join(" "))
+  text:normalizeSearch([v.part.name,v.name,v.part.region,v.cr.target,...v.purpose,criteriaSearch(v)].join(" "))
 }));
 const searchRows=[];
 function indexResult(kind,label,path,extra=""){
@@ -875,7 +879,10 @@ for(const [name,rows] of Object.entries(anatomy)){
   rows.forEach((r,i)=>indexResult("Anatomy & osteology",r.caption||r.figure,anatomyRoute(name)+"/"+i,name+" "+r.figure));
 }
 for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
-for(const q of deck)indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),q.course+" "+q.unit+" "+q.back);
+for(const q of deck){
+  const essential=q.region?find(q.id)?.criteria?.essential:[];
+  indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),[q.course,q.unit,q.back,...(essential||[])].join(" "));
+}
 for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
 let mathLab;
 function render(){

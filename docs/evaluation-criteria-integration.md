@@ -1,16 +1,16 @@
 # Evaluation criteria dataset — integration handoff
 
-`data/guides/evaluation-criteria.json` is a proposed companion to `projections.json`. It has one record for each of the 130 current projection IDs, using the exact `part.id/view.id` key. It contains original study paraphrases of the 15th-edition Atlas image-evaluation requirements, not a reproduction of the textbook.
+`data/guides/evaluation-criteria.json` is the evaluation companion to `projections.json`. It has one record for each of the 130 current projection IDs, using the exact `part.id/view.id` key. It contains original study paraphrases of the 15th-edition Atlas image-evaluation requirements, not a reproduction of the textbook.
 
 ## Status and limitations
 
 - All 130 IDs are present. 129 entries are source-checked drafts; the ankle stress entry is derived from the method description rather than a standalone evaluation-criteria list. No entry is represented as instructor-approved.
 - The data was compared against extracted textbook text, including continuation pages and shared criteria sections. Some source pages have PDF extraction artifacts; a final visual and instructor review is recommended.
-- `essential` currently conservatively retains almost all the wording of `complete`, with minor shortening. Do not mistake these fields for an already polished two-mode experience. Refine Essential wording without deleting any substantive requirement.
-- The companion file is not yet consumed by the application. This is a content handoff PR; no live interface, flashcards or search behavior changes until integration.
+- Essential uses shorter checks with a corresponding entry for each Complete check. Keep exceptions and rotation indicators in both.
+- The joined records drive both guides, generated card backs and search. Complete is the default. The guide selector stores only the local preference. Missing records are labeled unavailable and skipped for card generation. Keep the older projection fields for legacy clients only.
 - Do not publish the original textbook PDF or claim these paraphrases are verbatim.
 
-## Codex integration
+## Integration requirements
 
 1. Load the companion dataset in the same pipeline as projections.json. Join by exact full projection ID. Do not alter existing IDs or unrelated data.
 2. Display a persistent Essential / Complete selector in the evaluation criteria section on both standalone guides and embedded projection guides. Default to Complete for learning. Persist a non-sensitive preference locally; do not introduce unnecessary Firebase writes.
@@ -24,3 +24,10 @@
 ## Review priorities
 
 Chest lateral and PA; AP/upright abdomen; lateral knee; PA hand and wrist; lateral ankle; AP pelvis; variant-specific shared criteria. Verify all cases with shared pages before production, especially thumb CMC modifications, nonaxial vs axial foot/toes and clavicle PA variants. The source-checked-draft status is intentionally not a certification.
+
+
+## Verification on this branch
+
+Run `node tests/criteria.mjs` for exact ID matching and content checks. When adding a view, supply both modes, valid routine keys, source status and PDF page references. Update the expected count and check the grouping in criteria.js when changing line order. Source pages for evaluation may differ from those for positioning photos.
+
+Checked PA/lateral chest and AP abdomen against the supplied chapters 3–4 extract. The extract also confirms bony detail for soft-tissue neck. The extremity and pelvic shared-page variants still need visual source review. Confirm the CMC modifications, axial versus nonaxial toes and foot, and PA clavicle variants before release. Keep the ankle stress method label.
