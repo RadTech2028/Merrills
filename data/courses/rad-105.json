@@ -11113,7 +11113,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What does even a slight amount of rotation from the PA or lateral projection cause?",
+    "question": "What effect can even slight patient rotation have on the heart shadow in a PA or lateral chest projection?",
     "choices": [
       "Uniform widening of both lungs without distortion",
       "Considerable distortion of the heart shadow",
@@ -11195,7 +11195,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What does the serous fluid prevent?",
+    "question": "What does serous fluid between the visceral and parietal pleura prevent during respiration?",
     "choices": [
       "Collapse of the trachea during inspiration",
       "Friction",
@@ -11312,7 +11312,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What is aspiration?",
+    "question": "In respiratory pathology, what is aspiration of foreign material?",
     "choices": [
       "Expulsion of mucus through the upper airway",
       "Accidental inhalation of foreign particles such as food, Liquids, or saliva into the trachea and lungs instead of esophagus",
@@ -11953,7 +11953,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What joints do the lungs not extend past?",
+    "question": "Beyond which shoulder-girdle joints do the lateral lung margins normally not extend?",
     "choices": [
       "AC joints",
       "Glenohumeral joints",
@@ -12310,7 +12310,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "Where does the trachea lie?",
+    "question": "Where does the trachea lie in the neck relative to the midline and esophagus?",
     "choices": [
       "In the midline of the body, anterior to the esophagus in the neck",
       "Lateral to the esophagus throughout the neck",
@@ -14082,7 +14082,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Chest AP axial Lindblom",
     "type": "multiple-choice",
-    "question": "How far above the shoulders should the upper IR margin extend in the lordotic position?",
+    "question": "For the AP axial lordotic chest (Lindblom method), how far above the shoulders should the upper IR margin extend?",
     "choices": [
       "Approximately 3 inches",
       "Approximately 5 inches",
@@ -14195,7 +14195,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Chest AP axial Lindblom",
     "type": "multiple-choice",
-    "question": "If lordotic positioning is impossible, what CR angulation projects the clavicles above the lung apices?",
+    "question": "For an AP axial apical chest when the patient cannot assume the lordotic position, what CR angulation projects the clavicles above the lung apices?",
     "choices": [
       "5–10° caudad",
       "5–10° cephalad",
@@ -16679,7 +16679,7 @@
     "chapterTitle": "Thoracic Viscera: Chest and Upper Airway",
     "topic": "Chest lateral",
     "type": "multiple-choice",
-    "question": "Which maneuver prevents the upper arms from obscuring the upper lung fields?",
+    "question": "During a lateral chest projection, which maneuver prevents the upper arms from obscuring the upper lung fields?",
     "choices": [
       "Place both hands on the hips",
       "Elevate both arms",
@@ -18318,7 +18318,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen dorsal decubitus",
     "type": "multiple-choice",
-    "question": "What can you see on a lateral projection dorsal decubitus position?",
+    "question": "What anatomy and findings can be demonstrated on a lateral abdomen in the dorsal decubitus position?",
     "choices": [
       "Prevertebral space and air fluid levels",
       "Only the renal outlines without air-fluid levels",
@@ -18732,7 +18732,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen lateral decubitus",
     "type": "multiple-choice",
-    "question": "What lateral decubitus position is most often used?",
+    "question": "Which lateral decubitus position is most commonly used for an AP decubitus abdomen?",
     "choices": [
       "Ventral",
       "Right lateral",
@@ -18999,7 +18999,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen lateral decubitus",
     "type": "multiple-choice",
-    "question": "Why would a lateral decubitus position be used?",
+    "question": "Why is a lateral decubitus abdomen used instead of an upright abdominal projection?",
     "choices": [
       "To eliminate all gas from the peritoneal cavity",
       "To replace a supine image solely to minimize magnification",
@@ -19229,7 +19229,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen supine",
     "type": "multiple-choice",
-    "question": "If a patient needs 2 images for a KUB and the area of interest is not known, where should the longer image be taken? What about the smaller?",
+    "question": "When two AP supine abdominal images are needed for a KUB and the specific area of interest is unknown, which anatomy should the larger and smaller images include, respectively?",
     "choices": [
       "Over the right kidney; over the left kidney",
       "Over the bladder; over the upper kidneys",
@@ -19349,7 +19349,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen supine",
     "type": "multiple-choice",
-    "question": "What is the usual anatomy that needs to be included in Supine imaging?",
+    "question": "What anatomical coverage is normally required on a routine AP supine abdomen (KUB)?",
     "choices": [
       "Upper abdomen through pubic symphysis",
       "Diaphragm through iliac crests only",
@@ -19581,7 +19581,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen upright",
     "type": "multiple-choice",
-    "question": "What are some other terms for ordering both flat plate and upright images?",
+    "question": "What other terms describe an abdominal examination ordered with both AP supine (flat plate) and upright projections?",
     "choices": [
       "Pelvic inlet and outlet series",
       "Skeletal survey",
@@ -19824,7 +19824,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Abdomen upright",
     "type": "multiple-choice",
-    "question": "Which abdomen projection was performed first in lab when both upright and supine were ordered?",
+    "question": "In the Fall 2026 SUNY Orange Positioning I lab routine, which abdominal projection was performed first when both upright and supine images were ordered?",
     "choices": [
       "Lateral abdomen in all cases",
       "Upright, when the patient can tolerate it",
@@ -20180,7 +20180,7 @@
     "chapterTitle": "Abdomen",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What are the changing instructions for abdomen?",
+    "question": "What clothing and artifact-removal instructions should be given before an abdominal radiographic examination?",
     "choices": [
       "Remove clothing and objects that could cause artifacts. Underwear may remain only if it has no metal, rhinestones, or other radiopaque decorations in the image field",
       "Leave radiopaque decorations in place if outside the central ray",
@@ -27958,7 +27958,7 @@
     "chapterTitle": "Upper Extremity",
     "topic": "Hand",
     "type": "multiple-choice",
-    "question": "When would you use a mediolateral/lateromedial instead of a fan lateral?",
+    "question": "When is a conventional mediolateral or lateromedial lateral hand projection preferred over a fan lateral hand?",
     "choices": [
       "To show each phalanx without digital overlap",
       "To demonstrate the first CMC joint without superimposition",
@@ -28201,7 +28201,7 @@
     "chapterTitle": "Upper Extremity",
     "topic": "Hand",
     "type": "multiple-choice",
-    "question": "Which hand orientation helps align the humeral epicondyles parallel to the IR?",
+    "question": "Which hand orientation helps align the humeral epicondyles parallel to the IR for an AP humerus?",
     "choices": [
       "Lateral",
       "Pronation",
@@ -31672,7 +31672,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "AP shoulder",
     "type": "multiple-choice",
-    "question": "How must the epicondyles align with the IR to place the greater tubercle in lateral profile?",
+    "question": "For an AP shoulder in external rotation, how must the humeral epicondyles align with the IR to demonstrate the greater tubercle in lateral profile?",
     "choices": [
       "In a neutral position",
       "At a 45-degree angle with the plane of the IR",
@@ -32360,7 +32360,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "AP shoulder external",
     "type": "multiple-choice",
-    "question": "Which evaluation criterion indicates correct external rotation?",
+    "question": "Which radiographic evaluation criterion indicates correct positioning for an AP shoulder in external rotation?",
     "choices": [
       "Greater tubercle in lateral profile",
       "Greater tubercle entirely medial to humeral head",
@@ -32396,7 +32396,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "AP shoulder internal",
     "type": "multiple-choice",
-    "question": "Which evaluation criterion indicates correct internal rotation?",
+    "question": "Which radiographic evaluation criterion indicates correct positioning for an AP shoulder in internal rotation?",
     "choices": [
       "Greater tubercle in lateral profile",
       "Lesser tubercle in medial profile",
@@ -33598,7 +33598,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Grashey",
     "type": "multiple-choice",
-    "question": "What is the point of the Grashey method?",
+    "question": "What is the purpose of the AP oblique shoulder projection (Grashey method)?",
     "choices": [
       "To demonstrate the AC joint under stress",
       "To show the humeral shaft through the thorax",
@@ -33906,7 +33906,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Pearson AC joints",
     "type": "multiple-choice",
-    "question": "What is the point of the Pearson method?",
+    "question": "What is the purpose of the bilateral AP AC joint examination (Pearson method)?",
     "choices": [
       "To demonstrate the sternoclavicular articulations only",
       "To evaluate the glenoid rim for fracture",
@@ -34099,7 +34099,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Pearson AC joints",
     "type": "multiple-choice",
-    "question": "Why do you use a 72 SID for the Pearson method?",
+    "question": "Why is a 72-inch SID used for bilateral AP AC joints (Pearson method)?",
     "choices": [
       "To deliberately magnify the AC joint spaces",
       "Reduces magnification and reduces distortion of the AC joint spaces from beam divergence",
@@ -36524,7 +36524,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Transthoracic lateral",
     "type": "multiple-choice",
-    "question": "Which arm is positioned above the patient’s head for the Lawrence method?",
+    "question": "Which arm is positioned above the patient's head for the transthoracic lateral shoulder (Lawrence method)?",
     "choices": [
       "Neither arm",
       "Both arms",
@@ -38062,7 +38062,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What is the benefit of using 48 SID for tib/fib?",
+    "question": "What is the benefit of using a 48-inch SID for tibia-fibula radiography?",
     "choices": [
       "Increase likelihood of getting entire anatomy on single exposure, reduce entrance dose, increase spatial resolution",
       "Increase beam divergence at the ends of the bone",
@@ -38305,7 +38305,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "Why would the holly method be done over the Lewis method?",
+    "question": "For tangential imaging of the plantar sesamoids of the first MTP joint, why might the Holly method be selected instead of the Lewis method?",
     "choices": [
       "It eliminates all need for positioning the foot",
       "It requires forced greater dorsiflexion",
@@ -40825,7 +40825,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Femur",
     "type": "multiple-choice",
-    "question": "What end of the femur is the longer image taken?",
+    "question": "When a femur projection requires two images, which end of the femur should be included on the larger image?",
     "choices": [
       "The end farthest from the suspected abnormality",
       "Always the distal end regardless of the injury",
@@ -40984,7 +40984,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Femur",
     "type": "multiple-choice",
-    "question": "What SID and IR sizes were used in lab for femur projections when two images are needed?",
+    "question": "In the Fall 2026 SUNY Orange Positioning I lab, what SID and IR sizes were used for a femur examination requiring two images?",
     "choices": [
       "40 inches; 8 × 10 and 10 × 12 inches",
       "48 inches; 14 × 17 and 10 × 12 inches, as needed for anatomy",
@@ -42544,7 +42544,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Holmblad method",
     "type": "multiple-choice",
-    "question": "Which feature is essential on a correctly positioned tunnel image?",
+    "question": "Which evaluation criterion is essential on a correctly positioned knee intercondylar fossa (tunnel) image?",
     "choices": [
       "Completely superimposed femoral condyles",
       "Patellar apex superimposing the entire fossa",
@@ -42805,7 +42805,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Intercondylar fossa",
     "type": "multiple-choice",
-    "question": "What is the purpose of the Camp-Coventry method?",
+    "question": "What is the diagnostic purpose of the PA axial knee intercondylar fossa projection (Camp–Coventry method)?",
     "choices": [
       "To demonstrate the ankle mortise",
       "To detect loose bodies and evaluating split and displaced cartilage",
@@ -42846,7 +42846,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Intercondylar fossa",
     "type": "multiple-choice",
-    "question": "What is the purpose of the Holmblad Method?",
+    "question": "What is the purpose of the PA axial knee intercondylar fossa projection (Holmblad method)?",
     "choices": [
       "To display the acetabular rim",
       "To widen the joint space between femur and tibia",
@@ -44822,7 +44822,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Patella and patellofemoral joint",
     "type": "multiple-choice",
-    "question": "What can be seen on the Settegast method?",
+    "question": "Which type of patellar fracture is demonstrated by the tangential patellofemoral projection (Settegast method)?",
     "choices": [
       "Horizontal fractures of the proximal tibial shaft",
       "Vertical fractures of the patella",
@@ -45015,7 +45015,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Hughston method",
     "type": "multiple-choice",
-    "question": "What does the Hughston method show?",
+    "question": "What patellar abnormalities can be demonstrated by the tangential patellofemoral projection (Hughston method)?",
     "choices": [
       "Fractures of the distal fibula and talar dislocations",
       "Fractures and dislocations of patella",
@@ -45983,7 +45983,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Patella and patellofemoral joint",
     "type": "multiple-choice",
-    "question": "With 40° knee flexion, how is the CR angled from horizontal for Merchant?",
+    "question": "With 40° of knee flexion for the tangential patellofemoral projection (Merchant method), how is the CR angled relative to horizontal?",
     "choices": [
       "0°",
       "60° from the horizontal plane",
@@ -46681,7 +46681,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Toes",
     "type": "multiple-choice",
-    "question": "Which side should the patient be turned on when radiographing the 1st or 2nd toe? What about 3-5?",
+    "question": "For recumbent lateral toe projections, which side should the patient lie on for digits 1–2 and for digits 3–5, respectively?",
     "choices": [
       "Affected side for first and second; unaffected for third through fifth",
       "Affected side for all toes",
@@ -48088,7 +48088,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "AP hip",
     "type": "multiple-choice",
-    "question": "How far does the femoral neck normally project anteriorly from the femoral shaft plane?",
+    "question": "By approximately how many degrees does the femoral neck normally project anteriorly relative to the femoral shaft plane?",
     "choices": [
       "10 to 15",
       "15 to 20",
@@ -48471,7 +48471,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "AP hip",
     "type": "multiple-choice",
-    "question": "Which way is the IR for an AP hip and a lateral hip?",
+    "question": "What IR orientations are used for the routine AP hip and lateral hip projections, respectively?",
     "choices": [
       "Lengthwise; lengthwise",
       "Crosswise; lengthwise",
@@ -49498,7 +49498,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "Bridgman inlet",
     "type": "multiple-choice",
-    "question": "What is seen on a Bridgman method?",
+    "question": "What anatomy is demonstrated on the axial pelvic inlet projection (Bridgman method)?",
     "choices": [
       "Axial projection of pelvic ring (inlet) in entirety",
       "Femoral necks without foreshortening",
@@ -49764,7 +49764,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "Danelius–Miller",
     "type": "multiple-choice",
-    "question": "When is the Danelius–Miller method used?",
+    "question": "When is the horizontal-beam axiolateral hip projection (Danelius–Miller method) indicated?",
     "choices": [
       "For routine weight-bearing evaluation of both hips",
       "For evaluation of the pelvic inlet rather than the hip joint",
@@ -51911,7 +51911,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "Taylor outlet",
     "type": "multiple-choice",
-    "question": "What is seen on the Taylor Method?",
+    "question": "What anatomy is demonstrated with reduced foreshortening by the AP axial pelvic outlet projection (Taylor method)?",
     "choices": [
       "Femoral necks elongated without superimposition",
       "Acetabular columns and rims in oblique profile",

@@ -1288,7 +1288,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A critical assignment is due within hours. Which quadrant best describes it?",
+    "question": "In the time-management matrix, which quadrant describes a critical assignment due within hours?",
     "choices": [
       "Important but not urgent",
       "Not important but urgent",
@@ -1369,7 +1369,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What should a student do during the recap step?",
+    "question": "What should a student do during the recap step of a focused study session?",
     "choices": [
       "Begin a completely unrelated task.",
       "Read only the next chapter's title.",
@@ -2308,7 +2308,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What minimum grade is required in each radiography course for clinical eligibility?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What minimum grade is required in each radiography course for clinical eligibility?",
     "choices": [
       "65%",
       "80%",
@@ -2333,7 +2333,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What minimum cumulative GPA is required for clinical eligibility?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What minimum cumulative GPA is required for clinical eligibility?",
     "choices": [
       "2.5",
       "2.0",
@@ -2358,7 +2358,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What minimum score is required on each clinical test?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What minimum score is required on each clinical test?",
     "choices": [
       "75%",
       "70%",
@@ -2383,7 +2383,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "How many clinical courses are required during the program?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How many clinical courses are required during the program?",
     "choices": [
       "3",
       "4",
@@ -2408,7 +2408,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "Which days are Clinical Practicum I normally scheduled?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which days are Clinical Practicum I normally scheduled?",
     "choices": [
       "Monday through Friday",
       "Monday, Wednesday and Friday",
@@ -2433,7 +2433,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which clinical courses normally meet Monday through Friday for 12 weeks?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which clinical courses normally meet Monday through Friday for 12 weeks?",
     "choices": [
       "Clinical II and V",
       "Clinical III and IV",
@@ -2458,7 +2458,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which clinical courses require a week of evening rotation?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which clinical courses require a week of evening rotation?",
     "choices": [
       "Clinical IV and V",
       "Clinical I and II",
@@ -2483,7 +2483,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "What are the normal daytime clinical duty hours?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What are the normal daytime clinical duty hours?",
     "choices": [],
     "answer": [
       "8:00 AM–4:00 PM",
@@ -2509,7 +2509,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "What are the required evening rotation duty hours?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What are the required evening rotation duty hours?",
     "choices": [],
     "answer": [
       "1:00 PM–9:00 PM",
@@ -2534,7 +2534,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student is absent from clinical. Which notification combination is required?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student is absent from clinical. Which notification combination is required?",
     "choices": [
       "College secretary only",
       "Clinical site only",
@@ -2559,7 +2559,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student expects to arrive late rather than miss the entire clinical day. Who must be notified?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student expects to arrive late rather than miss the entire clinical day. Who must be notified?",
     "choices": [
       "Department secretary only",
       "Only another student",
@@ -2584,7 +2584,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What information belongs in the subject of the absence email to the department secretary?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What information belongs in the subject of the absence email to the department secretary?",
     "choices": [
       "Diagnosis and treatment plan",
       "Student name, absent, and date",
@@ -2609,7 +2609,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student arrives 16 minutes late. How much emergency time is deducted?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student arrives 16 minutes late. How much emergency time is deducted?",
     "choices": [
       "0.75 hour",
       "0.25 hour",
@@ -2634,7 +2634,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student arrives 31 minutes late. What time deduction applies?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student arrives 31 minutes late. What time deduction applies?",
     "choices": [
       "1.00 hour",
       "0.75 hour",
@@ -2659,7 +2659,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "How many emergency hours are provided at the start of each clinical semester?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How many emergency hours are provided at the start of each clinical semester?",
     "choices": [
       "22.5 hours",
       "7.5 hours",
@@ -2684,7 +2684,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "How many hours are deducted for a full clinical-day absence?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How many hours are deducted for a full clinical-day absence?",
     "choices": [
       "6 hours",
       "8 hours",
@@ -2709,7 +2709,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "Unused emergency time carries into the next clinical semester.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Unused emergency time carries into the next clinical semester.",
     "choices": [
       "True",
       "False"
@@ -2732,7 +2732,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What must happen to excess missed clinical time before progression to the next clinical course?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What must happen to excess missed clinical time before progression to the next clinical course?",
     "choices": [
       "It automatically rolls into the next semester.",
       "It is forgiven when the course grade is above 75%.",
@@ -2757,7 +2757,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "Students may complete competency testing while making up missed clinical time.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Students may complete competency testing while making up missed clinical time.",
     "choices": [
       "True",
       "False"
@@ -2780,7 +2780,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who is authorized to complete the clinical attendance sheet?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who is authorized to complete the clinical attendance sheet?",
     "choices": [
       "The student without authorization",
       "A supervisor or staff radiographer",
@@ -2805,7 +2805,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Where must the attendance sheet remain during clinical?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Where must the attendance sheet remain during clinical?",
     "choices": [
       "At the student's home",
       "In the student's pocket throughout the shift",
@@ -2830,7 +2830,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What is the required clinical lunch break duration?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the required clinical lunch break duration?",
     "choices": [
       "60 minutes",
       "15 minutes",
@@ -2855,7 +2855,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student may skip the required lunch break in order to leave clinical early.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student may skip the required lunch break in order to leave clinical early.",
     "choices": [
       "True",
       "False"
@@ -2878,7 +2878,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student wants to photograph a diagnostic image at clinical for personal study. What does the handbook require?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student wants to photograph a diagnostic image at clinical for personal study. What does the program handbook require?",
     "choices": [
       "Photograph it if only classmates can see it.",
       "Photograph it if the student performed the exam.",
@@ -2903,7 +2903,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student wants to look up a friend's medical record at clinical without authorization. What should the student do?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student wants to look up a friend's medical record at clinical without authorization. What should the student do?",
     "choices": [
       "Access it if the friend is not currently a patient.",
       "Access it if the student does not share the information.",
@@ -2953,7 +2953,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "How many sets of radiographic markers are part of the required uniform?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How many sets of radiographic markers are part of the required uniform?",
     "choices": [
       "2 sets",
       "No sets",
@@ -2978,7 +2978,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What must a student do after losing one marker while still possessing a complete set?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What must a student do after losing one marker while still possessing a complete set?",
     "choices": [
       "Order a replacement immediately.",
       "Borrow another student's markers for the semester.",
@@ -3003,7 +3003,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student without at least one complete set of radiographic markers may attend clinical by borrowing another student's markers.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student without at least one complete set of radiographic markers may attend clinical by borrowing another student's markers.",
     "choices": [
       "True",
       "False"
@@ -3026,7 +3026,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which footwear meets the handbook's clinical uniform color requirement?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which footwear meets the program handbook's clinical uniform color requirement?",
     "choices": [
       "White sneakers with a black logo",
       "All-white sneakers",
@@ -3051,7 +3051,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student arrives without the required repeat sheet. What consequence may follow under the uniform policy?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student arrives without the required repeat sheet. What consequence may follow under the uniform policy?",
     "choices": [
       "The sheet is optional for all students.",
       "The student may substitute an attendance sheet.",
@@ -3076,7 +3076,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What type of bracelet is permitted under the clinical jewelry policy?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What type of bracelet is permitted under the clinical jewelry policy?",
     "choices": [
       "Decorative charm bracelet",
       "Medical alert bracelet",
@@ -3101,7 +3101,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "easy",
-    "question": "Neck lanyards are permitted as part of the clinical uniform.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Neck lanyards are permitted as part of the clinical uniform.",
     "choices": [
       "True",
       "False"
@@ -3124,7 +3124,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Where must the student wear the radiation dosimeter?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Where must the student wear the radiation dosimeter?",
     "choices": [
       "Uniform or lab coat collar",
       "Waistband",
@@ -3149,7 +3149,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student forgets their dosimeter on the day of a laboratory quiz. What does the handbook require?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student forgets their dosimeter on the day of a laboratory quiz. What does the program handbook require?",
     "choices": [
       "The student may not attend the lab without it.",
       "The student can borrow a classmate's dosimeter.",
@@ -3174,7 +3174,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who must immediately be notified of a lost or damaged student dosimeter?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who must immediately be notified of a lost or damaged student dosimeter?",
     "choices": [
       "Class representative",
       "Patient transport supervisor",
@@ -3199,7 +3199,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "At what monitoring-period reading does the handbook require counseling by the radiation safety officer?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): At what monitoring-period reading does the program handbook require counseling by the radiation safety officer?",
     "choices": [
       "500 mrem or more",
       "5 mrem or more",
@@ -3224,7 +3224,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "How does a student acknowledge review of their radiation monitoring report?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How does a student acknowledge review of their radiation monitoring report?",
     "choices": [
       "Email the report to patients.",
       "Dispose of the report.",
@@ -3249,7 +3249,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A radiographer is physically holding a patient during an exposure and asks the student to make the exposure. What should the student do?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A radiographer is physically holding a patient during an exposure and asks the student to make the exposure. What should the student do?",
     "choices": [
       "Make the exposure because the radiographer is licensed.",
       "Decline and remove themselves from the situation.",
@@ -3274,7 +3274,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "If a person must hold a patient during an exposure, what category of person does the handbook specify?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): If a person must hold a patient during an exposure, what category of person does the program handbook specify?",
     "choices": [
       "Another occupational radiation worker",
       "The radiographer performing the examination",
@@ -3299,7 +3299,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student may hold an image receptor during exposure if the image would otherwise be difficult to obtain.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student may hold an image receptor during exposure if the image would otherwise be difficult to obtain.",
     "choices": [
       "True",
       "False"
@@ -3347,7 +3347,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What color is the Program Requirement Sheet?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What color is the Program Requirement Sheet?",
     "choices": [
       "Blue",
       "Green",
@@ -3372,7 +3372,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What color is the Semester Requirement Sheet?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What color is the Semester Requirement Sheet?",
     "choices": [
       "Blue",
       "Pink",
@@ -3397,7 +3397,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who signs and dates the yellow Program Requirement Sheet immediately after a competency examination?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who signs and dates the yellow Program Requirement Sheet immediately after a competency examination?",
     "choices": [
       "Another student",
       "Clinical instructor",
@@ -3422,7 +3422,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who updates the pink Semester Requirement Sheet after an examination?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who updates the pink Semester Requirement Sheet after an examination?",
     "choices": [
       "Patient",
       "Clinical instructor only",
@@ -3447,7 +3447,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which document records direct supervision of a repeat image for an exam on which a student is already competent?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which document records direct supervision of a repeat image for an exam on which a student is already competent?",
     "choices": [
       "Repeat Sheet",
       "Attendance Sheet",
@@ -3472,7 +3472,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who signs the Repeat Sheet after the student records the required information?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who signs the Repeat Sheet after the student records the required information?",
     "choices": [
       "The licensed radiographer supervising the repeat",
       "The student alone",
@@ -3497,7 +3497,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student is permitted to enter information on their yellow Program Requirement Sheet if a clinical instructor later signs it.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student is permitted to enter information on their yellow Program Requirement Sheet if a clinical instructor later signs it.",
     "choices": [
       "True",
       "False"
@@ -3520,7 +3520,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "What is the minimum number of competencies required during Clinical I?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the minimum number of competencies required during Clinical I?",
     "choices": [
       "10",
       "3",
@@ -3545,7 +3545,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the cumulative maximum number of competencies at the end of Clinical I?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the cumulative maximum number of competencies at the end of Clinical I?",
     "choices": [
       "3",
       "13",
@@ -3570,7 +3570,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the minimum number of competencies listed for Clinical II?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the minimum number of competencies listed for Clinical II?",
     "choices": [
       "13",
       "10",
@@ -3595,7 +3595,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the cumulative minimum at the end of Clinical II?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the cumulative minimum at the end of Clinical II?",
     "choices": [
       "13",
       "26",
@@ -3620,7 +3620,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the cumulative maximum at the end of Clinical II?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the cumulative maximum at the end of Clinical II?",
     "choices": [
       "13",
       "16",
@@ -3645,7 +3645,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the listed semester minimum for Clinical III?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the listed semester minimum for Clinical III?",
     "choices": [
       "26",
       "16",
@@ -3670,7 +3670,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the listed semester minimum for Clinical IV?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the listed semester minimum for Clinical IV?",
     "choices": [
       "26",
       "13",
@@ -3695,7 +3695,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the cumulative minimum at the end of Clinical IV?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the cumulative minimum at the end of Clinical IV?",
     "choices": [
       "26",
       "13",
@@ -3720,7 +3720,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Beginning with which clinical course does the handbook table no longer list a cumulative competency maximum?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Beginning with which clinical course does the program handbook table no longer list a cumulative competency maximum?",
     "choices": [
       "Clinical III",
       "Clinical IV",
@@ -3745,7 +3745,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "hard",
-    "question": "A competency earns 2.8 for performance and 1.9 for image quality. Does it pass?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A competency earns 2.8 for performance and 1.9 for image quality. Does it pass?",
     "choices": [
       "Yes, the average exceeds 2.0.",
       "No, each component must be at least 2.0.",
@@ -3770,7 +3770,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What percentage corresponds to a competency score of 2.0 on the updated handbook scale?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What percentage corresponds to a competency score of 2.0 on the updated handbook scale?",
     "choices": [
       "80%",
       "65%",
@@ -3795,7 +3795,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What percentage corresponds to a competency score of 3.0?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What percentage corresponds to a competency score of 3.0?",
     "choices": [
       "95%",
       "90%",
@@ -3820,7 +3820,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "How many failed competency attempts on the same body part trigger required remediation?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): How many failed competency attempts on the same body part trigger required remediation?",
     "choices": [
       "3",
       "4",
@@ -3845,7 +3845,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the age limit for pediatric competency patients specified in the handbook?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the age limit for pediatric competency patients specified in the program handbook?",
     "choices": [
       "6 years old or younger",
       "3 years old or younger",
@@ -3870,7 +3870,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the purpose of an Instructor Selected Ongoing (ISO) evaluation?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the purpose of an Instructor Selected Ongoing (ISO) evaluation?",
     "choices": [
       "Document student attendance.",
       "Allow independent student image approval.",
@@ -3895,7 +3895,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What grade results if a student refuses an ISO competency evaluation?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What grade results if a student refuses an ISO competency evaluation?",
     "choices": [
       "0%",
       "65%",
@@ -3920,7 +3920,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Who performs the professional competency evaluation according to the handbook?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Who performs the professional competency evaluation according to the program handbook?",
     "choices": [
       "Department secretary",
       "College clinical instructor",
@@ -3945,7 +3945,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student is entitled to simulate an examination merely because the ARRT lists it as eligible for simulation.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student is entitled to simulate an examination merely because the ARRT lists it as eligible for simulation.",
     "choices": [
       "True",
       "False"
@@ -3968,7 +3968,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "When a competency is simulated on another student, which step is omitted?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): When a competency is simulated on another student, which step is omitted?",
     "choices": [
       "Technique selection",
       "Patient history",
@@ -3993,7 +3993,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which type of exam is not sufficient by itself to qualify as a multiple-exam competency under the handbook?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which type of exam is not sufficient by itself to qualify as a multiple-exam competency under the program handbook?",
     "choices": [
       "A combined pelvic and spine study",
       "A combined abdominal and thoracic study",
@@ -4018,7 +4018,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student has passed a portable chest competency. What supervision is still required for portable imaging?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student has passed a portable chest competency. What supervision is still required for portable imaging?",
     "choices": [
       "Indirect supervision only",
       "Remote telephone supervision",
@@ -4043,7 +4043,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which group of procedures always requires direct supervision under the handbook?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which group of procedures always requires direct supervision under the program handbook?",
     "choices": [
       "Portable, operating room, fluoroscopy and CT",
       "Only examinations involving pediatric patients",
@@ -4068,7 +4068,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "May a student independently approve diagnostic images and dismiss the patient?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): May a student independently approve diagnostic images and dismiss the patient?",
     "choices": [
       "Yes, if no repeat is necessary.",
       "Yes, if the student has passed competency.",
@@ -4093,7 +4093,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "Students may send images to the PACS after completing a competency without staff approval.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Students may send images to the PACS after completing a competency without staff approval.",
     "choices": [
       "True",
       "False"
@@ -4116,7 +4116,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "During competency testing, what is the handbook's general rule regarding AEC?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): During competency testing, what is the program handbook's general rule regarding AEC?",
     "choices": [
       "Do not use AEC, except for upper GI series and barium enemas.",
       "Use AEC for every chest and abdominal exam.",
@@ -4141,7 +4141,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "A student who has passed a competency and works under indirect supervision may use AEC for routine general radiography.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student who has passed a competency and works under indirect supervision may use AEC for routine general radiography.",
     "choices": [
       "True",
       "False"
@@ -4164,7 +4164,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which body part must be measured and its measurement recorded for technique selection?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which body part must be measured and its measurement recorded for technique selection?",
     "choices": [
       "Hand",
       "Toes",
@@ -4189,7 +4189,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which body part uses the technique book but is not required to be measured under the handbook?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which body part uses the technique book but is not required to be measured under the program handbook?",
     "choices": [
       "Knee",
       "Wrist",
@@ -4214,7 +4214,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "hard",
-    "question": "For a knee examination, which measurement is used for the exposure factors?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): For a knee examination, which measurement is used for the exposure factors?",
     "choices": [
       "The patient's height",
       "The thickness of the knee itself",
@@ -4239,7 +4239,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the consequence of asking staff for exposure techniques immediately before a competency evaluation?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the consequence of asking staff for exposure techniques immediately before a competency evaluation?",
     "choices": [
       "A minor warning only",
       "No consequence if the staff member agrees",
@@ -4264,7 +4264,7 @@
     "scope": "Fall 2026",
     "type": "true-false",
     "difficulty": "medium",
-    "question": "During clinical competency testing, the student's technique book must remain open to the appropriate pages throughout the examination.",
+    "question": "SUNY Orange radiography program (August 2026 handbook): During clinical competency testing, the student's technique book must remain open to the appropriate pages throughout the examination.",
     "choices": [
       "True",
       "False"
@@ -4287,7 +4287,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A patient arrives for an examination that another student needs for a competency, but that student is busy. What should happen?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A patient arrives for an examination that another student needs for a competency, but that student is busy. What should happen?",
     "choices": [
       "The patient waits until the student needing the competency is free.",
       "The exam is postponed until a college instructor arrives.",
@@ -4312,7 +4312,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "A student leaves an examination before completion while under indirect supervision without arranging relief. What does the handbook call this?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student leaves an examination before completion while under indirect supervision without arranging relief. What does the program handbook call this?",
     "choices": [
       "Indirect supervision",
       "Transfer of learning",
@@ -4337,7 +4337,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which penalty applies to the first no-call/no-show attendance infraction?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): Which penalty applies to the first no-call/no-show attendance infraction?",
     "choices": [
       "2 points",
       "5 points",
@@ -4362,7 +4362,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "What is the per-day deduction for a first infraction involving late clinical paperwork?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): What is the per-day deduction for a first infraction involving late clinical paperwork?",
     "choices": [
       "2 points",
       "6 points",
@@ -4387,7 +4387,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "hard",
-    "question": "A student has two separate no-call/no-show incidents in the same semester. What is the total deduction under the listed escalating penalties?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): A student has two separate no-call/no-show incidents in the same semester. What is the total deduction under the listed escalating penalties?",
     "choices": [
       "20 points",
       "15 points",
@@ -4412,7 +4412,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "In which clinical course is the operating room added to the usual room assignments?",
+    "question": "SUNY Orange radiography program (August 2026 handbook): In which clinical course is the operating room added to the usual room assignments?",
     "choices": [
       "Clinical I",
       "Clinical III",
