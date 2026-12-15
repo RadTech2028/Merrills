@@ -1,0 +1,14 @@
+name: Rad Review checks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: for suite in tests/*.mjs; do node "$suite" || exit 1; done
