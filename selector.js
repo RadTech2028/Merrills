@@ -1,5 +1,5 @@
-import { flashcards, session } from "./review.js?v=21";
-import { quiz } from "./quiz.js?v=21";
+import { flashcards, session } from "./review.js?v=22";
+import { quiz } from "./quiz.js?v=22";
 import { states } from "./mastery.js";
 
 export function selectStudy({

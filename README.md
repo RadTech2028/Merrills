@@ -64,6 +64,6 @@ Run all tests with Node 24 from the repository root.
 for suite in tests/*.mjs; do node "$suite" || exit 1; done
 ```
 
-The semester map lives in learning.js. Graduation year is preferred over program stage, with fall starting in September, spring in January and summer in June. Semester overrides, grades and Daily Quiz selections use account-specific local browser keys. Only ordinary answers, ratings and bookmarks enter the existing sync path. Do not copy the grade calculator or quiz state into account records.
+The semester map lives in learning.js. Graduation year is preferred over program stage, with fall starting in September, spring in January and summer in June. Semester overrides use account-specific local browser keys.
 
 See [PRE I practice coverage](docs/pre-i-flashcards.md) before editing RAD 101 and [guide sources](docs/guide-sources.md) for the chapter 3 and 4 image mappings. Global search, card generation and progress summaries use all banks. Recheck all three before deferring a bank download.

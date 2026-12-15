@@ -1,4 +1,4 @@
-import {bookmark} from "./personal.js";
+import {bookmark} from "./personal.js?v=22";
 import { flag } from "./flags.js";
 import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
