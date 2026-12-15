@@ -1,0 +1,2802 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "Merrill’s Atlas of Radiographic Positioning & Procedures",
+    "edition": 15,
+    "pageNumbering": "1-based PDF pages; not print pages",
+    "note": "Original study paraphrases of factual image-evaluation requirements; not verbatim textbook text. Draft for expert review. Source-checked does not imply clinical approval."
+  },
+  "routine": {
+    "marker": "Collimate appropriately and place a side marker within the exposed field without obscuring relevant anatomy.",
+    "bilateralMarker": "Collimate appropriately; both side markers visible and clear of anatomy.",
+    "detail": "Trabecular structure and nearby soft tissues are adequately resolved.",
+    "decubitusMarker": "Appropriate collimation, side marker and decubitus identification clear of relevant anatomy.",
+    "uprightMarker": "Appropriate collimation and side/upright markers when applicable, clear of anatomy."
+  },
+  "records": {
+    "digits-25/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        245
+      ],
+      "essential": [
+        "Fingertip through distal metacarpal.",
+        "No soft-tissue overlap from neighboring digits.",
+        "Symmetric shaft concavity and equal soft tissue on both sides.",
+        "Visible nail centered on distal phalanx.",
+        "IP and MCP spaces open."
+      ],
+      "complete": [
+        "Coverage extends from fingertip through the distal end of its metacarpal.",
+        "No soft-tissue overlap from neighboring digits.",
+        "Phalangeal shafts have symmetric concavity and equal soft-tissue thickness bilaterally.",
+        "Visible nail centered on distal phalanx.",
+        "IP and MCP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "digits-25/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        251
+      ],
+      "essential": [
+        "Fingertip through distal metacarpal.",
+        "Visible normal nail in profile, volar surfaces concave.",
+        "Proximal phalanx and MCP clear of adjacent digits.",
+        "IP spaces open."
+      ],
+      "complete": [
+        "Coverage extends from fingertip through the distal end of its metacarpal.",
+        "Normal visible nail shown in side profile; volar phalangeal surfaces concave.",
+        "Adjacent digits do not obscure proximal phalanx or MCP joint.",
+        "IP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "digits-25/pa-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        254
+      ],
+      "essential": [
+        "Fingertip through distal metacarpal.",
+        "45° rotation — elevated side of shafts concave.",
+        "Proximal phalanx and MCP clear of neighbors.",
+        "IP and MCP spaces open."
+      ],
+      "complete": [
+        "Coverage extends from fingertip through the distal end of its metacarpal.",
+        "45° rotation evidenced by concavity of elevated side of phalangeal shafts.",
+        "Neighboring digits clear of proximal phalanx and MCP joint.",
+        "IP and MCP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "thumb/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        262
+      ],
+      "essential": [
+        "Include the thumb tip through the trapezium.",
+        "Symmetric shaft concavity and soft tissue. Visible thumbnail centered.",
+        "Palm soft tissue over midshaft of first metacarpal.",
+        "IP and MCP spaces open without bony overlap."
+      ],
+      "complete": [
+        "Include the thumb tip through the trapezium.",
+        "Symmetric shaft concavity and phalangeal soft tissue, with visible thumbnail centered.",
+        "Palm soft tissue overlaps midpoint of first metacarpal shaft.",
+        "IP and MCP spaces open without bony overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "thumb/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        262,
+        263
+      ],
+      "essential": [
+        "Include the thumb tip through the trapezium.",
+        "Symmetric shaft concavity and soft tissue. Visible thumbnail centered.",
+        "Palm soft tissue over midshaft of first metacarpal.",
+        "IP and MCP spaces open without bony overlap.",
+        "Expect greater magnification than on AP."
+      ],
+      "complete": [
+        "Include the thumb tip through the trapezium.",
+        "Symmetric shaft concavity and phalangeal soft tissue, with visible thumbnail centered.",
+        "Palm soft tissue overlaps midpoint of first metacarpal shaft.",
+        "IP and MCP spaces open without bony overlap.",
+        "Expect greater magnification than on AP."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "thumb/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        263
+      ],
+      "essential": [
+        "Include the thumb tip through the trapezium.",
+        "Concave volar proximal phalanx and first metacarpal. Normal nail in profile if visible.",
+        "IP and MCP spaces open."
+      ],
+      "complete": [
+        "Include the thumb tip through the trapezium.",
+        "Volar aspect of proximal phalanx and first metacarpal concave; normal visible nail in profile.",
+        "IP and MCP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "thumb/pa-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        263
+      ],
+      "essential": [
+        "Include the thumb tip through the trapezium.",
+        "Correct rotation — elevated edges of proximal phalanx and first metacarpal concave.",
+        "IP and MCP spaces open."
+      ],
+      "complete": [
+        "Include the thumb tip through the trapezium.",
+        "Concavity of elevated side of proximal phalanx and first metacarpal indicates appropriate rotation.",
+        "IP and MCP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "first-cmc-joint/robert": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        268
+      ],
+      "essential": [
+        "First CMC clear of hand and bone overlap.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "complete": [
+        "First CMC articulation unobstructed by the hand or other bones.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "first-cmc-joint/long-and-rafert": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        268
+      ],
+      "essential": [
+        "First CMC clear of hand and bone overlap.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "complete": [
+        "First CMC articulation unobstructed by the hand or other bones.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "first-cmc-joint/lewis": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        268
+      ],
+      "essential": [
+        "First CMC clear of hand and bone overlap.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "complete": [
+        "First CMC articulation unobstructed by the hand or other bones.",
+        "Convex base of first metacarpal seen in profile.",
+        "Trapezium included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "first-cmc-joint/burman": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        270
+      ],
+      "essential": [
+        "First metacarpal included.",
+        "Trapezium concave, first metacarpal base convex in profile.",
+        "First CMC clear of adjacent carpals."
+      ],
+      "complete": [
+        "First metacarpal included.",
+        "Trapezium shows concave profile; first metacarpal base shows convex profile.",
+        "Adjacent carpals do not obscure first CMC articulation."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "first-mcp-joint/folio": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        272
+      ],
+      "essential": [
+        "Both thumbs PA without rotation, including first metacarpals and MCPs.",
+        "Check rubber band and tape placement.",
+        "Thumbs at image center."
+      ],
+      "complete": [
+        "Both thumbs in unrotated PA projection; include first metacarpals and MCP joints.",
+        "Rubber band and medical tape appropriately positioned.",
+        "Thumbs at image center."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        274
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Slight digit separation without soft-tissue overlap.",
+        "Unrotated hand — symmetric metacarpal and phalangeal shaft curves, equal phalangeal soft tissue, visible nails centered on distal phalanges, evenly spaced metacarpal heads.",
+        "Flat hand with open IP and MCP joints."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits slightly separated with no soft-tissue overlap.",
+        "No rotation: metacarpal and phalangeal shaft concavities symmetric, phalangeal soft-tissue widths equal, visible nails centered on distal phalanges, and metacarpal heads evenly spaced.",
+        "IP and MCP joints open, consistent with hand lying flat."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/pa-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        279
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Slight digit separation without soft-tissue overlap.",
+        "At 45°, shaft gaps narrow from MC 2–3 to 4–5. MC 3–5 heads and bases partly overlap.",
+        "MCP joints open; IP joints open when digits are parallel to IR."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits slightly separated without soft-tissue overlap.",
+        "45° rotation: shaft spaces progressively decrease from MC 2–3 toward MC 4–5; heads and bases of MC 3–5 partially overlap.",
+        "MCP joints open; IP joints open when digits are parallel to IR."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/lateral-mediolateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        282
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Digits extended.",
+        "True lateral — phalanges, metacarpals and distal radius/ulna superimposed.",
+        "Thumb sharp and unobscured."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits extended.",
+        "True lateral: phalanges, metacarpals and distal radius/ulna superimposed.",
+        "Thumb sharp and unobscured."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/lateral-lateromedial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        282
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Digits extended.",
+        "True lateral — phalanges, metacarpals and distal radius/ulna superimposed.",
+        "Thumb sharp and unobscured."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits extended.",
+        "True lateral: phalanges, metacarpals and distal radius/ulna superimposed.",
+        "Thumb sharp and unobscured."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/fan-lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        282
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Digits extended and apart, each phalanx visible.",
+        "True lateral — metacarpals overlap, distal radius and ulna overlap.",
+        "Thumb sharp and unobscured."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits extended and separated to display individual phalanges.",
+        "Metacarpals and distal radius/ulna overlap in true lateral alignment.",
+        "Thumb sharp and unobscured."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/lateral-in-flexion": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        285
+      ],
+      "essential": [
+        "Fingertips through distal radius and ulna.",
+        "Digits flexed.",
+        "Overlap of phalanges, metacarpals and distal radius/ulna.",
+        "Thumb sharp and free of overlap."
+      ],
+      "complete": [
+        "Coverage extends from fingertips through the distal radius and ulna.",
+        "Digits flexed.",
+        "Phalanges and metacarpals overlap, as do distal radius and ulna.",
+        "Thumb sharp and free of overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hand/norgaard": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        286
+      ],
+      "essential": [
+        "Both hands, carpals to fingertips.",
+        "Metacarpal heads and proximal phalangeal bases clear."
+      ],
+      "complete": [
+        "Include both hands from carpals through fingertips.",
+        "Metacarpal heads and bases of proximal phalanges unobscured."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        289
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Finger flexion does not obscure metacarpals.",
+        "Carpals, metacarpals, radius and ulna unrotated.",
+        "Distal radioulnar joint space open."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Finger flexion does not obscure metacarpals.",
+        "Carpals, metacarpals, radius and ulna unrotated.",
+        "Distal radioulnar joint space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        290
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Flexed digits do not obscure metacarpals.",
+        "No rotation of carpals, metacarpals, radius or ulna."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Flexed digits do not obscure metacarpals.",
+        "No rotation of carpals, metacarpals, radius or ulna."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        293
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Distal radius and ulna superimposed.",
+        "Metacarpals superimposed."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Distal radius and ulna aligned in superimposition.",
+        "Metacarpals superimposed."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/pa-oblique-lateral-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        295,
+        296
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "At 45°, small MC 3–5 shaft gaps and slight distal radius/ulna overlap.",
+        "Lateral carpals visible, trapezium and distal half of scaphoid clear.",
+        "Trapeziotrapezoid and scaphotrapezial spaces open."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "45° rotation shown by small shaft gaps between MC 3–5 and slight distal radius/ulna overlap.",
+        "Lateral carpal bones displayed; trapezium and distal scaphoid half unobscured.",
+        "Trapeziotrapezoid and scaphotrapezial spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/ap-oblique-medial-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        298
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Medial carpal bones displayed.",
+        "Pisiform, triquetrum and hamate hook in profile without overlap."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Medial carpal bones displayed.",
+        "Pisiform, triquetrum and hamate hook in profile without overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/ulnar-deviation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        300
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Scaphoid articulations open.",
+        "Wrist unrotated.",
+        "Check maximal ulnar deviation by the ulna–fifth metacarpal angle."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Scaphoid articulations open.",
+        "Wrist unrotated.",
+        "Maximum ulnar deviation evidenced by angle between ulna and fifth metacarpal axes."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/radial-deviation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        301
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Medial carpal bones and their articulations shown.",
+        "Wrist unrotated.",
+        "Check maximal radial deviation by the radius–first metacarpal angle."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Medial carpal bones and their articulations shown.",
+        "Wrist unrotated.",
+        "Maximum radial deviation evidenced by angle between radius and first metacarpal axes."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/stecher": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        302
+      ],
+      "essential": [
+        "Distal radius/ulna, all carpals and proximal half of metacarpals.",
+        "Scaphoid and its articulations open."
+      ],
+      "complete": [
+        "Distal radius and ulna, all carpals and proximal half of metacarpals are included.",
+        "Scaphoid and its articulations open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/gaynor-hart-inferosuperior": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        314
+      ],
+      "essential": [
+        "Carpals arched.",
+        "Pisiform profiled without overlap.",
+        "Hamate hook visible."
+      ],
+      "complete": [
+        "Carpal bones form an arch.",
+        "Pisiform profiled without overlap.",
+        "Hamate hook visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "wrist/gaynor-hart-superoinferior": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        314
+      ],
+      "essential": [
+        "Carpals arched.",
+        "Pisiform profiled without overlap.",
+        "Hamate hook visible."
+      ],
+      "complete": [
+        "Carpal bones form an arch.",
+        "Pisiform profiled without overlap.",
+        "Hamate hook visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "forearm/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        317
+      ],
+      "essential": [
+        "Whole forearm, wrist and distal humerus.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Humeral epicondyles neither elongated nor foreshortened.",
+        "Elbow partly open when shoulder is in forearm plane.",
+        "Radioulnar space open."
+      ],
+      "complete": [
+        "Whole forearm including wrist and distal humerus.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Humeral epicondyles neither elongated nor foreshortened.",
+        "Elbow partly open when shoulder is in forearm plane.",
+        "Radioulnar space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "forearm/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        319
+      ],
+      "essential": [
+        "Whole forearm, wrist and distal humerus.",
+        "True lateral — distal radius/ulna and epicondyles superimposed. Radial head over coronoid, tuberosity anterior.",
+        "Elbow flexed 90°."
+      ],
+      "complete": [
+        "Entire forearm, wrist and distal humerus included.",
+        "True lateral: distal radius and ulna overlap; radial head overlaps coronoid; radial tuberosity points anteriorly; epicondyles superimposed.",
+        "Elbow flexed 90°."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "elbow/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        321
+      ],
+      "essential": [
+        "Elbow joint at exposure center.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Humeroradial joint open.",
+        "Unrotated epicondyles about equidistant from coronoid and olecranon fossae."
+      ],
+      "complete": [
+        "Elbow joint at exposure center.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Humeroradial joint open.",
+        "Epicondyles unrotated, with coronoid and olecranon fossae approximately equally distant from them."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "elbow/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        324
+      ],
+      "essential": [
+        "Elbow centered and flexed 90°.",
+        "Epicondyles aligned, radial tuberosity anterior. Radial head partly over coronoid, olecranon in profile.",
+        "Check trabeculae and displaced fat pads at front/back of distal humerus and front of proximal forearm."
+      ],
+      "complete": [
+        "Elbow centered and flexed 90°.",
+        "Epicondyles superimposed; radial tuberosity anterior; radial head partially overlaps coronoid; olecranon profiled.",
+        "Trabeculae and any displaced fat pads visible at anterior/posterior distal humerus and anterior proximal forearm."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "elbow/ap-oblique-medial-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        326
+      ],
+      "essential": [
+        "Elbow centered.",
+        "At 45° medial, coronoid in profile, medial epicondyle elongated, radial head/neck over ulna.",
+        "Trochlea visible.",
+        "Olecranon lies within its fossa."
+      ],
+      "complete": [
+        "Elbow centered.",
+        "45° medial rotation: coronoid profiled, medial epicondyle elongated, radial head and neck overlap ulna.",
+        "Trochlea visible.",
+        "Olecranon lies within its fossa."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "elbow/ap-oblique-lateral-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        327
+      ],
+      "essential": [
+        "Elbow centered.",
+        "At 45° lateral, radial head, neck and tuberosity clear of ulna. Lateral epicondyle elongated.",
+        "Capitulum visible."
+      ],
+      "complete": [
+        "Elbow centered.",
+        "45° lateral rotation: radial head, neck and tuberosity clear of ulna; lateral epicondyle elongated.",
+        "Capitulum visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "elbow/ap-partial-flexion-distal-humerus": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        329
+      ],
+      "essential": [
+        "Distal humerus unrotated and undistorted.",
+        "Proximal radius overlies ulna.",
+        "Elbow joint closed.",
+        "Proximal forearm markedly foreshortened.",
+        "Distal humeral trabeculae and elbow soft tissue visible."
+      ],
+      "complete": [
+        "Distal humerus unrotated and undistorted.",
+        "Proximal radius overlies ulna.",
+        "Elbow joint closed.",
+        "Proximal forearm markedly foreshortened.",
+        "Trabecular detail of distal humerus and soft tissue around elbow visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "elbow/ap-partial-flexion-proximal-forearm": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        332
+      ],
+      "essential": [
+        "Proximal radius and ulna undistorted and unrotated.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Elbow joint partly open.",
+        "Distal humerus foreshortened.",
+        "Proximal radius/ulna trabeculae and joint soft tissues visible."
+      ],
+      "complete": [
+        "Proximal radius and ulna undistorted and unrotated.",
+        "Radial head, neck and tuberosity slightly overlap proximal ulna.",
+        "Elbow joint partly open.",
+        "Distal humerus foreshortened.",
+        "Trabeculae of proximal radius/ulna and periarticular soft tissue visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "elbow/coyle-90": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        345
+      ],
+      "essential": [
+        "Radiocapitellar joint space open.",
+        "Radial head, neck and tuberosity in profile. Minimal coronoid overlap only.",
+        "Epicondyles distorted by angled CR.",
+        "Radial tuberosity points posteriorly.",
+        "Elbow flexed 90°."
+      ],
+      "complete": [
+        "Radiocapitellar joint space open.",
+        "Radial head, neck and tuberosity profiled; only small coronoid overlap allowed.",
+        "Epicondyles distorted by angled CR.",
+        "Radial tuberosity points posteriorly.",
+        "Elbow flexed 90°."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "elbow/coyle-80": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        345,
+        346
+      ],
+      "essential": [
+        "Coronoid–trochlear joint space open.",
+        "Coronoid profiled and elongated.",
+        "Ulna over radial head and neck.",
+        "Elbow flexed 80°."
+      ],
+      "complete": [
+        "Coronoid–trochlear joint space open.",
+        "Coronoid profiled and elongated.",
+        "Ulna overlaps radial head and neck.",
+        "Elbow flexed 80°."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "humerus/ap-upright": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        353,
+        358
+      ],
+      "essential": [
+        "Shoulder and elbow visible with mild beam divergence distortion.",
+        "Humeral epicondyles unrotated.",
+        "Head and greater tubercle profiled.",
+        "Lesser tubercle outline visible between head and greater tubercle."
+      ],
+      "complete": [
+        "Shoulder and elbow visible with mild divergence-related distortion.",
+        "Humeral epicondyles unrotated.",
+        "Head and greater tubercle profiled.",
+        "Lesser tubercle outline visible between head and greater tubercle."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "humerus/lateral-upright": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        355
+      ],
+      "essential": [
+        "Shoulder and elbow visible with mild divergence distortion.",
+        "Epicondyles superimposed.",
+        "Lesser tubercle profiled medially.",
+        "Greater tubercle overlaps humeral head."
+      ],
+      "complete": [
+        "Shoulder and elbow visible with mild beam-divergence distortion.",
+        "Epicondyles superimposed.",
+        "Lesser tubercle profiled medially.",
+        "Greater tubercle overlaps humeral head."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "humerus/ap-recumbent": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        353,
+        358
+      ],
+      "essential": [
+        "Shoulder and elbow visible with mild beam divergence distortion.",
+        "Humeral epicondyles unrotated.",
+        "Head and greater tubercle profiled.",
+        "Lesser tubercle outline visible between head and greater tubercle."
+      ],
+      "complete": [
+        "Shoulder and elbow visible with mild divergence-related distortion.",
+        "Humeral epicondyles unrotated.",
+        "Head and greater tubercle profiled.",
+        "Lesser tubercle outline visible between head and greater tubercle."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "humerus/lateral-recumbent": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        359,
+        360
+      ],
+      "essential": [
+        "Shoulder and elbow visible with mild beam divergence distortion.",
+        "Epicondyles superimposed.",
+        "Lesser tubercle profiled.",
+        "Greater tubercle overlaps humeral head."
+      ],
+      "complete": [
+        "Shoulder and elbow visible with mild divergence-related distortion.",
+        "Epicondyles superimposed.",
+        "Lesser tubercle profiled.",
+        "Greater tubercle overlaps humeral head."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "humerus/trauma-lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        361
+      ],
+      "essential": [
+        "Include distal humerus.",
+        "Epicondyles overlap."
+      ],
+      "complete": [
+        "Distal humerus included.",
+        "Epicondyles overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/ap-external-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        380,
+        381
+      ],
+      "essential": [
+        "Superior scapula, proximal humerus and clavicle — whole if IR crosswise, lateral half if lengthwise.",
+        "Humeral head profiled.",
+        "Greater tubercle profiled laterally.",
+        "Shoulder joint visible with slight head–glenoid overlap.",
+        "Lesser tubercle outline between head and greater tubercle."
+      ],
+      "complete": [
+        "Include superior scapula, proximal humerus and clavicle (whole clavicle for crosswise IR, lateral half for lengthwise).",
+        "Humeral head profiled.",
+        "Greater tubercle profiled laterally.",
+        "Scapulohumeral articulation visible with slight head/glenoid overlap.",
+        "Lesser tubercle outline between head and greater tubercle."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/ap-neutral-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        380,
+        381
+      ],
+      "essential": [
+        "Superior scapula, proximal humerus and clavicle — whole if IR crosswise, lateral half if lengthwise.",
+        "Greater tubercle partly overlaps head.",
+        "Head partially profiled.",
+        "Slight humeral head/glenoid overlap."
+      ],
+      "complete": [
+        "Include superior scapula, proximal humerus and clavicle (whole clavicle for crosswise IR, lateral half for lengthwise).",
+        "Greater tubercle partly overlaps head.",
+        "Head partially profiled.",
+        "Slight humeral head/glenoid overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/ap-internal-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        380,
+        381
+      ],
+      "essential": [
+        "Superior scapula, proximal humerus and clavicle — whole if IR crosswise, lateral half if lengthwise.",
+        "Lesser tubercle profiled toward medial side.",
+        "Greater tubercle outline overlies head.",
+        "More head–glenoid overlap than external or neutral rotation."
+      ],
+      "complete": [
+        "Include superior scapula, proximal humerus and clavicle (whole clavicle for crosswise IR, lateral half for lengthwise).",
+        "Lesser tubercle profiled toward medial side.",
+        "Greater tubercle outline overlies head.",
+        "Head overlaps glenoid more than in external or neutral rotation."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/grashey": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        385
+      ],
+      "essential": [
+        "Glenoid in profile.",
+        "Scapulohumeral joint open."
+      ],
+      "complete": [
+        "Glenoid in profile.",
+        "Scapulohumeral joint space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/lawrence-transthoracic-lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        390
+      ],
+      "essential": [
+        "Proximal humerus, scapula and clavicle visible through lung field.",
+        "Scapula overlies thoracic spine.",
+        "Unaffected clavicle and humerus above near shoulder."
+      ],
+      "complete": [
+        "Proximal humerus, scapula and clavicle visible through lung field.",
+        "Scapula overlies thoracic spine.",
+        "Unaffected clavicle and humerus above the shoulder closest to IR."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "shoulder/lawrence-inferosuperior-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        392
+      ],
+      "essential": [
+        "Slight shoulder joint overlap.",
+        "Coracoid anterior, lesser tubercle in anterior profile.",
+        "AC joint, acromion and lateral clavicle projected through humeral head."
+      ],
+      "complete": [
+        "Slight overlap at scapulohumeral articulation.",
+        "Coracoid directed anteriorly; lesser tubercle profiled anteriorly.",
+        "AC joint, acromion and lateral clavicle projected through humeral head."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "shoulder/scapular-y": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        402
+      ],
+      "essential": [
+        "Humeral head overlies glenoid; humeral shaft overlies scapular body.",
+        "Scapular body clear of bony thorax.",
+        "Acromion lateral and clear. Coracoid over or below clavicle.",
+        "Lateral scapula — vertebral and lateral borders superimposed."
+      ],
+      "complete": [
+        "Humeral head overlies glenoid; humeral shaft overlies scapular body.",
+        "Scapular body clear of bony thorax.",
+        "Acromion lateral and unobscured; coracoid may overlap clavicle or appear inferior to it.",
+        "Scapular lateral profile with vertebral and lateral borders superimposed."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "acromioclavicular-joints/pearson": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        416
+      ],
+      "essential": [
+        "Both AC joints with and without weights, one or two images.",
+        "No patient lean or rotation.",
+        "Check for separation under load."
+      ],
+      "complete": [
+        "Both AC joints shown with and without weights on one or two images.",
+        "No patient lean or rotation.",
+        "Weight-bearing views clearly display separation when present."
+      ],
+      "routine": [
+        "bilateralMarker",
+        "detail"
+      ]
+    },
+    "clavicle/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        420,
+        423
+      ],
+      "essential": [
+        "Whole clavicle centered.",
+        "Lateral half above scapula, medial half over thorax."
+      ],
+      "complete": [
+        "Entire clavicle at image center.",
+        "Lateral half projects above scapula; medial half overlaps thorax."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "clavicle/ap-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        421,
+        424
+      ],
+      "essential": [
+        "Full clavicle with AC and SC joints.",
+        "Lateral two-thirds above ribs and scapula, medial end over thorax.",
+        "Clavicle more horizontal than nonaxial AP."
+      ],
+      "complete": [
+        "Entire clavicle and AC/SC joints shown.",
+        "Lateral two-thirds above ribs and scapula; medial end overlies thorax.",
+        "Clavicle more horizontal than nonaxial AP."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "clavicle/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        420,
+        423
+      ],
+      "essential": [
+        "Whole clavicle centered.",
+        "Lateral half above scapula, medial half over thorax."
+      ],
+      "complete": [
+        "Entire clavicle at image center.",
+        "Lateral half projects above scapula; medial half overlaps thorax."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "clavicle/pa-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        421,
+        424
+      ],
+      "essential": [
+        "Full clavicle with AC and SC joints.",
+        "Lateral two-thirds above ribs and scapula, medial end over thorax.",
+        "Clavicle more horizontal than nonaxial AP."
+      ],
+      "complete": [
+        "Entire clavicle and AC/SC joints shown.",
+        "Lateral two-thirds above ribs and scapula; medial end overlies thorax.",
+        "Clavicle more horizontal than nonaxial AP."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "scapula/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        426
+      ],
+      "essential": [
+        "Lateral scapula clear of rib overlap.",
+        "Scapula horizontal rather than slanted.",
+        "Scapula clear through lung and ribs. Shallow breaths may blur lung.",
+        "Acromion and inferior angle included."
+      ],
+      "complete": [
+        "Lateral scapula clear of rib overlap.",
+        "Scapula horizontal rather than slanted.",
+        "Scapular detail visible through lung and ribs; shallow breathing may blur lung detail.",
+        "Acromion and inferior angle included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "scapula/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        427
+      ],
+      "essential": [
+        "Scapular borders superimposed.",
+        "Body clear of ribs, humerus clear of target.",
+        "Acromion and inferior angle included."
+      ],
+      "complete": [
+        "Medial and lateral scapular borders aligned.",
+        "Body clear of ribs; humerus clear of region of interest.",
+        "Acromion and inferior angle included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "scapula/ap-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        432
+      ],
+      "essential": [
+        "Oblique scapula, lateral border against ribs.",
+        "Acromion and inferior angle included."
+      ],
+      "complete": [
+        "Oblique scapula demonstrated with lateral border adjacent to ribs.",
+        "Acromion and inferior angle included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "toes/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        462
+      ],
+      "essential": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "No rotation — symmetric shaft curves and soft-tissue widths.",
+        "Axial projection opens IP and MTP joints."
+      ],
+      "complete": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "Phalanges unrotated with symmetric shaft concavity and soft-tissue width.",
+        "Axial projection opens IP and MTP joints."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "toes/ap-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        462
+      ],
+      "essential": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "No rotation — symmetric shaft curves and soft-tissue widths.",
+        "Axial projection opens IP and MTP joints."
+      ],
+      "complete": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "Phalanges unrotated with symmetric shaft concavity and soft-tissue width.",
+        "Axial projection opens IP and MTP joints."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "toes/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        465
+      ],
+      "essential": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "No rotation — symmetric shaft curves and soft-tissue widths.",
+        "IP and MTP spaces open."
+      ],
+      "complete": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "Phalanges unrotated with symmetric soft-tissue widths and shaft concavity.",
+        "IP and MTP spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "toes/ap-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        467
+      ],
+      "essential": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "Elevated side shows greater shaft concavity and soft-tissue width.",
+        "IP and MTP 2–5 open. First MTP visible even if closed."
+      ],
+      "complete": [
+        "Include entire toes and distal metatarsal ends.",
+        "Toes separated.",
+        "Elevated side shows greater shaft concavity and soft-tissue width.",
+        "IP and MTP 2–5 spaces open; first MTP visible, not necessarily open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "toes/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        472
+      ],
+      "essential": [
+        "Whole toe free of overlap. If unavoidable, keep proximal phalanx clear.",
+        "True lateral — normal visible nail in profile, plantar surfaces concave, no rotation."
+      ],
+      "complete": [
+        "Whole toe shown without neighboring overlap; if unavoidable, ensure proximal phalanx visible.",
+        "True lateral: normal visible nail profiled; plantar phalangeal surfaces concave; no phalangeal rotation."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "sesamoids/tangential-lewis": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        476
+      ],
+      "essential": [
+        "Sesamoids clear of first metatarsal.",
+        "Metatarsal heads included."
+      ],
+      "complete": [
+        "Sesamoids projected clear of first metatarsal.",
+        "Metatarsal heads included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "sesamoids/tangential-holly": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        476
+      ],
+      "essential": [
+        "Sesamoids clear of first metatarsal.",
+        "Metatarsal heads included."
+      ],
+      "complete": [
+        "Sesamoids projected clear of first metatarsal.",
+        "Metatarsal heads included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        483,
+        484
+      ],
+      "essential": [
+        "Toes through tarsals, possibly parts of calcaneus and talus.",
+        "No rotation — evenly spaced metatarsals 2–4.",
+        "Bases of metatarsals 2–5 overlap.",
+        "Axial beam improves IP, MTP and TMT joint visualization.",
+        "Medial/intermediate cuneiform articulation open."
+      ],
+      "complete": [
+        "Include toes through tarsals; portions of calcaneus and talus may be present.",
+        "No rotation: evenly spaced second through fourth metatarsals.",
+        "Bases of metatarsals 2–5 overlap.",
+        "Axial beam improves IP, MTP and TMT joint visualization.",
+        "Medial/intermediate cuneiform articulation open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/ap-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        483,
+        484
+      ],
+      "essential": [
+        "Toes through tarsals, possibly parts of calcaneus and talus.",
+        "No rotation — evenly spaced metatarsals 2–4.",
+        "Bases of metatarsals 2–5 overlap.",
+        "Axial beam improves IP, MTP and TMT joint visualization.",
+        "Medial/intermediate cuneiform articulation open."
+      ],
+      "complete": [
+        "Include toes through tarsals; portions of calcaneus and talus may be present.",
+        "No rotation: evenly spaced second through fourth metatarsals.",
+        "Bases of metatarsals 2–5 overlap.",
+        "Axial beam improves IP, MTP and TMT joint visualization.",
+        "Medial/intermediate cuneiform articulation open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/ap-oblique-medial-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        485
+      ],
+      "essential": [
+        "Entire foot from digits to heel.",
+        "Metatarsals 3–5 clear. Bases 1–2 over medial/intermediate cuneiforms. Less navicular, lateral cuneiform and cuboid overlap than AP.",
+        "Fifth metatarsal tuberosity visible.",
+        "Lateral TMT and intertarsal joints shown.",
+        "Sinus tarsi visible."
+      ],
+      "complete": [
+        "Entire foot from digits to heel.",
+        "Correct rotation: metatarsals 3–5 unobscured; first and second bases overlie medial/intermediate cuneiforms; navicular, lateral cuneiform and cuboid have reduced overlap relative to AP.",
+        "Fifth metatarsal tuberosity visible.",
+        "Lateral TMT and intertarsal joints shown.",
+        "Sinus tarsi visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/ap-oblique-lateral-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        487
+      ],
+      "essential": [
+        "Toes through tarsals, possibly parts of calcaneus and talus.",
+        "First and second metatarsal bases clear of overlap.",
+        "Minimal medial/intermediate cuneiform overlap.",
+        "Navicular less foreshortened than medial oblique."
+      ],
+      "complete": [
+        "Include toes through tarsals; portions of calcaneus and talus may be present.",
+        "First and second metatarsal bases clear of overlap.",
+        "Minimal medial/intermediate cuneiform overlap.",
+        "Navicular less foreshortened than medial oblique."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        489
+      ],
+      "essential": [
+        "Entire foot and distal lower leg.",
+        "Plantar surfaces of metatarsal heads superimposed.",
+        "Fibula overlies posterior tibia.",
+        "Tibiotalar joint visible."
+      ],
+      "complete": [
+        "Entire foot and distal lower leg.",
+        "Plantar surfaces of metatarsal heads superimposed.",
+        "Fibula overlies posterior tibia.",
+        "Tibiotalar articulation visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/weight-bearing-lateral-longitudinal-arch": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        490,
+        491
+      ],
+      "essential": [
+        "Entire foot and distal lower leg.",
+        "Plantar surfaces of metatarsal heads superimposed.",
+        "Fibula overlies posterior tibia.",
+        "Tibiotalar joint visible."
+      ],
+      "complete": [
+        "Entire foot and distal lower leg.",
+        "Plantar surfaces of metatarsal heads superimposed.",
+        "Fibula overlies posterior tibia.",
+        "Tibiotalar articulation visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "foot/weight-bearing-ap-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        493
+      ],
+      "essential": [
+        "Both feet centered on one image.",
+        "Toes through tarsals, possibly parts of calcaneus and talus.",
+        "Correct R/L and weight-bearing markers."
+      ],
+      "complete": [
+        "Both feet centered on one image.",
+        "Include toes through tarsals; portions of calcaneus and talus may be present.",
+        "Correct R/L and weight-bearing markers."
+      ],
+      "routine": [
+        "detail"
+      ]
+    },
+    "foot/weight-bearing-ap-axial-composite": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        496,
+        497
+      ],
+      "essential": [
+        "Whole foot, toes to heel.",
+        "Tarsals clear of lower-leg shadow.",
+        "Foot unrotated."
+      ],
+      "complete": [
+        "Include entire foot from toes to heel.",
+        "Lower-leg shadow does not obscure tarsals.",
+        "Foot unrotated."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "calcaneus/axial-plantodorsal": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        504
+      ],
+      "essential": [
+        "Calcaneus and talocalcaneal articulation included.",
+        "No rotation — sustentaculum tali in medial profile, no first or fifth metatarsal projecting sideways."
+      ],
+      "complete": [
+        "Calcaneus and talocalcaneal articulation included.",
+        "No rotation: sustentaculum tali profiled medially; neither first nor fifth metatarsal projects to either side."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "calcaneus/lateral-mediolateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        509,
+        510
+      ],
+      "essential": [
+        "Whole calcaneus, ankle articulation and adjacent tarsals included.",
+        "Unrotated heel — tuberosity in profile. Sinus tarsi, calcaneocuboid and talonavicular spaces open."
+      ],
+      "complete": [
+        "Whole calcaneus, ankle articulation and adjacent tarsals included.",
+        "Unrotated calcaneus: tuberosity profiled; sinus tarsi, calcaneocuboid and talonavicular spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        518
+      ],
+      "essential": [
+        "Ankle joint centered.",
+        "Both malleoli and talus included.",
+        "No rotation — tibial tubercle slightly over fibula, talus slightly over distal fibula. Medial talomalleolar joint clear.",
+        "Tibiotalar space visible."
+      ],
+      "complete": [
+        "Center the ankle joint in the exposed field.",
+        "Both malleoli and talus included.",
+        "No rotation: anterior tibial tubercle slightly overlaps fibula; talus slightly overlaps distal fibula; medial talomalleolar articulation free of overlap.",
+        "Tibiotalar space visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        520
+      ],
+      "essential": [
+        "Ankle joint centered.",
+        "Include distal tibia/fibula, talus, calcaneus and nearby tarsals.",
+        "Tibiotalar joint clear, talar domes aligned, fibula over posterior half of tibia.",
+        "Fifth metatarsal base and tuberosity visible for Jones fracture assessment."
+      ],
+      "complete": [
+        "Center the ankle joint in the exposed field.",
+        "Include distal tibia/fibula, talus, calcaneus and nearby tarsals.",
+        "Tibiotalar joint well seen with talar domes superimposed; fibula overlies posterior half of tibia.",
+        "Fifth metatarsal base and tuberosity visible to evaluate for Jones fracture."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/ap-oblique-medial-rotation": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        525
+      ],
+      "essential": [
+        "Ankle joint centered.",
+        "Distal tibia, fibula and talus included.",
+        "At 45°, distal tibiofibular joint open, distal tibia/fibula partly over talus."
+      ],
+      "complete": [
+        "Center the ankle joint in the exposed field.",
+        "Distal tibia, fibula and talus included.",
+        "45° rotation: distal tibiofibular articulation open; distal tibia/fibula partially overlap talus."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/mortise": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        528
+      ],
+      "essential": [
+        "Whole mortise centered; distal tibia, fibula and talus included.",
+        "At 15–20°, talofibular and tibiotalar joints open. Anterior tibial tubercle and superolateral talus clear of fibula."
+      ],
+      "complete": [
+        "Whole mortise centered; distal tibia, fibula and talus included.",
+        "15–20° rotation: talofibular and tibiotalar spaces open; anterior tibial tubercle and superolateral talus do not overlap fibula."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/ap-stress": {
+      "status": "method-description-only",
+      "sourcePages": [
+        518,
+        531
+      ],
+      "essential": [
+        "Lower leg aligned without rotation during stress.",
+        "Compare with neutral for joint widening on injured side."
+      ],
+      "complete": [
+        "Maintain lower-leg alignment without rotation during stress.",
+        "Evaluate injury-side joint-space widening on stress views; compare with neutral alignment."
+      ],
+      "routine": []
+    },
+    "ankle/weight-bearing-ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        533
+      ],
+      "essential": [
+        "Both ankles centered.",
+        "Medial mortise open.",
+        "Distal tibia and talus partly over distal fibula.",
+        "Lateral mortise closed."
+      ],
+      "complete": [
+        "Both ankles centered.",
+        "Medial mortise open.",
+        "Distal tibia and talus partly overlap distal fibula.",
+        "Lateral mortise closed."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "ankle/weight-bearing-lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        522
+      ],
+      "essential": [
+        "Ankle joint centered.",
+        "Include distal tibia/fibula, talus and adjacent tarsals.",
+        "Tibiotalar space clear, domes aligned, fibula over posterior half of tibia."
+      ],
+      "complete": [
+        "Center the ankle joint in the exposed field.",
+        "Include distal tibia/fibula, talus and adjacent tarsals.",
+        "Tibiotalar space visible, talar domes aligned; fibula overlaps posterior half of tibia."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "leg/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        535
+      ],
+      "essential": [
+        "Whole lower leg with ankle and knee on one or more images.",
+        "No rotation — moderate overlap at both tibiofibular joints, fibular shaft clear."
+      ],
+      "complete": [
+        "Whole lower leg with ankle and knee on one or more images.",
+        "Unrotated leg: proximal and distal tibiofibular articulations moderately overlap; fibular shaft clear of tibia."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "leg/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        537
+      ],
+      "essential": [
+        "Whole lower leg with ankle and knee on one or more images.",
+        "Distal fibula over posterior half of tibia. Tibia slightly overlaps fibular head. Moderate shaft separation away from joints.",
+        "Beam divergence may reduce femoral condyle superimposition."
+      ],
+      "complete": [
+        "Whole lower leg with ankle and knee on one or more images.",
+        "True lateral: distal fibula overlies posterior tibial half; proximal fibular head slightly overlapped by tibia; shaft separation moderate except at articulations.",
+        "Beam divergence may reduce femoral condyle superimposition."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        542
+      ],
+      "essential": [
+        "Knee fully extended if condition permits.",
+        "Whole knee unrotated — symmetric femoral condyles, centered tibial eminence, slight normal fibular head overlap, patella fully over femur.",
+        "Normal knee — femorotibial space open and equally wide on both sides."
+      ],
+      "complete": [
+        "Knee fully extended if condition permits.",
+        "Entire knee unrotated: femoral condyles symmetric; tibial eminence centered; normal fibular head slightly overlapped; patella entirely over femur.",
+        "Femorotibial space open with equal medial/lateral width in normal knee."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        545
+      ],
+      "essential": [
+        "Normal femorotibial space open and equally wide on both sides.",
+        "Knee extended as tolerated.",
+        "Femur unrotated when tibia normal.",
+        "Fibular head slightly overlaps tibia."
+      ],
+      "complete": [
+        "Normal femorotibial space open and equally wide medially/laterally.",
+        "Knee extended as tolerated.",
+        "Femur unrotated when tibia normal.",
+        "Fibular head slightly overlaps tibia."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        548
+      ],
+      "essential": [
+        "20–30° flexion. Femoral condyles aligned, medial more magnified.",
+        "Anterior medial condyle too close to patella → too much rotation toward IR. Too far → too little.",
+        "Medial condyle lower → too little cephalad CR. Lateral lower → too much.",
+        "Slight tibial overlap of fibular head. Less → overrotation. More → underrotation.",
+        "Patella in profile laterally.",
+        "Patellofemoral and femorotibial spaces open."
+      ],
+      "complete": [
+        "Flex knee 20–30°; femoral condyles superimposed (medial condyle more magnified).",
+        "If anterior medial condyle is nearer patella, rotation toward IR is excessive; if farther, rotation is insufficient.",
+        "Medial inferior condyle below lateral indicates insufficient cephalad CR; lateral inferior condyle below medial indicates excessive cephalad CR.",
+        "Fibular head slightly overlapped by tibia; excessive rotation reduces overlap, insufficient rotation increases it.",
+        "Patella in lateral profile.",
+        "Patellofemoral and femorotibial spaces open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/weight-bearing-ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        549
+      ],
+      "essential": [
+        "Both knees unrotated.",
+        "Joint spaces centered."
+      ],
+      "complete": [
+        "Both knees without rotation.",
+        "Joint spaces at center of exposure."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/weight-bearing-pa-rosenberg": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        550
+      ],
+      "essential": [
+        "Both knees unrotated, joints centered.",
+        "Tibial plateaus profiled.",
+        "Intercondylar fossae visible."
+      ],
+      "complete": [
+        "Both knees unrotated, joint spaces centered.",
+        "Tibial plateaus profiled.",
+        "Intercondylar fossae visible."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/lateral-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        552
+      ],
+      "essential": [
+        "Medial femoral and tibial condyles and tibial plateaus shown.",
+        "Fibula overlies lateral half of tibia.",
+        "Patellar edge just beyond lateral femoral condyle.",
+        "Knee joint open."
+      ],
+      "complete": [
+        "Medial femoral and tibial condyles and tibial plateaus shown.",
+        "Fibula overlies lateral half of tibia.",
+        "Patellar edge extends slightly beyond lateral femoral condyle.",
+        "Knee joint open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "knee/medial-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        554
+      ],
+      "essential": [
+        "Proximal tibiofibular joint open.",
+        "Posterior tibia, lateral femoral and tibial condyles and both tibial plateaus included.",
+        "Patellar edge slightly beyond medial femoral condyle.",
+        "Knee joint open."
+      ],
+      "complete": [
+        "Proximal tibiofibular articulation separated.",
+        "Posterior tibia, lateral femoral and tibial condyles and both tibial plateaus included.",
+        "Patellar edge slightly beyond medial femoral condyle.",
+        "Knee joint open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "intercondylar-fossa/holmblad": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        557
+      ],
+      "essential": [
+        "Intercondylar fossa open.",
+        "Posteroinferior femoral condylar surfaces displayed.",
+        "Open knee joint. One or both plateaus in profile with front and back margins aligned.",
+        "Patellar apex clear of fossa.",
+        "No rotation — slight tibiofibular overlap, intercondylar eminence centered."
+      ],
+      "complete": [
+        "Intercondylar fossa open.",
+        "Posteroinferior femoral condylar surfaces displayed.",
+        "Knee joint space open with one or both tibial plateaus in profile (anterior/posterior margins aligned).",
+        "Patellar apex clear of fossa.",
+        "No rotation: slight tibiofibular overlap and centered intercondylar eminence."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "intercondylar-fossa/camp-coventry": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        558,
+        559
+      ],
+      "essential": [
+        "Intercondylar fossa open.",
+        "Posteroinferior femoral condylar surfaces displayed.",
+        "Open knee joint. One or both plateaus in profile with front and back margins aligned.",
+        "Patellar apex clear of fossa.",
+        "No rotation — slight tibiofibular overlap, intercondylar eminence centered."
+      ],
+      "complete": [
+        "Intercondylar fossa open.",
+        "Posteroinferior femoral condylar surfaces displayed.",
+        "Knee joint space open with one or both tibial plateaus in profile (anterior/posterior margins aligned).",
+        "Patellar apex clear of fossa.",
+        "No rotation: slight tibiofibular overlap and centered intercondylar eminence."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "intercondylar-fossa/beclere": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        562
+      ],
+      "essential": [
+        "Intercondylar fossa open.",
+        "Posteroinferior condylar surfaces shown.",
+        "Intercondylar eminence and knee joint visible.",
+        "Patellar apex clear of fossa.",
+        "No rotation — slight tibiofibular overlap."
+      ],
+      "complete": [
+        "Intercondylar fossa open.",
+        "Posteroinferior condylar surfaces shown.",
+        "Intercondylar eminence and knee joint visible.",
+        "Patellar apex clear of fossa.",
+        "Slight tibiofibular overlap indicates no rotation."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "patella/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        564
+      ],
+      "essential": [
+        "Patella fully over femur.",
+        "No rotation."
+      ],
+      "complete": [
+        "Patella completely overlies femur.",
+        "No rotation."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "patella/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        566
+      ],
+      "essential": [
+        "Knee flexed 5–10°.",
+        "Patella in profile laterally.",
+        "Patellofemoral space open."
+      ],
+      "complete": [
+        "Knee flexed 5–10°.",
+        "Patella in lateral profile.",
+        "Patellofemoral space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "patella/hughston": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        568
+      ],
+      "essential": [
+        "Patella profiled.",
+        "Show femoral condyles and intercondylar sulcus.",
+        "Patellofemoral space open."
+      ],
+      "complete": [
+        "Patella profiled.",
+        "Femoral condyles and intercondylar sulcus visible.",
+        "Patellofemoral space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "patella/merchant": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        571
+      ],
+      "essential": [
+        "Both patellae profiled.",
+        "Femoral condyles and intercondylar sulci shown.",
+        "Patellofemoral joints open."
+      ],
+      "complete": [
+        "Both patellae profiled.",
+        "Femoral condyles and intercondylar sulci shown.",
+        "Patellofemoral articulations open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "patella/settegast": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        576
+      ],
+      "essential": [
+        "Patella profiled.",
+        "Show femoral condyles and intercondylar sulcus.",
+        "Patellofemoral space open."
+      ],
+      "complete": [
+        "Patella profiled.",
+        "Femoral condyles and intercondylar sulcus visible.",
+        "Patellofemoral space open."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "femur/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        578
+      ],
+      "essential": [
+        "Most of femur plus joint nearest injury or disease. Image other joint separately if indicated.",
+        "Proximal femoral neck not foreshortened.",
+        "Lesser trochanter absent beyond medial border or barely visible.",
+        "Distal femur shows no knee rotation.",
+        "Entire orthopedic appliance included if present."
+      ],
+      "complete": [
+        "Include most of the femur and the joint closest to the injury or pathology; obtain a second image of the other joint when indicated.",
+        "Proximal femoral neck not foreshortened.",
+        "Lesser trochanter absent beyond medial border or barely visible.",
+        "Distal femur shows no knee rotation.",
+        "Entire orthopedic appliance included if present."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "femur/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        582
+      ],
+      "essential": [
+        "Most of femur plus joint nearest injury or disease. Image other joint separately if indicated.",
+        "Entire orthopedic appliance included.",
+        "Knee — anterior condyles overlap, patella in profile, patellofemoral joint open. Divergence separates inferior condyles.",
+        "Hip — opposite thigh clear of proximal femur and hip. Greater trochanter over distal neck, lesser visible medially."
+      ],
+      "complete": [
+        "Include most of the femur and the joint closest to the injury or pathology; obtain a second image of the other joint when indicated.",
+        "Entire orthopedic appliance included.",
+        "With knee: anterior condylar surfaces overlap, patella profiled, patellofemoral space open; inferior condylar surfaces do not overlap owing to divergence.",
+        "With hip: opposite thigh clear of proximal femur and joint; greater trochanter overlies distal neck; lesser trochanter visible medially."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "pelvis-proximal-femora/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        613,
+        614
+      ],
+      "essential": [
+        "Entire pelvis and proximal femora included.",
+        "Lower spine centered. Equal edge distances for both ilia and both greater trochanters.",
+        "Symmetric iliac wings, obturator foramina and ischial spines. Sacrum and coccyx aligned with symphysis.",
+        "Full femoral necks clear, greater trochanters in profile. If visible, lesser trochanters stay at medial margins."
+      ],
+      "complete": [
+        "Entire pelvis and proximal femora included.",
+        "Ilia and greater trochanters equally distant from corresponding image edges; lower spine centered.",
+        "Pelvis unrotated: symmetric iliac wings, obturator foramina and ischial spines; sacrum/coccyx align with symphysis.",
+        "Femoral necks fully shown without overlap; greater trochanters profiled; visible lesser trochanters confined to medial femoral margins."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "pelvis-proximal-femora/modified-cleaves": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        618
+      ],
+      "essential": [
+        "Pelvis symmetric without rotation.",
+        "Acetabula, femoral heads and necks included.",
+        "Lesser trochanters medial.",
+        "Greater trochanters clear of necks. Overlap suggests excessive abduction.",
+        "Femoral axes diverge at equal angles."
+      ],
+      "complete": [
+        "Pelvis symmetric without rotation.",
+        "Acetabula, femoral heads and necks included.",
+        "Lesser trochanters medial.",
+        "Greater trochanters clear of necks; excessive abduction obstructs necks.",
+        "Femoral axes diverge at equal angles."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hip/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        624,
+        625
+      ],
+      "essential": [
+        "Adjacent ilium, pubis near symphysis, hip and proximal third of femur.",
+        "Femoral head seen through acetabulum with adequate penetration.",
+        "Full neck without foreshortening. Greater trochanter in profile, lesser barely or not visible beyond medial edge.",
+        "Entire orthopedic appliance included."
+      ],
+      "complete": [
+        "Include adjacent ilium and pubis near the symphysis, hip joint and proximal third of the femur.",
+        "Femoral head seen through acetabulum with adequate penetration.",
+        "Full neck axis not foreshortened; greater trochanter profiled; lesser trochanter not visible beyond medial edge or barely visible.",
+        "Entire orthopedic appliance included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hip/lauenstein": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        626
+      ],
+      "essential": [
+        "Center hip. Include joint, acetabulum and femoral head.",
+        "Greater trochanter overlaps femoral neck."
+      ],
+      "complete": [
+        "Hip joint centered; hip articulation, acetabulum and femoral head included.",
+        "Greater trochanter overlaps femoral neck."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hip/hickey": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        626
+      ],
+      "essential": [
+        "Center hip. Include joint, acetabulum and femoral head.",
+        "Cephalad angulation clears femoral neck of superimposition."
+      ],
+      "complete": [
+        "Hip joint centered; hip articulation, acetabulum and femoral head included.",
+        "Cephalad angulation clears femoral neck of superimposition."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "hip/danelius-miller": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        630,
+        631
+      ],
+      "essential": [
+        "Hip joint and acetabulum shown.",
+        "Femoral neck clear of greater trochanter.",
+        "Internal rotation — small lesser trochanter portion posteriorly, small greater portions anteriorly and posteriorly.",
+        "Ischial tuberosity below head/neck.",
+        "Opposite thigh soft tissue clear of hip and proximal femur.",
+        "Orthopedic appliance included in entirety."
+      ],
+      "complete": [
+        "Hip joint and acetabulum shown.",
+        "Femoral neck clear of greater trochanter.",
+        "Small lesser trochanter portion posteriorly; small greater trochanter portions anteriorly and posteriorly with proper internal rotation.",
+        "Ischial tuberosity below head/neck.",
+        "Opposite thigh soft tissue does not obscure hip or proximal femur.",
+        "Orthopedic appliance included in entirety."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "acetabulum/judet": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        637
+      ],
+      "essential": [
+        "Acetabulum at IR center.",
+        "Internal oblique — iliopubic column and posterior acetabular rim.",
+        "External oblique — ilioischial column and anterior acetabular rim."
+      ],
+      "complete": [
+        "Acetabulum at IR center.",
+        "Internal oblique shows iliopubic column and posterior acetabular rim.",
+        "External oblique shows ilioischial column and anterior acetabular rim."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "anterior-pelvic-bones/taylor-outlet": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        639,
+        640
+      ],
+      "essential": [
+        "Pubis and ischium magnified; pubic bones overlie sacrum/coccyx.",
+        "Obturator foramina symmetric.",
+        "Pubic and ischial rami near center.",
+        "Hip joints included."
+      ],
+      "complete": [
+        "Pubis and ischium magnified; pubic bones overlie sacrum/coccyx.",
+        "Obturator foramina symmetric.",
+        "Pubic and ischial rami near image center.",
+        "Hip joints included."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "anterior-pelvic-bones/bridgman-inlet": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        641
+      ],
+      "essential": [
+        "Medial superior and inferior pubic rami overlap.",
+        "Lateral two-thirds of pubic/ischial bones nearly superimposed.",
+        "Pubes and ischial spines symmetric.",
+        "Both hips and anterior pelvic bones."
+      ],
+      "complete": [
+        "Medial superior and inferior pubic rami overlap.",
+        "Lateral two-thirds of pubic/ischial bones nearly superimposed.",
+        "Pubes and ischial spines symmetric.",
+        "Include both hip joints and anterior pelvic bones."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "chest/pa": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        173
+      ],
+      "essential": [
+        "Lung apices through costophrenic angles.",
+        "No rotation — medial clavicles equidistant from spine.",
+        "Trachea centered.",
+        "Equal spine-to-outer-rib distances.",
+        "Shoulders forward, scapulae clear of lungs.",
+        "Above diaphragm — 10 posterior ribs on inspiration, at least one fewer on expiration.",
+        "Sharp heart and diaphragm borders.",
+        "Faint ribs and upper thoracic vertebrae through heart.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Include the lungs from their apices to the costophrenic angles.",
+        "No rotation: Medial clavicular ends equally distant from the spine.",
+        "Trachea centered.",
+        "Equal distances from spine to outer rib borders on each side.",
+        "Scapulae clear of lungs following anterior shoulder rotation.",
+        "10 posterior ribs above diaphragm on inspiration; at least one fewer on expiration.",
+        "Heart and diaphragmatic contours sharp.",
+        "Faint ribs and upper thoracic vertebrae visible through cardiac shadow.",
+        "Trace pulmonary vessels from the hila toward the lung margins."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        175,
+        176
+      ],
+      "essential": [
+        "Arms and soft tissues clear of upper lungs.",
+        "Costophrenic angles and visible apices included.",
+        "Hila near center, posterior ribs superimposed behind spine, sternum in profile, trachea midline.",
+        "Lungs vertical without forward or backward lean.",
+        "Thoracic disc spaces and foramina open unless scoliosis is present.",
+        "Sharp heart and diaphragm borders.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Arms and their soft tissue clear of upper lungs.",
+        "Costophrenic angles and unobscured portions of apices included.",
+        "No rotation: hila approximately at image center; posterior ribs superimposed behind spine; sternum in profile; trachea at midline.",
+        "Long axes of lungs vertical with no forward/backward lean.",
+        "Thoracic intervertebral joint spaces and foramina open except with scoliosis.",
+        "Heart and diaphragmatic contours sharp.",
+        "Trace pulmonary vessels from the hila toward the lung margins."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        189
+      ],
+      "essential": [
+        "Lung apices through costophrenic angles.",
+        "No rotation — medial clavicles equidistant from spine.",
+        "Trachea centered.",
+        "Equal spine-to-outer-rib distances.",
+        "Clavicles more horizontal than on PA.",
+        "About 1 inch of apices above clavicles.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Include the lungs from their apices to the costophrenic angles.",
+        "No rotation: Medial clavicular ends equally distant from the spine.",
+        "Trachea centered.",
+        "Equal distances from spine to outer rib borders on each side.",
+        "Clavicles more horizontal than on PA.",
+        "About 1 inch of apices above clavicles.",
+        "Trace pulmonary vessels from the hila toward the lung margins."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/pa-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        183,
+        184
+      ],
+      "essential": [
+        "Lung apices through costophrenic angles.",
+        "Air-filled trachea.",
+        "At 45°, heart and mediastinum in elevated lung field.",
+        "LAO best shows right lung; RAO best shows left.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Include the lungs from their apices to the costophrenic angles.",
+        "Air-filled trachea.",
+        "At 45° obliquity, heart and mediastinum within elevated-side lung field.",
+        "LAO best shows right lung; RAO best shows left.",
+        "Trace pulmonary vessels from the hila toward the lung margins."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/ap-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        187
+      ],
+      "essential": [
+        "Lung apices through costophrenic angles.",
+        "Air-filled trachea.",
+        "LPO best shows left lung; RPO best shows right.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Include the lungs from their apices to the costophrenic angles.",
+        "Air-filled trachea.",
+        "LPO best shows left lung; RPO best shows right.",
+        "Trace pulmonary vessels from the hila toward the lung margins."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/lordotic": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        193
+      ],
+      "essential": [
+        "Whole apices and adjacent upper lung regions.",
+        "Horizontal clavicles above apices. Sternal ends overlap only rib 1 or 2.",
+        "Medial clavicular ends equally distant from spine.",
+        "Distorted ribs with anterior and posterior portions overlapping.",
+        "Apical pulmonary vessels visible."
+      ],
+      "complete": [
+        "Whole apices and adjacent upper lung regions.",
+        "Clavicles horizontal above apices with sternal ends overlapping only rib 1 or 2.",
+        "Medial clavicular ends equally distant from spine.",
+        "Anterior and posterior rib portions overlap and appear distorted.",
+        "Apical pulmonary vessels visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/lordotic-oblique": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        193
+      ],
+      "essential": [
+        "Dependent apex and entire affected lung.",
+        "Apical pulmonary vessels visible."
+      ],
+      "complete": [
+        "Dependent apex and entire lung on affected side included.",
+        "Apical pulmonary vessels visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/ap-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        195
+      ],
+      "essential": [
+        "Whole apices and adjacent upper lung regions.",
+        "Horizontal clavicles above apices. Sternal ends overlap only rib 1 or 2.",
+        "Medial clavicular ends equally distant from spine.",
+        "Distorted ribs with anterior and posterior portions overlapping.",
+        "Apical pulmonary vessels visible."
+      ],
+      "complete": [
+        "Whole apices and adjacent upper lung regions.",
+        "Clavicles horizontal above apices with sternal ends overlapping only rib 1 or 2.",
+        "Medial clavicular ends equally distant from spine.",
+        "Anterior and posterior rib portions overlap and appear distorted.",
+        "Apical pulmonary vessels visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/pa-axial": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        197
+      ],
+      "essential": [
+        "Full apices and adjacent upper lungs.",
+        "Clavicles below apices, medial ends equidistant from spine.",
+        "Apical vascular markings visible."
+      ],
+      "complete": [
+        "Entire apices and appropriate adjacent lung included.",
+        "Clavicles project below apices; medial ends equally distant from spine.",
+        "Apical vascular markings visible."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "chest/decubitus": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        200
+      ],
+      "essential": [
+        "Entire affected side from apex to costophrenic angles.",
+        "No rotation — medial clavicles equidistant from spine.",
+        "Arms clear of region of interest.",
+        "Faint spine, vessels from hila to lung margins."
+      ],
+      "complete": [
+        "Entire affected side from apex through costophrenic angles.",
+        "Medial clavicular ends equally distant from spine; no rotation.",
+        "Arms clear of region of interest.",
+        "Spine faintly visible; vascular markings extend from hila to lung periphery."
+      ],
+      "routine": [
+        "decubitusMarker"
+      ]
+    },
+    "chest/lateral-decubitus": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        203
+      ],
+      "essential": [
+        "Whole lungs including front and back margins.",
+        "Arms clear of upper lungs.",
+        "Thorax in true lateral alignment.",
+        "T7 at IR center.",
+        "Vessels traceable from hila to lung margins."
+      ],
+      "complete": [
+        "Complete lung fields including anterior and posterior margins.",
+        "Arms clear of upper lungs.",
+        "Thorax in true lateral alignment.",
+        "T7 at IR center.",
+        "Pulmonary vessels visible from hilar regions to lung periphery."
+      ],
+      "routine": [
+        "decubitusMarker"
+      ]
+    },
+    "soft-tissue-neck/ap": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        153
+      ],
+      "essential": [
+        "Air column — pharynx to proximal trachea for upper airway, midcervical to midthoracic for trachea and superior mediastinum.",
+        "No rotation — spinous processes centered on cervical bodies and equidistant from pedicles."
+      ],
+      "complete": [
+        "For upper airway, show air-filled pharynx through proximal trachea; for trachea/superior mediastinum, show air-filled airway from midcervical to midthoracic level.",
+        "No rotation: spinous processes equally distant from pedicles and aligned with cervical body midline."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "soft-tissue-neck/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        155
+      ],
+      "essential": [
+        "Air column — pharynx to proximal trachea for upper airway, midcervical to midthoracic for trachea and superior mediastinum.",
+        "No tilt or rotation — facets overlap, disc spaces open, mandibular rami overlap or nearly overlap."
+      ],
+      "complete": [
+        "For upper airway, show air-filled pharynx through proximal trachea; for trachea/superior mediastinum, show air-filled airway from midcervical to midthoracic level.",
+        "Cervical spine neither rotated nor tilted: zygapophyseal joints overlap and intervertebral spaces open; mandibular rami overlap or nearly overlap."
+      ],
+      "routine": [
+        "marker",
+        "detail"
+      ]
+    },
+    "abdomen/ap-supine": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        217
+      ],
+      "essential": [
+        "Symphysis through upper abdomen. Tall or wide patients may need two exposures.",
+        "Spine centered. Equal edge distances for ribs, pelvis and hips.",
+        "Lumbar spinous processes centered on vertebral bodies.",
+        "Symmetric iliac wings and, if visible, ischial spines.",
+        "Check lateral abdominal wall, properitoneal fat stripe, psoas, lower liver edge, kidneys, lower ribs and lumbar transverse processes."
+      ],
+      "complete": [
+        "Cover symphysis to upper abdomen across the examination; two exposures may be needed for tall/wide patients.",
+        "Spine centered; ribs, pelvis and hips equally distant from lateral image edges.",
+        "Lumbar spinous processes centered within vertebral bodies.",
+        "Ischial spines symmetric when included; iliac wings symmetric.",
+        "Exposure demonstrates lateral abdominal wall and properitoneal fat stripe, psoas, lower liver margin, kidneys, lower ribs and lumbar transverse processes."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "abdomen/ap-upright": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        217
+      ],
+      "essential": [
+        "Symphysis through upper abdomen. Tall or wide patients may need two exposures.",
+        "Spine centered. Equal edge distances for ribs, pelvis and hips.",
+        "Lumbar spinous processes centered on vertebral bodies.",
+        "Symmetric iliac wings and, if visible, ischial spines.",
+        "Check lateral abdominal wall, properitoneal fat stripe, psoas, lower liver edge, kidneys, lower ribs and lumbar transverse processes.",
+        "Upright — sharp diaphragm without motion. Consider crosswise field for larger patients."
+      ],
+      "complete": [
+        "Cover symphysis to upper abdomen across the examination; two exposures may be needed for tall/wide patients.",
+        "Spine centered; ribs, pelvis and hips equally distant from lateral image edges.",
+        "Lumbar spinous processes centered within vertebral bodies.",
+        "Ischial spines symmetric when included; iliac wings symmetric.",
+        "Exposure demonstrates lateral abdominal wall and properitoneal fat stripe, psoas, lower liver margin, kidneys, lower ribs and lumbar transverse processes.",
+        "Upright image includes motion-free diaphragm; crosswise field may be appropriate for larger patients."
+      ],
+      "routine": [
+        "uprightMarker"
+      ]
+    },
+    "abdomen/pa-upright": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        217
+      ],
+      "essential": [
+        "Symphysis through upper abdomen. Tall or wide patients may need two exposures.",
+        "Spine centered. Equal edge distances for ribs, pelvis and hips.",
+        "Lumbar spinous processes centered on vertebral bodies.",
+        "Symmetric iliac wings and, if visible, ischial spines.",
+        "Check lateral abdominal wall, properitoneal fat stripe, psoas, lower liver edge, kidneys, lower ribs and lumbar transverse processes.",
+        "Upright — sharp diaphragm without motion. Consider crosswise field for larger patients."
+      ],
+      "complete": [
+        "Cover symphysis to upper abdomen across the examination; two exposures may be needed for tall/wide patients.",
+        "Spine centered; ribs, pelvis and hips equally distant from lateral image edges.",
+        "Lumbar spinous processes centered within vertebral bodies.",
+        "Ischial spines symmetric when included; iliac wings symmetric.",
+        "Exposure demonstrates lateral abdominal wall and properitoneal fat stripe, psoas, lower liver margin, kidneys, lower ribs and lumbar transverse processes.",
+        "Upright image includes motion-free diaphragm; crosswise field may be appropriate for larger patients."
+      ],
+      "routine": [
+        "uprightMarker"
+      ]
+    },
+    "abdomen/ap-decubitus": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        219,
+        220
+      ],
+      "essential": [
+        "Diaphragm sharp without motion.",
+        "Both flanks. If too wide, include entire lower side for fluid or upper side for free air.",
+        "Abdominal wall, flank structures and diaphragm shown.",
+        "Lumbar spinous processes centered on vertebral bodies.",
+        "Symmetric iliac wings and, if visible, ischial spines.",
+        "Abdominal contents identifiable without contrast."
+      ],
+      "complete": [
+        "Diaphragm sharp without motion.",
+        "Both abdominal sides included; if too wide, include entire dependent side for suspected fluid or upper side for suspected free air.",
+        "Abdominal wall, flank structures and diaphragm shown.",
+        "Lumbar spinous processes centered within vertebral bodies.",
+        "Ischial spines symmetric when included; iliac wings symmetric.",
+        "Abdominal contents identifiable without contrast."
+      ],
+      "routine": [
+        "decubitusMarker"
+      ]
+    },
+    "abdomen/lateral": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        221
+      ],
+      "essential": [
+        "No rotation — iliac wings and lumbar pedicles superimposed, foramina open.",
+        "Include diaphragm and as much abdomen as possible.",
+        "Abdominal contents visible without contrast."
+      ],
+      "complete": [
+        "No rotation: iliac wings and lumbar pedicles superimposed; intervertebral foramina open.",
+        "With diaphragm included, show as much remaining abdomen as possible.",
+        "Abdominal contents visible without contrast."
+      ],
+      "routine": [
+        "marker"
+      ]
+    },
+    "abdomen/lateral-dorsal": {
+      "status": "source-checked-draft",
+      "sourcePages": [
+        224
+      ],
+      "essential": [
+        "No rotation — iliac wings and lumbar pedicles superimposed, foramina open.",
+        "Include diaphragm and as much abdomen as possible.",
+        "Abdominal contents visible without contrast."
+      ],
+      "complete": [
+        "No rotation: iliac wings and lumbar pedicles superimposed; intervertebral foramina open.",
+        "With diaphragm included, show as much remaining abdomen as possible.",
+        "Abdominal contents visible without contrast."
+      ],
+      "routine": [
+        "decubitusMarker"
+      ]
+    }
+  }
+}

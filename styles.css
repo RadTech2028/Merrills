@@ -1476,6 +1476,15 @@ dialog:has(#viewer) {
 .evaluation li { padding: 7px 0; }
 .evaluation li::marker { color: var(--blue); }
 .evaluation li + li { border-top: 1px solid var(--line); }
+/* Shared by home and the full positioning guide. */
+.criteria-head{flex-wrap:wrap;gap:8px}
+.criteria-head [role=group]{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--base)}
+.criteria-head button{padding:10px 13px;border-radius:7px;color:var(--muted);font-size:14px;font-weight:600}
+.criteria-head button[aria-pressed=true]{color:var(--blue);background:var(--hover)}
+.evaluation>small{display:block;margin:8px 0;color:var(--muted)}
+.criteria-body h4,.criteria-body summary{font-size:14px;font-weight:650;margin:14px 0 2px}
+.criteria-body summary{cursor:pointer;color:var(--blue);padding:6px 0}
+.study .flip[aria-expanded=true] span.criteria-answer{text-align:left;display:block;line-height:1.5;font-size:16px;color:var(--text)}
 .technique { margin-top: 18px; font-size: 14px; }
 .technique summary { cursor: pointer; padding-block: 6px; }
 .quiz-status { display: block; margin-top: 14px; color: var(--muted); }
