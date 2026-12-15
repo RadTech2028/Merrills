@@ -389,7 +389,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "hard",
-    "question": "An employee advocates for community resources that allow people with disabilities to participate fully in society. Which of the four core values emphasizes this collective responsibility?",
+    "question": "An employee advocates for community resources that allow people with disabilities to participate fully in society. Which human-rights value emphasizes this collective responsibility?",
     "choices": [
       "Autonomy",
       "Individualism",
@@ -416,7 +416,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which core value is violated most directly when a staff member speaks about a conscious patient as though the patient were an object rather than a person?",
+    "question": "Which human-rights value is violated when a staff member speaks about a conscious patient as though the patient were an object rather than a person?",
     "choices": [
       "Acculturation",
       "Solidarity",
@@ -470,7 +470,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "easy",
-    "question": "Which departmental change best reflects the accessibility principles discussed in the chapter?",
+    "question": "Which imaging department change best improves accessibility for patients with disabilities?",
     "choices": [
       "Require a caregiver to attend every appointment",
       "Provide accessible pathways and reasonable accommodations",
@@ -3791,7 +3791,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "hard",
-    "question": "A patient's pressure is measured with the arm unsupported and hanging well below heart level. Which change best improves comparability with a conventional seated measurement?",
+    "question": "During seated blood pressure measurement, the arm is unsupported and hangs well below heart level. Which adjustment improves the accuracy of the measurement?",
     "choices": [
       "Raise the arm well above the head",
       "Support the arm at approximately heart level",
@@ -4493,7 +4493,7 @@
     "scope": "Fall 2026",
     "type": "multiple-choice",
     "difficulty": "medium",
-    "question": "Which pair is especially relevant to occupational exposure to infected blood in the imaging department?",
+    "question": "Which pair of viruses is particularly relevant to occupational exposure to infected blood in the imaging department?",
     "choices": [
       "Influenza virus and rhinovirus",
       "Mycobacterium tuberculosis and influenza virus",

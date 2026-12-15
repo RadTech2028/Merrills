@@ -3331,7 +3331,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Electrons have ____ energy.",
+    "question": "What type of energy do electrons possess because of their motion?",
     "choices": [],
     "answer": [
       "Kinetic."
@@ -6270,7 +6270,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Proper adjustment of the ____ is necessary to accurately display location of the exposure field.",
+    "question": "Which component of a light-field collimator must be properly aligned to display the X-ray exposure field accurately?",
     "choices": [],
     "answer": [
       "Mirror."
@@ -6422,7 +6422,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What are some other beam restriction devices?",
+    "question": "Besides an adjustable light-field collimator, which traditional beam restriction devices can be used in radiography?",
     "choices": [],
     "answer": [
       "Aperture diaphragms and cones/cylinders."
@@ -6880,7 +6880,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "Why do the shutters reduce penumbra along the periphery of the beam?",
+    "question": "Why do the lower collimator shutters reduce penumbra at the edge of the X-ray beam?",
     "choices": [],
     "answer": [
       "Because of their greater distance from the focal spot."
@@ -7644,7 +7644,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "Bone has the highest atomic number due to.",
+    "question": "Compared with air, fat and muscle, which element contributes to the relatively high effective atomic number of bone?",
     "choices": [],
     "answer": [
       "Calcium."
@@ -7916,7 +7916,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "Disease that causes the affected body tissue to decrease in thickness, effective atomic number, and/or tissue density.",
+    "question": "What type of pathological condition decreases tissue thickness, effective atomic number, and/or density?",
     "choices": [],
     "answer": [
       "Destructive condition."
@@ -9028,7 +9028,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the most common target angle?",
+    "question": "What is the commonly taught typical anode target angle in a diagnostic X-ray tube?",
     "choices": [],
     "answer": [
       "12 degrees."
@@ -11358,7 +11358,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "How many rpm do rotors commonly spin at?",
+    "question": "What is the typical rotation speed of a standard-speed rotating-anode X-ray tube?",
     "choices": [],
     "answer": [
       "3200–3600 rpm."
@@ -11840,7 +11840,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the protective housing lined with?",
+    "question": "What material lines the protective housing of an X-ray tube?",
     "choices": [],
     "answer": [
       "Lead."
@@ -12022,7 +12022,7 @@
     "scope": "Fall 2026",
     "type": "short-answer",
     "difficulty": "easy",
-    "question": "What is the dielectric oil used for?",
+    "question": "What is the purpose of dielectric oil in the X-ray tube housing?",
     "choices": [],
     "answer": [
       "To insulate the high voltage components and absorb heat."
@@ -13014,7 +13014,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "Scattered photon has ____ frequency and ____ wavelength than the incident photon.",
+    "question": "After Compton scattering, the scattered photon generally has ____ frequency and ____ wavelength than the incident photon.",
     "choices": [],
     "answer": [
       "Lower, longer."
@@ -17236,7 +17236,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "If distance increases, the exposure ____?",
+    "question": "If the distance from the X-ray source increases while exposure factors remain constant, receptor exposure in free air ____.",
     "choices": [],
     "answer": [
       "Decreases."
@@ -17296,7 +17296,7 @@
     "scope": "Fall 2026",
     "type": "fill-in",
     "difficulty": "easy",
-    "question": "When distance doubles, beam intensity becomes ____ of the original, therefore requiring ____ the mAs to maintain exposure?",
+    "question": "If SID doubles with kVp and other factors unchanged, beam intensity becomes ____ of its original value, requiring ____ the original mAs to maintain receptor exposure.",
     "choices": [],
     "answer": [
       "1/4, 4x."

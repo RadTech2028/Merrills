@@ -75,7 +75,8 @@ const [classes, { parts }, media, banks] = await Promise.all(
 const [requirements, ...loadedBanks] = await Promise.all([json("competencies.json"), ...banks.map(json)]);
 const questions = catalog(loadedBanks.flat());
 const standard = item => !item.studyScope || item.studyScope === "class";
-const choices=questions.filter(selectable);
+const publishedQuestions=questions.filter(q=>q.reviewStatus!=="pending-source-verification");
+const choices=publishedQuestions.filter(selectable);
 const classroom = choices.filter(standard);
 let customCards = [];
 try {
@@ -775,7 +776,7 @@ const deck = [
     front:v.part.name+" · "+v.name+"\nWhat are the evaluation criteria?",
     back:v.evaluation.join("\n\n"), region:v.part.id
   })),
-  ...questions.map(recallCard).filter(Boolean),
+  ...publishedQuestions.map(recallCard).filter(Boolean),
   ...customCards,
 ].map(item=>{
   const override=overrides[item.id];

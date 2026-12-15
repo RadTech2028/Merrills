@@ -22802,7 +22802,7 @@
     ],
     "answer": "30° medial oblique",
     "source": "Merrill’s Atlas Test Bank, 15th ed. · Ch. 5 · Item 102",
-    "reviewStatus": "atlas-corrected",
+    "reviewStatus": "pending-source-verification",
     "id": "pos1-05-15831c5e1b07",
     "answerIndex": 2,
     "sourceId": "merrills-atlas",
@@ -23246,7 +23246,7 @@
     "chapterTitle": "Upper Extremity",
     "topic": "Digits and thumb",
     "type": "multiple-choice",
-    "question": "Do you position the 4th and 5th digits mediolateral or lateromedial and why?",
+    "question": "For lateral projections of the fourth and fifth fingers, which beam direction is preferred and why?",
     "choices": [
       "Mediolateral to increase magnification",
       "Lateromedial to deliberately increase OID",
@@ -32170,7 +32170,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "AP shoulder",
     "type": "multiple-choice",
-    "question": "Which humeral rotation results when the back of the hand rests against the hip?",
+    "question": "For an AP shoulder, which humeral rotation results when the back of the hand rests against the hip?",
     "choices": [
       "Abduction",
       "Internal rotation",
@@ -32208,7 +32208,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "AP shoulder",
     "type": "multiple-choice",
-    "question": "Which humeral rotation results when the palm rests against the thigh?",
+    "question": "For an AP shoulder, which humeral rotation results when the palm rests against the thigh?",
     "choices": [
       "Lateral position",
       "Neutral position",
@@ -32697,7 +32697,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Clavicle",
     "type": "multiple-choice",
-    "question": "How is the tube angled in the AP axial clavicle for a standing patient?",
+    "question": "What CR angulation is used for an upright AP axial clavicle when the patient is not in a lordotic position?",
     "choices": [
       "15–30° caudad",
       "40–50° cephalad",
@@ -36837,7 +36837,7 @@
     "chapterTitle": "Shoulder Girdle",
     "topic": "Lawrence inferosuperior axial shoulder",
     "type": "multiple-choice",
-    "question": "Approximately how far are head, shoulders and elbow elevated for supine Lawrence positioning?",
+    "question": "For the supine inferosuperior axial shoulder (Lawrence method), approximately how far are the head, shoulders and elbow elevated?",
     "choices": [
       "7 inches",
       "1 inch",
@@ -38425,7 +38425,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Ankle",
     "type": "multiple-choice",
-    "question": "How far should you collimate above the ankle joint in a lateral foot projection?",
+    "question": "Where should the superior collimation border be positioned relative to the medial malleolus for a lateral foot?",
     "choices": [
       "At the tibial tuberosity",
       "At the level of the medial malleolus only",
@@ -39092,7 +39092,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Ankle",
     "type": "multiple-choice",
-    "question": "What limb rotation is required for a standard 45° ankle oblique?",
+    "question": "How many degrees of medial rotation are required for the AP oblique ankle projection that opens the distal tibiofibular joint?",
     "choices": [
       "45",
       "15",
@@ -39171,7 +39171,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Ankle",
     "type": "multiple-choice",
-    "question": "What open joint space is shown on an oblique ankle projection (45° rotation)?",
+    "question": "Which joint space is open on an AP oblique ankle with 45° medial rotation?",
     "choices": [
       "Distal tibiofibular",
       "Proximal tibiofibular",
@@ -40629,7 +40629,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Femur",
     "type": "multiple-choice",
-    "question": "According to Merrill’s AP proximal femur positioning, how much is the limb internally rotated when safe?",
+    "question": "For an AP proximal femur projection using the Chapter 7 positioning guide, how far is the limb rotated internally when safe?",
     "choices": [
       "5–10°",
       "30–35°",
@@ -40714,7 +40714,7 @@
     ],
     "answer": "Internally 15–20° to place the femoral necks parallel IR",
     "source": "Anki · Ch. 7",
-    "reviewStatus": "editorially-reviewed",
+    "reviewStatus": "pending-source-verification",
     "distractorProvenance": [
       "editorial revision",
       "editorial revision",
@@ -41221,7 +41221,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Femur",
     "type": "multiple-choice",
-    "question": "Why do you have to pull out the table bucky when doing a femur projection?",
+    "question": "When checking detector coverage for a tabletop femur projection, why might the radiographer pull out the Bucky tray to check the IR position?",
     "choices": [
       "To increase the OID of the femur",
       "To make sure anatomy is included because the light field could be deceiving. Need to go by IR rather than light field",
@@ -41493,7 +41493,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Foot",
     "type": "multiple-choice",
-    "question": "Through what angle is the foot rotated for a standard AP oblique?",
+    "question": "What degree of medial rotation is used for a routine AP oblique foot?",
     "choices": [
       "15°",
       "45°",
@@ -41610,7 +41610,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Foot",
     "type": "multiple-choice",
-    "question": "What happens if the rotation of the foot in the AP oblique projection is increased more than 30°?",
+    "question": "What happens when medial rotation exceeds 30° for an AP oblique foot?",
     "choices": [
       "The first and second metatarsal bases become completely separated",
       "The lateral cuneiform becomes less superimposed",
@@ -43039,7 +43039,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Knee",
     "type": "multiple-choice",
-    "question": "Approximately how much lower is the medial femoral condyle relative to the lateral condyle when the femur is vertical?",
+    "question": "When the femur is vertical, approximately how many degrees of angular difference are there between the inferior surfaces of the medial and lateral femoral condyles?",
     "choices": [
       "15",
       "3 to 5",
@@ -43270,7 +43270,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Knee",
     "type": "multiple-choice",
-    "question": "On a lateral knee, what change suggests overrotation rather than underrotation?",
+    "question": "On a mediolateral knee radiograph, what change in proximal tibiofibular overlap suggests overrotation rather than underrotation?",
     "choices": [
       "Equal superimposition of femoral condyles only",
       "Decreased superimposition of fibular head with tibia",
@@ -43707,7 +43707,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Knee",
     "type": "multiple-choice",
-    "question": "What side of the body is the patient laying on for a lateral knee?",
+    "question": "For a routine recumbent mediolateral knee, which side should the patient lie on?",
     "choices": [
       "On the unaffected side",
       "On the affected side",
@@ -43900,7 +43900,7 @@
     "chapterTitle": "Lower Extremity",
     "topic": "Knee",
     "type": "multiple-choice",
-    "question": "Which femoral condyle is more magnified on a lateral knee radiograph?",
+    "question": "Which femoral condyle is more magnified on a mediolateral knee radiograph?",
     "choices": [
       "Medial condyle",
       "Lateral condyle",
@@ -48006,7 +48006,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "AP hip",
     "type": "multiple-choice",
-    "question": "How can the femoral neck be localized using the ASIS and pubic symphysis?",
+    "question": "In the AP hip positioning guide, how is the femoral neck localized using the ASIS and pubic symphysis?",
     "choices": [
       "From the ASIS, move 2½ inches superiorly",
       "From the midpoint of that line, move 1 inch proximally",
@@ -48135,7 +48135,7 @@
     ],
     "answer": "2 inches distal on a line drawn perpendicular to the midpoint of a line between ASIS and pubic symphysis",
     "source": "Merrill’s Atlas Test Bank, 15th ed. · Ch. 8 · Item 22",
-    "reviewStatus": "source-rewritten",
+    "reviewStatus": "pending-source-verification",
     "id": "pos1-08-9099f8a6c7a5",
     "answerIndex": 1,
     "sourceId": "merrills-atlas",
@@ -48471,7 +48471,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "AP hip",
     "type": "multiple-choice",
-    "question": "What IR orientations are used for the routine AP hip and lateral hip projections, respectively?",
+    "question": "How is the image receptor oriented for an AP hip and a Lauenstein lateral hip, respectively?",
     "choices": [
       "Lengthwise; lengthwise",
       "Crosswise; lengthwise",
@@ -48512,7 +48512,7 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "AP pelvis",
     "type": "multiple-choice",
-    "question": "Approximately how far superior to the pubic symphysis does the CR enter for an AP pelvis?",
+    "question": "For an AP pelvis, approximately how many inches superior or inferior to the pubic symphysis does the CR enter?",
     "choices": [
       "3; superior",
       "2; inferior",

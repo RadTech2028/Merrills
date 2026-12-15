@@ -1803,7 +1803,7 @@
     "studyPriority": "first_pass",
     "source": "Merrill’s Atlas, 15th ed. test bank · PDF p. 227 · Q94",
     "classification": "unknown",
-    "reviewStatus": "editorially-rewritten",
+    "reviewStatus": "pending-source-verification",
     "revision": 2
   },
   {
@@ -2065,7 +2065,7 @@
     "chapter": 9,
     "chapterTitle": "Vertebral Column",
     "type": "multiple-choice",
-    "question": "Locate the CR entrance for the Ferguson method relative to the pubic symphysis.",
+    "question": "For the AP axial Ferguson lumbosacral projection, where does the CR enter relative to the pubic symphysis?",
     "choices": [
       "At the pubic symphysis",
       "At the level of the ASISs",
@@ -2737,7 +2737,7 @@
     "chapter": 9,
     "chapterTitle": "Vertebral Column",
     "type": "multiple-choice",
-    "question": "Which longer SID is suggested to reduce intervertebral joint-space distortion on an AP lumbar view?",
+    "question": "What longer SID, in inches, is suggested to reduce intervertebral joint-space distortion on an AP lumbar spine projection?",
     "choices": [
       "72",
       "48",
@@ -2758,7 +2758,7 @@
     "chapter": 9,
     "chapterTitle": "Vertebral Column",
     "type": "multiple-choice",
-    "question": "How far superior to the iliac crests is the CR centered when imaging the lumbar vertebrae alone in AP?",
+    "question": "For an AP lumbar spine projection excluding the sacrum, how many inches above the iliac crests is the CR centered?",
     "choices": [
       "4",
       "2",
@@ -6416,7 +6416,7 @@
     "chapter": 11,
     "chapterTitle": "Cranium",
     "type": "multiple-choice",
-    "question": "By approximately what age are the paranasal sinuses fully developed?",
+    "question": "By approximately what age, in years, are the paranasal sinuses fully developed?",
     "choices": [
       "18",
       "8",
@@ -8980,7 +8980,7 @@
     "chapter": 15,
     "chapterTitle": "Digestive System",
     "type": "multiple-choice",
-    "question": "What fasting interval is traditionally specified for a stomach contrast examination?",
+    "question": "How many hours of fasting are traditionally specified before a stomach contrast examination?",
     "choices": [
       "4",
       "12",
@@ -11018,7 +11018,7 @@
     "chapter": 16,
     "chapterTitle": "Urinary System and Venipuncture",
     "type": "multiple-choice",
-    "question": "Within what early time interval after injection do most life-threatening contrast reactions develop, according to the text?",
+    "question": "According to the text, most life-threatening contrast reactions occur immediately or within how many minutes after injection?",
     "choices": [
       "20",
       "10",
@@ -11207,7 +11207,7 @@
     "chapter": 16,
     "chapterTitle": "Urinary System and Venipuncture",
     "type": "multiple-choice",
-    "question": "What interval after IV contrast injection is described for initial opacification of the collecting system?",
+    "question": "Within how many minutes after IV contrast injection is initial opacification of the renal collecting system described for a conventional IVU?",
     "choices": [
       "12 to 18",
       "0.5 to 1",
@@ -11228,7 +11228,7 @@
     "chapter": 16,
     "chapterTitle": "Urinary System and Venipuncture",
     "type": "multiple-choice",
-    "question": "What time after injection does the text associate with the greatest renal contrast concentration during IVU?",
+    "question": "How many minutes after IV contrast injection does the text associate with the greatest renal contrast concentration during conventional IVU?",
     "choices": [
       "20 to 30",
       "6 to 9",
@@ -11249,7 +11249,7 @@
     "chapter": 16,
     "chapterTitle": "Urinary System and Venipuncture",
     "type": "multiple-choice",
-    "question": "What elapsed-time range is described for routine serial IVU images?",
+    "question": "Between which two elapsed times, in minutes, are routine serial IVU images traditionally obtained?",
     "choices": [
       "3 and 20",
       "5 and 30",
@@ -11270,7 +11270,7 @@
     "chapter": 16,
     "chapterTitle": "Urinary System and Venipuncture",
     "type": "multiple-choice",
-    "question": "What postinjection time range is described for 30-degree AP oblique IVU images?",
+    "question": "Between which two postinjection times, in minutes, are 30° AP oblique IVU images traditionally obtained?",
     "choices": [
       "2 and 10",
       "5 and 10",
@@ -12994,7 +12994,7 @@
     "chapter": 20,
     "chapterTitle": "Mobile Radiography",
     "type": "multiple-choice",
-    "question": "What SID does the text recommend to minimize exposure time during conventional mobile radiography?",
+    "question": "What SID, in inches, does the text recommend to minimize exposure time during conventional mobile radiography?",
     "choices": [
       "48",
       "30",
@@ -13015,7 +13015,7 @@
     "chapter": 20,
     "chapterTitle": "Mobile Radiography",
     "type": "multiple-choice",
-    "question": "Beyond what SID may mobile-unit mA limitations require a longer exposure time?",
+    "question": "Beyond what SID, in inches, may mobile-unit mA limitations require a longer exposure time according to the described technique?",
     "choices": [
       "40",
       "48",
@@ -13036,7 +13036,7 @@
     "chapter": 20,
     "chapterTitle": "Mobile Radiography",
     "type": "multiple-choice",
-    "question": "Beyond what SID may a longer mobile exposure time increase the risk of motion blur, according to the text?",
+    "question": "Beyond what SID, in inches, may a longer mobile exposure time increase the risk of motion blur according to the described technique?",
     "choices": [
       "72",
       "30",
@@ -13162,7 +13162,7 @@
     "chapter": 20,
     "chapterTitle": "Mobile Radiography",
     "type": "multiple-choice",
-    "question": "What is the minimum mobile radiography source-to-skin distance specified in the cited federal equipment standard?",
+    "question": "What minimum source-to-skin distance, in inches, is specified for mobile radiography in the federal equipment standard cited by the text?",
     "choices": [
       "24",
       "15",
