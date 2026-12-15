@@ -28,12 +28,19 @@ export function studyText(text) {
     .replace(/, with the latter emphasized by Merrill’s| (?:according to|in this edition of|in) Merrill’s/g,"")
     .replace(/^Merrill’s: /,"").replace(/^=\s*/,"");
 }
-export function recallCard(q) {
-  if (q.flashcard === false || /math|calculat/i.test([q.type,q.focus,q.unit].join(" "))) return null;
+export function recallCard(q, override) {
+  if (q.reviewStatus === "pending-source-verification" || q.flashcard === false || /math|calculat/i.test([q.type,q.focus,q.unit].join(" "))) return null;
   const front = (q.type==="true-false" ? "True or false?\n" : "") + studyText(q.question);
   const back = [q.answer].flat().map(studyText).join(" / ");
+  const revisedFront = studyText(override?.front);
+  const revisedBack = studyText(override?.back);
+  if (!standalone(front,back) && !(revisedFront && revisedBack)) return null;
+  const result = {...q,front:revisedFront || front,back:revisedBack || back};
+  return standalone(result.front,result.back) ? result : null;
+}
+function standalone(front,back) {
   // Leave prompts needing distractors or numbered statements in the quiz modes.
   if (!front || !back || /^which .*\b(not|incorrect|false)\b/i.test(front) || /\b(?:following|except|listed|these|options?|choices?|distractors?|which list|which set|which combination|which statement|which pair|which sequence|which group|which example|which description|which is true|which is false)\b|\b1[.)] .*?2[.)] |\bA[.)] .*?B[.)] /i.test(front)
-    || /(?:all|none|both) of the above|^(?:[1-4]|[A-D])(?:,| and | & | only)|^all (?:three|four)$/i.test(back)) return null;
-  return {...q,front,back};
+    || /(?:all|none|both) of the above|^(?:[1-4]|[A-D])(?:,| and | & | only)|^all (?:three|four)$/i.test(back)) return false;
+  return true;
 }

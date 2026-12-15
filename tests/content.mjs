@@ -59,6 +59,12 @@ const criteria = data("guides/evaluation-criteria.json"),
   guides = data("guides/projections.json").parts.flatMap((p) =>
     p.views.map((v) => guideView(p, v, criteria)),
   );
+for (const [id, reference] of Object.entries(data("references.json").shared)) {
+  assert(guides.some(view => (view.mediaKey || view.id) === id), id);
+  assert(["patient", "xray"].includes(reference.kind), id);
+  assert(reference.caption?.trim(), id);
+  assert(fs.existsSync("images/" + reference.file), reference.file);
+}
 for (const v of catalog(guides)) {
   if (v.competency)
     assert(

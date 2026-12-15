@@ -1,4 +1,5 @@
 import { zipSync, strToU8 } from "./assets/zip.js";
+import { contentAudit } from "./content-audit.js";
 const repo = "https://github.com/RadTech2028/Merrills";
 const source = repo + "/blob/main/";
 const firebase = "https://console.firebase.google.com/project/radtech-3ec05/";
@@ -81,12 +82,14 @@ export function manager(
     esc,
     deck,
     questions,
+    choices,
     views,
     classes,
     anatomy,
     sites,
     requirements,
     photosFor,
+    references,
     banks,
     loadedBanks,
     tour,
@@ -106,6 +109,7 @@ export function manager(
     region: part.name,
     unit: part.region,
     media: photosFor({ ...v, part }),
+    shared: references.shared[v.mediaKey || v.id],
   }));
   const library = {
     Flashcards: deck.map(
@@ -285,46 +289,8 @@ export function manager(
       return;
     }
     if (i === 1) {
-      const audit = {};
-      const flag = (label, id) => (audit[label] ??= []).push(id);
-      for (const v of guides) {
-        for (const field of ["purpose", "patientPositions", "evaluation"])
-          if (!v[field]?.length) flag("Missing " + field, v.id);
-        if (!v.media[0].length) flag("Missing positioning photo", v.id);
-        if (!v.media[1].length) flag("Missing radiograph", v.id);
-      }
-      const ids = new Set(library.Flashcards.map((q) => q.id));
-      for (const kind of ["Questions", "Flashcards"]) {
-        const seen = new Map();
-        for (const row of library[kind]) {
-          const text = (row.front || row.question || "").trim().toLowerCase();
-          if (seen.has(text))
-            flag("Repeated " + kind, [seen.get(text), row.id]);
-          seen.set(text, row.id);
-          if (!row.unit) flag("Missing unit", row.id);
-          if (!row.course) flag("Missing course", row.id);
-          if (!(row.back || row.answer)) flag("Empty answer", row.id);
-          if (kind === "Questions" && !ids.has(row.id))
-            flag("Quiz only", row.id);
-          if (kind === "Flashcards" && row.back?.length < 12)
-            flag("Short answers to check", row.id);
-          if (/\ba[.)] .+?b[.)] /s.test(text))
-            flag("Possible choice list", row.id);
-        }
-      }
-      for (const c of classes)
-        for (const [code, units] of Object.entries(c[3]))
-          for (const unit of units.split(",")) {
-            if (
-              ![...questions, ...deck].some(
-                (r) => r.course === "RAD " + code && r.unit === unit,
-              )
-            )
-              flag(
-                "Units without questions or cards",
-                "RAD " + code + " · " + unit,
-              );
-          }
+      const audit = contentAudit({guides,library,choices,deck,classes});
+      panel.insertAdjacentHTML("beforeend", "<p>Short answers and quiz-only items are review indicators, not automatic errors. Shared images do not replace exact projection references.</p>");
       for (const [key, rows] of Object.entries(audit))
         action(key + " · " + rows.length, () => show(json(rows)));
       action("Download audit", () => download("audit.json", json(audit)));
@@ -332,6 +298,7 @@ export function manager(
         const paths = [
           ...new Set([
             ...guides.flatMap((v) => v.media.flat()),
+            ...guides.map((v) => v.shared?.file).filter(Boolean),
             ...library.Anatomy.map((a) => a.file),
           ]),
         ];

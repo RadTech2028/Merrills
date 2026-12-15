@@ -787,14 +787,12 @@ const deck = [
     front:v.part.name+" · "+v.name+"\nWhat are the evaluation criteria?",
     back:criteriaAnswer(v), region:v.part.id, studyScope:v.studyScope
   })),
-  ...originals.filter(q=>q.reviewStatus!=="pending-source-verification").map(recallCard).filter(Boolean),
-  ...customCards,
-].map(item=>{
-  const override=overrides[item.id];
-  if(override && find(item.id))return item;
-  if(override)return {...item,front:override.front||item.front,back:override.back||item.back};
-  return item;
-});
+  ...originals.map(q=>recallCard(q,overrides[q.id])).filter(Boolean),
+  ...customCards.map(item=>{
+    const override=overrides[item.id];
+    return override ? {...item,front:override.front||item.front,back:override.back||item.back} : item;
+  }),
+];
 function completion(pool, attempted,visual=true) {
   if (!pool.length) return "<small>No questions published yet</small>";
   const count = pool.filter(q=>attempted.has(q.id)).length;
@@ -1029,7 +1027,7 @@ function drawPage() {
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=13").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
+    import("./manager.js?v=14").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,choices,views,classes,anatomy,sites,requirements,photosFor,references,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
