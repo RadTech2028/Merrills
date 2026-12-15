@@ -1,4 +1,4 @@
-import { terms, termIndex, dailyPool, optionsFor } from "./learning.js";
+import { terms, termIndex } from "./learning.js?v=22";
 export function local(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -108,17 +108,7 @@ export function bookmarks(
   fields.oninput = draw;
   draw();
 }
-export function dashboard({
-  host,
-  classes,
-  profile,
-  account,
-  choices,
-  state,
-  standard,
-  icon,
-  render,
-}) {
+export function dashboard({ host, classes, profile, account, icon, render }) {
   const override = "semester:" + account;
   const selected = local(override, null);
   const index =
@@ -143,104 +133,12 @@ export function dashboard({
     items.length
       ? `<details><summary>${label} · ${items.length}</summary><div class="cards">${items.map((x) => card(x, true)).join("")}</div></details>`
       : "";
-  const eligible = choices.filter(standard);
   host.innerHTML = `<div class="row term-heading"><h2>${terms[index]?.[0] || "Classes"}</h2><select aria-label="Current semester">${["Automatic", ...terms.map((t) => t[0])].map((t, i) => `<option value="${i - 1}" ${i - 1 === selected ? "selected" : ""}>${t}</option>`).join("")}</select></div>
  <div class="cards ${index < 0 ? "" : "current"}">${index < 0 ? classes.map((c) => `<a class="course" href="#classes/${Object.keys(c[3])[0]}"><span style="--accent:${c[2]}">${icon(c[1])}</span><div>${c[0]}<small>RAD ${Object.keys(c[3]).join(" / ")}</small></div></a>`).join("") : current.map((x) => card(x)).join("")}</div>
  ${index < 0 ? "" : group("Previous classes", past) + group("Upcoming classes", future)}
- <form class="panel daily"><strong>Daily Quiz</strong><select aria-label="Daily Quiz class"><option value="mixed">Mixed classes</option>${codes
-   .filter((code) => eligible.some((x) => x.course === "RAD " + code))
-   .map((code) => `<option value="${code}">RAD ${code}</option>`)
-   .join(
-     "",
-   )}</select><label><input type="checkbox"> Include supplemental</label><button class="primary"></button></form>`;
+`;
   host.querySelector(".term-heading select").onchange = (e) => {
     if (keep(override, +e.target.value)) render();
     else alert("Browser storage unavailable.");
   };
-  const form = host.querySelector("form"),
-    select = form.querySelector("select");
-  const extra = form.querySelector("input"),
-    pref = "daily-choice:" + account;
-  const last = local(pref, {});
-  if ([...select.options].some((o) => o.value === last?.code))
-    select.value = last.code;
-  extra.checked = !!last?.extra;
-  const mode = () => select.value + (extra.checked ? "-extra" : "");
-  function update() {
-    const { session } = dailySession(
-      account,
-      mode(),
-      extra.checked
-        ? choices.filter((q) => q.studyScope !== "arrt-only")
-        : eligible,
-      current,
-      state,
-    );
-    form.querySelector("button").textContent =
-      session.answers.length === session.ids.length
-        ? "View results"
-        : session.answers.length
-          ? "Resume quiz"
-          : "Start · " + session.ids.length;
-  }
-  form.onchange = update;
-  update();
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    keep(pref, { code: select.value, extra: extra.checked });
-    location.hash = "practice/daily/" + mode();
-  };
-}
-export function currentCodes(profile, account) {
-  const n = local("semester:" + account, null);
-  return (
-    ((Number.isInteger(n) && terms[n]) || terms[termIndex(profile)])?.[1] || []
-  );
-}
-export function dailySession(account, code, eligible, current, state) {
-  const today = new Date().toDateString(),
-    key = "daily:" + account + ":" + code;
-  const course = code.split("-")[0];
-  const pool = eligible.filter(
-    (q) =>
-      course === "mixed" ||
-      [q.course, ...(q.relatedCourses || [])].includes("RAD " + course),
-  );
-  const byID = new Map(pool.map((q) => [q.id, q]));
-  let session = local(key, null);
-  if (
-    session?.date !== today ||
-    !Array.isArray(session.ids) ||
-    !session.ids.length ||
-    session.ids.length > 10 ||
-    !Array.isArray(session.answers) ||
-    session.answers.length > session.ids.length ||
-    !session.ids.every((id, i) => {
-      const choices = byID.get(id)?.choices,
-        order = session.orders?.[i];
-      return (
-        choices &&
-        Array.isArray(order) &&
-        order.length === choices.length &&
-        new Set(order).size === order.length &&
-        order.every((n) => Number.isInteger(n) && choices[n] != null)
-      );
-    }) ||
-    !session.answers.every(
-      (a, i) =>
-        Array.isArray(a) &&
-        a.length &&
-        a.every((x) => byID.get(session.ids[i]).choices.includes(x)),
-    )
-  ) {
-    const items = dailyPool(pool, current, state, today + code + account);
-    session = {
-      date: today,
-      ids: items.map((x) => x.id),
-      answers: [],
-      orders: items.map((q) => optionsFor(q).map((x) => q.choices.indexOf(x))),
-    };
-  }
-  const items = session.ids.map((id) => byID.get(id));
-  return { items, session, store: () => keep(key, session) };
 }

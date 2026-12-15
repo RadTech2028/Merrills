@@ -1,5 +1,5 @@
-import {dashboard,bookmarks,currentCodes,dailySession} from "./personal.js";
-import {selectStudy} from "./selector.js?v=21";
+import {dashboard,bookmarks} from "./personal.js?v=22";
+import {selectStudy} from "./selector.js?v=22";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -10,7 +10,7 @@ import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
-import { rate, flashcards, due } from "./review.js?v=21";
+import { rate, flashcards, due } from "./review.js?v=22";
 import { drill } from "./drill.js";
 import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
@@ -26,7 +26,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=19";
-import { quiz,selectable } from "./quiz.js?v=21";
+import { quiz,selectable } from "./quiz.js?v=22";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -814,7 +814,6 @@ function course(c) {
     const pool=classroom.filter(q=>inCourse(q,code));
     return `<section class="panel pad block course-level" data-code="${code}"><details><summary><h2>${esc(level(c,i))} · RAD ${code}</h2>
       ${completion(pool,attempted)}</summary>
-      <details class="grades"><summary>Grade calculator</summary><div></div></details>
       ${code==="111" ? link("clinical/semester","RAD 111 semester tracker") : ""}
       <div class="study-actions">${link("practice/"+code,"Practice")}${link("flashcards/"+code,"Flashcards")}${link("exams/"+code,"Exam")}</div>
       ${c[3][code].split(",").map(unit=>{
@@ -828,15 +827,6 @@ function course(c) {
 }
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
-  if(code==="daily"&&mode==="practice"){
-    const account=user()?.uid||"guest"
-    const pool=unit?.endsWith("-extra")?choices.filter(q=>q.studyScope!=="arrt-only"):classroom
-    const daily=dailySession(account,unit||"mixed",pool,currentCodes(student(),account),state)
-    main.innerHTML=back("home","Dashboard")+'<h1>Daily Quiz</h1><section class="panel pad study" id="study"></section>'
-    daily.store()
-    quiz($("#study"),daily.items,false,esc,save,value,10,daily)
-    return
-  }
   if(code==="item"){
     const item=(cards?deck:choices).find(i=>i.id===routeText(unit));
     main.innerHTML='<section class="panel pad study" id="study"></section>';
@@ -976,7 +966,7 @@ function drawPage() {
       banner() +
       `<div class="center"><div id="term"></div>${guide(last(), false)}</div>` +
       side();
-    dashboard({host:$("#term"),classes,profile:student(),account:user()?.uid||"guest",choices,state,standard,icon,render})
+    dashboard({host:$("#term"),classes,profile:student(),account:user()?.uid||"guest",icon,render})
     bind(last(), false);
     showSyncError();
     const notice = $("#notice");
@@ -1061,13 +1051,6 @@ function drawPage() {
       return;
     }
     main.innerHTML = c ? course(c) : "<h1>Classes</h1>" + classOverview();
-    for(const el of main.querySelectorAll(".grades"))el.ontoggle=async()=>{
-      if(!el.open||el.dataset.ready)return
-      const {calculator}=await import("./grades.js")
-      if(!el.isConnected)return
-      calculator(el.querySelector("div"),user()?.uid||"guest",el.closest("[data-code]").dataset.code,esc)
-      el.dataset.ready="true"
-    }
     if(c&&unit==="level"){const node=main.querySelector(`[data-code="${code}"]`);node.querySelector("details").open=true;requestAnimationFrame(()=>node.scrollIntoView({block:"nearest"}))}
   } else if(route==="guides" && !code && Object.hasOwn(states,location.hash.split("/")[3])){
     const k=location.hash.split("/")[3];

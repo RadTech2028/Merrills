@@ -59,35 +59,3 @@ export function matchesAnswers(q, submitted) {
       : submitted.length === 1)
   );
 }
-export function dailyPool(pool, current, state, seed) {
-  let n = 2166136261;
-  for (const ch of seed) n = Math.imul(n ^ ch.charCodeAt(0), 16777619);
-  const random = () =>
-    (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const list = shuffle(pool, random),
-    selected = [],
-    seen = new Set();
-  const take = (test, count) => {
-    for (const q of list) {
-      if (!count || selected.length === 10) break;
-      const key = q.question.trim().toLowerCase().replace(/\s+/g, " ");
-      if (seen.has(key) || seen.has(q.id) || !test(q)) continue;
-      seen.add(key);
-      seen.add(q.id);
-      selected.push(q);
-      count--;
-    }
-  };
-  const now = (q) =>
-    [q.course, ...(q.relatedCourses || [])].some((c) =>
-      current.includes(c.slice(4)),
-    );
-  const review = (q) => ["again", "hard", "due"].includes(state(q));
-  take(review, 3);
-  take((q) => !now(q) && state(q) !== "new" && !review(q), 2);
-  take(now, 5);
-  take((q) => state(q) !== "new", 2);
-  take(now, 10);
-  take(() => true, 10);
-  return shuffle(selected, random);
-}
