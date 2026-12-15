@@ -49188,14 +49188,14 @@
     "chapterTitle": "Pelvis and Hip",
     "topic": "Anatomy, pathology and positioning principles",
     "type": "multiple-choice",
-    "question": "What does ASIS stand for?",
+    "question": "Which palpable pelvic landmark lies at the anterior end of the iliac crest?",
     "choices": [
       "Posterior superior iliac spine",
       "Anterior inferior iliac spine",
-      "Anterior Superior Iliac spine",
+      "Anterior superior iliac spine",
       "Posterior inferior iliac spine"
     ],
-    "answer": "Anterior Superior Iliac spine",
+    "answer": "Anterior superior iliac spine",
     "source": "Anki · Ch. 8",
     "reviewStatus": "editorially-reviewed",
     "distractorProvenance": [
@@ -49204,6 +49204,7 @@
       "editorial revision"
     ],
     "id": "pos1-08-79e01852b9d3",
+    "revision": 2,
     "answerIndex": 2,
     "sourceId": "merrills-atlas",
     "studyScope": "class",

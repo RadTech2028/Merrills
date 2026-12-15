@@ -1,1 +1,146 @@
-{}
+{
+  "rad-101-pre1-anki-0315": {
+    "front": "After a cascade of electron transitions initiated by inner-shell ionization, what remains?",
+    "back": "An outer-shell vacancy remains; the atom stays ionized until an electron is replaced."
+  },
+  "rad-101-pre1-anki-0167": {
+    "front": "Why is tungsten suitable for an X-ray tube anode target?",
+    "back": "High atomic number, high melting point, and high heat conductivity."
+  },
+  "pos1-01-8559ddbe8a92": {
+    "front": "Where is smooth muscle found, and how is it controlled?",
+    "back": "In the walls of hollow organs; involuntary control."
+  },
+  "pos1-01-24be4226947c": {
+    "front": "How is skeletal muscle characterized by structure and control?",
+    "back": "Striated and generally under voluntary control."
+  },
+  "pos1-01-bde9caa0054f": {
+    "front": "What essential identification information belongs on a radiographic image?",
+    "back": "Patient identifier, examination date, and correct anatomical side marker."
+  },
+  "pos1-01-8e9630be025a": {
+    "front": "How is source-to-image distance measured when the X-ray tube is angled?",
+    "back": "Along the central ray, accounting for the geometry."
+  },
+  "pos1-01-54821bf2d4ea": {
+    "front": "What does the ALARA principle require in radiography?",
+    "back": "Use the lowest reasonable radiation dose consistent with diagnostic image quality."
+  },
+  "pos1-02-d51f775cd3ce": {
+    "front": "How is the patient positioned for an upright lordotic chest?",
+    "back": "The patient leans backward with the shoulders against the image receptor."
+  },
+  "pos1-02-882c61d3df6b": {
+    "front": "Name the four abdominal quadrants.",
+    "back": "Right upper (RUQ), left upper (LUQ), right lower (RLQ), left lower (LLQ)."
+  },
+  "pos1-02-dbd45644b7d1": {
+    "front": "Where are the dorsal surfaces of the hand and foot in anatomical position?",
+    "back": "Posterior surface of the hand and superior surface of the foot."
+  },
+  "pos1-02-c64d84f3ace0": {
+    "front": "Name the three structural classifications of joints.",
+    "back": "Fibrous, cartilaginous, and synovial."
+  },
+  "pos1-03-515a9ee94fc1": {
+    "front": "An adult PA chest shows only eight posterior ribs above the diaphragm. What respiratory positioning error could explain this?",
+    "back": "Exposure after expiration or inadequate inspiration."
+  },
+  "pos1-03-732838af44d7": {
+    "front": "For a routine PA chest, how should the chin, hands, and shoulders be positioned?",
+    "back": "Chin elevated, hands on hips, shoulders rolled forward."
+  },
+  "pos1-03-b13c068ca370": {
+    "front": "What lung coverage and posterior rib alignment indicate an adequate lateral chest radiograph?",
+    "back": "Entire lungs included; posterior ribs nearly superimposed."
+  },
+  "pos1-04-9b7bcc87fe34": {
+    "front": "Where is the true pelvis located relative to the pelvic inlet?",
+    "back": "Below the pelvic inlet."
+  },
+  "pos1-05-b59c7ccbec8c": {
+    "front": "What two structures do the Coyle elbow projections target?",
+    "back": "The coronoid process and the radial head."
+  },
+  "pos1-05-45579ecd0887": {
+    "front": "What joints must a complete lateral humerus radiograph include?",
+    "back": "The shoulder and elbow joints."
+  },
+  "pos1-05-316444818b9a": {
+    "front": "What two tangential beam directions can demonstrate the carpal canal?",
+    "back": "Inferosuperior and superoinferior."
+  },
+  "pos1-05-ab33aa184481": {
+    "front": "Name two wrist projections that emphasize the scaphoid.",
+    "back": "PA wrist in ulnar deviation and PA axial Stecher method."
+  },
+  "pos1-05-04e2ade4d65f": {
+    "front": "What joints must a complete AP forearm radiograph include?",
+    "back": "The wrist and elbow joints."
+  },
+  "pos1-05-938f4a1cf35c": {
+    "front": "What joints should be aligned in the same horizontal plane for a routine lateral elbow?",
+    "back": "The wrist, elbow, and shoulder."
+  },
+  "pos1-07-e890099d21b1": {
+    "front": "How many sides of the ankle mortise should be open on a properly positioned AP oblique mortise view?",
+    "back": "Three sides."
+  },
+  "pos1-08-6513bce44392": {
+    "front": "Which two palpable landmarks are used to localize the femoral neck?",
+    "back": "The ASIS and superior pubic symphysis."
+  },
+  "pos1-08-34a3db608e24": {
+    "front": "Name two nontrauma frog-leg lateral hip methods.",
+    "back": "Lauenstein and Hickey."
+  },
+  "RAD106-ch09-104": {
+    "front": "On what lumbar spine projections is the Scottie dog appearance demonstrated?",
+    "back": "AP oblique and PA oblique projections."
+  },
+  "RAD106-ch11-124": {
+    "front": "Describe the MSP, interpupillary line, and comparison views for lateral nasal-bone radiography.",
+    "back": "MSP parallel to the IR, interpupillary line perpendicular to the IR, and bilateral views for comparison."
+  },
+  "RAD106-ch11-162": {
+    "front": "Which paranasal sinuses are generally the largest?",
+    "back": "Maxillary sinuses."
+  },
+  "pos1-01-92219ed9cd90": {"back": "102 cm"},
+  "pos1-01-71f72f7482ea": {"back": "12 inches"},
+  "pos1-01-177f439c0383": {"back": "15 inches"},
+  "pos1-05-85acbb88feef": {"back": "45°"},
+  "pos1-05-9b36e2729db3": {"back": "80°"},
+  "pos1-05-2cbdad3a2b31": {"back": "90°"},
+  "pos1-05-e9e373503f27": {"back": "45°"},
+  "pos1-05-a4c18042211d": {"back": "90°"},
+  "pos1-05-f6bfd5f91fbb": {"back": "0° (perpendicular)"},
+  "pos1-05-e8268f3e0997": {"back": "0° (perpendicular)"},
+  "pos1-05-81d9054d32d1": {"back": "45°"},
+  "pos1-05-78d2878ef36b": {"back": "0° (perpendicular)"},
+  "pos1-05-5b4500a1aa68": {"back": "90°"},
+  "pos1-05-c45a54428e1a": {"back": "0° (perpendicular)"},
+  "pos1-07-041c8efdd517": {"back": "45° medially"},
+  "pos1-07-055564711fc7": {"back": "10° posteriorly"},
+  "pos1-07-845ead1c597c": {"back": "40°"},
+  "pos1-07-a2996472a664": {"back": "45°"},
+  "pos1-07-938fcf4e4e60": {"back": "15°"},
+  "pos1-08-cb1f5594fec7": {"back": "10°"},
+  "pos1-08-85ba899bd535": {"back": "0° (perpendicular)"},
+  "RAD106-ch09-029": {"back": "90°"},
+  "RAD106-ch09-032": {"back": "90°"},
+  "RAD106-ch09-099": {"back": "45°"},
+  "RAD106-ch09-149": {"back": "48 inches"},
+  "RAD106-ch09-150": {"back": "1.5 inches above the iliac crests"},
+  "RAD106-ch10-052": {"back": "6 inches"},
+  "RAD106-ch11-120": {"back": "55°"},
+  "RAD106-ch11-161": {"back": "18 years"},
+  "RAD106-ch11-168": {"back": "15°"},
+  "RAD106-ch15-058": {"back": "8 hours"},
+  "RAD106-ch16-030": {"back": "20 minutes"},
+  "RAD106-ch20-004": {"back": "40 inches"},
+  "RAD106-ch20-005": {"back": "40 inches"},
+  "RAD106-ch20-006": {"back": "40 inches"},
+  "RAD106-ch20-012": {"back": "12 inches"}
+}

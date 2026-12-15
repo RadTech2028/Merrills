@@ -20,14 +20,17 @@
   },
   "shared": {
     "hand/lateral-mediolateral": {
+      "kind": "xray",
       "file": "supplements/fixes/Hand lateral mediolateral - shared lateral extension radiograph -- Fig 5.62 -- p0283.jpg",
       "caption": "Shared lateral hand radiograph · Beam direction unspecified. Both extension views use this reference."
     },
     "hand/lateral-lateromedial": {
+      "kind": "xray",
       "file": "supplements/fixes/Hand lateral lateromedial - shared lateral extension radiograph -- Fig 5.62 -- p0283.jpg",
       "caption": "Shared lateral hand radiograph · Beam direction unspecified. Both extension views use this reference."
     },
     "hip/hickey": {
+      "kind": "patient",
       "file": "supplements/fixes/Hip Hickey - shared Lauenstein body position ONLY - CR differs -- Fig 8.30 -- p0626.jpg",
       "caption": "Shared body position only · This photo shows Lauenstein at 0°. For Hickey, use 20–25° cephalad and center 1 in inferior to the Lauenstein point."
     }
