@@ -1,13 +1,14 @@
+import { dashboard, recordAnswer } from "./dashboard.js?v=26";
 import {
   categories,
   core,
   formula,
   sheet,
   arithmetic,
-} from "./modules.js?v=18";
-import { course, pool } from "./course.js?v=18";
+} from "./modules.js?v=26";
+import { course, pool } from "./course.js?v=26";
 import { classroom } from "./techniques.js?v=18";
-import { teach, lessons } from "./learn.js?v=18";
+import { teach, lessons } from "./learn.js?v=26";
 import { diagram, guidance } from "./visual.js?v=18";
 import { topics, levels, groups, conversions, grid } from "./topics.js?v=18";
 import { generate, grade, gridName } from "./engine.js?v=18";
@@ -80,22 +81,24 @@ function reference() {
  <section><h3>Grid factors</h3>${grids()}</section>
  <section><h3>Unit conversions</h3>${table([["Quantity", "Equivalent"], ...conversions.map(([a, b, f]) => ["1 " + a, f + " " + b])])}</section></div></div></details>`;
 }
-export function lab(main, { code, unit, esc }) {
+export function lab(main, { code, unit, esc, uid }) {
+  const key = "math-totals:" + (uid || "guest");
   const practicing = ["practice", "mixed", "exam"].includes(code);
   const topic = ids.includes(unit)
     ? unit
     : { basic: "units", reciprocity: "mas", filter: "hvl" }[unit] || null;
-  main.innerHTML = `<div class="lab"><div class="lab-top"><h1><span aria-hidden="true">÷</span> Math Lab</h1><div class="lab-tabs"><a href="#math" ${practicing ? "" : 'aria-current="page"'}>Learn</a><a href="#math/practice" ${practicing ? 'aria-current="page"' : ""}>Practice</a></div></div><div id="workspace"></div></div>`;
+  main.innerHTML = `<div class="lab"><div class="lab-top"><h1><a href="#math" aria-label="Math Lab home"><span aria-hidden="true">÷</span> Math Lab</a></h1>${code ? `<div class="lab-tabs"><a href="#math/learn" ${practicing ? "" : 'aria-current="page"'}>Learn</a><a href="#math/practice" ${practicing ? 'aria-current="page"' : ""}>Practice</a></div>` : ""}</div><div id="workspace"></div></div>`;
   const host = main.querySelector("#workspace"),
     $ = (s) => host.querySelector(s);
-  if (practicing) setup();
+  if (!code) host.innerHTML = dashboard(key);
+  else if (practicing) setup();
   else if (code === "learn" && topic) {
     const index = ids.indexOf(topic);
     const neighbor = (i, label) =>
       ids[i]
         ? link("learn/" + ids[i], `<small>${label}</small>${name(ids[i])}`)
-        : link("", "All lessons");
-    host.innerHTML = `<div class="topic-nav">${neighbor(index - 1, "Previous")}${neighbor(index + 1, "Next")}</div><small>${Object.keys(categories).find((k) => categories[k].includes(topic))}</small><h2 class="lesson-title">${name(topic)}</h2><section id="teach"></section>${needsGrid(topic) ? gridDrawer() : ""}<div class="topic-nav bottom">${link("", "All lessons")}${link("practice/" + topic, "Practice this topic")}</div>`;
+        : link("learn", "All lessons");
+    host.innerHTML = `<div class="topic-nav">${neighbor(index - 1, "Previous")}${neighbor(index + 1, "Next")}</div><small>${Object.keys(categories).find((k) => categories[k].includes(topic))}</small><h2 class="lesson-title">${name(topic)}</h2><section id="teach"></section>${needsGrid(topic) ? gridDrawer() : ""}<div class="topic-nav bottom">${link("learn", "All lessons")}${link("practice/" + topic, "Practice this topic")}</div>`;
     const [, parts, rule, example, caution] = course[topic];
     const target = $("#teach");
     target.innerHTML = `<div class="lablinks parts">${parts.length > 1 ? parts.map((id) => `<button data-part="${id}">${lessons[id][0]}</button>`).join("") : ""}</div><p class="rule">${rule}</p>${sheet(topic)}
@@ -149,7 +152,7 @@ export function lab(main, { code, unit, esc }) {
  <div class="session-settings"><label>Difficulty<select name="difficulty">${levels.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
  <label>Questions<select name="count">${[5, 10, 15, 20, 30, 50, 100].map((x) => `<option ${x === 10 ? "selected" : ""}>${x}</option>`).join("")}<option value="0">Unlimited</option></select></label>
  <label class="pick"><input type="checkbox" name="strict">Strict rounding</label>
- <button class="primary">Start practice</button></div><p class="local-note">Questions and results stay in this session. Classroom calculations are for education only.</p></form><div id="study"></div>`;
+ <button class="primary">Start practice</button></div><p class="local-note">Only answered and correct totals are saved on this device. Skips don’t count toward dashboard accuracy.</p></form><div id="study"></div>`;
     const selections = [...host.querySelectorAll("input[name=topic]")];
     function sync() {
       const any = selections.some((x) => x.checked);
@@ -205,7 +208,7 @@ export function lab(main, { code, unit, esc }) {
     $("#stop").onclick = finish;
     function finish() {
       study.classList.remove("visual-session");
-      study.innerHTML = `<section class="panel pad"><h2>Practice complete · ${number ? Math.round((100 * right) / number) + "%" : "No questions completed"}</h2><p>${answered} attempted · ${right} correct · ${number - answered} skipped</p><div class="lablinks"><button class="primary">Practice again</button>${link("", "Learn")}</div><div id="review"></div></section>`;
+      study.innerHTML = `<section class="panel pad"><h2>Practice complete · ${number ? Math.round((100 * right) / number) + "%" : "No questions completed"}</h2><p>${answered} attempted · ${right} correct · ${number - answered} skipped</p><div class="lablinks"><button class="primary">Practice again</button>${link("learn", "Learn")}</div><div id="review"></div></section>`;
       history.forEach(({ q, answers, status }, i) => {
         const item = document.createElement("details");
         item.innerHTML = `<summary>${i + 1} · ${status} · ${name(q.topic)}</summary><p>${arithmetic(q.prompt)}</p>`;
@@ -462,6 +465,7 @@ export function lab(main, { code, unit, esc }) {
         number++;
         if (!skip) {
           answered++;
+          recordAnswer(key, ok);
           if (ok) right++;
         }
         history.push({

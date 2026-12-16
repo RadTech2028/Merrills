@@ -670,8 +670,8 @@ function guide(v, full) {
   const related = requirements.find(r=>r.id===v.competency);
   const technique = (related?field("Related program competency", [related.name+" · "+related.kind]):"") + field("Precautions",v.precautions) + field("IR", v.ir.map(s=>s.replace(/lengthwise/gi,"LW").replace(/crosswise/gi,"CW"))) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? guideTabs(region) : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><div class="postures">${badge(v)}${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">Respiration · ${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
- <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
+ <div class="panel guide"><div class="row"><div class="postures">${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">Respiration · ${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
+ <div class="guide-tools">${badge(v)}<button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div></div>
  <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
  <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name+(registry(x)?" · ARRT":""), x.id === v.id.split("/")[1])).join("")}</select></label></div>
  <div class="purpose">${field("Purpose:",v.purpose)}</div><div class="projection">
@@ -1056,12 +1056,12 @@ function drawPage() {
     main.querySelector("form").oninput = (e) =>
       (e.currentTarget.dataset.changed = "true");
   } else if (route === "math") {
-    const show = () => mathLab(main, { code, unit, esc });
+    const show = () => mathLab(main, { code, unit, esc, uid: user()?.uid });
     if (mathLab) show();
     else {
       const holder = document.createElement("div");
       main.replaceChildren(holder);
-      import("./math/lab.js?v=18").then(({ lab }) => {
+      import("./math/lab.js?v=26").then(({ lab }) => {
         mathLab = lab;
         if (holder.isConnected) show();
       }).catch(() => {

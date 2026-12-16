@@ -1,4 +1,4 @@
-import { arithmetic } from "./modules.js?v=18";
+import { arithmetic } from "./modules.js?v=26";
 import { classroom, standardize } from "./techniques.js?v=18";
 import { diagram } from "./visual.js?v=18";
 import {

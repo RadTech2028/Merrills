@@ -2215,3 +2215,59 @@ header .search {min-width:0}
   header .workspaces a {font-size:clamp(11px,3.5vw,15px);gap:3px;padding:6px 1px}
   header .workspaces img,header .workspaces svg {display:block;width:clamp(16px,5vw,23px);height:23px}
 }
+
+.guide-tools { display:flex; align-items:center; flex:none; gap:6px }
+.guide-tools .registry-badge { margin:0; padding:5px 10px; font-size:13px; line-height:1.5 }
+.lab-top h1 a { gap:12px }
+.lab-top h1 a:hover { color:var(--mint) }
+.lab-home { max-width:880px; margin:clamp(20px,5vh,52px) auto }
+.lab-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.lab-paths a {
+  display:block; padding:clamp(16px,2.3vw,28px);
+  border:1px solid var(--line); border-radius:18px; background:var(--panel);
+}
+.lab-paths a:is(:hover,:focus-visible) { border-color:var(--mint) }
+.lab-preview {
+  display:grid; place-items:center; height:clamp(150px,16vw,192px);
+  border-radius:12px; color:var(--mint); background-color:var(--base);
+  background-image:radial-gradient(var(--line) 1px,transparent 1px); background-size:16px 16px;
+}
+.lab-preview svg { width:90%;height:85%;max-width:310px }
+.sample-math { width:min(78%,226px); display:grid; gap:8px }
+.sample-math strong { color:var(--text); font-size:20px }
+.sample-math div { display:flex; justify-content:space-between; padding:9px 14px; background:var(--hover);border:1px solid var(--line);border-radius:8px;font-weight:650 }
+.lab-paths h2 { display:flex; align-items:center; justify-content:space-between; margin:20px 0 5px; font-size:24px }
+.lab-paths h2::after { content:""; width:10px; height:10px; border:solid var(--mint); border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:5px }
+.lab-paths p { color:var(--muted); font-size:15px; margin:0; line-height:1.6 }
+.lab-totals { margin-top:30px }
+.lab-totals h2 { font-size:16px; margin-bottom:12px }
+.lab-totals dl { margin:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line);padding:16px 0 }
+.lab-totals dl div+div { border-left:1px solid var(--line) }
+.lab-totals dt { font-size:13px; color:var(--muted) }
+.lab-totals dd { margin:3px 0 0; font-size:22px; font-weight:700 }
+@media(max-width:620px){
+  .lab-top h1 a { gap:7px }
+  .lab-paths { grid-template-columns:1fr; gap:14px }
+  .lab-paths a { display:grid; grid-template-columns:36% 1fr; column-gap:14px; align-items:center; padding:14px }
+  .lab-preview { grid-row:1/3; height:100%; min-height:116px }
+  .sample-math { width:94%;text-align:center }
+  .sample-math :is(strong,small),.sample-math div { font-size:clamp(10px,2.8vw,13px) }
+  .sample-math div { padding:5px;justify-content:space-evenly }
+  .lab-paths h2 { font-size:20px; margin:0 0 4px;align-self:end }
+  .lab-paths p { font-size:13px;line-height:1.45;align-self:start }
+  .lab-totals { margin-top:22px }
+}
+@media(max-width:370px){
+  .lab-top {gap:6px}
+  .lab-tabs a { padding-inline:7px }
+}
+.lab-preview text { stroke:none }
+@media(max-width:620px){
+  .guide > .row:has(.guide-tools) { flex-wrap:wrap; justify-content:flex-start; gap:8px }
+  .guide .postures { display:contents }
+  .guide-tools { margin-left:auto }
+  .guide .postures .breath { order:1 }
+  .lab-preview text { font-size:25px }
+  .lab-home { margin-top:24px }
+  .lab .topic-group :is(.topic,.pick):last-child:nth-child(odd) { grid-column:1/-1 }
+}

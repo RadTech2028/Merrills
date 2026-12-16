@@ -1,22 +1,14 @@
 import { equations } from "./equations.js?v=18";
 export const categories = {
-  "PRE I · Core": [
-    "units",
-    "mas",
-    "direct",
-    "inverse",
-    "maintain",
-    "kv",
-    "grid",
-    "combined",
-    "big",
-    "rank",
-    "mixed",
-  ],
-  "PRE I · Supplementary": ["ratio", "hvl", "path", "photon"],
-  "PRE II · Preview only": ["geometry", "magnify", "blur", "resolution"],
+  "Math fundamentals": ["units", "mas", "direct"],
+  "Distance & exposure": ["inverse", "maintain", "kv", "combined"],
+  "Grids & beam properties": ["grid", "ratio", "hvl", "photon"],
+  "Image geometry & detail": ["geometry", "magnify", "blur", "resolution"],
+  "Technique adjustments & comparisons": ["path", "big", "rank", "mixed"],
 };
-export const core = Object.values(categories)[0];
+// Keep the established mixed-practice selection independent of display order.
+export const core = ["units", "mas", "direct", "inverse", "maintain", "kv",
+  "grid", "combined", "big", "rank", "mixed"];
 const sections = {
   mas: 3,
   direct: 4,

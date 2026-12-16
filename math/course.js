@@ -1,4 +1,4 @@
-import { core } from "./modules.js?v=18";
+import { core } from "./modules.js?v=26";
 // Title, lessons, rule, example and common mistake.
 export const course = {
   direct: [
