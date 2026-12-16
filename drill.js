@@ -1,3 +1,4 @@
+import { badge } from "./scope.js";
 import { shuffle, matchesAnswers } from "./learning.js?v=24";
 let bank;
 export function makeQuestions(v, entry) {
@@ -81,13 +82,13 @@ export async function drill(host, views, start, save, esc, single, value) {
           questions
             .map(
               (x, i) =>
-                `<div class="panel pad"><strong>${results[i] ? "Correct" : "Review"} · <a class="blue" href="#guides/${x.v.id}">${label(x.v)}</a></strong><p>${esc(x.question)}</p>${esc([x.answer].flat().join(" · "))}</div>`,
+                `<div class="panel pad"><strong>${results[i] ? "Correct" : "Review"} · <a class="blue" href="#guides/${x.v.id}">${label(x.v)} ${badge(x.v)}</a></strong><p>${esc(x.question)}</p>${esc([x.answer].flat().join(" · "))}</div>`,
             )
             .join("");
         round.querySelector("button").onclick = begin;
         return;
       }
-      round.innerHTML = `<p>${results.length + 1} of ${questions.length}</p><div class="row"><h2>${label(q.v)}</h2><button class="save-item" type="button"></button></div><p>${esc(q.question)}</p><form>${q.choices.map((s, i) => `<label class="item option"><input type="${q.type === "multiple-select" ? "checkbox" : "radio"}" name="choice" value="${i}">${esc(s)}</label>`).join("")}<button class="primary" disabled>Check answer</button></form><div role="status"></div>`;
+      round.innerHTML = `<p>${results.length + 1} of ${questions.length}</p><div class="row"><h2>${label(q.v)} ${badge(q.v)}</h2><button class="save-item" type="button"></button></div><p>${esc(q.question)}</p><form>${q.choices.map((s, i) => `<label class="item option"><input type="${q.type === "multiple-select" ? "checkbox" : "radio"}" name="choice" value="${i}">${esc(s)}</label>`).join("")}<button class="primary" disabled>Check answer</button></form><div role="status"></div>`;
       const star = round.querySelector(".save-item"),
         key = "star:" + q.v.id;
       function refresh() {

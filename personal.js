@@ -1,3 +1,4 @@
+import { badge } from "./scope.js";
 import { terms, termIndex } from "./learning.js?v=24";
 export function local(key, fallback) {
   try {
@@ -55,6 +56,7 @@ export function bookmarks(
         course: q.course,
         region: projection?.part.region || q.unit,
         label: q.front || q.question,
+        badge: badge(q),
         path:
           (kind === "card" ? "flashcards" : "practice") +
           "/item/" +
@@ -98,7 +100,7 @@ export function bookmarks(
         .map((x) =>
           x.v
             ? guideRow(x.v, "Projection · " + x.v.name)
-            : `<a class="item" href="#${x.path}"><div><small>${esc(x.type + " · " + x.course)}</small>${esc(x.label)}</div></a>`,
+            : `<a class="item" href="#${x.path}"><div><small>${esc(x.type + " · " + x.course)}</small>${x.badge}${esc(x.label)}</div></a>`,
         )
         .join("") ||
       (saved.length

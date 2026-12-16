@@ -2151,6 +2151,7 @@
         },
         {
           "id": "lawrence-inferosuperior-axial",
+          "studyScope": "arrt-only",
           "name": "Lawrence — Inferosuperior Axial",
           "key": [
             "Separate Lawrence method: beam through axilla."
@@ -2547,6 +2548,7 @@
         },
         {
           "id": "ap-oblique",
+          "studyScope": "supplemental",
           "name": "AP Oblique",
           "key": [
             "Rotate away from affected side to clear rib cage."
@@ -5242,7 +5244,7 @@
         {
           "id": "ap-axial",
           "name": "AP axial · angled beam",
-          "studyScope": "supplemental",
+          "studyScope": "class",
           "key": [
             "Manubrium"
           ],
@@ -5384,7 +5386,7 @@
         {
           "id": "lateral-decubitus",
           "name": "Lateral · dorsal or ventral decubitus",
-          "studyScope": "supplemental",
+          "studyScope": "class",
           "key": [
             "Midcoronal plane 3–4 in below jugular notch"
           ],

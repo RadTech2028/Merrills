@@ -5,16 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rad Review</title>
     <link rel="icon" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=24" />
-    <script type="module" src="app.js?v=24"></script>
+    <link rel="stylesheet" href="styles.css?v=25" />
+    <script type="module" src="app.js?v=25"></script>
   </head>
   <body>
     <header>
       <button id="menu" aria-controls="navigation" aria-label="Menu"></button
-      ><a href="#home" class="brand"
-        ><img src="favicon.svg" alt="" />Rad Review</a
       >
-      <a href="#math" class="math-brand">Math Lab</a><label class="search"
+      <div class="workspaces" role="group" aria-label="Study workspace">
+        <a href="#home" class="brand" aria-current="page"><img src="favicon.svg" alt="" />Rad Review</a>
+        <a href="#math" class="math-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="3"/>
+            <path d="M8 7h8M8 11h.1M12 11h.1M16 11h.1M8 14.5h.1M12 14.5h.1M16 14.5V18M8 18h.1M12 18h.1"/>
+          </svg>Math Lab
+        </a>
+      </div>
+      <button id="arrt" role="switch" aria-checked="false" aria-label="ARRT mode" title="Include extra registry material outside class">ARRT<span></span></button>
+      <label class="search"
         ><input
           type="search"
           id="search"

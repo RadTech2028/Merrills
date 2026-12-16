@@ -1,4 +1,5 @@
-import {bookmark} from "./personal.js?v=22";
+import { badge } from "./scope.js";
+import {bookmark} from "./personal.js?v=25";
 import { flag } from "./flags.js";
 import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
@@ -87,7 +88,7 @@ export function flashcards(host, pool, esc, save, value, limit) {
           host.querySelector("button").onclick = back;
           return;
         }
-        host.innerHTML = `<div class="row"><small>${esc(item.unit)}</small><small>${index + 1} / ${deck.length}</small></div>
+        host.innerHTML = `<div class="row"><small>${esc(item.unit)} ${badge(item)}</small><small>${index + 1} / ${deck.length}</small></div>
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span class="${item.region ? "criteria-answer" : ""}">Show answer</span></button>`;

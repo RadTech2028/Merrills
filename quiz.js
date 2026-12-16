@@ -1,12 +1,13 @@
+import { badge } from "./scope.js";
 import { matchesAnswers, optionsFor } from "./learning.js?v=22";
-import { bookmark } from "./personal.js?v=22";
+import { bookmark } from "./personal.js?v=25";
 import { flag } from "./flags.js";
 export const selectable = (q) =>
   Array.isArray(q.choices) &&
   q.choices.length > 1 &&
   [q.answer].flat().every((a) => q.choices.includes(a));
 import { studyText } from "./study-text.js";
-import { rate } from "./review.js?v=22";
+import { rate } from "./review.js?v=25";
 export function quiz(host, pool, exam, esc, save, value, limit) {
   const items = pool.filter(selectable);
   if (!items.length) {
@@ -79,7 +80,7 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
     }
     const options = optionsFor(q),
       multi = q.type === "multiple-select";
-    host.innerHTML = `<p>${results.length + 1} of ${items.length} · ${esc(q.course)} · ${esc(q.topic)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
+    host.innerHTML = `<p>${results.length + 1} of ${items.length} · ${esc(q.course)} · ${esc(q.topic)} ${badge(q)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
  <form>${options.map((c) => `<label class="item option"><input type="${multi ? "checkbox" : "radio"}" name="answer" value="${esc(c)}">${esc(c)}</label>`).join("")}<button class="primary">${exam ? "Submit" : "Check answer"}</button></form>`;
     if (!exam) bookmark(host, q, "question", value, save);
     flag(host, q, "question");
@@ -102,7 +103,7 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
           : "";
       function review(ok) {
         return `<section><b class="${ok ? "right" : "wrong"}">${ok ? "✓ Correct" : "✕ Incorrect"}</b>
-          <h3>${esc(studyText(q.question))}</h3>
+          <h3>${badge(q)}${esc(studyText(q.question))}</h3>
           ${ok ? "" : `<p class="wrong">✕ ${esc(submitted.join(", "))}</p>`}
           <div class="right">✓ ${esc(answer)}</div>${note}</section>`;
       }

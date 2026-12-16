@@ -1,5 +1,5 @@
-import { flashcards, session } from "./review.js?v=22";
-import { quiz } from "./quiz.js?v=22";
+import { flashcards, session } from "./review.js?v=25";
+import { quiz } from "./quiz.js?v=25";
 import { states } from "./mastery.js";
 
 export function selectStudy({
@@ -198,4 +198,26 @@ export function selectStudy({
     start();
   };
   sets(topic);
+  // Rebuild from the new library without losing a student's current selections.
+  return (choices, cardsPool) => {
+    const selectedUnits = checked("#units");
+    const selectedExtras = checked("#extras");
+    const region = $("#part-filter")?.value;
+    const allUnits = selectedUnits.length === main.querySelectorAll("#units input").length;
+    deck = cardsPool;
+    items = cards ? deck : choices;
+    sets();
+    if (!allUnits) main.querySelectorAll("#units input").forEach(el => {
+      el.checked = selectedUnits.includes(el.value);
+    });
+    main.querySelectorAll("#extras input").forEach(el => {
+      el.checked = selectedExtras.includes(el.value);
+    });
+    start();
+    const part = $("#part-filter");
+    if (region && part && [...part.options].some(o => o.value === region)) {
+      part.value = region;
+      start();
+    }
+  };
 }

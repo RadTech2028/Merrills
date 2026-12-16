@@ -1,5 +1,6 @@
-import {dashboard,bookmarks} from "./personal.js?v=24";
-import {selectStudy} from "./selector.js?v=22";
+import { studyLibrary, standard, badge, registry } from "./scope.js";
+import {dashboard,bookmarks} from "./personal.js?v=25";
+import {selectStudy} from "./selector.js?v=25";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -11,8 +12,8 @@ import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
-import { rate, flashcards, due } from "./review.js?v=22";
-import { drill } from "./drill.js?v=24";
+import { rate, flashcards, due } from "./review.js?v=25";
+import { drill } from "./drill.js?v=25";
 import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
   records,
@@ -27,7 +28,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=19";
-import { quiz,selectable } from "./quiz.js?v=22";
+import { quiz,selectable } from "./quiz.js?v=25";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -67,7 +68,7 @@ const json = async (path) => {
   return res.json();
 };
 const bankList=json("banks.json");
-const [banks, loadedBanks, classes, { parts }, media, prePractice,
+const [banks, loadedBanks, classes, { parts: allParts }, media, prePractice,
   requirements, references, anatomy, overrides, extraCards, criteriaData] = await Promise.all([
   bankList,
   bankList.then(paths=>Promise.all(paths.map(json))),
@@ -82,24 +83,23 @@ const [banks, loadedBanks, classes, { parts }, media, prePractice,
 
 const originals = catalog(loadedBanks.flat());
 const questions = originals.map(q=>prePractice[q.id] ? {...q,...prePractice[q.id]} : q);
-const standard = item => !item.studyScope || item.studyScope === "class";
-const publishedQuestions=questions.filter(q=>q.reviewStatus!=="pending-source-verification");
-const choices=publishedQuestions.filter(selectable);
-const classroom = choices.filter(standard);
-let customCards = extraCards;
-const groups={};
-for(const part of parts){
-  const section=part.region==="Pelvis and hip"?"Hip and pelvis":part.region;
-  (groups[section]??=[]).push(part);
-}
-const views = parts.flatMap((part) =>
-  part.views.map(view => guideView(part,view,criteriaData)),
-);
-customCards=catalog(customCards,questions.map(q=>q.id.split("~rev:")[0]));
-catalog(views,[...questions,...customCards].map(q=>q.id.split("~rev:")[0]));
+const allChoices = questions.filter(q=>q.reviewStatus!=="pending-source-verification" && selectable(q));
+const allViews = allParts.flatMap(part => part.views.map(v => guideView(part,v,criteriaData)));
+const customCards = catalog(extraCards,questions.map(q=>q.id.split("~rev:")[0]));
+catalog(allViews,[...questions,...customCards].map(q=>q.id.split("~rev:")[0]));
+const sectionOf = part => part.region==="Pelvis and hip"?"Hip and pelvis":part.region;
+let parts, groups, views, choices, classroom, deck, standardDeck, projectionIndex;
+let arrt = localStorage.getItem("arrt") === "on";
+let supplements = localStorage.getItem("guideExtras") === "on";
 const find = (id) => views.find((v) => v.id === id);
 const first = "elbow/lateral";
-const last = () => find(entries("visit:")[0]?.slice(6)) || find(first);
+function last() {
+  for (const key of entries("visit:")) {
+    const v = find(key.slice(6));
+    if (v) return v;
+  }
+  return find(first);
+}
 const title = (v) => esc(v.part.name + " · " + v.name);
 const back = (url, label) =>
   `<a class="blue" href="#${url}">${icon("arrow-left")}${label}</a>`;
@@ -206,6 +206,9 @@ function account() {
   updateMenu();
   modal(`<div class="preferences"><h2>Settings</h2>
   <div class="row"><strong>Appearance</strong><button id="appearance" class="primary"></button></div>
+  <div class="row"><strong>ARRT mode</strong><button id="registry-setting"></button></div>
+  <small>Include extra registry material outside class on this device.</small>
+  <div class="row"><strong>Supplemental guides and quizzes</strong><button id="guide-extras"></button></div>
   <div class="row"><strong>Sidebar</strong><button id="sidebar-mode"></button></div>
   <div class="study-actions"><button id="tour-start">Replay site tour</button>${desktop()?'<button id="key-help">Keyboard shortcuts</button>':""}</div>
   <section><h3>${esc(displayName() || "Guest")}</h3><small>${esc(user()?.email)}</small>
@@ -215,10 +218,14 @@ function account() {
   $("#tour-start").onclick=()=>tour();
   if($("#key-help"))$("#key-help").onclick=()=>shortcuts(modal,true);
   const refresh = () => {
+    $("#registry-setting").textContent=arrt?"On":"Off";
+    $("#guide-extras").textContent=supplements?"On":"Off";
     $("#appearance").textContent = document.body.classList.contains("light") ? "Use dark mode" : "Use light mode";
     $("#sidebar-mode").textContent = localStorage.getItem("compact")==="true" ? "Expand on desktop" : "Collapse on desktop";
   };
   refresh();
+  $("#registry-setting").onclick=()=>{changeScope("arrt");refresh();};
+  $("#guide-extras").onclick=()=>{changeScope("guideExtras");refresh();};
   $("#appearance").onclick = () => { $("#theme").click(); refresh(); };
   $("#sidebar-mode").onclick = () => {
     localStorage.setItem("compact",String(localStorage.getItem("compact")!=="true"));
@@ -351,7 +358,7 @@ const imagePath = file => "images/" + file.split("/").map(encodeURIComponent).jo
 function guideRow(v, caption) {
   const [patient, xray] = photosFor(v);
   const image = xray[0] || patient[0];
-  return `<a class="item" href="#guides/${v.id}">${image ? `<img loading="lazy" decoding="async" src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
+  return `<a class="item" href="#guides/${v.id}">${image ? `<img loading="lazy" decoding="async" src="${imagePath(image)}" alt="">` : icon("book-open")}<div>${esc(v.part.name)} ${badge(v)}<small>${esc(caption || v.name)}</small></div>${icon("chevron-right")}</a>`;
 }
 let latest={};
 function state(item,mode="practice"){
@@ -663,10 +670,10 @@ function guide(v, full) {
   const related = requirements.find(r=>r.id===v.competency);
   const technique = (related?field("Related program competency", [related.name+" · "+related.kind]):"") + field("Precautions",v.precautions) + field("IR", v.ir.map(s=>s.replace(/lengthwise/gi,"LW").replace(/crosswise/gi,"CW"))) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? guideTabs(region) : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><div class="postures">${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">Respiration · ${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
+ <div class="panel guide"><div class="row"><div class="postures">${badge(v)}${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">Respiration · ${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
- <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
+ <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name+(registry(x)?" · ARRT":""), x.id === v.id.split("/")[1])).join("")}</select></label></div>
  <div class="purpose">${field("Purpose:",v.purpose)}</div><div class="projection">
  <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
  <div class="setup">${field("Positioning", position)}${field("CR", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
@@ -782,10 +789,10 @@ const inCourse = (item,code) => [item.course,...(item.relatedCourses || [])].inc
 const matchesUnit = (item,code,topic) => (!code || inCourse(item,code)) &&
   (!topic || item.unit.toLowerCase() === topic.toLowerCase());
 
-const deck = [
-  ...views.filter(v=>v.criteria).map(v=>({
+const allCards = [
+  ...allViews.filter(v=>v.criteria).map(v=>({
     id: v.id, course:"RAD 105",
-    unit:Object.keys(groups).find(name=>groups[name].includes(v.part)),
+    unit:sectionOf(v.part),
     front:v.part.name+" · "+v.name+"\nWhat are the evaluation criteria?",
     back:criteriaAnswer(v), region:v.part.id, studyScope:v.studyScope
   })),
@@ -793,7 +800,7 @@ const deck = [
   ...customCards,
 ].map(item=>{
   const override=overrides[item.id];
-  if(override && find(item.id))return item;
+  if(override && allViews.some(v=>v.id===item.id))return item;
   if(override)return {...item,front:override.front||item.front,back:override.back||item.back};
   return item;
 });
@@ -802,7 +809,7 @@ function completion(pool, attempted,visual=true) {
   const count = pool.filter(q=>attempted.has(q.id)).length;
   return `<small>${Math.round(100*count/pool.length)}% complete · ${count} of ${pool.length} questions attempted</small>${visual?bar(pool,x=>state(x)):""}`;
 }
-const standardDeck = deck.filter(standard);
+
 const attemptedIds = () => new Set(entries("answer:").map(id=>value(id).id));
 function classOverview() {
   const attempted = attemptedIds();
@@ -831,6 +838,7 @@ function course(c) {
       }).join("")}</details></section>`;
   }).join("");
 }
+let refreshStudy;
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
   if(code==="item"){
@@ -843,7 +851,7 @@ function studyPage(mode,code,unit) {
     }else quiz($("#study"),[item],false,esc,save,value,1);
     return;
   }
-  selectStudy({main,mode,code,topic:routeText(unit||""),classes,codes,level,inCourse,items:cards?deck:choices,deck,esc,value,save,state,standard});
+  refreshStudy = selectStudy({main,mode,code,topic:routeText(unit||""),classes,codes,level,inCourse,items:cards?deck:choices,deck,esc,value,save,state,standard});
 }
 function locked(id){
   return !!student().lockedBefore && records[id]?.time<student().lockedBefore;
@@ -858,24 +866,47 @@ function rollover(){
   }
 }
 const normalizeSearch=text=>String(text).toLowerCase().replace(/central ray/g,"cr").replace(/image receptor/g,"ir").replace(/posteroanterior/g,"pa").replace(/anteroposterior/g,"ap").replace(/kneecap/g,"patella").replace(/cervical spine/g,"c spine").replace(/[^a-z0-9]+/g," ").trim();
-const projectionIndex=views.map(v=>({
-  v,title:normalizeSearch(v.part.name+" "+v.name),
-  text:normalizeSearch([v.part.name,v.name,v.part.region,v.cr.target,...v.purpose,criteriaSearch(v)].join(" "))
-}));
 const searchRows=[];
-function indexResult(kind,label,path,extra=""){
-  searchRows.push({kind,label,path,text:normalizeSearch(label+" "+extra),title:normalizeSearch(label)});
+function refreshLibrary(){
+  ({parts, choices, deck} = studyLibrary(allParts,allChoices,allCards,arrt,supplements));
+  classroom = choices.filter(standard);
+  standardDeck = deck.filter(standard);
+  groups = {};
+  for(const part of parts) (groups[sectionOf(part)]??=[]).push(part);
+  views = parts.flatMap(part=>part.views.map(v=>guideView(part,v,criteriaData)));
+  $("#arrt").setAttribute("aria-checked", String(arrt));
+  searchRows.length = 0;
+  projectionIndex=views.map(v=>({
+    v,title:normalizeSearch(v.part.name+" "+v.name),
+    text:normalizeSearch([v.part.name,v.name,v.part.region,v.cr.target,...v.purpose,criteriaSearch(v)].join(" "))
+  }));
+  function indexResult(kind,label,path,extra="",item={}){
+    searchRows.push({badge:badge(item),kind,label,path,text:normalizeSearch(label+" "+extra),title:normalizeSearch(label)});
+  }
+  for(const [name,rows] of Object.entries(anatomy)){
+    indexResult("Anatomy & osteology",name,anatomyRoute(name));
+    rows.forEach((r,i)=>indexResult("Anatomy & osteology",r.caption||r.figure,anatomyRoute(name)+"/"+i,name+" "+r.figure));
+  }
+  for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
+  for(const q of deck){
+    const expanded=q.region?find(q.id)?.criteria?.complete:[];
+    indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),[q.course,q.unit,q.back,...(expanded||[])].join(" "),q);
+  }
+  for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer,q);
 }
-for(const [name,rows] of Object.entries(anatomy)){
-  indexResult("Anatomy & osteology",name,anatomyRoute(name));
-  rows.forEach((r,i)=>indexResult("Anatomy & osteology",r.caption||r.figure,anatomyRoute(name)+"/"+i,name+" "+r.figure));
+refreshLibrary();
+function changeScope(key) {
+  const studying = main.querySelector("#study .flip, #study form, #drill form");
+  if (activeExam || (studying && !confirm("Change study material and end this session? Saved answers will be kept."))) return;
+  if(key==="arrt") arrt=!arrt;
+  else supplements=!supplements;
+  localStorage.setItem(key,(key==="arrt"?arrt:supplements)?"on":"off");
+  refreshLibrary();
+  if (refreshStudy && $("#builder")) return refreshStudy(choices,deck);
+  // Leave unsaved forms, the admin library and independent Math Lab intact.
+  if(search.value.trim() || !/^#(math|edit|clinical|admin)(\/|$)/.test(location.hash)) render();
 }
-for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
-for(const q of deck){
-  const expanded=q.region?find(q.id)?.criteria?.complete:[];
-  indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),[q.course,q.unit,q.back,...(expanded||[])].join(" "));
-}
-for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
+$("#arrt").onclick=()=>changeScope("arrt");
 let mathLab;
 function render(){
   const selectors=["nav a.active",".clinical-tabs [aria-current]",".guide-tabs [aria-current]",".lab-tabs [aria-current]"];
@@ -897,6 +928,7 @@ function render(){
   });
 }
 function drawPage() {
+  refreshStudy = null;
   rollover();
   if(!search.value.trim()){
     latest=Object.create(null);
@@ -912,6 +944,11 @@ function drawPage() {
         : Object.hasOwn(routes, page)
           ? page
           : "home";
+  $(".workspaces").classList.toggle("is-math",route==="math");
+  for(const tab of document.querySelectorAll(".workspaces a")){
+    if(tab.classList.contains("math-brand")===(route==="math")) tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+  }
   const q = search.value.trim().toLowerCase();
   const term=normalizeSearch(q);
   const terms=term.split(" ");
@@ -965,8 +1002,13 @@ function drawPage() {
     main.innerHTML="<h1>Search results</h1>"+
       (results.length?"<h2>Projections</h2>"+results.slice(0,6).map(v=>guideRow(v)).join(""):"")+
       (found.length?"<h2>Classes</h2>"+cards(found.slice(0,4)):"")+
-      [...grouped].map(([kind,list])=>`<h2>${kind}</h2><div class="panel">${list.map(r=>`<a class="item" href="#${esc(r.path)}">${esc(r.label.slice(0,155))}</a>`).join("")}</div>`).join("")+
+      [...grouped].map(([kind,list])=>`<h2>${kind}</h2><div class="panel">${list.map(r=>`<a class="item" href="#${esc(r.path)}">${r.badge}${esc(r.label.slice(0,155))}</a>`).join("")}</div>`).join("")+
       (!found.length&&!results.length&&!grouped.size?"<p>No matches. Try a region or course code.</p>":"");
+    return;
+  }
+  if (["guides","criteria"].includes(route) && code && unit &&
+      !find(code+"/"+unit) && allViews.some(v=>v.id===code+"/"+unit)) {
+    main.innerHTML = '<p>This projection is hidden by your study settings.</p>'+link("guides","Browse available guides");
     return;
   }
   if (route === "home") {
@@ -1031,7 +1073,7 @@ function drawPage() {
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=24").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
+    import("./manager.js?v=24").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck:allCards,questions,views:allViews,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:allCards.length,projections:allViews.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
@@ -1139,6 +1181,7 @@ let activeExam=null;
 function examMode(active){
   activeExam=active?location.hash:null;
   search.disabled=active;
+  $("#arrt").disabled=active;
   if($("#builder"))$("#builder").hidden=active;
   if(!active)$("#end-exam")?.remove();
   else {

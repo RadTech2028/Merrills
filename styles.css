@@ -2063,9 +2063,7 @@ body.light:has(main .lab){
 .lab #interactive{margin-block:18px}
 .lab .comparison>div{overflow-wrap:anywhere}
 .lab #problem .answer select{flex:1;min-width:0}
-.math-brand{display:inline-flex;align-items:center;font-size:15px;white-space:nowrap;color:#55e2cc;background:#103234;border:1px solid #275856;border-radius:10px;padding:9px 12px;font-weight:680}
-.light .math-brand{color:#006258;background:#e0f8f4;border-color:#b3e4dc}
-.math-brand:hover{border-color:currentColor}
+
 .lab-tabs a[aria-current]:has(.glide){position:relative;isolation:isolate;background:transparent}
 .lab-tabs .glide{background:var(--mint)}
 .lab .topic-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
@@ -2138,3 +2136,82 @@ body.light:has(main .lab){
 #drill .quiz-round .panel{margin:12px 0}
 #drill select{width:100%;max-width:100%}
 #drill .option{white-space:normal;overflow-wrap:anywhere}
+
+/* A single sliding highlight joins the two study workspaces. */
+.workspaces {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  isolation:isolate;
+  position:relative;
+  background:var(--base);
+  padding:3px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  white-space:nowrap;
+}
+.workspaces::before {
+  content:"";
+  position:absolute;
+  inset:3px auto 3px 3px;
+  width:calc(50% - 3px);
+  border-radius:9px;
+  background:var(--hover);
+  z-index:-1;
+}
+.workspaces.is-math::before { transform:translateX(100%); background:#103b39 }
+.light .workspaces.is-math::before { background:#cff5ed }
+.workspaces a {
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:-.45px;
+  padding:6px 11px;
+  color:var(--muted);
+}
+.workspaces .brand img,.workspaces svg { width:27px;height:27px }
+.workspaces a[aria-current],.workspaces a:hover {color:var(--text)}
+.workspaces .math-brand[aria-current] {color:#63e6d2}
+.light .workspaces .math-brand[aria-current] {color:#075f54}
+body { --purple:#d2afff }
+body.light { --purple:#6e2dae }
+.registry-badge {
+  display:inline-block;
+  color:var(--purple);
+  background:color-mix(in srgb,var(--purple) 13%,transparent);
+  padding:2px 7px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:700;
+  margin-right:5px;
+}
+#arrt {
+  font-size:13px;
+  font-weight:700;
+  gap:7px;
+  color:var(--muted);
+  padding:8px;
+  min-height:40px;
+}
+#arrt span { width:32px;height:18px;background:#596880;border-radius:14px;padding:3px }
+#arrt span::before { content:"";display:block;width:12px;height:12px;border-radius:50%;background:white }
+#arrt[aria-checked=true] {color:var(--purple)}
+#arrt[aria-checked=true] span {background:#8a4add}
+#arrt[aria-checked=true] span::before {transform:translateX(14px)}
+@media(prefers-reduced-motion:no-preference){
+  .workspaces::before,#arrt span::before {transition:transform .26s cubic-bezier(.2,.82,.24,1),background .2s}
+}
+header .search {min-width:0}
+@media(max-width:1000px){
+  header .workspaces a {font-size:14px;padding:6px}
+  header #account span:not(.initials) {display:none}
+  header .search {margin:0;flex:1}
+}
+@media(max-width:700px){
+  header {grid-template-columns:36px minmax(0,1fr) 38px 42px}
+  header .search {grid-column:1/4;grid-row:2;width:calc(100% - 54px)}
+  header #arrt {grid-row:2;grid-column:3/5;justify-self:end}
+  header .workspaces a {font-size:clamp(11px,3.5vw,15px);gap:3px;padding:6px 1px}
+  header .workspaces img,header .workspaces svg {display:block;width:clamp(16px,5vw,23px);height:23px}
+}
