@@ -40,3 +40,20 @@ assert.deepEqual(optionsFor({ choices: ["False", "True"] }), ["True", "False"]);
 assert.equal(termIndex({}), -1);
 assert.equal(termIndex({ stage: "Senior" }, new Date(2037, 1, 1)), 4);
 console.log("Terms, answer ordering and grading passed");
+for (const [month, day, index] of [
+  [11, 15, 0],
+  [11, 16, 1],
+  [4, 23, 1],
+  [4, 24, 2],
+  [7, 19, 2],
+  [7, 20, 3],
+  [11, 16, 4],
+]) {
+  assert.equal(
+    termIndex(
+      { year: 2028 },
+      new Date(index <= 1 && month === 11 ? 2026 : 2027, month, day),
+    ),
+    index,
+  );
+}

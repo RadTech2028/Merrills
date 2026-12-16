@@ -1,213 +1,138 @@
-function shuffled(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
+import { shuffle, matchesAnswers } from "./learning.js?v=24";
+let bank;
+export function makeQuestions(v, entry) {
+  const pairs = shuffle(entry.pairs),
+    good = pairs.map((p) => p[0]),
+    bad = pairs.map((p) => p[1]);
+  function item(question, choices, answer) {
+    return {
+      v,
+      question,
+      choices: shuffle(choices),
+      answer,
+      type: Array.isArray(answer) ? "multiple-select" : "multiple-choice",
+    };
   }
-  return result;
-}
-// Only authored questions belong here. Guide text is for flashcards.
-const questions = {};
-export function drill(host, views, start, save, esc, flash = false) {
-  if (!flash) {
-    views = views.filter(v => questions[v.id]?.length);
-    if (!views.length) {
-      host.innerHTML = "<h2>No questions yet</h2><p>Projection quizzes will appear here when published.</p>";
-      return;
-    }
-    if (!views.includes(start)) start = views[0];
-  }
-  let current = start,
-    mode = flash ? "cards" : "terms",
-    scope = current.part.id;
-  let deck = [],
-    scores = [];
-  const names = flash ? { cards: "Flashcards" } : {
-    terms: "Fill the gaps",
-    all: "Select all",
-    odd: "Find the exception",
-
-  };
-  function reset() {
-    scores = [];
-    deck = shuffled(
-      views.filter((v) => v !== current && (!scope || v.part.id === scope)),
+  const result = [
+    item(
+      "Which findings belong on a correctly positioned image? Select all that apply.",
+      [...good, ...bad].slice(0, good.length + 2),
+      good,
+    ),
+    item(
+      "Which finding does NOT meet the guide criteria?",
+      [...good.slice(0, 2), bad[0]],
+      bad[0],
+    ),
+    item("Which finding is expected?", [good[1], ...bad.slice(0, 2)], good[1]),
+  ];
+  if (entry.cr)
+    result.push(
+      item(
+        "What is the CR target or centering landmark?",
+        entry.cr,
+        entry.cr[0],
+      ),
     );
-    show();
+  for (const [prompt, ...choices] of entry.errors || [])
+    result.push(item(prompt, choices, choices[0]));
+  return shuffle(result);
+}
+export async function drill(host, views, start, save, esc, single, value) {
+  try {
+    bank ??= await fetch("data/guides/quiz.json", { cache: "no-cache" }).then(
+      (r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      },
+    );
+  } catch {
+    host.textContent = "Quiz unavailable. Reload to retry.";
+    return;
   }
-  function show() {
-    const v = current;
-    const lines = flash ? v.evaluation.map(text => ({ text })) : questions[v.id];
-    const option = (id, name, selected) =>
-      `<option value="${id}" ${selected ? "selected" : ""}>${esc(name)}</option>`;
-    const parts = [...new Set(views.map((x) => x.part))];
-    host.innerHTML = `<div class="filters"><label>Study set<select id="set">${option("", "All projections", !scope)}${parts.map((p) => option(p.id, p.name, p.id === scope)).join("")}</select></label><label>Format<select id="format">${Object.entries(
-      names,
-    )
-      .map(([id, name]) => option(id, name, id === mode))
-      .join("")}</select></label></div>
- <p>Projection ${scores.length + 1} of ${scores.length + deck.length + 1}</p><h2>${esc(v.part.name)} · ${esc(v.name)}</h2><form></form><div role="status"></div>`;
-    host.querySelector("#set").onchange = (e) => {
-      scope = e.target.value;
-      current = views.find((x) => x.part.id === scope) || shuffled(views)[0];
-      reset();
-    };
-    host.querySelector("#format").onchange = (e) => {
-      mode = e.target.value;
-      reset();
-    };
-    const form = host.querySelector("form");
-    const feedback = host.querySelector("[role=status]");
-    const inputs = [];
-    const expected = [];
-    function next() {
-      if (deck.length) {
-        current = deck.pop();
-        show();
-      } else {
-        host.innerHTML = `<h2>Set complete</h2><p>${flash ? "Flashcards reviewed" : scores.filter(Boolean).length + " of " + scores.length + " projections correct"}</p><button class="primary">Review again</button>`;
-        host.querySelector("button").onclick = reset;
-      }
-      host.scrollIntoView({ block: "start" });
-    }
-    function grade(results) {
-      const correct = results.every(Boolean);
-      scores.push(correct);
-      save("answer:" + crypto.randomUUID(), { id: v.id, mode, correct });
-      form
-        .querySelectorAll("input,select")
-        .forEach((input) => (input.disabled = true));
-      form.querySelector("button").remove();
-      feedback.innerHTML = `<span class="grade-summary">${correct ? "All correct" : results.filter((ok) => !ok).length === 1 ? "1 correction" : results.filter((ok) => !ok).length + " corrections"}</span><button class="primary">${deck.length ? "Next projection" : "See results"}</button>`;
-      feedback.querySelector("button").onclick = next;
-    }
-    if (mode === "cards") {
-      form.innerHTML =
-        '<p>Recall the evaluation criteria.</p><button class="primary">Reveal criteria</button>';
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        form.innerHTML = `<ul>${lines.map((l) => `<li>${esc(l.text)}</li>`).join("")}</ul><div class="row"><button type="button">Study again</button><button type="button" class="primary">Got it</button></div>`;
-        form.querySelectorAll("button").forEach(
-          (b, i) =>
-            (b.onclick = () => {
-              save("card:" + v.id, !!i);
-              if (!i) deck.unshift(v);
-              else scores.push(true);
-              next();
-            }),
-        );
-      };
-      return;
-    }
-    if (mode === "terms") {
-      form.innerHTML = "<p>Complete each evaluation criterion.</p>";
-      for (const line of lines) {
-        const targets = line.blanks
-          .slice(0, 2)
-          .sort((a, b) => a.index - b.index);
-        if (!targets.length) continue;
-        const row = document.createElement("p");
-        let cursor = 0;
-        for (const blank of targets) {
-          row.append(line.text.slice(cursor, blank.index));
-          const select = document.createElement("select");
-          select.required = true;
-          select.setAttribute(
-            "aria-label",
-            "Missing term " + (inputs.length + 1),
-          );
-          select.add(new Option("Choose…", ""));
-          for (const term of shuffled([blank.answer, blank.alternative]))
-            select.add(new Option(term, term));
-          inputs.push(select);
-          expected.push(blank.answer);
-          row.append(select);
-          cursor = blank.index + blank.answer.length;
-        }
-        row.append(line.text.slice(cursor));
-        form.append(row);
-      }
-    } else {
-      const odd = mode === "odd";
-      const candidates = shuffled(lines.filter((l) => l.blanks.length));
-      const incorrect = candidates.slice(0, odd ? 1 : 2).map((line) => {
-        const b = line.blanks[0];
-        return (
-          line.text.slice(0, b.index) +
-          b.alternative +
-          line.text.slice(b.index + b.answer.length)
-        );
-      });
-      const choices = shuffled([...lines.map((l) => l.text), ...incorrect]);
-      form.innerHTML = odd
-        ? "<p>Which statement does not belong?</p>"
-        : "<p>Select all correct evaluation criteria.</p>";
-      for (const label of choices) {
-        const row = document.createElement("label");
-        row.className = "item";
-        const input = document.createElement("input");
-        input.type = odd ? "radio" : "checkbox";
-        input.name = "choice";
-        input.required = odd;
-        inputs.push(input);
-        expected.push(odd === incorrect.includes(label));
-        row.append(input, label);
-        form.append(row);
-      }
-    }
-    const submit = document.createElement("button");
-    submit.className = "primary";
-    submit.textContent = "Check answer";
-    form.append(submit);
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      if (mode === "all" && !inputs.some((i) => i.checked)) {
-        feedback.textContent = "Choose at least one statement.";
+  if (!host.isConnected) return;
+  const available = views.filter((v) => bank[v.id] && v.criteria);
+  const sections = [...new Set(available.map((v) => v.part.region))];
+  const label = (v) => esc(v.part.name + " · " + v.name);
+  host.innerHTML = `<label>Study set<select><option value="">All projections</option>${available.includes(start) ? `<option value="one" ${single ? "selected" : ""}>${label(start)}</option>` : ""}${sections.map((s) => `<option>${esc(s)}</option>`).join("")}</select></label><div class="quiz-round"></div>`;
+  const select = host.querySelector("select"),
+    round = host.querySelector(".quiz-round");
+  function begin() {
+    const pool = shuffle(
+      available.filter(
+        (v) =>
+          !select.value ||
+          (select.value === "one"
+            ? v === start
+            : v.part.region === select.value),
+      ),
+    );
+    const sets = pool.map((v) => makeQuestions(v, bank[v.id]));
+    const questions = [];
+    while (questions.length < 10 && sets.some((a) => a.length))
+      for (const set of sets)
+        if (set.length && questions.length < 10) questions.push(set.pop());
+    const results = [];
+    function show() {
+      const q = questions[results.length];
+      if (!q) {
+        round.innerHTML =
+          `<h2>${results.filter(Boolean).length} of ${results.length} correct</h2><button class="primary">Practice again</button>` +
+          questions
+            .map(
+              (x, i) =>
+                `<div class="panel pad"><strong>${results[i] ? "Correct" : "Review"} · <a class="blue" href="#guides/${x.v.id}">${label(x.v)}</a></strong><p>${esc(x.question)}</p>${esc([x.answer].flat().join(" · "))}</div>`,
+            )
+            .join("");
+        round.querySelector("button").onclick = begin;
         return;
       }
-      // Score the entire group before changing a radio selection.
-      const terms = mode === "terms";
-      const answers = inputs.map((input) =>
-        terms ? input.value : input.checked,
-      );
-      const results = answers.map((answer, i) => answer === expected[i]);
-      inputs.forEach((input, i) => {
-        const correct = results[i];
-        const mark = document.createElement("span");
-        mark.className = "grade-mark";
-        mark.textContent = correct ? "✓" : "✕";
-        const state = correct ? "matched" : "missed";
-        if (terms) {
-          const wrap = document.createElement("span");
-          wrap.className = "graded-term " + state;
-          input.replaceWith(wrap);
-          wrap.append(input, mark);
-          input.value = expected[i];
-          if (!correct) {
-            const original = document.createElement("del");
-            original.textContent = answers[i];
-            wrap.prepend(original);
-          }
-          input.setAttribute(
-            "aria-label",
-            correct ? "Correct answer" : "Corrected from " + answers[i],
-          );
-        } else {
-          input.checked = expected[i];
-          const row = input.parentElement;
-          // Leave correctly rejected distractors neutral.
-          if (correct && !expected[i]) return;
-          row.classList.add(state);
-          mark.textContent = correct
-            ? "✓"
-            : expected[i]
-              ? "✕ Missed"
-              : "✕ Your choice";
-          row.append(mark);
+      round.innerHTML = `<p>${results.length + 1} of ${questions.length}</p><div class="row"><h2>${label(q.v)}</h2><button class="save-item" type="button"></button></div><p>${esc(q.question)}</p><form>${q.choices.map((s, i) => `<label class="item option"><input type="${q.type === "multiple-select" ? "checkbox" : "radio"}" name="choice" value="${i}">${esc(s)}</label>`).join("")}<button class="primary" disabled>Check answer</button></form><div role="status"></div>`;
+      const star = round.querySelector(".save-item"),
+        key = "star:" + q.v.id;
+      function refresh() {
+        star.textContent = value(key) ? "Guide bookmarked" : "Bookmark guide";
+        star.setAttribute("aria-pressed", String(!!value(key)));
+      }
+      star.onclick = () => {
+        save(key, !value(key));
+        refresh();
+      };
+      refresh();
+      const form = round.querySelector("form"),
+        button = form.querySelector("button");
+      form.onchange = () => (button.disabled = !form.querySelector(":checked"));
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (button.disabled || !form.isConnected) return;
+        button.disabled = true;
+        button.remove();
+        const submitted = new FormData(form)
+          .getAll("choice")
+          .map((i) => q.choices[i]);
+        const ok = matchesAnswers(q, submitted);
+        results.push(ok);
+        save("answer:" + crypto.randomUUID(), {
+          id: q.v.id,
+          mode: "criteria",
+          correct: ok,
+        });
+        for (const input of form.querySelectorAll("input")) {
+          input.disabled = true;
+          if ([q.answer].flat().includes(q.choices[input.value]))
+            input.parentElement.classList.add("right");
+          else if (input.checked) input.parentElement.classList.add("wrong");
         }
-      });
-      grade(results);
-    };
+        const feedback = round.querySelector("[role=status]");
+        feedback.innerHTML = `<p><strong class="${ok ? "right" : "wrong"}">${ok ? "Correct" : "Incorrect"}</strong> · ${esc([q.answer].flat().join(" · "))}</p><div class="study-actions"><button class="primary">${questions.length === results.length ? "Results" : "Next"}</button><a class="blue" href="#guides/${q.v.id}">Open guide</a></div>`;
+        feedback.querySelector("button").onclick = () => {
+          show();
+          host.scrollIntoView({ block: "nearest" });
+        };
+      };
+    }
+    show();
   }
-  reset();
+  select.onchange = begin;
+  begin();
 }

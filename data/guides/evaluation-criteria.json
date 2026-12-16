@@ -7,11 +7,11 @@
     "note": "Original study paraphrases of factual image-evaluation requirements; not verbatim textbook text. Draft for expert review. Source-checked does not imply clinical approval."
   },
   "routine": {
-    "marker": "Collimate appropriately and place a side marker within the exposed field without obscuring relevant anatomy.",
-    "bilateralMarker": "Collimate appropriately; both side markers visible and clear of anatomy.",
-    "detail": "Trabecular structure and nearby soft tissues are adequately resolved.",
-    "decubitusMarker": "Appropriate collimation, side marker and decubitus identification clear of relevant anatomy.",
-    "uprightMarker": "Appropriate collimation and side/upright markers when applicable, clear of anatomy."
+    "marker": "Appropriate collimation and side marker within the field, clear of the anatomy of interest.",
+    "bilateralMarker": "Appropriate collimation and both side markers clear of the anatomy of interest.",
+    "detail": "Bony trabecular detail and surrounding soft tissue visible.",
+    "decubitusMarker": "Appropriate collimation, side and decubitus markers clear of the anatomy of interest.",
+    "uprightMarker": "Appropriate collimation and side marker clear of the anatomy of interest. Include an upright marker when applicable."
   },
   "records": {
     "digits-25/pa": {

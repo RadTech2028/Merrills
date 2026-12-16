@@ -307,7 +307,7 @@ export function manager(
           if (kind === "Questions" && !ids.has(row.id))
             flag("Quiz only", row.id);
           if (kind === "Flashcards" && row.back?.length < 12)
-            flag("Short answers to check", row.id);
+            flag("Brief card backs (under 12 characters, informational)", row.id);
           if (/\ba[.)] .+?b[.)] /s.test(text))
             flag("Possible choice list", row.id);
         }
@@ -317,7 +317,7 @@ export function manager(
           for (const unit of units.split(",")) {
             if (
               ![...questions, ...deck].some(
-                (r) => r.course === "RAD " + code && r.unit === unit,
+                (r) => [r.course, ...(r.relatedCourses || [])].includes("RAD " + code) && r.unit === unit,
               )
             )
               flag(

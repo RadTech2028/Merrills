@@ -1,4 +1,3 @@
-const preference = "guide-criteria-mode";
 const missing = "Evaluation criteria unavailable for this projection.";
 const method = "Method description only · no separate evaluation list";
 const sections = {
@@ -69,20 +68,20 @@ export function guideView(part, view, data) {
     id,
     part,
     criteria,
-    evaluation: criteria ? [...criteria.complete, ...criteria.checks] : [],
+    evaluation: criteria ? [...criteria.essential, ...criteria.checks] : [],
   };
 }
 function source(r) {
   return (
-    (r.status === "method-description-only" ? method : "Source-checked draft") +
-    " · Merrill’s 15e · PDF " +
+    (r.status === "method-description-only" ? method + " · " : "") +
+    "Merrill’s 15e · PDF " +
     (r.sourcePages.length === 1 ? "p. " : "pp. ") +
     r.sourcePages.join(", ")
   );
 }
 export function criteriaAnswer(v) {
   if (!v.criteria) return missing;
-  const lines = groupsFor(v.id, v.criteria.complete).map(
+  const lines = groupsFor(v.id, v.criteria.essential).map(
     ([heading, ...items]) =>
       [heading, ...items.map((line) => "• " + line)].filter(Boolean).join("\n"),
   );
@@ -93,7 +92,7 @@ export function criteriaAnswer(v) {
   return [...lines, source(v.criteria)].join("\n\n");
 }
 export function criteriaSearch(v) {
-  return [...v.evaluation, ...(v.criteria?.essential || [])].join(" ");
+  return [...v.evaluation, ...(v.criteria?.complete || [])].join(" ");
 }
 export function bindCriteria(host, v, esc) {
   const r = v.criteria;
@@ -101,40 +100,20 @@ export function bindCriteria(host, v, esc) {
     host.textContent = missing;
     return;
   }
-  let mode = "complete";
-  try {
-    if (localStorage.getItem(preference) === "essential") mode = "essential";
-  } catch {}
   const list = (lines) =>
-    "<ul>" + lines.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ul>";
-  host.innerHTML = `<div class="row criteria-head"><strong>Evaluation criteria</strong><div role="group" aria-label="Evaluation criteria detail"><button type="button" data-mode="essential">Essential</button><button type="button" data-mode="complete">Complete</button></div></div>
- <small>${esc(source(r))}</small><div class="criteria-body"></div>`;
-  const buttons = host.querySelectorAll("[data-mode]");
-  function draw() {
-    for (const b of buttons)
-      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
-    const routine = r.checks.length
-      ? mode === "complete"
-        ? "<h4>Routine checks</h4>" + list(r.checks)
-        : "<details><summary>Routine checks</summary>" +
-          list(r.checks) +
-          "</details>"
-      : "";
-    host.querySelector(".criteria-body").innerHTML =
-      groupsFor(v.id, r[mode])
-        .map(
-          ([heading, ...lines]) =>
-            (heading ? "<h4>" + esc(heading) + "</h4>" : "") + list(lines),
-        )
-        .join("") + routine;
-  }
-  for (const b of buttons)
-    b.onclick = () => {
-      mode = b.dataset.mode;
-      try {
-        localStorage.setItem(preference, mode);
-      } catch {}
-      draw();
-    };
-  draw();
+    "<ul>" +
+    lines.map((line) => "<li>" + esc(line) + "</li>").join("") +
+    "</ul>";
+  const groups = groupsFor(v.id, r.essential)
+    .map(
+      ([heading, ...lines]) =>
+        (heading ? "<h4>" + esc(heading) + "</h4>" : "") + list(lines),
+    )
+    .join("");
+  host.innerHTML = `<div class="row criteria-head"><strong>Evaluation Criteria</strong>
+    <a class="blue" href="#criteria/${esc(v.id)}">Quiz this projection</a></div>
+    ${r.status === "method-description-only" ? "<small>" + esc(method) + "</small>" : ""}
+    <div class="criteria-body">${groups}
+    <details><summary>${r.checks.length ? "Routine checks & source" : "Source"}</summary>
+    ${r.checks.length ? list(r.checks) : ""}<small>${esc(source(r))}</small></details></div>`;
 }

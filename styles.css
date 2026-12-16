@@ -1478,9 +1478,6 @@ dialog:has(#viewer) {
 .evaluation li + li { border-top: 1px solid var(--line); }
 /* Shared by home and the full positioning guide. */
 .criteria-head{flex-wrap:wrap;gap:8px}
-.criteria-head [role=group]{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--base)}
-.criteria-head button{padding:10px 13px;border-radius:7px;color:var(--muted);font-size:14px;font-weight:600}
-.criteria-head button[aria-pressed=true]{color:var(--blue);background:var(--hover)}
 .evaluation>small{display:block;margin:8px 0;color:var(--muted)}
 .criteria-body h4,.criteria-body summary{font-size:14px;font-weight:650;margin:14px 0 2px}
 .criteria-body summary{cursor:pointer;color:var(--blue);padding:6px 0}
@@ -2124,3 +2121,20 @@ body.light:has(main .lab){
 .save-item[aria-pressed=true]{background:var(--hover)}
 .saved-filters{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
 @media(max-width:550px){.term-heading h2{margin-bottom:0}#term .current{grid-template-columns:repeat(2,minmax(0,1fr))}#term .current .course{padding:12px 9px;font-size:13px}#term .current .course span{display:none}}
+
+.guide .purpose section{display:block;padding:14px 0 18px}
+.guide .purpose section strong{display:inline;color:#cbb0ff}
+.guide .setup section:first-child strong{color:#80c6ff}
+.guide .setup section:last-child strong{color:#ffca80}
+.guide .evaluation .criteria-head strong{color:#7cdec3}
+.light .guide .purpose section strong{color:#7540ac}
+.light .guide .setup section:first-child strong{color:#115ea6}
+.light .guide .setup section:last-child strong{color:#874900}
+.light .guide .evaluation .criteria-head strong{color:#06654b}
+.guide .postures b.breath{white-space:normal;line-height:1.5}
+#drill .row{flex-wrap:wrap;gap:8px}
+#drill .quiz-round{margin-top:18px}
+#drill .study-actions{margin:0 0 8px}
+#drill .quiz-round .panel{margin:12px 0}
+#drill select{width:100%;max-width:100%}
+#drill .option{white-space:normal;overflow-wrap:anywhere}

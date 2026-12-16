@@ -1,4 +1,4 @@
-import {dashboard,bookmarks} from "./personal.js?v=22";
+import {dashboard,bookmarks} from "./personal.js?v=24";
 import {selectStudy} from "./selector.js?v=22";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
@@ -6,13 +6,13 @@ import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
 import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
-import { guideView, bindCriteria, criteriaAnswer, criteriaSearch } from "./criteria.js";
+import { guideView, bindCriteria, criteriaAnswer, criteriaSearch } from "./criteria.js?v=24";
 import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
 import { rate, flashcards, due } from "./review.js?v=22";
-import { drill } from "./drill.js";
+import { drill } from "./drill.js?v=24";
 import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
   records,
@@ -465,6 +465,8 @@ function side() {
     .map((k) => find(k.slice(6)))
     .filter(Boolean);
   return `<aside><div class="row"><h3><a class="site-heading" href="#clinical">My clinical sites</a></h3></div>${locations(student(), esc)}
+ <h3>Projection review</h3><div class="panel pad"><small>${title(last())}</small>
+ <div class="study-actions">${link("criteria/"+last().id,"Quick quiz")}${link("flashcards/item/"+encodeURIComponent(last().id),"Review card")}</div></div>
  <h3>${recent.length ? "Recently studied" : "Explore projections"}</h3><div class="panel">${(recent.length
    ? recent.slice(0, 5)
    : [
@@ -659,15 +661,15 @@ function guide(v, full) {
       ${group.length > 1 ? `<button class="cycle prev" aria-label="Previous ${label}">‹</button><small aria-live="polite">1 / ${group.length}</small><button class="cycle next" aria-label="Next ${label}">›</button>` : ""}
     </div>` : "";
   const related = requirements.find(r=>r.id===v.competency);
-  const technique = (related?field("Related program competency", [related.name+" · "+related.kind]):"") + field("Precautions",v.precautions) + field("IR", v.ir) + field("Collimation", v.collimation) + field("SID", v.sid);
+  const technique = (related?field("Related program competency", [related.name+" · "+related.kind]):"") + field("Precautions",v.precautions) + field("IR", v.ir.map(s=>s.replace(/lengthwise/gi,"LW").replace(/crosswise/gi,"CW"))) + field("Collimation", v.collimation) + field("SID", v.sid);
   return `${full ? guideTabs(region) : ""}<div class="row"><h2>${full ? title(v) : "Positioning guide"}</h2>${full ? "" : link("guides/" + v.id, "Open full guide")}</div>
- <div class="panel guide"><div class="row"><div class="postures">${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
+ <div class="panel guide"><div class="row"><div class="postures">${v.studyScope==="supplemental"?"<small>Supplemental</small>":""}${positions.map(name => `<b data-pose="${esc(name)}">${esc(name)}</b>`).join("")}${v.respiration?`<b class="breath">Respiration · ${esc(v.respiration.replace("Suspend.","Suspend breathing").replace(/^As AP( axial)?: /,""))}</b>`:""}</div>
  <button id="star" aria-label="Bookmark projection" aria-pressed="${!!saved}">${icon("bookmark")}</button></div>
  <div class="filters anatomy-filter"><label>Section<select id="section">${Object.keys(groups).map(n=>option(n,n,n===region)).join("")}</select></label><label>Region<select id="region">${groups[region].map((p) => option(p.id, p.name, p === v.part)).join("")}</select></label>
  <label>Projection<select id="projection">${v.part.views.map((x) => option(v.part.id + "/" + x.id, x.name, x.name === v.name)).join("")}</select></label></div>
- <div class="purpose">${field("Purpose",v.purpose)}</div><div class="projection">
+ <div class="purpose">${field("Purpose:",v.purpose)}</div><div class="projection">
  <div class="photos">${photo(files[0], "Patient position")}${photo(files[1], "Radiograph")}</div>
- <div class="setup">${field("Positioning", position)}${field("CR:", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
+ <div class="setup">${field("Positioning", position)}${field("CR", [v.cr.angle + " · " + v.cr.target, ...v.cr.notes])}</div>
  <section class="evaluation"></section>
  </div>
  ${sharedReference(v)}
@@ -870,8 +872,8 @@ for(const [name,rows] of Object.entries(anatomy)){
 }
 for(const c of classes)for(const [code,units] of Object.entries(c[3]))for(const unit of units.split(","))indexResult("Study topics",unit,"practice/"+code+"/"+encodeURIComponent(unit),"RAD "+code);
 for(const q of deck){
-  const essential=q.region?find(q.id)?.criteria?.essential:[];
-  indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),[q.course,q.unit,q.back,...(essential||[])].join(" "));
+  const expanded=q.region?find(q.id)?.criteria?.complete:[];
+  indexResult("Flashcards",q.front,"flashcards/item/"+encodeURIComponent(q.id),[q.course,q.unit,q.back,...(expanded||[])].join(" "));
 }
 for(const q of choices)indexResult("Practice questions",studyText(q.question),"practice/item/"+encodeURIComponent(q.id),q.course+" "+q.topic+" "+q.answer);
 let mathLab;
@@ -1029,13 +1031,13 @@ function drawPage() {
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=13").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
+    import("./manager.js?v=24").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck,questions,views,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:deck.length,projections:views.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
       back("guides/" + start.id, "Positioning guide") +
-      `<h1>Projection quizzes</h1><section class="panel pad" id="drill"></section>`;
-    drill($("#drill"), views, start, save, esc);
+      `<h1>Projection quizzes</h1><section class="panel pad study" id="drill"></section>`;
+    drill($("#drill"), views, start, save, esc, !!code, value);
   } else if (route === "classes") {
     const c = classes.find((c) => codes(c).includes(code));
     const topic = routeText(unit || "");

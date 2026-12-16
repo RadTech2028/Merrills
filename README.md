@@ -14,7 +14,7 @@ Use the RadTech project, enable Google and email/password authentication, author
 
 The static browser SDK in assets/firebase.js is Firebase 11.10.0 bundled with esbuild 0.28.2 as minified ESM. To rebuild it in a temporary directory, install those packages there, re-export the Firebase app, auth and firestore functions referenced by account.js, and bundle the entry with esbuild --bundle --minify --format=esm --legal-comments=eof. No project install is needed at runtime.
 
-Flashcards use evaluation criteria directly. Projection quizzes are empty. The retained formats in drill.js use manually authored lines with text and blanks (index, answer, alternative). No questions are inferred from guide text. Optional patientPositions arrays in projections.json use Standing, Seated, Kneeling, Prone, Supine, Upright or Recumbent.
+Guide and projection flashcard text uses Essential criteria. Complete is retained for reference and search. Projection quizzes load data/guides/quiz.json on demand. Each pair lists the expected finding followed by a contrasting error. CR and error choices put the key first in the source, then shuffle in the browser. Run tests/projections.mjs after editing. Optional patientPositions arrays in projections.json use Standing, Seated, Kneeling, Prone, Supine, Upright or Recumbent.
 
 When adding or revising projections, check the workspace Projection-image-index.csv and the three Merrills_Projection_Images_Part archives for exact body part, direction and method matches. The index records the original archive path and imported filename. Check the figure visually, since figure numbers can repeat. Append confirmed files to data/media.json without replacing prior files. Label multi-method panels in figureNotes in app.js. Keep unconfirmed candidates out of the public guide. The source archives and working index are outside the public site.
 
@@ -64,6 +64,6 @@ Run all tests with Node 24 from the repository root.
 for suite in tests/*.mjs; do node "$suite" || exit 1; done
 ```
 
-The semester map lives in learning.js. Graduation year is preferred over program stage, with fall starting in September, spring in January and summer in June. Semester overrides use account-specific local browser keys.
+The semester map lives in learning.js. Graduation year is preferred over program stage, with approximate transitions on August 20, December 16 and May 24. Semester overrides use account-specific local browser keys.
 
 See [PRE I practice coverage](docs/pre-i-flashcards.md) before editing RAD 101 and [guide sources](docs/guide-sources.md) for the chapter 3 and 4 image mappings. Global search, card generation and progress summaries use all banks. Recheck all three before deferring a bank download.

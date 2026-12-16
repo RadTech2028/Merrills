@@ -7,10 +7,10 @@
 - All 130 IDs are present. 129 entries are source-checked drafts; the ankle stress entry is derived from the method description rather than a standalone evaluation-criteria list. No entry is represented as instructor-approved.
 - The data was compared against extracted textbook text, including continuation pages and shared criteria sections. Some source pages have PDF extraction artifacts; a final visual and instructor review is recommended.
 - Essential uses shorter checks with a corresponding entry for each Complete check. Keep exceptions and rotation indicators in both.
-- The joined records drive both guides, generated card backs and search. Complete is the default. The guide selector stores only the local preference. Missing records are labeled unavailable and skipped for card generation. Keep the older projection fields for legacy clients only.
+- The joined records drive both guides, generated card backs and search. Essential is the student-facing version. Complete is retained for reference and indexing. Missing records are labeled unavailable and skipped for card generation. Keep the older projection fields for legacy clients only.
 - Do not publish the original textbook PDF or claim these paraphrases are verbatim.
 
-## Integration requirements
+## Original integration requirements (mode selector superseded by Essential-only display)
 
 1. Load the companion dataset in the same pipeline as projections.json. Join by exact full projection ID. Do not alter existing IDs or unrelated data.
 2. Display a persistent Essential / Complete selector in the evaluation criteria section on both standalone guides and embedded projection guides. Default to Complete for learning. Persist a non-sensitive preference locally; do not introduce unnecessary Firebase writes.

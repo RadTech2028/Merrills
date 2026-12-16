@@ -59,7 +59,7 @@ for (const v of views) {
     );
   }
   assert.equal(r.essential.length, r.complete.length, v.id);
-  assert.deepEqual(v.evaluation, [...r.complete, ...r.checks]);
+  assert.deepEqual(v.evaluation, [...r.essential, ...r.checks]);
   const back = criteriaAnswer(v);
   for (const s of [...v.evaluation, ...r.sourcePages])
     assert(back.includes(s), v.id);
@@ -108,47 +108,29 @@ console.log(
 );
 
 import { bindCriteria } from "../criteria.js";
-const prefs = new Map();
-globalThis.localStorage = {
-  getItem: (k) => prefs.get(k),
-  setItem: (k, v) => prefs.set(k, v),
-};
 function render(id) {
-  const buttons = ["essential", "complete"].map((mode) => ({
-    dataset: { mode },
-    setAttribute(k, v) {
-      this[k] = v;
-    },
-  }));
-  const body = {};
-  const host = { querySelectorAll: () => buttons, querySelector: () => body };
+  const host = {};
   bindCriteria(
     host,
     views.find((v) => v.id === id),
     String,
   );
-  return { buttons, body, host };
+  assert.doesNotMatch(
+    host.innerHTML,
+    /Source-checked draft|data-mode|>Complete</,
+  );
+  return host;
 }
-const first = render("chest/lateral");
-assert.equal(first.buttons[1]["aria-pressed"], "true");
-assert.doesNotMatch(first.body.innerHTML, /<details>/);
-assert.match(first.body.innerHTML, /side marker/);
-first.buttons[0].onclick();
-const next = render("knee/lateral");
-assert.equal(next.buttons[0]["aria-pressed"], "true");
-assert.match(next.body.innerHTML, /<details>/);
-assert.match(next.body.innerHTML, /cephalad CR/);
-assert.match(
-  render("ankle/ap-stress").host.innerHTML,
-  /Method description only/,
-);
+assert.match(render("chest/lateral").innerHTML, /side marker/);
+assert.match(render("knee/lateral").innerHTML, /cephalad CR/);
+assert.match(render("ankle/ap-stress").innerHTML, /Method description only/);
 const missing = {};
 bindCriteria(missing, { criteria: null }, String);
 assert.match(missing.textContent, /unavailable/);
 for (const id of ["toes/ap", "foot/ap"])
-  assert.match(render(id).body.innerHTML, /Axial comparison/);
+  assert.match(render(id).innerHTML, /Axial comparison/);
 for (const id of ["toes/ap-axial", "foot/ap-axial"])
-  assert.doesNotMatch(render(id).body.innerHTML, /Axial comparison/);
+  assert.doesNotMatch(render(id).innerHTML, /Axial comparison/);
 for (const id of ["robert", "long-and-rafert", "lewis"])
   assert.match(
     records["first-cmc-joint/" + id].complete.join(" "),
@@ -156,4 +138,4 @@ for (const id of ["robert", "long-and-rafert", "lewis"])
   );
 for (const id of ["soft-tissue-neck/ap", "soft-tissue-neck/lateral"])
   assert(records[id].routine.includes("detail"));
-console.log("Criteria preference, fallback and shared-page variants passed");
+console.log("Essential display, fallback and shared-page variants passed");

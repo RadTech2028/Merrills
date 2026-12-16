@@ -1,4 +1,4 @@
-import { terms, termIndex } from "./learning.js?v=22";
+import { terms, termIndex } from "./learning.js?v=24";
 export function local(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -115,8 +115,8 @@ export function dashboard({ host, classes, profile, account, icon, render }) {
     Number.isInteger(selected) && terms[selected]
       ? selected
       : termIndex(profile);
-  const codes = classes.flatMap((c) => Object.keys(c[3]));
-  function card(code, compact = false) {
+
+  function card(code) {
     const c = classes.find((c) => code in c[3]);
     const level = Object.keys(c[3]).indexOf(code);
     const name =
@@ -124,18 +124,11 @@ export function dashboard({ host, classes, profile, account, icon, render }) {
       (Object.keys(c[3]).length > 1
         ? " " + ["I", "II", "III", "IV", "V"][level]
         : "");
-    return `<a class="course" href="#classes/${code}/level">${compact ? "" : `<span style="--accent:${c[2]}">${icon(c[1])}</span>`}<div><small>RAD ${code}</small>${name}</div></a>`;
+    return `<a class="course" href="#classes/${code}/level"><span style="--accent:${c[2]}">${icon(c[1])}</span><div><small>RAD ${code}</small>${name}</div></a>`;
   }
   const current = terms[index]?.[1] || [];
-  const past = terms.slice(0, Math.max(index, 0)).flatMap((t) => t[1]);
-  const future = codes.filter((x) => !past.includes(x) && !current.includes(x));
-  const group = (label, items) =>
-    items.length
-      ? `<details><summary>${label} · ${items.length}</summary><div class="cards">${items.map((x) => card(x, true)).join("")}</div></details>`
-      : "";
   host.innerHTML = `<div class="row term-heading"><h2>${terms[index]?.[0] || "Classes"}</h2><select aria-label="Current semester">${["Automatic", ...terms.map((t) => t[0])].map((t, i) => `<option value="${i - 1}" ${i - 1 === selected ? "selected" : ""}>${t}</option>`).join("")}</select></div>
  <div class="cards ${index < 0 ? "" : "current"}">${index < 0 ? classes.map((c) => `<a class="course" href="#classes/${Object.keys(c[3])[0]}"><span style="--accent:${c[2]}">${icon(c[1])}</span><div>${c[0]}<small>RAD ${Object.keys(c[3]).join(" / ")}</small></div></a>`).join("") : current.map((x) => card(x)).join("")}</div>
- ${index < 0 ? "" : group("Previous classes", past) + group("Upcoming classes", future)}
 `;
   host.querySelector(".term-heading select").onchange = (e) => {
     if (keep(override, +e.target.value)) render();

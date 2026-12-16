@@ -7,9 +7,10 @@ export const terms = [
   ["Final summer", ["215"]],
 ];
 export function termIndex(profile, date = new Date()) {
-  const month = date.getMonth(),
-    year = date.getFullYear();
-  const season = month >= 8 ? 0 : month < 5 ? 1 : 2;
+  // Approximate breaks, based on local calendar dates. December belongs to next spring.
+  const day = (date.getMonth()+1)*100 + date.getDate();
+  const year = date.getFullYear() + Number(day >= 1216);
+  const season = day >= 1216 || day < 524 ? 1 : day < 820 ? 2 : 0;
   if (profile.year) {
     const level = year - Number(profile.year) + (season === 0 ? 2 : 1);
     return level < 0 || level > 1 ? -1 : level * 3 + season;

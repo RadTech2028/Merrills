@@ -1,0 +1,2206 @@
+{
+  "digits-25/pa": {
+    "pairs": [
+      [
+        "Nail centered",
+        "Nail in profile"
+      ],
+      [
+        "Equal soft tissue on both sides",
+        "Unequal soft tissue on the two sides"
+      ]
+    ],
+    "cr": [
+      "PIP joint",
+      "DIP joint",
+      "MCP joint"
+    ]
+  },
+  "digits-25/lateral": {
+    "pairs": [
+      [
+        "Nail in profile",
+        "Nail centered"
+      ],
+      [
+        "Volar surfaces concave",
+        "Volar surfaces convex"
+      ]
+    ],
+    "cr": [
+      "PIP joint",
+      "DIP joint",
+      "MCP joint"
+    ]
+  },
+  "digits-25/pa-oblique": {
+    "pairs": [
+      [
+        "Elevated side of shafts concave",
+        "Elevated side of shafts convex"
+      ],
+      [
+        "IP spaces open",
+        "IP spaces closed"
+      ]
+    ],
+    "cr": [
+      "PIP joint",
+      "DIP joint",
+      "MCP joint"
+    ]
+  },
+  "thumb/ap": {
+    "pairs": [
+      [
+        "Thumbnail centered",
+        "Thumbnail in profile"
+      ],
+      [
+        "Symmetric shaft curves",
+        "Asymmetric shaft curves"
+      ]
+    ],
+    "cr": [
+      "First MCP joint",
+      "First CMC joint",
+      "Thumb IP joint"
+    ]
+  },
+  "thumb/pa": {
+    "pairs": [
+      [
+        "Thumbnail centered",
+        "Thumbnail in profile"
+      ],
+      [
+        "Symmetric shaft curves",
+        "Asymmetric shaft curves"
+      ]
+    ],
+    "cr": [
+      "First MCP joint",
+      "First CMC joint",
+      "Thumb IP joint"
+    ]
+  },
+  "thumb/lateral": {
+    "pairs": [
+      [
+        "Thumbnail in profile",
+        "Thumbnail centered"
+      ],
+      [
+        "Volar surfaces concave",
+        "Volar surfaces convex"
+      ]
+    ],
+    "cr": [
+      "First MCP joint",
+      "First CMC joint",
+      "Thumb IP joint"
+    ]
+  },
+  "thumb/pa-oblique": {
+    "pairs": [
+      [
+        "Elevated shaft edges concave",
+        "Elevated shaft edges convex"
+      ],
+      [
+        "MCP space open",
+        "MCP space closed"
+      ]
+    ],
+    "cr": [
+      "First MCP joint",
+      "First CMC joint",
+      "Thumb IP joint"
+    ]
+  },
+  "first-cmc-joint/robert": {
+    "pairs": [
+      [
+        "First CMC free of overlap",
+        "First CMC obscured by carpals"
+      ],
+      [
+        "First metacarpal base convex",
+        "First metacarpal base concave"
+      ]
+    ],
+    "cr": [
+      "First CMC joint",
+      "First MCP joint",
+      "Thumb IP joint"
+    ]
+  },
+  "first-cmc-joint/long-and-rafert": {
+    "pairs": [
+      [
+        "First CMC free of overlap",
+        "First CMC obscured by carpals"
+      ],
+      [
+        "First metacarpal base convex",
+        "First metacarpal base concave"
+      ]
+    ],
+    "cr": [
+      "First CMC joint",
+      "First MCP joint",
+      "Thumb IP joint"
+    ]
+  },
+  "first-cmc-joint/lewis": {
+    "pairs": [
+      [
+        "First CMC free of overlap",
+        "First CMC obscured by carpals"
+      ],
+      [
+        "First metacarpal base convex",
+        "First metacarpal base concave"
+      ]
+    ],
+    "cr": [
+      "First MCP joint",
+      "First CMC joint",
+      "Thumb IP joint"
+    ]
+  },
+  "first-cmc-joint/burman": {
+    "pairs": [
+      [
+        "First CMC free of overlap",
+        "First CMC obscured by carpals"
+      ],
+      [
+        "First metacarpal base convex",
+        "First metacarpal base concave"
+      ]
+    ],
+    "cr": [
+      "First CMC joint",
+      "First MCP joint",
+      "Thumb IP joint"
+    ]
+  },
+  "first-mcp-joint/folio": {
+    "pairs": [
+      [
+        "Thumbs unrotated",
+        "Thumbs oblique"
+      ],
+      [
+        "Both first MCP joints included",
+        "Only one MCP joint included"
+      ]
+    ],
+    "cr": [
+      "Between hands at MCP level",
+      "Between wrists",
+      "Between hands at PIP level"
+    ]
+  },
+  "hand/pa": {
+    "pairs": [
+      [
+        "Metacarpal heads evenly spaced",
+        "Metacarpal heads overlapping"
+      ],
+      [
+        "Nails centered",
+        "Nails in profile"
+      ],
+      [
+        "MCP spaces open",
+        "MCP spaces closed"
+      ],
+      [
+        "Shaft curves symmetric",
+        "Shaft curves asymmetric"
+      ]
+    ],
+    "cr": [
+      "Third MCP joint",
+      "Second MCP joint",
+      "Fifth MCP joint"
+    ]
+  },
+  "hand/pa-oblique": {
+    "pairs": [
+      [
+        "MC 3–5 heads partly overlap",
+        "MC 3–5 heads fully overlap"
+      ],
+      [
+        "Shaft gaps narrow toward MC 5",
+        "Shaft gaps widen toward MC 5"
+      ]
+    ],
+    "cr": [
+      "Third MCP joint",
+      "Second MCP joint",
+      "Fifth MCP joint"
+    ]
+  },
+  "hand/lateral-mediolateral": {
+    "pairs": [
+      [
+        "Phalanges superimposed",
+        "Phalanges fanned apart"
+      ],
+      [
+        "Distal radius and ulna overlap",
+        "Distal radius and ulna separated"
+      ]
+    ],
+    "cr": [
+      "Second MCP joint",
+      "Third MCP joint",
+      "Fifth MCP joint"
+    ]
+  },
+  "hand/lateral-lateromedial": {
+    "pairs": [
+      [
+        "Phalanges superimposed",
+        "Phalanges fanned apart"
+      ],
+      [
+        "Distal radius and ulna overlap",
+        "Distal radius and ulna separated"
+      ]
+    ],
+    "cr": [
+      "Fifth MCP joint",
+      "Second MCP joint",
+      "Third MCP joint"
+    ]
+  },
+  "hand/fan-lateral": {
+    "pairs": [
+      [
+        "Phalanges individually visible",
+        "Phalanges superimposed"
+      ],
+      [
+        "Metacarpals overlap",
+        "Metacarpals evenly spaced"
+      ]
+    ],
+    "cr": [
+      "Second MCP joint",
+      "Third MCP joint",
+      "Fifth MCP joint"
+    ]
+  },
+  "hand/lateral-in-flexion": {
+    "pairs": [
+      [
+        "Fingers flexed",
+        "Fingers extended"
+      ],
+      [
+        "Metacarpals overlap",
+        "Metacarpals evenly spaced"
+      ]
+    ],
+    "cr": [
+      "Second MCP joint",
+      "Third MCP joint",
+      "Fifth MCP joint"
+    ]
+  },
+  "hand/norgaard": {
+    "pairs": [
+      [
+        "Both hands included",
+        "Only the affected hand included"
+      ],
+      [
+        "Metacarpal heads clear",
+        "Metacarpal heads obscured"
+      ]
+    ],
+    "cr": [
+      "Between hands at MCP level",
+      "Between wrists",
+      "Between hands at PIP level"
+    ]
+  },
+  "wrist/pa": {
+    "pairs": [
+      [
+        "Carpals unrotated",
+        "Carpals oblique"
+      ],
+      [
+        "Proximal halves of metacarpals included",
+        "Field stops at metacarpal bases"
+      ]
+    ],
+    "cr": [
+      "Midcarpal area",
+      "Distal radioulnar joint",
+      "Metacarpal heads"
+    ]
+  },
+  "wrist/ap": {
+    "pairs": [
+      [
+        "Carpals unrotated",
+        "Carpals oblique"
+      ],
+      [
+        "Proximal halves of metacarpals included",
+        "Field stops at metacarpal bases"
+      ]
+    ],
+    "cr": [
+      "Midcarpal area",
+      "Distal radioulnar joint",
+      "Metacarpal heads"
+    ]
+  },
+  "wrist/lateral": {
+    "pairs": [
+      [
+        "Distal radius and ulna aligned in profile",
+        "Distal radius and ulna separated"
+      ],
+      [
+        "Metacarpals superimposed",
+        "Metacarpals evenly spaced"
+      ]
+    ],
+    "cr": [
+      "Radiocarpal joint",
+      "Third MCP joint",
+      "Distal radial shaft"
+    ]
+  },
+  "wrist/pa-oblique-lateral-rotation": {
+    "pairs": [
+      [
+        "Slight distal radius–ulna overlap",
+        "Complete distal radius–ulna overlap"
+      ],
+      [
+        "Small gaps between MC 3–5 shafts",
+        "MC 3–5 shafts superimposed"
+      ]
+    ],
+    "cr": [
+      "Midcarpal area",
+      "Distal radioulnar joint",
+      "Metacarpal heads"
+    ]
+  },
+  "wrist/ap-oblique-medial-rotation": {
+    "pairs": [
+      [
+        "Pisiform in profile",
+        "Pisiform obscured"
+      ],
+      [
+        "Hamate hook in profile",
+        "Hamate hook obscured"
+      ]
+    ],
+    "cr": [
+      "Midcarpal area",
+      "Distal radioulnar joint",
+      "Metacarpal heads"
+    ]
+  },
+  "wrist/ulnar-deviation": {
+    "pairs": [
+      [
+        "Scaphoid joint spaces open",
+        "Scaphoid joint spaces closed"
+      ],
+      [
+        "Scaphoid clearly visible",
+        "Scaphoid obscured by overlap"
+      ]
+    ],
+    "cr": [
+      "Scaphoid",
+      "Pisiform",
+      "Hamate"
+    ]
+  },
+  "wrist/stecher": {
+    "pairs": [
+      [
+        "Scaphoid joint spaces open",
+        "Scaphoid joint spaces closed"
+      ],
+      [
+        "Scaphoid clearly visible",
+        "Scaphoid obscured by overlap"
+      ]
+    ],
+    "cr": [
+      "Scaphoid",
+      "Pisiform",
+      "Hamate"
+    ]
+  },
+  "wrist/radial-deviation": {
+    "pairs": [
+      [
+        "Wrist unrotated",
+        "Wrist oblique"
+      ],
+      [
+        "Medial carpals visible",
+        "Medial carpals obscured"
+      ]
+    ],
+    "cr": [
+      "Midcarpal area",
+      "Distal radioulnar joint",
+      "Metacarpal heads"
+    ]
+  },
+  "wrist/gaynor-hart-inferosuperior": {
+    "pairs": [
+      [
+        "Pisiform free of overlap",
+        "Pisiform hidden by overlap"
+      ],
+      [
+        "Carpals form an arch",
+        "Carpals appear in a straight row"
+      ]
+    ],
+    "cr": [
+      "Palm distal to third metacarpal base",
+      "Third metacarpal head",
+      "Distal radial shaft"
+    ]
+  },
+  "wrist/gaynor-hart-superoinferior": {
+    "pairs": [
+      [
+        "Pisiform free of overlap",
+        "Pisiform hidden by overlap"
+      ],
+      [
+        "Carpals form an arch",
+        "Carpals appear in a straight row"
+      ]
+    ],
+    "cr": [
+      "Midpoint of wrist",
+      "Third metacarpal head",
+      "Midforearm"
+    ]
+  },
+  "forearm/ap": {
+    "pairs": [
+      [
+        "Radial head slightly overlaps ulna",
+        "Radial head clear of ulna"
+      ],
+      [
+        "Epicondyles unrotated",
+        "Epicondyles superimposed"
+      ]
+    ],
+    "cr": [
+      "Midforearm",
+      "Elbow joint",
+      "Radiocarpal joint"
+    ]
+  },
+  "forearm/lateral": {
+    "pairs": [
+      [
+        "Distal radius and ulna overlap",
+        "Distal radius and ulna separated"
+      ],
+      [
+        "Radial tuberosity anterior",
+        "Radial tuberosity posterior"
+      ]
+    ],
+    "cr": [
+      "Midforearm",
+      "Elbow joint",
+      "Radiocarpal joint"
+    ]
+  },
+  "elbow/ap": {
+    "pairs": [
+      [
+        "Radial head slightly overlaps ulna",
+        "Radial head clear of ulna"
+      ],
+      [
+        "Humeroradial joint open",
+        "Humeroradial joint closed"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/lateral": {
+    "pairs": [
+      [
+        "Epicondyles superimposed",
+        "Epicondyles side by side"
+      ],
+      [
+        "Olecranon in profile",
+        "Olecranon obscured"
+      ],
+      [
+        "Radial tuberosity anterior",
+        "Radial tuberosity posterior"
+      ],
+      [
+        "Radial head partly overlaps coronoid",
+        "Radial head clear of coronoid"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/ap-oblique-medial-rotation": {
+    "pairs": [
+      [
+        "Coronoid in profile",
+        "Radial head free of ulna"
+      ],
+      [
+        "Medial epicondyle elongated",
+        "Lateral epicondyle elongated"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/ap-oblique-lateral-rotation": {
+    "pairs": [
+      [
+        "Radial head free of ulna",
+        "Radial head over ulna"
+      ],
+      [
+        "Lateral epicondyle elongated",
+        "Medial epicondyle elongated"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/ap-partial-flexion-distal-humerus": {
+    "pairs": [
+      [
+        "Elbow joint closed",
+        "Elbow joint fully open"
+      ],
+      [
+        "Proximal forearm foreshortened",
+        "Proximal forearm undistorted"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/ap-partial-flexion-proximal-forearm": {
+    "pairs": [
+      [
+        "Elbow joint partly open",
+        "Elbow joint closed"
+      ],
+      [
+        "Distal humerus foreshortened",
+        "Proximal forearm foreshortened"
+      ]
+    ],
+    "cr": [
+      "Elbow joint",
+      "Midforearm",
+      "Distal humeral shaft"
+    ]
+  },
+  "elbow/coyle-90": {
+    "pairs": [
+      [
+        "Radiocapitellar space open",
+        "Radiocapitellar space closed"
+      ],
+      [
+        "Radial head in profile",
+        "Radial head obscured"
+      ]
+    ],
+    "cr": [
+      "Radial head",
+      "Coronoid process",
+      "Medial epicondyle"
+    ]
+  },
+  "elbow/coyle-80": {
+    "pairs": [
+      [
+        "Coronoid in profile",
+        "Coronoid obscured"
+      ],
+      [
+        "Elbow flexed 80°",
+        "Elbow flexed 90°"
+      ]
+    ],
+    "cr": [
+      "Coronoid process",
+      "Radial head",
+      "Lateral epicondyle"
+    ]
+  },
+  "humerus/ap-upright": {
+    "pairs": [
+      [
+        "Epicondyles unrotated",
+        "Epicondyles superimposed"
+      ],
+      [
+        "Greater tubercle in profile",
+        "Greater tubercle over the head"
+      ]
+    ],
+    "cr": [
+      "Midhumerus",
+      "Surgical neck",
+      "Distal humeral condyles"
+    ]
+  },
+  "humerus/ap-recumbent": {
+    "pairs": [
+      [
+        "Epicondyles unrotated",
+        "Epicondyles superimposed"
+      ],
+      [
+        "Greater tubercle in profile",
+        "Greater tubercle over the head"
+      ]
+    ],
+    "cr": [
+      "Midhumerus",
+      "Surgical neck",
+      "Distal humeral condyles"
+    ]
+  },
+  "humerus/lateral-upright": {
+    "pairs": [
+      [
+        "Epicondyles superimposed",
+        "Epicondyles side by side"
+      ],
+      [
+        "Lesser tubercle in profile",
+        "Greater tubercle in lateral profile"
+      ]
+    ],
+    "cr": [
+      "Midhumerus",
+      "Surgical neck",
+      "Distal humeral condyles"
+    ]
+  },
+  "humerus/lateral-recumbent": {
+    "pairs": [
+      [
+        "Epicondyles superimposed",
+        "Epicondyles side by side"
+      ],
+      [
+        "Lesser tubercle in profile",
+        "Greater tubercle in lateral profile"
+      ]
+    ],
+    "cr": [
+      "Midhumerus",
+      "Surgical neck",
+      "Distal humeral condyles"
+    ]
+  },
+  "humerus/trauma-lateral": {
+    "pairs": [
+      [
+        "Epicondyles overlap",
+        "Epicondyles side by side"
+      ],
+      [
+        "Distal humerus included",
+        "Field ends at midshaft"
+      ]
+    ],
+    "cr": [
+      "Midhumerus",
+      "Surgical neck",
+      "Distal humeral condyles"
+    ]
+  },
+  "shoulder/ap-external-rotation": {
+    "pairs": [
+      [
+        "Greater tubercle in profile",
+        "Lesser tubercle in medial profile"
+      ],
+      [
+        "Slight head–glenoid overlap",
+        "Open joint without head–glenoid overlap"
+      ]
+    ],
+    "cr": [
+      "1 in below coracoid",
+      "1 in above coracoid",
+      "2 in medial to AC joint"
+    ]
+  },
+  "shoulder/ap-neutral-rotation": {
+    "pairs": [
+      [
+        "Greater tubercle partly overlaps head",
+        "Greater tubercle fully in profile"
+      ],
+      [
+        "Superior scapula included",
+        "Superior scapula excluded"
+      ]
+    ],
+    "cr": [
+      "1 in below coracoid",
+      "1 in above coracoid",
+      "2 in medial to AC joint"
+    ]
+  },
+  "shoulder/ap-internal-rotation": {
+    "pairs": [
+      [
+        "Lesser tubercle in profile",
+        "Greater tubercle in lateral profile"
+      ],
+      [
+        "More glenoid overlap than neutral",
+        "Less glenoid overlap than neutral"
+      ]
+    ],
+    "cr": [
+      "1 in below coracoid",
+      "1 in above coracoid",
+      "2 in medial to AC joint"
+    ]
+  },
+  "shoulder/grashey": {
+    "pairs": [
+      [
+        "Glenoid in profile",
+        "Glenoid foreshortened"
+      ],
+      [
+        "Shoulder joint open",
+        "Shoulder joint closed"
+      ]
+    ]
+  },
+  "shoulder/lawrence-transthoracic-lateral": {
+    "pairs": [
+      [
+        "Scapula over thoracic spine",
+        "Scapula clear of thorax"
+      ],
+      [
+        "Opposite clavicle above near shoulder",
+        "Opposite clavicle over near shoulder"
+      ]
+    ],
+    "cr": [
+      "Surgical neck",
+      "AC joint",
+      "Midshaft of humerus"
+    ]
+  },
+  "shoulder/lawrence-inferosuperior-axial": {
+    "pairs": [
+      [
+        "Coracoid directed anteriorly",
+        "Coracoid directed posteriorly"
+      ],
+      [
+        "Lesser tubercle in anterior profile",
+        "Lesser tubercle in posterior profile"
+      ]
+    ],
+    "cr": [
+      "Through axilla toward AC joint",
+      "Through axilla toward inferior angle",
+      "Through axilla toward sternum"
+    ]
+  },
+  "shoulder/scapular-y": {
+    "pairs": [
+      [
+        "Normal head centered over glenoid",
+        "Normal head below coracoid"
+      ],
+      [
+        "Scapular body clear of ribs",
+        "Scapular body over ribs"
+      ]
+    ],
+    "cr": [
+      "Scapulohumeral joint",
+      "AC joint",
+      "Midscapula"
+    ]
+  },
+  "acromioclavicular-joints/pearson": {
+    "pairs": [
+      [
+        "Both AC joints visible",
+        "Only symptomatic joint visible"
+      ],
+      [
+        "Views with and without weights",
+        "Only weighted views"
+      ]
+    ]
+  },
+  "clavicle/ap": {
+    "pairs": [
+      [
+        "Lateral half above scapula",
+        "Lateral half below scapula"
+      ],
+      [
+        "Medial half overlaps thorax",
+        "Medial half clear of thorax"
+      ]
+    ],
+    "cr": [
+      "Midclavicle",
+      "AC joint",
+      "SC joint"
+    ]
+  },
+  "clavicle/pa": {
+    "pairs": [
+      [
+        "Lateral half above scapula",
+        "Lateral half below scapula"
+      ],
+      [
+        "Medial half overlaps thorax",
+        "Medial half clear of thorax"
+      ]
+    ],
+    "cr": [
+      "Midclavicle",
+      "AC joint",
+      "SC joint"
+    ]
+  },
+  "clavicle/ap-axial": {
+    "pairs": [
+      [
+        "Lateral two-thirds above scapula",
+        "Lateral two-thirds over ribs"
+      ],
+      [
+        "Both AC and SC joints included",
+        "Only AC joint included"
+      ]
+    ],
+    "cr": [
+      "Midclavicle",
+      "AC joint",
+      "SC joint"
+    ]
+  },
+  "clavicle/pa-axial": {
+    "pairs": [
+      [
+        "Lateral two-thirds above scapula",
+        "Lateral two-thirds over ribs"
+      ],
+      [
+        "Both AC and SC joints included",
+        "Only AC joint included"
+      ]
+    ]
+  },
+  "scapula/ap": {
+    "pairs": [
+      [
+        "Scapula horizontal",
+        "Scapula slanted"
+      ],
+      [
+        "Lateral scapula clear of ribs",
+        "Lateral scapula over ribs"
+      ]
+    ],
+    "cr": [
+      "Midscapula",
+      "Inferior angle",
+      "Acromion"
+    ]
+  },
+  "scapula/lateral": {
+    "pairs": [
+      [
+        "Scapular borders aligned",
+        "Scapular borders separated"
+      ],
+      [
+        "Body clear of ribs",
+        "Body over ribs"
+      ]
+    ],
+    "cr": [
+      "Midpoint of medial scapular border",
+      "Inferior scapular angle",
+      "AC joint"
+    ]
+  },
+  "scapula/ap-oblique": {
+    "pairs": [
+      [
+        "Lateral border beside ribs",
+        "Medial border against ribs"
+      ],
+      [
+        "Inferior angle included",
+        "Field ends above inferior angle"
+      ]
+    ]
+  },
+  "toes/ap": {
+    "pairs": [
+      [
+        "Toes separated",
+        "Toes overlapping"
+      ],
+      [
+        "Symmetric shaft curves",
+        "Asymmetric shaft curves"
+      ]
+    ],
+    "cr": [
+      "Third MTP joint",
+      "Third metatarsal base",
+      "First MTP joint"
+    ]
+  },
+  "toes/ap-axial": {
+    "pairs": [
+      [
+        "Toes separated",
+        "Toes overlapping"
+      ],
+      [
+        "Symmetric shaft curves",
+        "Asymmetric shaft curves"
+      ]
+    ],
+    "cr": [
+      "Third MTP joint",
+      "Third metatarsal base",
+      "First MTP joint"
+    ]
+  },
+  "toes/pa": {
+    "pairs": [
+      [
+        "Toes separated",
+        "Toes overlapping"
+      ],
+      [
+        "Symmetric shaft curves",
+        "Asymmetric shaft curves"
+      ]
+    ],
+    "cr": [
+      "Third MTP joint",
+      "Third metatarsal base",
+      "First MTP joint"
+    ]
+  },
+  "toes/ap-oblique": {
+    "pairs": [
+      [
+        "More concavity on elevated side",
+        "Less concavity on elevated side"
+      ],
+      [
+        "MTP spaces 2–5 open",
+        "MTP spaces 2–5 closed"
+      ]
+    ],
+    "cr": [
+      "Third MTP joint",
+      "Third metatarsal base",
+      "First MTP joint"
+    ]
+  },
+  "toes/lateral": {
+    "pairs": [
+      [
+        "Nail in profile",
+        "Nail centered"
+      ],
+      [
+        "Plantar surfaces concave",
+        "Plantar surfaces convex"
+      ]
+    ]
+  },
+  "sesamoids/tangential-lewis": {
+    "pairs": [
+      [
+        "Sesamoids clear of first metatarsal",
+        "Sesamoids hidden by first metatarsal"
+      ],
+      [
+        "Metatarsal heads included",
+        "Field stops at metatarsal necks"
+      ]
+    ],
+    "cr": [
+      "First MTP joint",
+      "Third MTP joint",
+      "First metatarsal base"
+    ]
+  },
+  "sesamoids/tangential-holly": {
+    "pairs": [
+      [
+        "Sesamoids clear of first metatarsal",
+        "Sesamoids hidden by first metatarsal"
+      ],
+      [
+        "Metatarsal heads included",
+        "Field stops at metatarsal necks"
+      ]
+    ],
+    "cr": [
+      "First metatarsal head",
+      "First metatarsal base",
+      "Third metatarsal head"
+    ]
+  },
+  "foot/ap": {
+    "pairs": [
+      [
+        "Metatarsals 2–4 evenly spaced",
+        "Metatarsals 2–4 unevenly spaced"
+      ],
+      [
+        "Bases 2–5 overlap",
+        "Bases 2–5 separated"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "foot/ap-axial": {
+    "pairs": [
+      [
+        "Metatarsals 2–4 evenly spaced",
+        "Metatarsals 2–4 unevenly spaced"
+      ],
+      [
+        "Bases 2–5 overlap",
+        "Bases 2–5 separated"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "foot/ap-oblique-medial-rotation": {
+    "pairs": [
+      [
+        "Metatarsals 3–5 clear",
+        "Metatarsals 3–5 obscured"
+      ],
+      [
+        "Less cuboid overlap than AP",
+        "More cuboid overlap than AP"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "foot/ap-oblique-lateral-rotation": {
+    "pairs": [
+      [
+        "Bases 1–2 free of overlap",
+        "Bases 1–2 superimposed"
+      ],
+      [
+        "Less navicular shortening than medial oblique",
+        "More navicular shortening than medial oblique"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "foot/lateral": {
+    "pairs": [
+      [
+        "Fibula over posterior tibia",
+        "Fibula over anterior tibia"
+      ],
+      [
+        "Plantar metatarsal heads aligned",
+        "Plantar metatarsal heads staggered"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "foot/weight-bearing-lateral-longitudinal-arch": {
+    "pairs": [
+      [
+        "Fibula over posterior tibia",
+        "Fibula over anterior tibia"
+      ],
+      [
+        "Plantar metatarsal heads aligned",
+        "Plantar metatarsal heads staggered"
+      ]
+    ],
+    "cr": [
+      "Just above third metatarsal base",
+      "Just above first metatarsal head",
+      "At lateral malleolus"
+    ]
+  },
+  "foot/weight-bearing-ap-axial": {
+    "pairs": [
+      [
+        "Both feet on one image",
+        "One foot per image"
+      ],
+      [
+        "Weight-bearing identification present",
+        "Side markers alone suffice"
+      ]
+    ],
+    "cr": [
+      "Between feet at third metatarsal bases",
+      "Between feet at third MTP joints",
+      "Between ankles at malleoli"
+    ]
+  },
+  "foot/weight-bearing-ap-axial-composite": {
+    "pairs": [
+      [
+        "Foot unrotated",
+        "Foot rotated medially"
+      ],
+      [
+        "Tarsals clear of leg shadow",
+        "Leg shadow hides tarsals"
+      ]
+    ]
+  },
+  "calcaneus/axial-plantodorsal": {
+    "pairs": [
+      [
+        "Sustentaculum tali in medial profile",
+        "Sustentaculum tali in lateral profile"
+      ],
+      [
+        "Talocalcaneal joint included",
+        "Talocalcaneal joint excluded"
+      ]
+    ],
+    "cr": [
+      "Third metatarsal base",
+      "Third metatarsal head",
+      "Fifth metatarsal base"
+    ]
+  },
+  "calcaneus/lateral-mediolateral": {
+    "pairs": [
+      [
+        "Sinus tarsi open",
+        "Sinus tarsi closed"
+      ],
+      [
+        "Tuberosity in profile",
+        "Tuberosity foreshortened"
+      ]
+    ],
+    "cr": [
+      "1 in distal to medial malleolus",
+      "1 in proximal to medial malleolus",
+      "Medial malleolus"
+    ]
+  },
+  "ankle/ap": {
+    "pairs": [
+      [
+        "Tibial tubercle slightly overlaps fibula",
+        "Tibial tubercle clear of fibula"
+      ],
+      [
+        "Medial joint space clear",
+        "Medial joint obscured"
+      ]
+    ],
+    "cr": [
+      "Midway between malleoli",
+      "Medial malleolus",
+      "Lateral malleolus"
+    ]
+  },
+  "ankle/lateral": {
+    "pairs": [
+      [
+        "Fibula over posterior half of tibia",
+        "Fibula over anterior half of tibia"
+      ],
+      [
+        "Talar domes superimposed",
+        "Talar domes staggered"
+      ]
+    ],
+    "cr": [
+      "Medial malleolus",
+      "Lateral malleolus",
+      "Base of fifth metatarsal"
+    ]
+  },
+  "ankle/weight-bearing-lateral": {
+    "pairs": [
+      [
+        "Fibula over posterior half of tibia",
+        "Fibula over anterior half of tibia"
+      ],
+      [
+        "Talar domes superimposed",
+        "Talar domes staggered"
+      ]
+    ],
+    "cr": [
+      "½ in above lateral malleolus",
+      "½ in below lateral malleolus",
+      "Medial malleolus"
+    ]
+  },
+  "ankle/ap-oblique-medial-rotation": {
+    "pairs": [
+      [
+        "Distal tibiofibular joint open",
+        "Distal tibiofibular joint closed"
+      ],
+      [
+        "45° rotation",
+        "15–20° rotation"
+      ]
+    ],
+    "cr": [
+      "Midway between malleoli",
+      "Medial malleolus",
+      "Lateral malleolus"
+    ]
+  },
+  "ankle/mortise": {
+    "pairs": [
+      [
+        "Talofibular space open",
+        "Talofibular space closed"
+      ],
+      [
+        "15–20° rotation",
+        "45° rotation"
+      ]
+    ],
+    "cr": [
+      "Midway between malleoli",
+      "Medial malleolus",
+      "Lateral malleolus"
+    ]
+  },
+  "ankle/ap-stress": {
+    "pairs": [
+      [
+        "Leg unrotated during stress",
+        "Leg rotated during stress"
+      ],
+      [
+        "Compare widening against neutral",
+        "Use stressed view alone as baseline"
+      ]
+    ],
+    "cr": [
+      "Midway between malleoli",
+      "Medial malleolus",
+      "Lateral malleolus"
+    ]
+  },
+  "ankle/weight-bearing-ap": {
+    "pairs": [
+      [
+        "Medial mortise open",
+        "Medial mortise closed"
+      ],
+      [
+        "Lateral mortise closed",
+        "Lateral mortise open"
+      ]
+    ]
+  },
+  "leg/ap": {
+    "pairs": [
+      [
+        "Moderate tibiofibular overlap at joints",
+        "No tibiofibular overlap at joints"
+      ],
+      [
+        "Fibular shaft clear",
+        "Fibular shaft behind tibia"
+      ]
+    ],
+    "cr": [
+      "Midleg",
+      "Tibial tuberosity",
+      "Ankle joint"
+    ]
+  },
+  "leg/lateral": {
+    "pairs": [
+      [
+        "Distal fibula over posterior tibia",
+        "Distal fibula over anterior tibia"
+      ],
+      [
+        "Slight overlap at fibular head",
+        "Fibular head completely hidden"
+      ]
+    ],
+    "cr": [
+      "Midleg",
+      "Tibial tuberosity",
+      "Ankle joint"
+    ]
+  },
+  "knee/ap": {
+    "pairs": [
+      [
+        "Symmetric femoral condyles",
+        "Asymmetric femoral condyles"
+      ],
+      [
+        "Tibial eminence centered",
+        "Tibial eminence displaced medially"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "knee/pa": {
+    "pairs": [
+      [
+        "Equal normal joint widths",
+        "Medial space normally wider"
+      ],
+      [
+        "Knee extended as tolerated",
+        "Knee flexed 20–30°"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "knee/lateral": {
+    "pairs": [
+      [
+        "Femoral condyles superimposed",
+        "Femoral condyles offset"
+      ],
+      [
+        "Slight fibular head overlap",
+        "Fibular head fully clear"
+      ],
+      [
+        "Patella in profile",
+        "Patella over femur"
+      ],
+      [
+        "20–30° flexion",
+        "45° flexion"
+      ]
+    ],
+    "cr": [
+      "1 in distal to medial epicondyle",
+      "1 in proximal to medial epicondyle",
+      "Patellar apex"
+    ],
+    "errors": [
+      [
+        "The medial condyle lies lower. What went wrong?",
+        "Too little cephalad CR",
+        "Too much cephalad CR"
+      ],
+      [
+        "The lateral condyle lies lower. What went wrong?",
+        "Too much cephalad CR",
+        "Too little cephalad CR"
+      ],
+      [
+        "The tibia covers too much of the fibular head. Why?",
+        "Too little rotation",
+        "Too much rotation"
+      ],
+      [
+        "The anterior medial condyle is too close to the patella. Why?",
+        "Too much rotation toward the IR",
+        "Too little rotation toward the IR"
+      ]
+    ]
+  },
+  "knee/weight-bearing-ap": {
+    "pairs": [
+      [
+        "Knees unrotated",
+        "Knees internally oblique"
+      ],
+      [
+        "Joint spaces centered",
+        "Patellar bases centered instead"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "knee/weight-bearing-pa-rosenberg": {
+    "pairs": [
+      [
+        "Knees unrotated",
+        "Knees internally oblique"
+      ],
+      [
+        "Joint spaces centered",
+        "Patellar bases centered instead"
+      ]
+    ],
+    "cr": [
+      "Midpopliteal area",
+      "Fibular head",
+      "Medial epicondyle"
+    ]
+  },
+  "knee/lateral-oblique": {
+    "pairs": [
+      [
+        "Fibula over lateral tibia",
+        "Proximal tibiofibular joint open"
+      ],
+      [
+        "Patellar edge beyond lateral condyle",
+        "Patellar edge beyond medial condyle"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "knee/medial-oblique": {
+    "pairs": [
+      [
+        "Proximal tibiofibular joint open",
+        "Fibula over lateral tibia"
+      ],
+      [
+        "Patellar edge beyond medial condyle",
+        "Patellar edge beyond lateral condyle"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "intercondylar-fossa/holmblad": {
+    "pairs": [
+      [
+        "Intercondylar fossa open",
+        "Intercondylar fossa closed"
+      ],
+      [
+        "Posteroinferior condyles visible",
+        "Posteroinferior condyles obscured"
+      ]
+    ],
+    "cr": [
+      "Popliteal fossa",
+      "Tibial tuberosity",
+      "Fibular head"
+    ]
+  },
+  "intercondylar-fossa/camp-coventry": {
+    "pairs": [
+      [
+        "Intercondylar fossa open",
+        "Intercondylar fossa closed"
+      ],
+      [
+        "Posteroinferior condyles visible",
+        "Posteroinferior condyles obscured"
+      ]
+    ],
+    "cr": [
+      "Popliteal fossa",
+      "Tibial tuberosity",
+      "Fibular head"
+    ]
+  },
+  "intercondylar-fossa/beclere": {
+    "pairs": [
+      [
+        "Intercondylar fossa open",
+        "Intercondylar fossa closed"
+      ],
+      [
+        "Posteroinferior condyles visible",
+        "Posteroinferior condyles obscured"
+      ]
+    ],
+    "cr": [
+      "½ in below patellar apex",
+      "½ in above patellar base",
+      "Tibial tuberosity"
+    ]
+  },
+  "patella/pa": {
+    "pairs": [
+      [
+        "Patella entirely over femur",
+        "Patella in lateral profile"
+      ],
+      [
+        "No rotation",
+        "Medial obliquity"
+      ]
+    ],
+    "cr": [
+      "Midpopliteal area",
+      "Fibular head",
+      "Medial epicondyle"
+    ]
+  },
+  "patella/lateral": {
+    "pairs": [
+      [
+        "Patella in profile",
+        "Patella fully over femur"
+      ],
+      [
+        "5–10° flexion",
+        "20–30° flexion"
+      ]
+    ],
+    "cr": [
+      "Patellofemoral joint",
+      "Proximal tibiofibular joint",
+      "Medial femoral epicondyle"
+    ]
+  },
+  "patella/hughston": {
+    "pairs": [
+      [
+        "Patella in profile",
+        "Patella fully over femur"
+      ],
+      [
+        "Patellofemoral space open",
+        "Patellofemoral space closed"
+      ]
+    ],
+    "cr": [
+      "Patellofemoral joint",
+      "Proximal tibiofibular joint",
+      "Medial femoral epicondyle"
+    ]
+  },
+  "patella/merchant": {
+    "pairs": [
+      [
+        "Patella in profile",
+        "Patella fully over femur"
+      ],
+      [
+        "Patellofemoral space open",
+        "Patellofemoral space closed"
+      ]
+    ]
+  },
+  "patella/settegast": {
+    "pairs": [
+      [
+        "Patella in profile",
+        "Patella fully over femur"
+      ],
+      [
+        "Patellofemoral space open",
+        "Patellofemoral space closed"
+      ]
+    ],
+    "cr": [
+      "Patellofemoral joint",
+      "Proximal tibiofibular joint",
+      "Medial femoral epicondyle"
+    ]
+  },
+  "femur/ap": {
+    "pairs": [
+      [
+        "Most of femur shown",
+        "Only middle third shown"
+      ],
+      [
+        "Joint nearest injury included",
+        "Only joint farthest from injury included"
+      ]
+    ],
+    "cr": [
+      "Midfemur",
+      "Femoral neck",
+      "Distal femoral condyles"
+    ]
+  },
+  "femur/lateral": {
+    "pairs": [
+      [
+        "Anterior condyles overlap on knee view",
+        "Anterior condyles separated on knee view"
+      ],
+      [
+        "Patella in profile on knee view",
+        "Patella over femur on knee view"
+      ]
+    ],
+    "cr": [
+      "Midfemur",
+      "Femoral neck",
+      "Distal femoral condyles"
+    ]
+  },
+  "pelvis-proximal-femora/ap": {
+    "pairs": [
+      [
+        "Iliac wings symmetric",
+        "Iliac wings asymmetric"
+      ],
+      [
+        "Obturator foramina symmetric",
+        "Obturator foramina asymmetric"
+      ],
+      [
+        "Sacrum aligned with symphysis",
+        "Sacrum offset from symphysis"
+      ]
+    ],
+    "cr": [
+      "Midway between ASIS level and symphysis",
+      "At iliac crest level",
+      "At symphysis level"
+    ]
+  },
+  "pelvis-proximal-femora/modified-cleaves": {
+    "pairs": [
+      [
+        "Greater trochanters clear of necks",
+        "Greater trochanters obscure necks"
+      ],
+      [
+        "Lesser trochanters medial",
+        "Lesser trochanters lateral"
+      ]
+    ],
+    "cr": [
+      "1 in above pubic symphysis",
+      "1 in below pubic symphysis",
+      "At iliac crest level"
+    ]
+  },
+  "hip/ap": {
+    "pairs": [
+      [
+        "Femoral neck at full length",
+        "Femoral neck foreshortened"
+      ],
+      [
+        "Greater trochanter in profile",
+        "Greater trochanter over neck"
+      ]
+    ],
+    "cr": [
+      "Femoral neck",
+      "Greater trochanter",
+      "Iliac crest"
+    ]
+  },
+  "hip/lauenstein": {
+    "pairs": [
+      [
+        "Greater trochanter over neck",
+        "Greater trochanter clear of neck"
+      ],
+      [
+        "Hip joint centered",
+        "Midshaft centered"
+      ]
+    ]
+  },
+  "hip/hickey": {
+    "pairs": [
+      [
+        "Neck free of overlap",
+        "Greater trochanter over neck"
+      ],
+      [
+        "Hip joint included",
+        "Field stops below joint"
+      ]
+    ]
+  },
+  "hip/danelius-miller": {
+    "pairs": [
+      [
+        "Neck clear of greater trochanter",
+        "Greater trochanter over neck"
+      ],
+      [
+        "Opposite thigh clear of hip",
+        "Opposite thigh obscures hip"
+      ]
+    ],
+    "cr": [
+      "Femoral neck",
+      "Greater trochanter",
+      "Iliac crest"
+    ]
+  },
+  "acetabulum/judet": {
+    "pairs": [
+      [
+        "Internal oblique shows posterior rim",
+        "Internal oblique shows anterior rim"
+      ],
+      [
+        "External oblique shows ilioischial column",
+        "External oblique shows iliopubic column"
+      ]
+    ]
+  },
+  "anterior-pelvic-bones/taylor-outlet": {
+    "pairs": [
+      [
+        "Obturator foramina symmetric",
+        "Obturator foramina asymmetric"
+      ],
+      [
+        "Pubic bones over sacrum",
+        "Pubic bones clear of sacrum"
+      ]
+    ],
+    "cr": [
+      "2 in below upper symphyseal border",
+      "2 in above upper symphyseal border",
+      "At ASIS level"
+    ]
+  },
+  "anterior-pelvic-bones/bridgman-inlet": {
+    "pairs": [
+      [
+        "Pubic rami overlap medially",
+        "Pubic rami separate medially"
+      ],
+      [
+        "Ischial spines symmetric",
+        "Ischial spines asymmetric"
+      ]
+    ],
+    "cr": [
+      "Midline at ASIS level",
+      "Midline at iliac crests",
+      "Midline at pubic symphysis"
+    ]
+  },
+  "chest/pa": {
+    "pairs": [
+      [
+        "Scapulae clear of lungs",
+        "Scapulae over lungs"
+      ],
+      [
+        "Medial clavicles symmetric",
+        "Medial clavicles asymmetric"
+      ],
+      [
+        "Ten posterior ribs on full inspiration",
+        "Ten anterior ribs on full inspiration"
+      ]
+    ],
+    "cr": [
+      "T7",
+      "T3",
+      "T12"
+    ]
+  },
+  "chest/lateral": {
+    "pairs": [
+      [
+        "Hila near image center",
+        "Hila near anterior chest wall"
+      ],
+      [
+        "Posterior ribs superimposed",
+        "Posterior ribs separated"
+      ],
+      [
+        "Trachea midline",
+        "Trachea displaced anteriorly"
+      ],
+      [
+        "Sternum in profile",
+        "Sternum foreshortened"
+      ]
+    ],
+    "cr": [
+      "T7",
+      "T3",
+      "T12"
+    ]
+  },
+  "chest/ap": {
+    "pairs": [
+      [
+        "Clavicles more horizontal than PA",
+        "Clavicles steeper than PA"
+      ],
+      [
+        "Trachea centered",
+        "Trachea offset"
+      ]
+    ],
+    "cr": [
+      "3 in below jugular notch",
+      "At jugular notch",
+      "1 in below jugular notch"
+    ]
+  },
+  "chest/pa-oblique": {
+    "pairs": [
+      [
+        "LAO best shows right lung",
+        "LAO best shows left lung"
+      ],
+      [
+        "RAO best shows left lung",
+        "RAO best shows right lung"
+      ]
+    ],
+    "cr": [
+      "T7",
+      "T3",
+      "T12"
+    ]
+  },
+  "chest/ap-oblique": {
+    "pairs": [
+      [
+        "LPO best shows left lung",
+        "LPO best shows right lung"
+      ],
+      [
+        "RPO best shows right lung",
+        "RPO best shows left lung"
+      ]
+    ],
+    "cr": [
+      "3 in below jugular notch",
+      "At jugular notch",
+      "1 in below jugular notch"
+    ]
+  },
+  "chest/lordotic": {
+    "pairs": [
+      [
+        "Clavicles above apices",
+        "Clavicles below apices"
+      ],
+      [
+        "Clavicles horizontal",
+        "Clavicles sharply angled"
+      ]
+    ],
+    "cr": [
+      "3–4 in below jugular notch",
+      "At jugular notch",
+      "At xiphoid tip"
+    ]
+  },
+  "chest/ap-axial": {
+    "pairs": [
+      [
+        "Clavicles above apices",
+        "Clavicles below apices"
+      ],
+      [
+        "Clavicles horizontal",
+        "Clavicles sharply angled"
+      ]
+    ],
+    "cr": [
+      "Manubrium",
+      "Xiphoid tip",
+      "Midsternum"
+    ]
+  },
+  "chest/lordotic-oblique": {
+    "pairs": [
+      [
+        "Dependent apex included",
+        "Only elevated apex included"
+      ],
+      [
+        "Apical vessels visible",
+        "Apical vessels obscured"
+      ]
+    ],
+    "cr": [
+      "3–4 in below jugular notch",
+      "At jugular notch",
+      "At xiphoid tip"
+    ]
+  },
+  "chest/pa-axial": {
+    "pairs": [
+      [
+        "Clavicles below apices",
+        "Clavicles above apices"
+      ],
+      [
+        "Medial ends symmetric",
+        "Medial ends asymmetric"
+      ]
+    ],
+    "cr": [
+      "T3 on inspiration",
+      "T7 on inspiration",
+      "T10 on inspiration"
+    ]
+  },
+  "chest/decubitus": {
+    "pairs": [
+      [
+        "Entire affected side included",
+        "Only lung base included"
+      ],
+      [
+        "Medial clavicles symmetric",
+        "Medial clavicles asymmetric"
+      ]
+    ]
+  },
+  "chest/lateral-decubitus": {
+    "pairs": [
+      [
+        "Thorax in true lateral",
+        "Thorax oblique"
+      ],
+      [
+        "T7 at center",
+        "T3 at center"
+      ]
+    ],
+    "cr": [
+      "3–4 in below jugular notch",
+      "At jugular notch",
+      "At xiphoid tip"
+    ]
+  },
+  "soft-tissue-neck/ap": {
+    "pairs": [
+      [
+        "Spinous processes centered",
+        "Spinous processes off center"
+      ],
+      [
+        "Pedicles equally spaced from midline",
+        "Pedicles asymmetric"
+      ]
+    ]
+  },
+  "soft-tissue-neck/lateral": {
+    "pairs": [
+      [
+        "Facet joints superimposed",
+        "Facet joints separated"
+      ],
+      [
+        "Mandibular rami nearly or fully aligned",
+        "Mandibular rami widely separated"
+      ]
+    ]
+  },
+  "abdomen/ap-supine": {
+    "pairs": [
+      [
+        "Spine centered",
+        "Spine offset"
+      ],
+      [
+        "Iliac wings symmetric",
+        "Iliac wings asymmetric"
+      ],
+      [
+        "Psoas margins visible",
+        "Psoas margins obscured"
+      ]
+    ],
+    "cr": [
+      "At iliac crests",
+      "2 in above iliac crests",
+      "At symphysis"
+    ]
+  },
+  "abdomen/ap-upright": {
+    "pairs": [
+      [
+        "Spine centered",
+        "Spine offset"
+      ],
+      [
+        "Iliac wings symmetric",
+        "Iliac wings asymmetric"
+      ],
+      [
+        "Psoas margins visible",
+        "Psoas margins obscured"
+      ]
+    ],
+    "cr": [
+      "2 in above iliac crests",
+      "2 in below iliac crests",
+      "At ASIS level"
+    ]
+  },
+  "abdomen/pa-upright": {
+    "pairs": [
+      [
+        "Spine centered",
+        "Spine offset"
+      ],
+      [
+        "Iliac wings symmetric",
+        "Iliac wings asymmetric"
+      ],
+      [
+        "Psoas margins visible",
+        "Psoas margins obscured"
+      ]
+    ],
+    "cr": [
+      "2 in above iliac crests",
+      "2 in below iliac crests",
+      "At ASIS level"
+    ]
+  },
+  "abdomen/ap-decubitus": {
+    "pairs": [
+      [
+        "Include dependent flank for fluid",
+        "Prioritize upper flank for fluid"
+      ],
+      [
+        "Include upper flank for free air",
+        "Prioritize lower flank for free air"
+      ]
+    ]
+  },
+  "abdomen/lateral": {
+    "pairs": [
+      [
+        "Lumbar pedicles aligned in profile",
+        "Lumbar pedicles staggered"
+      ],
+      [
+        "Intervertebral foramina open",
+        "Intervertebral foramina closed"
+      ]
+    ]
+  },
+  "abdomen/lateral-dorsal": {
+    "pairs": [
+      [
+        "Lumbar pedicles aligned in profile",
+        "Lumbar pedicles staggered"
+      ],
+      [
+        "Intervertebral foramina open",
+        "Intervertebral foramina closed"
+      ]
+    ],
+    "cr": [
+      "2 in above iliac crests",
+      "2 in below iliac crests",
+      "At ASIS level"
+    ]
+  }
+}
