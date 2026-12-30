@@ -1,8 +1,7 @@
 import { shuffle, optionsFor } from "./learning.js?v=24";
 import { showCard } from "./review.js?v=27";
 import { showQuestion } from "./quiz.js?v=27";
-import { local, keep, bookmark } from "./personal.js?v=25";
-import { flag } from "./flags.js";
+import { local, keep, studyTools } from "./personal.js?v=27";
 import { studyText } from "./study-text.js";
 
 const labels = ["new", "learning", "review"];
@@ -124,7 +123,7 @@ export function studySets({ main, mode, items, esc, save, value, state, uid }) {
       return;
     }
     const size = s.rows.length;
-    main.innerHTML = `<div id="study" class="study runner"><div class="row run-head">${exit}<a class="blue" href="#${mode}" id="pause">${one ? "Close" : "Pause"}</a></div><div id="meter"></div><div id="prompt" class="panel"></div></div>`;
+    main.innerHTML = `<div id="study" class="study runner"><div class="row run-head"><strong>${title}</strong><a class="blue" href="#${mode}" id="pause">${one ? "Close" : "Pause & exit"}</a></div><div id="meter"></div><div id="prompt" class="panel"></div></div>`;
     const root = main.querySelector("#study"),
       host = root.querySelector("#prompt"),
       meter = root.querySelector("#meter");
@@ -140,7 +139,7 @@ export function studySets({ main, mode, items, esc, save, value, state, uid }) {
       delete root.dataset.temporary;
       window.dispatchEvent(new Event("study-complete"));
       meter.replaceChildren();
-      root.querySelector("#pause").remove();
+      root.querySelector("#pause").textContent = "Done";
       const right = s.rows.filter((r) => r.first.correct).length;
       const missed = s.rows.filter((r) =>
         cards ? r.first.again : !r.first.correct,
@@ -160,8 +159,7 @@ export function studySets({ main, mode, items, esc, save, value, state, uid }) {
       host.querySelectorAll("section").forEach((el, i) => {
         const item = library.get(s.rows[i].id),
           kind = cards ? "card" : "question";
-        bookmark(el, item, kind, value, save);
-        flag(el, item, kind);
+        studyTools(el, item, kind, value, save);
       });
       function restart(rows) {
         if (one) return open(null, one);

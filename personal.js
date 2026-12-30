@@ -1,3 +1,4 @@
+import {flag} from "./flags.js";
 import { badge } from "./scope.js";
 import { terms, termIndex } from "./learning.js?v=24";
 export function local(key, fallback) {
@@ -31,6 +32,13 @@ export function bookmark(host, item, kind, value, save) {
   };
   update();
   host.prepend(b);
+}
+export function studyTools(host, item, kind, value, save) {
+  const tools = document.createElement("div");
+  tools.className = "prompt-tools";
+  flag(tools, item, kind);
+  bookmark(tools, item, kind, value, save);
+  host.prepend(tools);
 }
 export function bookmarks(
   main,

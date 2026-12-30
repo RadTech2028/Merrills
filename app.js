@@ -1,6 +1,6 @@
 import {studySets} from "./sets.js?v=27";
 import { studyLibrary, standard, badge, registry } from "./scope.js";
-import {dashboard,bookmarks} from "./personal.js?v=25";
+import {dashboard,bookmarks} from "./personal.js?v=27";
 import {selectStudy} from "./selector.js?v=27";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";

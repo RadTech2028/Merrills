@@ -1,6 +1,5 @@
 import { badge } from "./scope.js";
-import { bookmark } from "./personal.js?v=25";
-import { flag } from "./flags.js";
+import { studyTools } from "./personal.js?v=27";
 import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
 const day = 86400000;
@@ -87,8 +86,7 @@ export function showCard(host, item, esc, save, value, next, progress) {
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span class="${item.region ? "criteria-answer" : ""}">Show answer</span></button>`;
-  bookmark(host.querySelector(".row"), item, "card", value, save);
-  flag(host.querySelector(".row"), item, "card");
+  studyTools(host, item, "card", value, save);
   if (!progress?.seen) window.dispatchEvent(new Event("card-view"));
   const flip = host.querySelector(".flip");
   flip.focus({ preventScroll: true });

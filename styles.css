@@ -2312,3 +2312,24 @@ header .search {min-width:0}
 }
 .runner .flip:focus-visible {outline:2px solid var(--blue);outline-offset:4px;border-radius:10px}
 .runner .flip {margin-top:8px}
+
+/* A study session has its own controls and leaves the surrounding app behind. */
+body:has(main .runner) { padding-left:0 }
+body:has(main .runner) > :is(header,nav,#shade) { display:none }
+main:has(.runner) { padding:clamp(12px,3vw,36px) clamp(12px,4vw,32px) }
+.runner .run-head strong { font-size:clamp(18px,2vw,22px);letter-spacing:-.5px }
+.runner #pause { padding-inline:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:600 }
+.runner .prompt-tools { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px }
+.runner .prompt-tools button { min-height:44px }
+.runner #prompt > .row { justify-content:center }
+.runner #prompt > p:first-of-type { color:var(--muted);margin:0 0 8px }
+.runner #prompt > h2 { font-size:clamp(19px,2vw,24px);line-height:1.4;margin:8px 0 20px }
+.runner #prompt form .primary { min-height:46px;justify-content:center;min-width:160px }
+.runner #prompt .ratings { scroll-margin-bottom:12px }
+.runner #meter:empty {display:none}
+.runner .run-head:has(+ #meter:empty) {margin-bottom:16px}
+@media(max-width:600px){
+  .runner #prompt form .primary {width:100%}
+  .runner .run-head {margin-bottom:10px}
+  .runner .prompt-tools {margin-bottom:10px}
+}

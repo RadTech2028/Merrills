@@ -1,6 +1,6 @@
 import { badge } from "./scope.js";
 import { matchesAnswers, optionsFor } from "./learning.js?v=22";
-import { bookmark } from "./personal.js?v=25";
+import { bookmark, studyTools } from "./personal.js?v=27";
 import { flag } from "./flags.js";
 export const selectable = (q) =>
   Array.isArray(q.choices) &&
@@ -99,8 +99,11 @@ export function showQuestion(
     multi = q.type === "multiple-select";
   host.innerHTML = `<p>${progress ? "" : `${results.length + 1} of ${total} · `}${esc(q.course)} · ${esc(q.topic)} ${badge(q)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
  <form>${options.map((c) => `<label class="item option"><input type="${multi ? "checkbox" : "radio"}" name="answer" value="${esc(c)}">${esc(c)}</label>`).join("")}<button class="primary">${exam ? "Submit" : "Check answer"}</button></form>`;
-  if (!exam) bookmark(host, q, "question", value, save);
-  flag(host, q, "question");
+  if (progress) studyTools(host, q, "question", value, save);
+  else {
+    if (!exam) bookmark(host, q, "question", value, save);
+    flag(host, q, "question");
+  }
   let submittedOnce = false;
   const questionForm = host.querySelector("form");
   questionForm.onsubmit = (e) => {
