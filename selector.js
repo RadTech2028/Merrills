@@ -1,5 +1,5 @@
-import { flashcards, session } from "./review.js?v=25";
-import { quiz } from "./quiz.js?v=25";
+import { session } from "./review.js?v=27";
+import { quiz } from "./quiz.js?v=27";
 import { states } from "./mastery.js";
 
 export function selectStudy({
@@ -18,6 +18,7 @@ export function selectStudy({
   save,
   state,
   standard,
+  launch, classify,
 }) {
   const cards = mode === "flashcards",
     exam = mode === "exams";
@@ -180,15 +181,7 @@ export function selectStudy({
       host.innerHTML = `<h2>${limit} questions</h2><button class="primary">Start exam</button>`;
       host.querySelector("button").onclick = () =>
         quiz(host, list, true, esc, save, value, limit);
-    } else if (cards) flashcards(host, list, esc, save, value, limit);
-    else
-      session(
-        host,
-        list,
-        value,
-        (ready) => quiz(host, ready, false, esc, save, value, limit),
-        limit,
-      );
+    } else session(host,list,value,(pool,kind)=>launch(pool,limit,kind),limit,cards,classify);
   }
   for (const id of ["#sets", "#extras", "#status-filter"])
     if ($(id)) $(id).onchange = start;

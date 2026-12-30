@@ -1,5 +1,5 @@
 import { badge } from "./scope.js";
-import {bookmark} from "./personal.js?v=25";
+import { bookmark } from "./personal.js?v=25";
 import { flag } from "./flags.js";
 import { bounded, intervals } from "./intervals.js";
 // Preserve legacy records and keep new card and practice ratings separate.
@@ -41,86 +41,64 @@ export function rate(host, item, value, save, next, card = false) {
       });
 
       if (card) window.dispatchEvent(new Event("card-rated"));
-      next();
+      next(rating);
     };
     row.append(button);
   }
   host.append(row);
 }
-export function session(host, pool, value, start, limit, card = false) {
-  function choose() {
-    const ready = pool.filter((item) => due(item, value, card));
-    const later = pool.filter((item) => !due(item, value, card));
-    const next = later.length
-      ? new Date(
-          Math.min(...later.map((item) => schedule(item, value, card).due)),
-        )
-      : null;
-    host.innerHTML = `<h2>${ready.length} due or new</h2>
-      <p>${pool.length} total${next ? " · Next review " + next.toLocaleString() : ""}</p>
-      <div class="study-actions">${ready.length ? '<button class="primary" data-ready>Study due & new</button>' : ""}
-      <button data-all>${limit && pool.length > limit ? "Random " + limit : "Study all"}</button></div>`;
-    if (ready.length)
-      host.querySelector("[data-ready]").onclick = () => start(ready, choose);
-    host.querySelector("[data-all]").onclick = () => start(pool, choose);
+export function session(host, pool, value, start, limit, card, classify) {
+  const ready = [],
+    fresh = [],
+    reviews = [];
+  const counts = { new: 0, learning: 0, review: 0 };
+  let earliest = Infinity;
+  const now = Date.now();
+  for (const item of pool) {
+    const time = schedule(item, value, card)?.due;
+    if (time > now) {
+      earliest = Math.min(earliest, time);
+      continue;
+    }
+    const kind = classify(item);
+    counts[kind]++;
+    ready.push(item);
+    (kind === "new" ? fresh : reviews).push(item);
   }
-  choose();
+  const next = Number.isFinite(earliest) ? new Date(earliest) : null;
+  const mixed = fresh.length && reviews.length;
+  const label = mixed ? "due & new" : fresh.length ? "new" : "due";
+  host.innerHTML = `<div class="queue-counts"><b>${counts.new} New</b><b>${counts.learning} Learning</b><b>${counts.review} Review</b></div>
+      <p>${pool.length} total${next ? " · Next review " + next.toLocaleString() : ""}</p>
+      <div class="study-actions">${ready.length ? `<button class="primary" data-ready>Study ${Math.min(limit, ready.length)} ${label}</button>` : ""}
+      ${mixed ? `<button data-new>New only · ${Math.min(limit, fresh.length)}</button><button data-review>Review only · ${Math.min(limit, reviews.length)}</button>` : ""}
+      <button data-all>${limit && pool.length > limit ? "Random " + limit : "Study all"}</button></div>`;
+  if (mixed) {
+    host.querySelector("[data-new]").onclick = () => start(fresh, "due");
+    host.querySelector("[data-review]").onclick = () => start(reviews, "due");
+  }
+  if (ready.length)
+    host.querySelector("[data-ready]").onclick = () => start(ready, "due");
+  host.querySelector("[data-all]").onclick = () => start(pool, "all");
 }
-export function flashcards(host, pool, esc, save, value, limit) {
-  session(
-    host,
-    pool,
-    value,
-    (items, back) => {
-      const deck = [...items];
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
-      deck.splice(Math.min(limit || 100, 100));
-      let index = 0;
-      function show() {
-        const item = deck[index];
-        if (!item) {
-          window.dispatchEvent(new Event("study-complete"));
-          host.innerHTML =
-            '<h2>Session complete</h2><button class="primary">Return to deck</button>';
-          host.querySelector("button").onclick = back;
-          return;
-        }
-        host.innerHTML = `<div class="row"><small>${esc(item.unit)} ${badge(item)}</small><small>${index + 1} / ${deck.length}</small></div>
+
+export function showCard(host, item, esc, save, value, next, progress) {
+  host.innerHTML = `<div class="row"><small>${esc(item.unit)} ${badge(item)}</small></div>
         <button class="flip" aria-expanded="false"><strong>${esc(item.front)}</strong>
         ${item.image ? `<img src="${esc(item.image)}" alt="Card illustration">` : ""}
         <span class="${item.region ? "criteria-answer" : ""}">Show answer</span></button>`;
-        bookmark(host.querySelector(".row"),item,"card",value,save);
-        flag(host.querySelector(".row"), item, "card");
-        window.dispatchEvent(new Event("card-view"));
-        const flip = host.querySelector(".flip");
-        flip.focus({ preventScroll: true });
-        flip.onclick = () => {
-          const reveal = flip.getAttribute("aria-expanded") === "false";
-          flip.setAttribute("aria-expanded", String(reveal));
-          flip.querySelector("span").textContent = reveal
-            ? item.back
-            : "Show answer";
-          host.querySelector(".ratings")?.remove();
-          if (reveal)
-            rate(
-              host,
-              item,
-              value,
-              save,
-              () => {
-                index++;
-                show();
-              },
-              true,
-            );
-        };
-      }
-      show();
-    },
-    limit,
-    true,
-  );
+  bookmark(host.querySelector(".row"), item, "card", value, save);
+  flag(host.querySelector(".row"), item, "card");
+  if (!progress?.seen) window.dispatchEvent(new Event("card-view"));
+  const flip = host.querySelector(".flip");
+  flip.focus({ preventScroll: true });
+  flip.onclick = () => {
+    const reveal = flip.getAttribute("aria-expanded") === "false";
+    progress?.reveal(reveal);
+    flip.setAttribute("aria-expanded", String(reveal));
+    flip.querySelector("span").textContent = reveal ? item.back : "Show answer";
+    host.querySelector(".ratings")?.remove();
+    if (reveal) rate(host, item, value, save, next, true);
+  };
+  if (progress?.revealed) flip.click();
 }

@@ -2271,3 +2271,44 @@ header .search {min-width:0}
   .lab-home { margin-top:24px }
   .lab .topic-group :is(.topic,.pick):last-child:nth-child(odd) { grid-column:1/-1 }
 }
+
+/* Dedicated study sets */
+.resume-set,.queue-counts { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+.resume-set { justify-content:space-between; padding:14px 18px; margin-bottom:16px }
+.resume-set .primary {margin:0}
+.queue-counts { text-transform:capitalize; font-variant-numeric:tabular-nums }
+.queue-counts b { font-weight:620; color:var(--blue); padding:5px 0 }
+.queue-counts b:nth-child(2) {color:#ff8d92}
+.queue-counts b:nth-child(3) {color:#63dcaf}
+.light .queue-counts b:nth-child(2) {color:#ac243d}
+.light .queue-counts b:nth-child(3) {color:#00704b}
+.queue-counts .current {text-decoration:underline;text-underline-offset:5px}
+.queue-counts span {margin-left:auto; color:var(--muted);text-transform:none}
+#study.runner {padding:0;margin:0 auto;max-width:850px}
+.runner .run-head a {min-height:44px}
+.runner #meter {margin:14px 0 18px}
+.runner progress {width:100%;height:6px;accent-color:var(--blue);border:0}
+.runner #prompt {padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
+.runner .flip[aria-expanded=false]::after {display:none}
+.runner .flip[aria-expanded=false] span {min-height:48px;align-self:center;background:var(--hover);border:0;border-radius:10px;font-size:16px;font-weight:650;display:flex;gap:10px;white-space:nowrap;padding:12px 26px}
+.runner .flip[aria-expanded=true] span {white-space:pre-line}
+.runner .ratings {position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--panel);z-index:1}
+.runner .ratings button {min-height:64px;font-weight:650}
+.runner .ratings small {grid-row:1;font-weight:500}
+.runner .ratings button:nth-child(3){color:#64d8a5}
+.light .runner .ratings button:nth-child(3){color:#00704b}
+.light .runner .ratings button:first-child{color:#b52a44}
+.light .runner .ratings button:nth-child(2){color:#895500}
+.runner #prompt section .right {white-space:pre-line}
+#study.runner:fullscreen {padding:18px;max-width:none;background:var(--base)}
+.runner:fullscreen>*{max-width:850px;margin-inline:auto!important}
+@media(max-width:600px){
+ .queue-counts {font-size:12px;gap:10px}
+ .runner #meter {margin:5px 0 10px}
+ .runner #prompt {padding:14px}
+ .runner .flip strong {padding:20px 0;font-size:20px}
+ .runner .ratings {gap:5px}
+ .runner .ratings button {padding:8px 0}
+}
+.runner .flip:focus-visible {outline:2px solid var(--blue);outline-offset:4px;border-radius:10px}
+.runner .flip {margin-top:8px}

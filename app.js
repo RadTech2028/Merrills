@@ -1,6 +1,7 @@
+import {studySets} from "./sets.js?v=27";
 import { studyLibrary, standard, badge, registry } from "./scope.js";
 import {dashboard,bookmarks} from "./personal.js?v=25";
-import {selectStudy} from "./selector.js?v=25";
+import {selectStudy} from "./selector.js?v=27";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
 import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
@@ -12,7 +13,7 @@ import { catalog } from "./catalog.js";
 import { trackActivity } from "./activity.js?v=16";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
-import { rate, flashcards, due } from "./review.js?v=25";
+import { rate, due } from "./review.js?v=27";
 import { drill } from "./drill.js?v=25";
 import { locations, profileForm, colors, sites } from "./student.js?v=14";
 import {
@@ -28,7 +29,7 @@ import {
   announcement,
   importGuest,
 } from "./account.js?v=19";
-import { quiz,selectable } from "./quiz.js?v=25";
+import { selectable } from "./quiz.js?v=27";
 function routeText(part=""){
   try{return decodeURIComponent(part);}catch{return "";}
 }
@@ -841,17 +842,12 @@ function course(c) {
 let refreshStudy;
 function studyPage(mode,code,unit) {
   const cards = mode==="flashcards", exam = mode==="exams";
-  if(code==="item"){
-    const item=(cards?deck:choices).find(i=>i.id===routeText(unit));
-    main.innerHTML='<section class="panel pad study" id="study"></section>';
-    if(!item){main.textContent="This item is no longer available.";return;}
-    if(cards){
-      flashcards($("#study"),[item],esc,save,value,1);
-      $("#study [data-all]").click();
-    }else quiz($("#study"),[item],false,esc,save,value,1);
-    return;
-  }
-  refreshStudy = selectStudy({main,mode,code,topic:routeText(unit||""),classes,codes,level,inCourse,items:cards?deck:choices,deck,esc,value,save,state,standard});
+  const items=cards?deck:choices;
+  const sets=exam?null:studySets({main,mode,items,esc,save,value,state,uid:user()?.uid});
+  if(sets && code==="session") return sets.open(unit);
+  if(sets && code==="item") return sets.single(routeText(unit));
+  refreshStudy = selectStudy({main,mode,code,topic:routeText(unit||""),classes,codes,level,inCourse,items,deck,esc,value,save,state,standard,launch:sets?.launch,classify:sets?.classify});
+  sets?.offer();
 }
 function locked(id){
   return !!student().lockedBefore && records[id]?.time<student().lockedBefore;
@@ -896,7 +892,7 @@ function refreshLibrary(){
 }
 refreshLibrary();
 function changeScope(key) {
-  const studying = main.querySelector("#study .flip, #study form, #drill form");
+  const studying = main.querySelector("#drill form");
   if (activeExam || (studying && !confirm("Change study material and end this session? Saved answers will be kept."))) return;
   if(key==="arrt") arrt=!arrt;
   else supplements=!supplements;
@@ -1201,12 +1197,18 @@ function leaveExam(){
 window.addEventListener("exam-start",()=>examMode(true));
 window.addEventListener("exam-end",()=>examMode(false));
 window.addEventListener("beforeunload",e=>{
-  if(activeExam){e.preventDefault();e.returnValue=true;}
+  if(activeExam || $("#study[data-temporary]")){e.preventDefault();e.returnValue=true;}
 });
 document.addEventListener("click",e=>{
   if(!activeExam||!e.target.closest("a"))return;
   if(!leaveExam()){e.preventDefault();e.stopImmediatePropagation();}
 },true);
+// Another tab has moved this set forward. Restore its saved prompt before
+// accepting another response, without disturbing unrelated study modes.
+window.addEventListener("storage", e => {
+  const [mode,route]=location.hash.slice(1).split("/");
+  if(route==="session" && e.key==="unfinished:v1:"+(user()?.uid||"guest")+":"+mode && !search.value) render();
+});
 window.onhashchange = () => {
   if(activeExam && !leaveExam()){history.replaceState(null,"",activeExam);return;}
   flushActivity();

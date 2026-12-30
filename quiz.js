@@ -7,7 +7,7 @@ export const selectable = (q) =>
   q.choices.length > 1 &&
   [q.answer].flat().every((a) => q.choices.includes(a));
 import { studyText } from "./study-text.js";
-import { rate } from "./review.js?v=25";
+import { rate } from "./review.js?v=27";
 export function quiz(host, pool, exam, esc, save, value, limit) {
   const items = pool.filter(selectable);
   if (!items.length) {
@@ -21,12 +21,6 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
   }
   items.splice(Math.min(100, limit || 100));
   const results = [];
-  const normalize = (s) =>
-    String(s)
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .replace(/[.?!]$/, "");
   function step() {
     const q = items[results.length];
     if (results.length) host.scrollIntoView({ block: "nearest" });
@@ -78,63 +72,94 @@ export function quiz(host, pool, exam, esc, save, value, limit) {
       }
       return;
     }
-    const options = optionsFor(q),
-      multi = q.type === "multiple-select";
-    host.innerHTML = `<p>${results.length + 1} of ${items.length} · ${esc(q.course)} · ${esc(q.topic)} ${badge(q)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
+    showQuestion(host, q, esc, save, value, step, {
+      exam,
+      results,
+      total: items.length,
+    });
+  }
+  step();
+}
+export function showQuestion(
+  host,
+  q,
+  esc,
+  save,
+  value,
+  step,
+  { exam = false, results = [], total = 1, progress },
+) {
+  const normalize = (s) =>
+    String(s)
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .replace(/[.?!]$/, "");
+  const options = progress?.options || optionsFor(q),
+    multi = q.type === "multiple-select";
+  host.innerHTML = `<p>${progress ? "" : `${results.length + 1} of ${total} · `}${esc(q.course)} · ${esc(q.topic)} ${badge(q)}</p><h2>${esc(studyText(q.question))}</h2>${q.image ? `<img class="large" src="${esc(q.image)}" alt="Question image">` : ""}
  <form>${options.map((c) => `<label class="item option"><input type="${multi ? "checkbox" : "radio"}" name="answer" value="${esc(c)}">${esc(c)}</label>`).join("")}<button class="primary">${exam ? "Submit" : "Check answer"}</button></form>`;
-    if (!exam) bookmark(host, q, "question", value, save);
-    flag(host, q, "question");
-    let submittedOnce = false;
-    host.querySelector("form").onsubmit = (e) => {
-      e.preventDefault();
-      const submitted = new FormData(e.target).getAll("answer");
-      const response = submitted.map(normalize).filter(Boolean);
-      if (!response.length || submittedOnce || !e.target.isConnected) return;
-      submittedOnce = true;
-      const answers = [q.answer].flat();
-      const correct = matchesAnswers(q, submitted);
+  if (!exam) bookmark(host, q, "question", value, save);
+  flag(host, q, "question");
+  let submittedOnce = false;
+  const questionForm = host.querySelector("form");
+  questionForm.onsubmit = (e) => {
+    e.preventDefault();
+    const submitted = new FormData(e.target).getAll("answer");
+    const response = submitted.map(normalize).filter(Boolean);
+    if (!response.length || submittedOnce || !e.target.isConnected) return;
+    submittedOnce = true;
+    const answers = [q.answer].flat();
+    const correct = matchesAnswers(q, submitted);
+    if (!progress?.submitted)
       save("answer:" + crypto.randomUUID(), { id: q.id, correct, exam });
-      const answer = answers.map(studyText).join(multi ? ", " : " / ");
-      const explanation = studyText(q.explanation);
-      const note =
-        explanation &&
-        !answers.some((a) => normalize(studyText(a)) === normalize(explanation))
-          ? `<p>${esc(explanation)}</p>`
-          : "";
-      function review(ok) {
-        return `<section><b class="${ok ? "right" : "wrong"}">${ok ? "✓ Correct" : "✕ Incorrect"}</b>
+    const answer = answers.map(studyText).join(multi ? ", " : " / ");
+    const explanation = studyText(q.explanation);
+    const note =
+      explanation &&
+      !answers.some((a) => normalize(studyText(a)) === normalize(explanation))
+        ? `<p>${esc(explanation)}</p>`
+        : "";
+    function review(ok) {
+      return `<section><b class="${ok ? "right" : "wrong"}">${ok ? "✓ Correct" : "✕ Incorrect"}</b>
           <h3>${badge(q)}${esc(studyText(q.question))}</h3>
           ${ok ? "" : `<p class="wrong">✕ ${esc(submitted.join(", "))}</p>`}
           <div class="right">✓ ${esc(answer)}</div>${note}</section>`;
-      }
-      results.push({ correct, feedback: review(correct) });
-      if (exam) return step();
-      const form = e.target;
-      form.onsubmit = (event) => event.preventDefault();
-      form.querySelector("button").remove();
-      for (const input of form.querySelectorAll("input")) {
-        input.disabled = true;
-        const right = answers.includes(input.value);
-        if (!right && !input.checked) continue;
-        const label = input.closest("label");
-        label.classList.add(right ? "right" : "wrong");
-        const mark = document.createElement("b");
-        mark.textContent = right
-          ? input.checked
-            ? "✓"
-            : "✓ Correct answer"
-          : "✕";
-        label.append(mark);
-      }
-      form.insertAdjacentHTML(
-        "afterend",
-        `<div class="verdict" role="status">
+    }
+    if (progress) progress.submit(submitted, correct);
+    else results.push({ correct, feedback: review(correct) });
+    if (exam) return step();
+    const form = e.target;
+    form.onsubmit = (event) => event.preventDefault();
+    form.querySelector("button").remove();
+    for (const input of form.querySelectorAll("input")) {
+      input.disabled = true;
+      const right = answers.includes(input.value);
+      if (!right && !input.checked) continue;
+      const label = input.closest("label");
+      label.classList.add(right ? "right" : "wrong");
+      const mark = document.createElement("b");
+      mark.textContent = right
+        ? input.checked
+          ? "✓"
+          : "✓ Correct answer"
+        : "✕";
+      label.append(mark);
+    }
+    form.insertAdjacentHTML(
+      "afterend",
+      `<div class="verdict" role="status">
         <strong class="${correct ? "right" : "wrong"}">${correct ? "✓ Correct" : "✕ Incorrect"}</strong>
         ${note}</div>`,
-      );
-      rate(host, q, value, save, step);
-      host.querySelector(".ratings").scrollIntoView({ block: "nearest" });
-    };
+    );
+    rate(host, q, value, save, step);
+    host.querySelector(".ratings").scrollIntoView({ block: "nearest" });
+  };
+  if (progress) {
+    for (const input of questionForm.querySelectorAll("input"))
+      input.checked = progress.selected.includes(input.value);
+    questionForm.onchange = () =>
+      progress.select(new FormData(questionForm).getAll("answer"));
+    if (progress.submitted) questionForm.requestSubmit();
   }
-  step();
 }
