@@ -52,6 +52,10 @@ Regular answers count as practice on the signed-in account. Ratings are
 separate from correctness. Desktop practice tracks focused study time and
 requests sync after each set. Wait for Saved to your account before switching
 devices. Unrecorded warm-ups do not save answers, ratings or study time.
+Both platforms pause after three minutes without interaction. Dismissing a
+recorded prompt credits focused time without submitting an answer. Practice
+ratings and flashcard ratings are independent. Only actual flashcard study
+adds to cards viewed and rated.
 
 For the verified website owner, the square flag beside Bookmark toggles
 the question in Admin > Flagged content. A filled flag means marked.

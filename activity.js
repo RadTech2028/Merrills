@@ -2,16 +2,17 @@
 export function trackActivity(value,save) {
   const device = localStorage.getItem("study-device") || crypto.randomUUID();
   localStorage.setItem("study-device",device);
+  const idleMs = 180000;
   let last=Date.now(), interaction=last, checkpoint=last;
   let pending={ms:0,cards:0,rated:0,exams:0,best:0};
   function studying(){
     return document.hasFocus() && !document.hidden && !document.querySelector("dialog[open]") &&
-      document.querySelector(".guide:not(.dashboard .guide), #references, #study .flip, #study:not(.math-study) form, #study .verdict");
+      document.querySelector(".guide:not(.dashboard .guide), #references, #study .flip, #study:not(.math-study) form, #study .verdict, #drill .quiz-round form");
   }
   let active=false;
   function tick(flush=false) {
     const now=Date.now();
-    if(active && last-interaction<90000) pending.ms+=Math.min(15000,Math.max(0,now-last));
+    if(active) pending.ms+=Math.min(15000,Math.max(0,Math.min(now,interaction+idleMs)-last));
     last=now;
     active=!!studying();
     if(!flush && now-checkpoint<300000) return;
@@ -24,8 +25,17 @@ export function trackActivity(value,save) {
     save(id,pending);
     pending={ms:0,cards:0,rated:0,exams:0,best:0};
   }
-  for(const event of ["pointerdown","keydown","scroll","focus"])
+  for(const event of ["pointerdown","keydown","focus"])
     window.addEventListener(event,()=>{tick(); interaction=last;},{passive:true});
+  // Element scroll events do not bubble. Count the study surface, not sidebar scrolling.
+  window.addEventListener("scroll", e=>{
+    if(e.target===document || e.target===window || e.target.id==="page-scroll" || e.target.closest?.("main")){
+      tick();
+      interaction=last;
+    }
+  },{capture:true,passive:true});
+  // Refresh eligibility after a prompt opens or a results screen replaces it.
+  window.addEventListener("click",()=>tick());
   window.addEventListener("card-rated",()=>{pending.rated++;tick();});
   window.addEventListener("card-view",()=>{pending.cards++; tick();});
   window.addEventListener("exam-score",e=>{

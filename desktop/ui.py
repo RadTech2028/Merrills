@@ -309,7 +309,6 @@ class Question(QWidget):
         self.activity = QTimer(self)
         self.activity.timeout.connect(self.measure)
         self.activity.start(1000)
-        c.app.installEventFilter(self)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 14, 16, 12)
         layout.setSpacing(10)
@@ -377,16 +376,15 @@ class Question(QWidget):
         if (self.q and not self.busy and self.isVisible() and self.isActiveWindow()
                 and not self.window().isMinimized()):
             # Match the website's inactivity cutoff. Never charge time asleep.
-            elapsed = min(now, self.interacted + 90) - self.sampled
+            elapsed = min(now, self.interacted + 180) - self.sampled
             self.active_ms += round(1000 * min(2, max(0, elapsed)))
         self.sampled = now
 
     def eventFilter(self, obj, event):
         if self.q and event.type() in (QEvent.KeyPress, QEvent.MouseButtonPress,
-                                       QEvent.Wheel, QEvent.WindowActivate):
-            if isinstance(obj, QWidget) and (obj is self or self.isAncestorOf(obj)):
-                self.measure()
-                self.interacted = self.sampled
+                                       QEvent.Wheel, QEvent.Shortcut, QEvent.WindowActivate):
+            self.measure()
+            self.interacted = self.sampled
         return False
 
     def number(self, n):
@@ -507,6 +505,10 @@ class Question(QWidget):
             b.hitButton = lambda pos, widget=b: widget.rect().contains(pos)
             self.buttons.append(b)
             self.options.addWidget(b)
+        # Scope input tracking to this prompt. An application-wide Python
+        # event filter also intercepts Qt WebEngine's internal objects.
+        for control in [self, *self.findChildren(QWidget), *self.findChildren(QShortcut)]:
+            control.installEventFilter(self)
         self.wrap_options()
         self.submit.setText("Check answer")
         self.submit.setEnabled(True)
@@ -561,7 +563,6 @@ class Question(QWidget):
                 self.submit.show()
                 return self.verdict("Couldn’t check this answer. Try again when connected.", "wrong")
             self.graded = True
-            self.active_ms = 0
             self.sampled = time.monotonic()
             for button, right in zip(self.buttons, r["right"]):
                 if not right and not button.isChecked():

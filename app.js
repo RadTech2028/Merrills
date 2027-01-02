@@ -10,7 +10,7 @@ import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
 import { guideView, bindCriteria, criteriaAnswer, criteriaSearch } from "./criteria.js?v=24";
 import { catalog } from "./catalog.js";
-import { trackActivity } from "./activity.js?v=16";
+import { trackActivity } from "./activity.js?v=17";
 import { tracker, documents } from "./clinical.js?v=13";
 import { recallCard } from "./study-text.js";
 import { rate, due } from "./review.js?v=27";

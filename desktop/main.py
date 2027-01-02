@@ -717,7 +717,9 @@ class App(QObject):
         self.pending += 1
         if self.sched.active:
             if self.uid:
-                self.web.call("finishSet", self.uid)
+                self.question.measure()
+                key = self.question.q["key"] if self.question.q else None
+                self.web.call("finishSet", self.uid, key, self.question.active_ms)
             if dismiss and not self.question.graded:
                 self.sched.dismiss(time.time())
             else:

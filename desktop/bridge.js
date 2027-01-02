@@ -116,8 +116,12 @@
     }
   }
   const online = () => !!uid() && ready && navigator.onLine && connected;
-  function saveStudyTime(ms) {
-    if (!Number.isFinite(ms) || ms <= 0) return;
+  // Native snapshots are cumulative per prompt. A delayed callback, retry or
+  // dismissal must never credit the answer phase twice.
+  function saveStudyTime(total) {
+    if (!current?.record || !Number.isFinite(total)) return;
+    const ms = total - (current.savedMs || 0);
+    if (ms <= 0) return;
     let device = localStorage.getItem("desktop-study-device");
     if (!device) {
       device = crypto.randomUUID();
@@ -126,6 +130,7 @@
     const id = "activity:" + device + ":" + new Date().toDateString();
     const old = a.records[id]?.value;
     a.save(id, {cards: 0, rated: 0, exams: 0, best: 0, ...old, ms: (old?.ms || 0) + ms});
+    current.savedMs = total;
   }
   const canFlag = () => !!uid() && a.owner() && !document.body.classList.contains("as-student");
   function flagState() {
@@ -138,8 +143,9 @@
       refresh();
       return materialRows(bank);
     },
-    finishSet(user) {
+    finishSet(user, key, activeMs) {
       if (!uid() || uid() !== user) return;
+      if (current && current.key === key) saveStudyTime(activeMs);
       current = null;
       dispatchEvent(new Event("study-complete"));
     },

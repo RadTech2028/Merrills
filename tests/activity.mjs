@@ -10,11 +10,11 @@ let saved,writes=0;
 const flush=trackActivity(()=>saved,(id,row)=>{saved=row;writes++});
 window.dispatchEvent(new Event('card-view'));
 for(let i=0;i<30;i++){ms+=10000;callback()}
-assert.equal(writes,1);assert.equal(saved.ms,90000);assert.equal(saved.cards,1);
+assert.equal(writes,1);assert.equal(saved.ms,180000);assert.equal(saved.cards,1);
 focus=false;window.dispatchEvent(new Event("blur"));
-ms+=5000;flush();assert.equal(saved.ms,90000);
+ms+=5000;flush();assert.equal(saved.ms,180000);
 focus=true;window.dispatchEvent(new Event("focus"));
-ms+=5000;flush();assert.equal(saved.ms,95000);
+ms+=5000;flush();assert.equal(saved.ms,185000);
 document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));
-ms+=20000;flush();assert.equal(saved.ms,95000);
+ms+=20000;flush();assert.equal(saved.ms,185000);
 console.log('Timer checks passed');

@@ -290,7 +290,22 @@ def run():
             while not c.question.q:
                 yield
             assert c.question.q["material"] == key
+            # Ending an unanswered prompt credits time but no answer or card.
+            before_ms = sum(r["value"]["ms"] for k,r in rows.items() if k.startswith("activity:"))
+            c.question.active_ms = 3456
             c.emergency()
+            snapshot = []
+            c.web.page.runJavaScript("""JSON.stringify(Object.entries(window.demoRecords)
+                .filter(([k]) => /^(activity|answer|review):/.test(k)))""", 0, snapshot.append)
+            while not snapshot:
+                yield
+            saved = dict(json.loads(snapshot[0]))
+            activity = [r["value"] for k,r in saved.items() if k.startswith("activity:")]
+            assert sum(v["ms"] for v in activity) >= before_ms + 3456
+            assert all(v["cards"] == v["rated"] == 0 for v in activity)
+            assert sum(k.startswith("answer:") for k in saved) == 4
+            assert sum(k.startswith("review:") for k in saved) == 4
+            print("Dismissal preserves study time without adding answers or flashcards")
             c.resume()
             c.p["credit"] = False
             c.start(count=1, morning=True)
