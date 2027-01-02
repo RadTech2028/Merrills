@@ -243,18 +243,23 @@ function account() {
   <small>Include extra registry material outside class on this device.</small>
   <div class="row"><strong>Supplemental guides and quizzes</strong><button id="guide-extras"></button></div>
   <div class="row"><strong>Sidebar</strong><button id="sidebar-mode"></button></div>
-  <div class="row"><strong>Sidebar layout</strong><select id="sidebar-layout" aria-label="Sidebar layout"><option value="adaptive">Adaptive</option><option value="classic">Classic</option></select></div>
+  <div class="row"><label for="page-transition"><strong>Page transition</strong></label>
+    <select id="page-transition">
+      <option value="default">Original</option>
+      <option value="fade">Soft fade</option>
+      <option value="lift">Gentle lift</option>
+      <option value="slide">Side glide</option>
+    </select>
+  </div>
+  <small>Applies when switching sections on this device. Respects reduced motion.</small>
   <div class="study-actions"><button id="tour-start">Replay site tour</button>${desktop()?'<button id="key-help">Keyboard shortcuts</button>':""}</div>
   <section><h3>${esc(displayName() || "Guest")}</h3><small>${esc(user()?.email)}</small>
   <p data-status>${esc(status)}</p>
   ${user() ? '<a href="#edit" class="blue">Edit profile, daily goal & clinical sites</a><p>Progress saves on this device and syncs about once a minute during study. Pending changes retry when you reconnect or reopen this browser.</p><div class="row">'+button("sync-now","Retry sync")+button("logout","Sign out")+'</div><details><summary>Guest activity</summary>'+button("import","Import guest study activity")+'</details>' : '<div id="signin"></div>'}</section>
   <a class="blue" href="privacy.html">Privacy & storage</a></div>`);
-  const layout = $("#sidebar-layout");
-  layout.value = localStorage.getItem("sidebarLayout") || "adaptive";
-  layout.onchange = () => {
-    localStorage.setItem("sidebarLayout", layout.value);
-    fitSidebar();
-  };
+  const transition = $("#page-transition");
+  transition.value = localStorage.getItem("pageTransition") || "default";
+  transition.onchange = () => localStorage.setItem("pageTransition", transition.value);
   $("#tour-start").onclick=()=>tour();
   if($("#key-help"))$("#key-help").onclick=()=>shortcuts(modal,true);
   const refresh = () => {
@@ -967,7 +972,6 @@ function fitSidebar() {
   rail.classList.remove("tight");
   rail.querySelectorAll(".in-more").forEach(a => a.classList.remove("in-more"));
   more.hidden = true;
-  if (localStorage.getItem("sidebarLayout") === "classic") return;
   if (rail.scrollHeight <= rail.clientHeight) return;
   rail.classList.add("tight");
   if (rail.scrollHeight <= rail.clientHeight) return;
@@ -1300,7 +1304,31 @@ window.addEventListener("storage", e => {
   const [mode,route]=location.hash.slice(1).split("/");
   if(route==="session" && e.key==="unfinished:v1:"+(user()?.uid||"guest")+":"+mode && !search.value) render();
 });
-window.onhashchange = () => {
+// Animate only section changes. Study prompts and form updates stay still.
+let pageMotion;
+function transitionPage(oldURL) {
+  pageMotion?.cancel();
+  const previous = new URL(oldURL).hash.slice(1).split("/")[0] || "home";
+  const next = location.hash.slice(1).split("/")[0] || "home";
+  if (previous === next || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const order = [...Object.keys(routes), "admin"];
+  const direction = order.indexOf(previous) > order.indexOf(next) ? -1 : 1;
+  const effect = localStorage.getItem("pageTransition");
+  let start;
+  switch (effect) {
+    case "fade": start = { opacity: 0.45 }; break;
+    case "lift": start = { opacity: 0.65, transform: "translateY(10px)" }; break;
+    case "slide": start = { opacity: 0.7, transform: `translateX(${direction * 18}px)` }; break;
+    default: return;
+  }
+  pageMotion = main.animate([start, { opacity: 1, transform: "none" }], {
+    duration: effect === "fade" ? 165 : 225,
+    easing: "cubic-bezier(.2,.75,.25,1)",
+  });
+}
+
+window.onhashchange = event => {
   if(activeExam && !leaveExam()){history.replaceState(null,"",activeExam);return;}
   flushActivity();
   updateMenu();
@@ -1308,6 +1336,7 @@ window.onhashchange = () => {
   scrollTo(0, 0);
   document.getElementById("page-scroll")?.scrollTo(0, 0);
   render();
+  transitionPage(event.oldURL);
 };
 
 let firstAuth = true;

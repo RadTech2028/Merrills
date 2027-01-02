@@ -2385,7 +2385,7 @@ main:has(.runner) { padding:clamp(12px,3vw,36px) clamp(12px,4vw,32px) }
 }
 #nav-more:not(.active,:hover) { background: transparent; color: var(--text); }
 #more-links a:hover { background: var(--hover); }
-#sidebar-layout { width: auto; }
+#page-transition { width: auto; }
 @media (min-width: 911px) {
   .compact #nav-more { font-size: 0; gap: 0; justify-content: center; }
 }

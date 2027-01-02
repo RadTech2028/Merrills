@@ -6,7 +6,7 @@
 - Keep course content accurate and preserve student progress across updates.
 
 ## Next
-- [ ] Confirm Adaptive and Classic sidebar layouts on a landscape iPad with Safari controls expanded and collapsed. Check More and mid-scroll taps.
+- [ ] Confirm the adaptive sidebar on a landscape iPad with Safari controls expanded and collapsed. Check More and mid-scroll taps.
 - [ ] Choose a mobile anatomy layout from the Pocket Reader, Visual Atlas and Landmark Focus mockups.
 - [ ] Test the selected layout with dense figures on small screens.
 - [ ] Measure Firestore reads and writes for sign-in, a 20-item session and reconnect.
