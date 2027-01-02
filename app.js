@@ -172,7 +172,7 @@ let lastScroll = -Infinity;
 pageScroll?.addEventListener("scroll", () => { lastScroll = performance.now(); });
 for (const root of [$("#menu"), $("#navigation")]) {
   let tap;
-  const control = t => document.elementFromPoint(t.clientX, t.clientY)?.closest("#menu, #navigation a");
+  const control = t => document.elementFromPoint(t.clientX, t.clientY)?.closest("#menu, #navigation a, #navigation button");
   root.addEventListener("touchstart", e => {
     tap = null;
     if (e.touches.length !== 1 || performance.now() - lastScroll > 120) return;
@@ -243,11 +243,18 @@ function account() {
   <small>Include extra registry material outside class on this device.</small>
   <div class="row"><strong>Supplemental guides and quizzes</strong><button id="guide-extras"></button></div>
   <div class="row"><strong>Sidebar</strong><button id="sidebar-mode"></button></div>
+  <div class="row"><strong>Sidebar layout</strong><select id="sidebar-layout" aria-label="Sidebar layout"><option value="adaptive">Adaptive</option><option value="classic">Classic</option></select></div>
   <div class="study-actions"><button id="tour-start">Replay site tour</button>${desktop()?'<button id="key-help">Keyboard shortcuts</button>':""}</div>
   <section><h3>${esc(displayName() || "Guest")}</h3><small>${esc(user()?.email)}</small>
   <p data-status>${esc(status)}</p>
   ${user() ? '<a href="#edit" class="blue">Edit profile, daily goal & clinical sites</a><p>Progress saves on this device and syncs about once a minute during study. Pending changes retry when you reconnect or reopen this browser.</p><div class="row">'+button("sync-now","Retry sync")+button("logout","Sign out")+'</div><details><summary>Guest activity</summary>'+button("import","Import guest study activity")+'</details>' : '<div id="signin"></div>'}</section>
   <a class="blue" href="privacy.html">Privacy & storage</a></div>`);
+  const layout = $("#sidebar-layout");
+  layout.value = localStorage.getItem("sidebarLayout") || "adaptive";
+  layout.onchange = () => {
+    localStorage.setItem("sidebarLayout", layout.value);
+    fitSidebar();
+  };
   $("#tour-start").onclick=()=>tour();
   if($("#key-help"))$("#key-help").onclick=()=>shortcuts(modal,true);
   const refresh = () => {
@@ -953,6 +960,44 @@ function render(){
     motion.onfinish=()=>slide.remove();
   });
 }
+const rail = $("#navigation");
+function fitSidebar() {
+  const more = $("#nav-more");
+  if (!more || !rail.clientHeight) return;
+  rail.classList.remove("tight");
+  rail.querySelectorAll(".in-more").forEach(a => a.classList.remove("in-more"));
+  more.hidden = true;
+  if (localStorage.getItem("sidebarLayout") === "classic") return;
+  if (rail.scrollHeight <= rail.clientHeight) return;
+  rail.classList.add("tight");
+  if (rail.scrollHeight <= rail.clientHeight) return;
+
+  more.hidden = false;
+  const links = [...rail.querySelectorAll("a")].filter(a => a.offsetHeight);
+  // Reserve room for More and keep the original route order.
+  let remaining = rail.scrollHeight - rail.clientHeight;
+  for (const link of links.reverse()) {
+    if (remaining <= 0) break;
+    remaining -= link.offsetHeight;
+    link.classList.add("in-more");
+  }
+  more.classList.toggle("active", !!rail.querySelector(".in-more.active"));
+}
+new ResizeObserver(fitSidebar).observe(rail);
+
+function showMore() {
+  const links = [...rail.querySelectorAll(".in-more")];
+  modal('<h2>More</h2><div id="more-links"></div>');
+  const list = $("#more-links");
+  for (const link of links) {
+    const copy = link.cloneNode(true);
+    copy.classList.remove("in-more");
+    copy.querySelector(".glide")?.remove();
+    copy.onclick = () => { dialog.close(); updateMenu(); };
+    list.append(copy);
+  }
+}
+
 function drawPage() {
   refreshStudy = null;
   rollover();
@@ -994,10 +1039,11 @@ function drawPage() {
             `<a title="${label}" aria-label="${label}" href="#${id}">${icon(i)}${label}</a>`,
         )
         .join("") +
-      `<div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
+      `<button id="nav-more" aria-label="More" title="More" aria-haspopup="dialog" hidden>${icon("menu")}More</button><div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
     $("#settings").setAttribute("aria-label", "Account settings");
     $("#settings").title = "Account settings";
     $("#settings").onclick = account;
+    $("#nav-more").onclick = showMore;
   }
   for (const link of nav.querySelectorAll("a")) {
     const active = !q && link.hash === "#" + route;
@@ -1020,6 +1066,7 @@ function drawPage() {
     button.onclick=()=>{document.body.classList.remove("as-student");location.hash="admin";render();};
     $("nav").append(button);
   }
+  fitSidebar();
   if (q) {
     const found = classes.filter((c) =>
       matches(
