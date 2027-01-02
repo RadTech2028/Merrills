@@ -1,0 +1,6 @@
+.radreview-venv*/
+__pycache__/
+*.log
+*.ini
+.env
+desktop_client.py
