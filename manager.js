@@ -220,6 +220,9 @@ export function manager(
           };
         return { kind, ...item };
       });
+      rows.forEach((row, n) => {
+        row.requestedChange = flags[n].requestedChange || "";
+      });
       action("Export flagged JSON", () => download("flagged.json", json(rows)));
       action("Copy flagged JSON", () => copy(json(rows)));
       $("pre").remove();
@@ -232,11 +235,28 @@ export function manager(
         <small>${esc([r.kind, r.course, r.unit, r.id].filter(Boolean).join(" · "))}</small>
         <h3>${esc(r.front || r.question || "No longer in this library")}</h3>
         <p>${esc(r.back || r.answer || "")}</p>
+        <label class="change-note">Requested change
+          <textarea data-note="${n}" rows="2" maxlength="2000" placeholder="What should change? Notes save when you leave this field."></textarea>
+        </label>
         <div class="study-actions"><button class="flag" data-clear="${n}">Unflag</button>
         ${r.missing ? "" : `<a class="blue" href="#${r.kind === "card" ? "flashcards" : "practice"}/item/${encodeURIComponent(r.id)}">Open item</a>`}</div></article>`,
             )
             .join(""),
       );
+      panel.querySelectorAll("[data-note]").forEach((field) => {
+        const n = field.dataset.note;
+        const { key } = flags[n];
+        field.value = rows[n].requestedChange;
+        field.oninput = () => {
+          rows[n].requestedChange = field.value;
+        };
+        field.onchange = () => {
+          if (!owner()) return;
+          const current = value(key);
+          if (!current || current.requestedChange === field.value) return;
+          save(key, { ...current, requestedChange: field.value });
+        };
+      });
       panel.querySelectorAll("[data-clear]").forEach(
         (b) =>
           (b.onclick = () => {

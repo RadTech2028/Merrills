@@ -2333,3 +2333,5 @@ main:has(.runner) { padding:clamp(12px,3vw,36px) clamp(12px,4vw,32px) }
   .runner .run-head {margin-bottom:10px}
   .runner .prompt-tools {margin-bottom:10px}
 }
+.marked .change-note { display:block; margin:12px 0; color:var(--blue); }
+.marked .change-note textarea { min-height:68px; margin-top:6px; border-radius:7px; color:var(--text); resize:vertical; }

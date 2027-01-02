@@ -1069,7 +1069,7 @@ function drawPage() {
   } else if (route === "admin") {
     main.innerHTML = '<div id="admin"></div>';
     const host=$("#admin");
-    import("./manager.js?v=24").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck:allCards,questions,views:allViews,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:allCards.length,projections:allViews.length})}));
+    import("./manager.js?v=29").then(({manager})=>manager(host,{owner,entries,value,save,esc,deck:allCards,questions,views:allViews,classes,anatomy,sites,requirements,photosFor,banks,loadedBanks,tour,desktop,keys:()=>shortcuts(modal,true),admin,diagnostics:()=>({version:13,sync:status,questions:questions.length,cards:allCards.length,projections:allViews.length})}));
   } else if (route === "criteria") {
     const start = find(code + "/" + unit) || last();
     main.innerHTML =
