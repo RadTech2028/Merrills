@@ -907,9 +907,7 @@ let mathLab;
 function render(){
   const selectors=["nav a.active",".clinical-tabs [aria-current]",".guide-tabs [aria-current]",".lab-tabs [aria-current]"];
   const before=selectors.map(sel=>$(sel)?.getBoundingClientRect());
-  const scroll=$("nav").scrollTop;
   drawPage();
-  $("nav").scrollTop=scroll;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   selectors.forEach((sel,i)=>{
     const a=before[i], node=$(sel);
@@ -950,19 +948,31 @@ function drawPage() {
   const terms=term.split(" ");
   const match=text=>term&&terms.every(t=>["pa","ap","ir","cr"].includes(t)?text.split(" ").includes(t):text.includes(t));
   const matches=text=>match(normalizeSearch(text));
-  $("nav").innerHTML =
-    Object.entries(
-      owner() ? { ...routes, admin: ["shield-plus", "Admin"] } : routes,
-    )
-      .map(
-        ([id, [i, label]]) =>
-          `<a title="${label}" aria-label="${label}" class="${route === id && !q ? "active" : ""}" href="#${id}">${icon(i)}${label}</a>`,
+  // Keep touch targets and the rail's own scroll position stable during refreshes.
+  const nav = $("#navigation");
+  const isOwner = !!owner();
+  if (nav.dataset.owner !== String(isOwner)) {
+    nav.dataset.owner = String(isOwner);
+    nav.innerHTML =
+      Object.entries(
+        isOwner ? { ...routes, admin: ["shield-plus", "Admin"] } : routes,
       )
-      .join("") +
-    `<div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
-  $("#settings").setAttribute("aria-label", "Account settings");
-  $("#settings").title = "Account settings";
-  $("#settings").onclick = account;
+        .map(
+          ([id, [i, label]]) =>
+            `<a title="${label}" aria-label="${label}" href="#${id}">${icon(i)}${label}</a>`,
+        )
+        .join("") +
+      `<div class="foot">${button("settings", icon("settings") + "Account settings")}<small>SUNY Orange<br>Radiologic Technology</small></div>`;
+    $("#settings").setAttribute("aria-label", "Account settings");
+    $("#settings").title = "Account settings";
+    $("#settings").onclick = account;
+  }
+  for (const link of nav.querySelectorAll("a")) {
+    const active = !q && link.hash === "#" + route;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   $("#account").setAttribute("aria-label", displayName() || "Sign in");
   $("#account").innerHTML =
     avatar() +
@@ -970,8 +980,10 @@ function drawPage() {
     esc(user() ? displayName() || "Account" : "Sign in") +
     "</span>";
   main.className = "";
-  if(document.body.classList.contains("as-student") && owner()){
+  nav.querySelector("[data-exit-preview]")?.remove();
+  if(document.body.classList.contains("as-student") && isOwner){
     const button=document.createElement("button");
+    button.dataset.exitPreview="";
     button.textContent="Exit student preview";
     button.onclick=()=>{document.body.classList.remove("as-student");location.hash="admin";render();};
     $("nav").append(button);

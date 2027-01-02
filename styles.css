@@ -2335,3 +2335,12 @@ main:has(.runner) { padding:clamp(12px,3vw,36px) clamp(12px,4vw,32px) }
 }
 .marked .change-note { display:block; margin:12px 0; color:var(--blue); }
 .marked .change-note textarea { min-height:68px; margin-top:6px; border-radius:7px; color:var(--text); resize:vertical; }
+
+/* Keep the rail and document from sharing a scroll gesture on touch screens. */
+#navigation { overscroll-behavior-y: contain; overflow-x: hidden; }
+#navigation > a, #navigation > .foot { flex-shrink: 0; }
+#navigation :is(a, button) { touch-action: manipulation; }
+@media (max-width: 910px) {
+  html:has(> body.open) { overflow: hidden; }
+  body.open #shade { touch-action: none; }
+}
