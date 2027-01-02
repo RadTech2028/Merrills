@@ -2344,3 +2344,23 @@ main:has(.runner) { padding:clamp(12px,3vw,36px) clamp(12px,4vw,32px) }
   html:has(> body.open) { overflow: hidden; }
   body.open #shade { touch-action: none; }
 }
+
+/* Keep tablet momentum scrolling in a sibling of the navigation. */
+@media screen and (min-width: 701px) and (any-pointer: coarse) {
+  html:has(#page-scroll), body:has(> #page-scroll) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body:has(> #page-scroll) {
+    display: flex;
+    flex-direction: column;
+  }
+  body > header { flex: none; }
+  #page-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  body.open #page-scroll { overflow: hidden; }
+}

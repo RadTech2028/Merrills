@@ -1,10 +1,10 @@
-import {studySets} from "./sets.js?v=27";
+import {studySets} from "./sets.js?v=28";
 import { studyLibrary, standard, badge, registry } from "./scope.js";
 import {dashboard,bookmarks} from "./personal.js?v=27";
 import {selectStudy} from "./selector.js?v=27";
 import {configureFlags} from "./flags.js";
 import {bounded} from "./intervals.js";
-import {tour,shortcuts,keyboard} from "./onboarding.js?v=12";
+import {tour,shortcuts,keyboard} from "./onboarding.js?v=13";
 import {studyText} from "./study-text.js";
 import {seniorDate,promote} from "./year.js";
 import {states,status as masteryStatus,bar} from "./mastery.js";
@@ -165,6 +165,38 @@ $("#menu").onclick = () => {
   }
 };
 narrow.addEventListener("change", updateMenu);
+// Browsers can consume the first tap to stop a fling without firing click.
+// Only handle short, stationary taps that start and finish on the same control.
+const pageScroll = $("#page-scroll");
+let lastScroll = -Infinity;
+pageScroll?.addEventListener("scroll", () => { lastScroll = performance.now(); });
+for (const root of [$("#menu"), $("#navigation")]) {
+  let tap;
+  const control = t => document.elementFromPoint(t.clientX, t.clientY)?.closest("#menu, #navigation a");
+  root.addEventListener("touchstart", e => {
+    tap = null;
+    if (e.touches.length !== 1 || performance.now() - lastScroll > 120) return;
+    const t = e.touches[0];
+    const target = control(t);
+    if (target && root.contains(target))
+      tap = {target, x:t.clientX, y:t.clientY, start:e.timeStamp};
+  }, {passive:true});
+  const moved = t => Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 9;
+  root.addEventListener("touchmove", e => {
+    if (tap && (e.touches.length !== 1 || moved(e.touches[0]))) tap = null;
+  }, {passive:true});
+  root.addEventListener("touchcancel", () => { tap = null; });
+  root.addEventListener("touchend", e => {
+    if (!tap) return;
+    const t = e.changedTouches[0];
+    const {target, start} = tap;
+    const valid = !e.touches.length && !moved(t) && e.timeStamp - start < 400 && control(t) === target;
+    tap = null;
+    if (!valid || !e.cancelable || e.defaultPrevented) return;
+    e.preventDefault();
+    target.click();
+  }, {passive:false});
+}
 search.onfocus = () => updateMenu();
 $(".search").insertAdjacentHTML("afterbegin", icon("search"));
 let status = "Saved on this device";
@@ -1069,7 +1101,7 @@ function drawPage() {
     else {
       const holder = document.createElement("div");
       main.replaceChildren(holder);
-      import("./math/lab.js?v=26").then(({ lab }) => {
+      import("./math/lab.js?v=27").then(({ lab }) => {
         mathLab = lab;
         if (holder.isConnected) show();
       }).catch(() => {
@@ -1227,6 +1259,7 @@ window.onhashchange = () => {
   updateMenu();
   search.value = "";
   scrollTo(0, 0);
+  document.getElementById("page-scroll")?.scrollTo(0, 0);
   render();
 };
 

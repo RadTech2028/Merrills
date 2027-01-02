@@ -225,6 +225,7 @@ export function lab(main, { code, unit, esc, uid }) {
       });
       $("button.primary").onclick = () => run(pool, count, d, strict);
       scrollTo(0, 0);
+      document.getElementById("page-scroll")?.scrollTo(0, 0);
     }
     function next(forced) {
       if (count && number >= count) {

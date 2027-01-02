@@ -69,11 +69,13 @@ export function tour(index = 0) {
     el?.scrollIntoView({ block: "center", behavior: "instant" });
     const rect = el?.getBoundingClientRect();
     const header = $("header").getBoundingClientRect().bottom;
+    const page = el?.closest("#page-scroll");
+    const scroller = page && getComputedStyle(page).overflowY === "auto" ? page : window;
     const above = rect && rect.top > box.offsetHeight + 18;
     if (rect && !above && rect.top < header + 8)
-      window.scrollBy(0, rect.top - header - 8);
+      scroller.scrollBy(0, rect.top - header - 8);
     if (rect && !above && rect.bottom > innerHeight - box.offsetHeight - 20)
-      window.scrollBy(0, el.getBoundingClientRect().top - header - 10);
+      scroller.scrollBy(0, el.getBoundingClientRect().top - header - 10);
     box.style.top = above ? "12px" : "auto";
     box.style.bottom = above ? "auto" : "12px";
   }, 100);

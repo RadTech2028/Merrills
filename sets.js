@@ -177,6 +177,7 @@ export function studySets({ main, mode, items, esc, save, value, state, uid }) {
       if (!root.isConnected) return;
       root.scrollTop = 0;
       window.scrollTo(0, 0);
+      document.getElementById("page-scroll")?.scrollTo(0, 0);
       const status = selectNext(s);
       if (status === "complete") return finish();
       const row = s.rows[0],
